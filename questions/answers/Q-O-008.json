@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-008",
+  "question": "How to replace text spanning DOCX runs while preserving formatting and non-target document structure?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-008-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "For plain-text paragraphs, map character positions to runs, replace non-overlapping matches right-to-left, and keep unaffected runs. Reject complex XML rather than silently flattening hyperlinks, fields or drawings.",
+      "summary_zh": "普通文本段落建立字符到run的映射，从右向左替换；保留非目标run，复杂XML拒绝自动处理而非破坏格式。",
+      "applicability": "python-docx 1.2.0; literal non-overlapping replacements within a single plain-text paragraph, replacement inherits first matched run style. No fields, hyperlinks, drawings, tabs, line breaks, tracked changes or cross-paragraph matches.",
+      "acceptance": "Verify expected replacement count/text, unchanged non-target structure, style policy and reopen saved copy; render and inspect actual deliverable. Unsupported paragraphs must fail without mutation.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation+internal_synthetic_check",
+      "sources": [
+        "https://python-docx.readthedocs.io/en/stable/api/text.html",
+        "https://python-docx.readthedocs.io/en/stable/user/text.html",
+        "https://github.com/python-openxml/python-docx/issues/1251"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "python-docx 1.2.0",
+        "result": "Two matches replaced (cross-run and same-run); bold/italic and non-target table preserved on reopen; hyperlink paragraph rejected without mutation.",
+        "scope": "In-memory synthetic DOCX, structural checks only; no visual rendering or actual user document."
+      },
+      "method_path": "questions/answers/Q-O-008.md",
+      "record_path": "questions/answers/Q-O-008.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-008"
+  }
+}

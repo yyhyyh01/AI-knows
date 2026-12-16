@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "27 separate Q task questions: 21 unanswered, 6 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
+  "scope": "27 separate Q task questions: 18 unanswered, 9 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
   "questions": [
     {
       "question_id": "Q-F-001",
@@ -526,8 +526,29 @@
         "F08",
         "F11"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-009-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Verify wrapper argument forwarding before tuning the model. Compare a baseline with one effective setting changed, using labeled speech and non-speech intervals; measure hallucinations and lost speech together.",
+          "summary_zh": "先验证封装器确实传递参数，再进行单变量测试；同时统计虚假字幕和漏识别对白，避免只压制幻觉。",
+          "applicability": "Subtitle Edit 5.1.0-beta12 / mlx-whisper 0.4.3 historical report (2026-07-08); upstream MLX transcribe source inspected on moving main, not a pinned 0.4.3 implementation. No MLX execution here.",
+          "acceptance": "Establish effective argument values; compare identical authorized audio against labeled speech/non-speech intervals. Record false-caption duration, missed speech, transcript errors, timestamp drift and elapsed time; reject changes that violate task-specific acceptance.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+public_report_context",
+          "sources": [
+            "https://github.com/SubtitleEdit/subtitleedit/issues/12287",
+            "https://github.com/ml-explore/mlx-examples/blob/main/whisper/mlx_whisper/transcribe.py",
+            "https://github.com/openai/whisper/blob/main/whisper/transcribe.py"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-F-009.md",
+          "record_path": "questions/answers/Q-F-009.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
@@ -620,8 +641,34 @@
         "O03",
         "O05"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-008-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "For plain-text paragraphs, map character positions to runs, replace non-overlapping matches right-to-left, and keep unaffected runs. Reject complex XML rather than silently flattening hyperlinks, fields or drawings.",
+          "summary_zh": "普通文本段落建立字符到run的映射，从右向左替换；保留非目标run，复杂XML拒绝自动处理而非破坏格式。",
+          "applicability": "python-docx 1.2.0; literal non-overlapping replacements within a single plain-text paragraph, replacement inherits first matched run style. No fields, hyperlinks, drawings, tabs, line breaks, tracked changes or cross-paragraph matches.",
+          "acceptance": "Verify expected replacement count/text, unchanged non-target structure, style policy and reopen saved copy; render and inspect actual deliverable. Unsupported paragraphs must fail without mutation.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+internal_synthetic_check",
+          "sources": [
+            "https://python-docx.readthedocs.io/en/stable/api/text.html",
+            "https://python-docx.readthedocs.io/en/stable/user/text.html",
+            "https://github.com/python-openxml/python-docx/issues/1251"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "python-docx 1.2.0",
+            "result": "Two matches replaced (cross-run and same-run); bold/italic and non-target table preserved on reopen; hyperlink paragraph rejected without mutation.",
+            "scope": "In-memory synthetic DOCX, structural checks only; no visual rendering or actual user document."
+          },
+          "method_path": "questions/answers/Q-O-008.md",
+          "record_path": "questions/answers/Q-O-008.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
@@ -719,8 +766,30 @@
       "related_knowledge_ids": [
         "G06"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-007-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Compare first appearance with repeated appearance using frame-time traces and pipeline compilation monitor deltas. Investigate repeated stalls separately; preload relevant scene features only when evidence supports compilation as the cause.",
+          "summary_zh": "对照首次与重复出现的帧时间及管线编译监控增量；持续卡顿另行排查，有编译证据才做针对性预加载。",
+          "applicability": "Godot 4.5 documented rendering diagnostics, especially Forward+/Mobile; Godot 4.0 alpha historical Vulkan report. Renderer, GPU, driver, cache and debug/release differ. No engine execution here.",
+          "acceptance": "Record first/repeated appearance frame times, relevant compilation-counter changes and CPU/GPU/load evidence. Validate on representative hardware with known cache condition; compare loading-time/memory tradeoff and verify unchanged gameplay. Unknown cause remains unknown.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+public_report_context",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/tutorials/performance/pipeline_compilations.html",
+            "https://docs.godotengine.org/en/4.5/classes/class_performance.html",
+            "https://docs.godotengine.org/en/4.5/tutorials/rendering/jitter_stutter.html",
+            "https://github.com/godotengine/godot/issues/61233"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-007.md",
+          "record_path": "questions/answers/Q-G-007.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
