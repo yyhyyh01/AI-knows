@@ -13,8 +13,12 @@
   "reference_urls": [],
   "original_reference_urls": [],
   "related_candidate": "questions/answers/Q-O-004.md",
-  "internal_check": null,
-  "evidence_status": "candidate_not_executed",
+  "internal_check": {
+    "env": "Python 3.13.5 / pathlib / json",
+    "result": "missing, empty, invalid and parseable classified correctly",
+    "boundary": "temporary JSON files only; no content or visual quality verification"
+  },
+  "evidence_status": "bounded_internal_check",
   "external_execution": "unknown",
   "independently_verified": false,
   "execution_success_rate": null,
