@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "case_id": "G05-FAIL-001",
+  "knowledge_id": "G05",
+  "knowledge_version": 1,
+  "domain": "game",
+  "title": "Flattening glTF scene.geometry loses repeated mesh instances and world transforms",
+  "title_zh": "游戏GLB静态网格合并时直接遍历geometry导致实例丢失",
+  "environment": {
+    "python": "3.13.5",
+    "trimesh": "4.11.1",
+    "asset": "GLB, two static box instances sharing one mesh definition"
+  },
+  "symptom": "Preprocessing a GLB via trimesh.util.concatenate(list(scene.geometry.values())) succeeds but keeps only one of two mesh instances and loses the second instance's translation.",
+  "search_phrases": [
+    "trimesh gltf scene geometry concatenate missing instances",
+    "trimesh scene mesh world transform lost glb merge",
+    "GLB 合并网格后模型实例丢失"
+  ],
+  "normal_method": "Concatenate scene.geometry.values() without traversal of the scene graph.",
+  "observed_failure": {
+    "unique_meshes": 1,
+    "instance_nodes": 2,
+    "expected_faces": 24,
+    "actual_faces": 12,
+    "expected_bounds": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        11,
+        1,
+        1
+      ]
+    ],
+    "actual_bounds": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "check": "Compare instance-node count, expected face count and world-space bounds, not merely exported file existence. For complex assets also check actual render, materials, rig and required scene semantics.",
+  "conditional_remedy": "If the intended deliverable is one baked static triangle mesh, use Scene.to_geometry() on an all-mesh scene; this applies instance transforms. Preserve the original hierarchy for rigged/animated or instanced gameplay assets; mixed geometry can be dropped by to_geometry.",
+  "verified_result": {
+    "faces": 24,
+    "bounds": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        11,
+        1,
+        1
+      ]
+    ],
+    "export_reload_faces": 24,
+    "export_reload_bounds": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        11,
+        1,
+        1
+      ]
+    ]
+  },
+  "recorded_evidence": "One shared box mesh, two nodes 10 units apart. Naive merge returned 12 instead of 24 faces and x max 1 instead of 11; baking with to_geometry returned both boxes and survived GLB export/reload.",
+  "limitations": [
+    "Static triangle mesh fixture only",
+    "No Godot/Unity/Unreal execution or visual render",
+    "No skinning, animation, hierarchy, material, collision or mixed-geometry preservation guarantee",
+    "Baking can increase memory and lose instancing"
+  ],
+  "source_context": [
+    "https://trimesh.org/trimesh.scene.html",
+    "https://github.com/mikedh/trimesh/blob/main/trimesh/scene/scene.py"
+  ],
+  "source_note": "Online documentation tracks newer versions; actual installed 4.11.1 Scene.to_geometry source inspected and fixture executed.",
+  "reproduce": {
+    "language": "python",
+    "script": "# New empty directory; trimesh 4.11.1.\nimport trimesh, numpy as np\n\nm = trimesh.creation.box(extents=[2,2,2])\ns = trimesh.Scene()\ns.add_geometry(m,geom_name=\"crate\",node_name=\"left\")\ns.graph.update(frame_from=s.graph.base_frame,frame_to=\"right\",\n    matrix=trimesh.transformations.translation_matrix([10,0,0]),\n    geometry=\"crate\")\ns.export(\"instances.glb\")\nr = trimesh.load_scene(\"instances.glb\")\n# Wrong: geometry dictionary contains unique mesh definitions, not instances.\nbad = trimesh.util.concatenate(list(r.geometry.values()))\n# Conditional alternative for static triangle-mesh baking only:\ngood = r.to_geometry()\ngood.export(\"fixed.glb\")\nq = trimesh.load_scene(\"fixed.glb\")\nassert len(r.geometry) == 1 and len(r.graph.nodes_geometry) == 2\nassert len(bad.faces) == 12 and len(good.faces) == 24\nassert np.allclose(bad.bounds,[[-1,-1,-1],[1,1,1]])\nassert np.allclose(r.bounds,[[-1,-1,-1],[11,1,1]])\nassert np.allclose(good.bounds,r.bounds)\nassert len(q.to_geometry().faces) == 24 and np.allclose(q.bounds,r.bounds)\n"
+  },
+  "test_scope": "actual GLB export/import, static mesh baking and bounds/face-count inspection, not game engine acceptance",
+  "evidence": "actual_internal_synthetic_fixture",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "cost_comparison": {
+    "baseline_tool_calls": null,
+    "assisted_tool_calls": null,
+    "baseline_tokens": null,
+    "assisted_tokens": null,
+    "baseline_seconds": null,
+    "assisted_seconds": null
+  },
+  "execution_success_rate": null
+}

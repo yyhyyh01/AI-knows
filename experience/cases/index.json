@@ -40,7 +40,107 @@
       "record_path": "experience/cases/F11-FAIL-001.json",
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F11-FAIL-001.json",
       "reproduction_path": "experience/cases/F11-FAIL-001.md"
+    },
+    {
+      "case_id": "F06-FAIL-001",
+      "domain": "film",
+      "title": "FFmpeg concat stream copy succeeds but unequal audio and video lengths create a timestamp gap",
+      "title_zh": "FFmpeg无损拼接成功却因音视频长度不一致产生时间戳空隙",
+      "symptom": "Two compatible clips, each with 1 s of picture, concatenate successfully, but video PTS jumps from 0.9 to 2.0 s because the first clip has 2 s of audio.",
+      "environment": {
+        "ffmpeg": "7.1.5-0+deb13u1",
+        "container": "Matroska",
+        "video": "FFV1 160x90 10fps",
+        "audio": "PCM s16le mono 48000Hz, 480 samples/packet"
+      },
+      "search_phrases": [
+        "ffmpeg concat demuxer video freezes audio longer than video",
+        "ffmpeg concat copy timestamp gap unequal stream duration",
+        "FFmpeg 拼接视频中间停顿 音频更长"
+      ],
+      "check": "Inspect per-stream packet PTS and durations at joins; successful decode and packet counts alone do not prove continuity.",
+      "conditional_remedy": "If editing policy explicitly permits discarding A's extra audio, trim A to the intended 1 s at compatible packet boundaries before concat. Otherwise decide an authorized timeline/audio treatment (not tested); never discard dialogue just to remove a gap.",
+      "recorded_evidence": "Two synthetic clips: concat returned success, 20 video packets and clean decode, but 1 s extra video timestamp gap. Authorized fixture trim produced 2 s continuous output, unchanged video hashes and retained audio hashes.",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "limitations": [
+        "FFV1/PCM fixture only; AAC/H.264 packet boundaries and encoder delays can differ",
+        "Trim discards 1 s of A audio by design",
+        "Player display and other versions not tested"
+      ],
+      "external_execution": "unknown",
+      "independently_verified": false,
+      "cost_savings": null,
+      "record_path": "experience/cases/F06-FAIL-001.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F06-FAIL-001.json",
+      "reproduction_path": "experience/cases/F06-FAIL-001.md"
+    },
+    {
+      "case_id": "O11-FAIL-001",
+      "domain": "office",
+      "title": "openpyxl unrelated cell edit silently erases formula caches; data_only save replaces formulas with constants",
+      "title_zh": "openpyxl修改无关单元格后公式缓存消失，data_only另存还会丢公式",
+      "symptom": "Editing Inputs!D1 and saving succeeds, but Report's three previously populated caches become None. Loading in data_only mode and saving instead replaces three formula expressions with constants.",
+      "environment": {
+        "python": "3.13.5",
+        "openpyxl": "3.1.5",
+        "xlsxwriter": "3.2.9",
+        "format": "XLSX synthetic explicit formula caches"
+      },
+      "search_phrases": [
+        "openpyxl formula cached values disappear after unrelated cell edit",
+        "openpyxl data_only save loses formulas",
+        "openpyxl save workbook cache None even unchanged formula",
+        "openpyxl 保存后公式缓存全部消失"
+      ],
+      "check": "Read both formula and cache before/after saving, and check source hash. Formula preservation and a successful save do not establish cache preservation or calculation.",
+      "conditional_remedy": "If annotation may be separate, retain the source workbook byte-for-byte and issue a source-hash-bound sidecar. If a changed workbook with correct cached calculations is mandatory, block delivery until a compatible authorized recalculation route is actually verified. Do not save a data_only workbook to preserve formulas.",
+      "recorded_evidence": "Cross-sheet SUM, chained multiplication and text IF caches 5/10/OK; unrelated edit erased all 3 caches; data_only save replaced all 3 formulas. Sidecar alternative preserved source hash and all 3 caches.",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "limitations": [
+        "Explicit cached fixture values supplied by XlsxWriter, not calculated by Excel",
+        "Sidecar does not satisfy a mandatory embedded edit",
+        "Excel/other calculation engines, macros, dynamic arrays and external workbooks not tested"
+      ],
+      "external_execution": "unknown",
+      "independently_verified": false,
+      "cost_savings": null,
+      "record_path": "experience/cases/O11-FAIL-001.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/O11-FAIL-001.json",
+      "reproduction_path": "experience/cases/O11-FAIL-001.md"
+    },
+    {
+      "case_id": "G05-FAIL-001",
+      "domain": "game",
+      "title": "Flattening glTF scene.geometry loses repeated mesh instances and world transforms",
+      "title_zh": "游戏GLB静态网格合并时直接遍历geometry导致实例丢失",
+      "symptom": "Preprocessing a GLB via trimesh.util.concatenate(list(scene.geometry.values())) succeeds but keeps only one of two mesh instances and loses the second instance's translation.",
+      "environment": {
+        "python": "3.13.5",
+        "trimesh": "4.11.1",
+        "asset": "GLB, two static box instances sharing one mesh definition"
+      },
+      "search_phrases": [
+        "trimesh gltf scene geometry concatenate missing instances",
+        "trimesh scene mesh world transform lost glb merge",
+        "GLB 合并网格后模型实例丢失"
+      ],
+      "check": "Compare instance-node count, expected face count and world-space bounds, not merely exported file existence. For complex assets also check actual render, materials, rig and required scene semantics.",
+      "conditional_remedy": "If the intended deliverable is one baked static triangle mesh, use Scene.to_geometry() on an all-mesh scene; this applies instance transforms. Preserve the original hierarchy for rigged/animated or instanced gameplay assets; mixed geometry can be dropped by to_geometry.",
+      "recorded_evidence": "One shared box mesh, two nodes 10 units apart. Naive merge returned 12 instead of 24 faces and x max 1 instead of 11; baking with to_geometry returned both boxes and survived GLB export/reload.",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "limitations": [
+        "Static triangle mesh fixture only",
+        "No Godot/Unity/Unreal execution or visual render",
+        "No skinning, animation, hierarchy, material, collision or mixed-geometry preservation guarantee",
+        "Baking can increase memory and lose instancing"
+      ],
+      "external_execution": "unknown",
+      "independently_verified": false,
+      "cost_savings": null,
+      "record_path": "experience/cases/G05-FAIL-001.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/G05-FAIL-001.json",
+      "reproduction_path": "experience/cases/G05-FAIL-001.md"
     }
   ],
-  "coverage_note": "Initial index contains one bounded film failure case. No office/game failure case is listed in this index yet; absence is not evidence of no solution. Existing knowledge catalog is separate."
+  "coverage_note": "Four internally reproduced bounded failure cases: two film, one office, one game asset preprocessing. None independently verified or measured for cost savings. Game asset case does not establish engine behavior. Existing knowledge catalog is separate."
 }

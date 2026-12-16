@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "case_id": "O11-FAIL-001",
+  "knowledge_id": "O11",
+  "knowledge_version": 1,
+  "domain": "office",
+  "title": "openpyxl unrelated cell edit silently erases formula caches; data_only save replaces formulas with constants",
+  "title_zh": "openpyxl修改无关单元格后公式缓存消失，data_only另存还会丢公式",
+  "environment": {
+    "python": "3.13.5",
+    "openpyxl": "3.1.5",
+    "xlsxwriter": "3.2.9",
+    "format": "XLSX synthetic explicit formula caches"
+  },
+  "symptom": "Editing Inputs!D1 and saving succeeds, but Report's three previously populated caches become None. Loading in data_only mode and saving instead replaces three formula expressions with constants.",
+  "search_phrases": [
+    "openpyxl formula cached values disappear after unrelated cell edit",
+    "openpyxl data_only save loses formulas",
+    "openpyxl save workbook cache None even unchanged formula",
+    "openpyxl 保存后公式缓存全部消失"
+  ],
+  "normal_method": "load_workbook, change unrelated cell, save; or data_only=True then save",
+  "observed_failure": {
+    "before_formula_caches": [
+      5,
+      10,
+      "OK"
+    ],
+    "normal_save_caches": [
+      null,
+      null,
+      null
+    ],
+    "normal_save_formulas_preserved": 3,
+    "data_only_save_formulas_preserved": 0,
+    "data_only_save_cell_values": [
+      5,
+      10,
+      "OK"
+    ]
+  },
+  "check": "Read both formula and cache before/after saving, and check source hash. Formula preservation and a successful save do not establish cache preservation or calculation.",
+  "conditional_remedy": "If annotation may be separate, retain the source workbook byte-for-byte and issue a source-hash-bound sidecar. If a changed workbook with correct cached calculations is mandatory, block delivery until a compatible authorized recalculation route is actually verified. Do not save a data_only workbook to preserve formulas.",
+  "verified_result": {
+    "source_sha256_unchanged": true,
+    "source_formula_count": 3,
+    "source_cache_values": [
+      5,
+      10,
+      "OK"
+    ],
+    "sidecar_created": true,
+    "modified_xlsx_with_preserved_caches": "not demonstrated"
+  },
+  "recorded_evidence": "Cross-sheet SUM, chained multiplication and text IF caches 5/10/OK; unrelated edit erased all 3 caches; data_only save replaced all 3 formulas. Sidecar alternative preserved source hash and all 3 caches.",
+  "limitations": [
+    "Explicit cached fixture values supplied by XlsxWriter, not calculated by Excel",
+    "Sidecar does not satisfy a mandatory embedded edit",
+    "Excel/other calculation engines, macros, dynamic arrays and external workbooks not tested"
+  ],
+  "source_context": [
+    "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+    "https://stackoverflow.com/questions/42376662/openpyxl-2-4-2-cell-value-generated-by-formula-empty-after-saving"
+  ],
+  "reproduce": {
+    "language": "python",
+    "script": "# New empty directory; XlsxWriter 3.2.9 and openpyxl 3.1.5.\nimport xlsxwriter, openpyxl, hashlib, json\nfrom pathlib import Path\n\np = Path(\"source.xlsx\")\nw = xlsxwriter.Workbook(p)\na = w.add_worksheet(\"Inputs\")\nb = w.add_worksheet(\"Report\")\na.write_row(\"A1\",[2,3])\n# Explicit synthetic caches, NOT results from an Excel calculation engine.\nb.write_formula(\"A1\",\"=SUM(Inputs!A1:B1)\",None,5)\nb.write_formula(\"A2\",\"=A1*2\",None,10)\nb.write_formula(\"A3\",'=IF(A2>5,\"OK\",\"FAIL\")',None,\"OK\")\nw.close()\n\ndef sha(p):\n    return hashlib.sha256(Path(p).read_bytes()).hexdigest()\n\ndef state(p):\n    f = openpyxl.load_workbook(p,data_only=False,read_only=True)\n    v = openpyxl.load_workbook(p,data_only=True,read_only=True)\n    try:\n        return [(f[\"Report\"][c].value,v[\"Report\"][c].value)\n                for c in [\"A1\",\"A2\",\"A3\"]]\n    finally:\n        f.close(); v.close()\n\norig = sha(p)\nbase = state(p)\nf = openpyxl.load_workbook(p)\nf[\"Inputs\"][\"D1\"] = \"note\"\nf.save(\"edited.xlsx\"); f.close()\nf = openpyxl.load_workbook(p,data_only=True)\nf[\"Inputs\"][\"D1\"] = \"note\"\nf.save(\"data_only_edit.xlsx\"); f.close()\nassert [x[1] for x in base] == [5,10,\"OK\"]\nassert [x[1] for x in state(\"edited.xlsx\")] == [None,None,None]\nassert [x[0] for x in state(\"edited.xlsx\")] == [x[0] for x in base]\nassert [x[0] for x in state(\"data_only_edit.xlsx\")] == [5,10,\"OK\"]\n# Conditional alternative: annotation may be a separate deliverable.\nPath(\"annotation.json\").write_text(json.dumps({\n    \"source_sha256\":orig,\"sheet\":\"Inputs\",\"cell\":\"D1\",\"annotation\":\"note\"}))\nassert sha(p) == orig and state(p) == base\n"
+  },
+  "test_scope": "actual XLSX generation, edit, save and reopen; no spreadsheet engine recalculation",
+  "evidence": "actual_internal_synthetic_fixture",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "cost_comparison": {
+    "baseline_tool_calls": null,
+    "assisted_tool_calls": null,
+    "baseline_tokens": null,
+    "assisted_tokens": null,
+    "baseline_seconds": null,
+    "assisted_seconds": null
+  },
+  "execution_success_rate": null
+}

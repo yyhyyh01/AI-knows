@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "case_id": "F06-FAIL-001",
+  "knowledge_id": "F06",
+  "knowledge_version": 2,
+  "domain": "film",
+  "title": "FFmpeg concat stream copy succeeds but unequal audio and video lengths create a timestamp gap",
+  "title_zh": "FFmpeg无损拼接成功却因音视频长度不一致产生时间戳空隙",
+  "environment": {
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "container": "Matroska",
+    "video": "FFV1 160x90 10fps",
+    "audio": "PCM s16le mono 48000Hz, 480 samples/packet"
+  },
+  "symptom": "Two compatible clips, each with 1 s of picture, concatenate successfully, but video PTS jumps from 0.9 to 2.0 s because the first clip has 2 s of audio.",
+  "search_phrases": [
+    "ffmpeg concat demuxer video freezes audio longer than video",
+    "ffmpeg concat copy timestamp gap unequal stream duration",
+    "FFmpeg 拼接视频中间停顿 音频更长"
+  ],
+  "normal_method": "concat demuxer + -c copy; decode passes and all video packets retained",
+  "observed_failure": {
+    "video_frames": 20,
+    "audio_packets": 300,
+    "container_duration_s": 3,
+    "last_A_pts_s": 0.9,
+    "first_B_pts_s": 2,
+    "expected_step_s": 0.1,
+    "observed_step_s": 1.1,
+    "extra_gap_s": 1
+  },
+  "check": "Inspect per-stream packet PTS and durations at joins; successful decode and packet counts alone do not prove continuity.",
+  "conditional_remedy": "If editing policy explicitly permits discarding A's extra audio, trim A to the intended 1 s at compatible packet boundaries before concat. Otherwise decide an authorized timeline/audio treatment (not tested); never discard dialogue just to remove a gap.",
+  "verified_result": {
+    "duration_s": 2,
+    "video_frames": 20,
+    "audio_packets": 200,
+    "video_pts_step_s": 0.1,
+    "video_packet_hashes_match": true,
+    "retained_audio_packet_hashes_match": true,
+    "decode": "passed in both variants"
+  },
+  "recorded_evidence": "Two synthetic clips: concat returned success, 20 video packets and clean decode, but 1 s extra video timestamp gap. Authorized fixture trim produced 2 s continuous output, unchanged video hashes and retained audio hashes.",
+  "limitations": [
+    "FFV1/PCM fixture only; AAC/H.264 packet boundaries and encoder delays can differ",
+    "Trim discards 1 s of A audio by design",
+    "Player display and other versions not tested"
+  ],
+  "source_context": [
+    "https://ffmpeg.org/ffmpeg-formats.html#concat"
+  ],
+  "reproduce": {
+    "language": "sh",
+    "script": "# Run in a new empty directory. FFmpeg 7.1.5; FFV1 + PCM in MKV.\nffmpeg -nostdin -v error -n -f lavfi -i color=red:s=160x90:r=10:d=1 -f lavfi -i sine=frequency=440:sample_rate=48000:duration=2 -af asetnsamples=n=480:p=0 -c:v ffv1 -c:a pcm_s16le a.mkv\nffmpeg -nostdin -v error -n -f lavfi -i color=blue:s=160x90:r=10:d=1 -f lavfi -i sine=frequency=660:sample_rate=48000:duration=1 -af asetnsamples=n=480:p=0 -c:v ffv1 -c:a pcm_s16le b.mkv\nprintf \"file 'a.mkv'\\nfile 'b.mkv'\\n\" > list.txt\nffmpeg -nostdin -v error -n -f concat -safe 1 -i list.txt -map 0 -c copy bad.mkv\n# Only if discarding the extra second of A's audio is authorized:\nffmpeg -nostdin -v error -n -i a.mkv -map 0 -c copy -t 1 a_trim.mkv\nprintf \"file 'a_trim.mkv'\\nfile 'b.mkv'\\n\" > fixed.txt\nffmpeg -nostdin -v error -n -f concat -safe 1 -i fixed.txt -map 0 -c copy good.mkv",
+    "validation_language": "python",
+    "validation": "import subprocess, json\nfrom decimal import Decimal\n\ndef packets(path, kind):\n    d = json.loads(subprocess.check_output([\n        \"ffprobe\", \"-v\", \"error\", \"-show_packets\",\n        \"-show_data_hash\", \"sha256\", \"-of\", \"json\", path]))\n    return [p for p in d[\"packets\"] if p[\"codec_type\"] == kind]\n\ndef hashes(p):\n    return [x[\"data_hash\"] for x in p]\n\na,b,bad,good = [packets(x,\"video\") for x in\n    [\"a.mkv\",\"b.mkv\",\"bad.mkv\",\"good.mkv\"]]\nassert hashes(good) == hashes(a+b) == hashes(bad)\nassert Decimal(bad[10][\"pts_time\"])-Decimal(bad[9][\"pts_time\"]) == Decimal(\"1.1\")\nassert all(Decimal(y[\"pts_time\"])-Decimal(x[\"pts_time\"]) == Decimal(\".1\")\n           for x,y in zip(good,good[1:]))\nassert hashes(packets(\"good.mkv\",\"audio\")) == hashes(\n    packets(\"a.mkv\",\"audio\")[:100]+packets(\"b.mkv\",\"audio\"))\nfor f in [\"bad.mkv\",\"good.mkv\"]:\n    subprocess.run([\"ffmpeg\",\"-v\",\"error\",\"-i\",f,\"-f\",\"null\",\"-\"],check=True)\n"
+  },
+  "test_scope": "actual FFmpeg execution and packet/hash checks; no real film/player test",
+  "evidence": "actual_internal_synthetic_fixture",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "cost_comparison": {
+    "baseline_tool_calls": null,
+    "assisted_tool_calls": null,
+    "baseline_tokens": null,
+    "assisted_tokens": null,
+    "baseline_seconds": null,
+    "assisted_seconds": null
+  },
+  "execution_success_rate": null
+}
