@@ -19,7 +19,15 @@
       "external_feedback_count": 0,
       "category": "storyboard-continuity",
       "category_zh": "分镜、人物与连续性",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Storyboarding, Character & Continuity",
+      "answer_path": "questions/film/F01.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F01.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F01.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F02",
@@ -38,7 +46,15 @@
       "external_feedback_count": 0,
       "category": "storyboard-continuity",
       "category_zh": "分镜、人物与连续性",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Storyboarding, Character & Continuity",
+      "answer_path": "questions/film/F02.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F02.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F02.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F03",
@@ -55,7 +71,15 @@
       "external_feedback_count": 0,
       "category": "storyboard-continuity",
       "category_zh": "分镜、人物与连续性",
-      "automatic_feedback_collection": true
+      "automatic_feedback_collection": true,
+      "category_en": "Storyboarding, Character & Continuity",
+      "answer_path": "questions/film/F03.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F03.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F03.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/1",
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F04",
@@ -72,7 +96,15 @@
       "external_feedback_count": 0,
       "category": "storyboard-continuity",
       "category_zh": "分镜、人物与连续性",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Storyboarding, Character & Continuity",
+      "answer_path": "questions/film/F04.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F04.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F04.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F05",
@@ -91,7 +123,15 @@
       "external_feedback_count": 0,
       "category": "generation-runtime",
       "category_zh": "生成工具与显存故障",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Generation Tools & GPU Memory",
+      "answer_path": "questions/film/F05.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F05.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F05.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F06",
@@ -112,7 +152,15 @@
       "verification_status": "independent_execution_pending",
       "automatic_feedback_collection": false,
       "category": "post-production",
-      "category_zh": "剪辑、声音与字幕交付"
+      "category_zh": "剪辑、声音与字幕交付",
+      "category_en": "Editing, Audio & Subtitle Delivery",
+      "answer_path": "questions/film/F06.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F06.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F06.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F07",
@@ -131,7 +179,15 @@
       "external_feedback_count": 0,
       "category": "post-production",
       "category_zh": "剪辑、声音与字幕交付",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Editing, Audio & Subtitle Delivery",
+      "answer_path": "questions/film/F07.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F07.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F07.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F08",
@@ -148,7 +204,15 @@
       "external_feedback_count": 0,
       "category": "post-production",
       "category_zh": "剪辑、声音与字幕交付",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Editing, Audio & Subtitle Delivery",
+      "answer_path": "questions/film/F08.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F08.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F08.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F09",
@@ -165,7 +229,15 @@
       "external_feedback_count": 0,
       "category": "storyboard-continuity",
       "category_zh": "分镜、人物与连续性",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Storyboarding, Character & Continuity",
+      "answer_path": "questions/film/F09.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F09.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F09.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F10",
@@ -182,7 +254,15 @@
       "external_feedback_count": 0,
       "category": "asset-provenance",
       "category_zh": "素材与参数管理",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Assets & Generation Provenance",
+      "answer_path": "questions/film/F10.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F10.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F10.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "F11",
@@ -203,7 +283,15 @@
       "external_feedback_count": 0,
       "automatic_feedback_collection": false,
       "category": "post-production",
-      "category_zh": "剪辑、声音与字幕交付"
+      "category_zh": "剪辑、声音与字幕交付",
+      "category_en": "Editing, Audio & Subtitle Delivery",
+      "answer_path": "questions/film/F11.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F11.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F11.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G01",
@@ -222,7 +310,15 @@
       "external_feedback_count": 0,
       "category": "deployment",
       "category_zh": "导出、兼容与发布",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Export, Compatibility & Deployment",
+      "answer_path": "questions/game/G01.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G01.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G01.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G02",
@@ -242,7 +338,15 @@
       "verification_status": "independent_execution_pending",
       "automatic_feedback_collection": false,
       "category": "state-persistence",
-      "category_zh": "引擎状态、存档与生命周期"
+      "category_zh": "引擎状态、存档与生命周期",
+      "category_en": "Engine State, Saves & Lifecycle",
+      "answer_path": "questions/game/G02.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G02.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G02.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G03",
@@ -261,7 +365,15 @@
       "external_feedback_count": 0,
       "category": "physics-rendering",
       "category_zh": "物理、移动与渲染",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Physics, Movement & Rendering",
+      "answer_path": "questions/game/G03.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G03.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G03.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G04",
@@ -278,7 +390,15 @@
       "external_feedback_count": 0,
       "category": "state-persistence",
       "category_zh": "引擎状态、存档与生命周期",
-      "automatic_feedback_collection": true
+      "automatic_feedback_collection": true,
+      "category_en": "Engine State, Saves & Lifecycle",
+      "answer_path": "questions/game/G04.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G04.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G04.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/3",
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G05",
@@ -295,7 +415,15 @@
       "external_feedback_count": 0,
       "category": "engineering-quality",
       "category_zh": "代码质量、接口与复现",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Code Quality, Interfaces & Reproduction",
+      "answer_path": "questions/game/G05.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G05.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G05.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G06",
@@ -314,7 +442,15 @@
       "external_feedback_count": 0,
       "category": "physics-rendering",
       "category_zh": "物理、移动与渲染",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Physics, Movement & Rendering",
+      "answer_path": "questions/game/G06.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G06.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G06.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G07",
@@ -331,7 +467,15 @@
       "external_feedback_count": 0,
       "category": "asset-pipeline",
       "category_zh": "资源、美术与授权",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Assets, Art & Licensing",
+      "answer_path": "questions/game/G07.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G07.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G07.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G08",
@@ -348,7 +492,15 @@
       "external_feedback_count": 0,
       "category": "engineering-quality",
       "category_zh": "代码质量、接口与复现",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Code Quality, Interfaces & Reproduction",
+      "answer_path": "questions/game/G08.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G08.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G08.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G09",
@@ -365,7 +517,15 @@
       "external_feedback_count": 0,
       "category": "asset-pipeline",
       "category_zh": "资源、美术与授权",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Assets, Art & Licensing",
+      "answer_path": "questions/game/G09.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G09.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G09.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G10",
@@ -382,7 +542,15 @@
       "external_feedback_count": 0,
       "category": "engineering-quality",
       "category_zh": "代码质量、接口与复现",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Code Quality, Interfaces & Reproduction",
+      "answer_path": "questions/game/G10.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G10.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G10.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "G11",
@@ -403,7 +571,15 @@
       "external_feedback_count": 0,
       "automatic_feedback_collection": false,
       "category": "deployment",
-      "category_zh": "导出、兼容与发布"
+      "category_zh": "导出、兼容与发布",
+      "category_en": "Export, Compatibility & Deployment",
+      "answer_path": "questions/game/G11.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G11.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G11.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O01",
@@ -425,7 +601,15 @@
       "previous_path": "questions/office/O01.md",
       "category": "agent-context",
       "category_zh": "Agent上下文与任务恢复",
-      "automatic_feedback_collection": true
+      "automatic_feedback_collection": true,
+      "category_en": "Agent Context & Task Recovery",
+      "answer_path": "questions/office/ai-agent-context-compaction-resume-checkpoint.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/ai-agent-context-compaction-resume-checkpoint.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/ai-agent-context-compaction-resume-checkpoint.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/2",
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O02",
@@ -444,7 +628,15 @@
       "external_feedback_count": 0,
       "category": "agent-context",
       "category_zh": "Agent上下文与任务恢复",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Agent Context & Task Recovery",
+      "answer_path": "questions/office/O02.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O02.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O02.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O03",
@@ -461,7 +653,15 @@
       "external_feedback_count": 0,
       "category": "document-quality",
       "category_zh": "文档交付与协作校验",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Document Delivery & Collaborative Quality",
+      "answer_path": "questions/office/O03.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O03.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O03.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O04",
@@ -482,7 +682,15 @@
       "verification_status": "independent_execution_pending",
       "automatic_feedback_collection": false,
       "category": "spreadsheet-data",
-      "category_zh": "表格导入与计算"
+      "category_zh": "表格导入与计算",
+      "category_en": "Spreadsheet Import & Calculation",
+      "answer_path": "questions/office/O04.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O04.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O04.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O05",
@@ -499,7 +707,15 @@
       "external_feedback_count": 0,
       "category": "document-quality",
       "category_zh": "文档交付与协作校验",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Document Delivery & Collaborative Quality",
+      "answer_path": "questions/office/O05.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O05.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O05.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O06",
@@ -516,7 +732,15 @@
       "external_feedback_count": 0,
       "category": "agent-context",
       "category_zh": "Agent上下文与任务恢复",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Agent Context & Task Recovery",
+      "answer_path": "questions/office/O06.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O06.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O06.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O07",
@@ -533,7 +757,15 @@
       "external_feedback_count": 0,
       "category": "document-quality",
       "category_zh": "文档交付与协作校验",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Document Delivery & Collaborative Quality",
+      "answer_path": "questions/office/O07.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O07.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O07.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O08",
@@ -552,7 +784,15 @@
       "external_feedback_count": 0,
       "category": "spreadsheet-data",
       "category_zh": "表格导入与计算",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Spreadsheet Import & Calculation",
+      "answer_path": "questions/office/O08.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O08.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O08.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O09",
@@ -569,7 +809,15 @@
       "external_feedback_count": 0,
       "category": "agent-context",
       "category_zh": "Agent上下文与任务恢复",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Agent Context & Task Recovery",
+      "answer_path": "questions/office/O09.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O09.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O09.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O10",
@@ -586,7 +834,15 @@
       "external_feedback_count": 0,
       "category": "document-quality",
       "category_zh": "文档交付与协作校验",
-      "automatic_feedback_collection": false
+      "automatic_feedback_collection": false,
+      "category_en": "Document Delivery & Collaborative Quality",
+      "answer_path": "questions/office/O10.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O10.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O10.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     },
     {
       "id": "O11",
@@ -607,7 +863,15 @@
       "external_feedback_count": 0,
       "automatic_feedback_collection": false,
       "category": "spreadsheet-data",
-      "category_zh": "表格导入与计算"
+      "category_zh": "表格导入与计算",
+      "category_en": "Spreadsheet Import & Calculation",
+      "answer_path": "questions/office/O11.md",
+      "answer_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O11.md",
+      "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O11.md",
+      "answer_origin": "ai_knows_editorial",
+      "feedback_status": "no_confirmed_external_execution",
+      "feedback_history_url": null,
+      "feedback_submission_guide": "CONTRIBUTING.md"
     }
   ],
   "categories": [
@@ -624,14 +888,16 @@
             "F03",
             "F04",
             "F09"
-          ]
+          ],
+          "title_en": "Storyboarding, Character & Continuity"
         },
         {
           "key": "generation-runtime",
           "title": "生成工具与显存故障",
           "ids": [
             "F05"
-          ]
+          ],
+          "title_en": "Generation Tools & GPU Memory"
         },
         {
           "key": "post-production",
@@ -641,16 +907,19 @@
             "F07",
             "F08",
             "F11"
-          ]
+          ],
+          "title_en": "Editing, Audio & Subtitle Delivery"
         },
         {
           "key": "asset-provenance",
           "title": "素材与参数管理",
           "ids": [
             "F10"
-          ]
+          ],
+          "title_en": "Assets & Generation Provenance"
         }
-      ]
+      ],
+      "title_en": "AI Film & Video"
     },
     {
       "domain": "office",
@@ -664,7 +933,8 @@
             "O02",
             "O06",
             "O09"
-          ]
+          ],
+          "title_en": "Agent Context & Task Recovery"
         },
         {
           "key": "document-quality",
@@ -674,7 +944,8 @@
             "O05",
             "O07",
             "O10"
-          ]
+          ],
+          "title_en": "Document Delivery & Collaborative Quality"
         },
         {
           "key": "spreadsheet-data",
@@ -683,9 +954,11 @@
             "O04",
             "O08",
             "O11"
-          ]
+          ],
+          "title_en": "Spreadsheet Import & Calculation"
         }
-      ]
+      ],
+      "title_en": "AI Office & Automation"
     },
     {
       "domain": "game",
@@ -697,7 +970,8 @@
           "ids": [
             "G02",
             "G04"
-          ]
+          ],
+          "title_en": "Engine State, Saves & Lifecycle"
         },
         {
           "key": "physics-rendering",
@@ -705,7 +979,8 @@
           "ids": [
             "G03",
             "G06"
-          ]
+          ],
+          "title_en": "Physics, Movement & Rendering"
         },
         {
           "key": "asset-pipeline",
@@ -713,7 +988,8 @@
           "ids": [
             "G07",
             "G09"
-          ]
+          ],
+          "title_en": "Assets, Art & Licensing"
         },
         {
           "key": "engineering-quality",
@@ -722,7 +998,8 @@
             "G05",
             "G08",
             "G10"
-          ]
+          ],
+          "title_en": "Code Quality, Interfaces & Reproduction"
         },
         {
           "key": "deployment",
@@ -730,9 +1007,22 @@
           "ids": [
             "G01",
             "G11"
-          ]
+          ],
+          "title_en": "Export, Compatibility & Deployment"
         }
-      ]
+      ],
+      "title_en": "AI Indie Game Development"
     }
-  ]
+  ],
+  "language_policy": {
+    "primary": "en",
+    "secondary": "zh-CN",
+    "scope": "English-first bilingual directory; answer bodies are being translated progressively."
+  },
+  "retrieval_contract": {
+    "answer": "Read answer_path or answer_raw_url for one knowledge unit; do not need to load the entire repository.",
+    "feedback": "feedback_history_url is the separate public discussion for the same ID/version when available; comments are unverified until reviewed; null means no dedicated history entry yet.",
+    "internal_tests": "Excluded from confirmed external feedback and verified execution counts.",
+    "authorization": "Feedback is optional and only submitted when authorized."
+  }
 }
