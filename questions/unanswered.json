@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Initial uncovered or partially covered task questions, not an exhaustive taxonomy or observed user requests. Existing 33 active knowledge IDs remain unchanged. Q IDs are separate, no automatic collection yet.",
+  "scope": "27 open task questions: 18 editorial scenarios and 9 public technical-obstacle-derived scenarios; not exhaustive, no external AI demand or execution measured. Existing 33 active knowledge IDs unchanged. Q IDs separate; manual proposal review only.",
   "questions": [
     {
       "question_id": "Q-F-001",
@@ -394,6 +394,334 @@
         "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
         "mode": "manual_review_only",
         "id": "Q-G-006"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-F-007",
+      "domain": "film",
+      "category": "generation-runtime",
+      "title": "How to isolate temporal flicker introduced by tiled VAE decoding rather than the video sampler?",
+      "title_zh": "如何区分分块VAE解码导致的闪烁与采样器问题？",
+      "task_inputs": "Wan 2.1 report; record exact ComfyUI build, VAE, tile settings, GPU memory and same latent input",
+      "acceptance": "Compare identical latents decoded with available modes; measure flicker and peak memory; record if non-tiled mode is infeasible.",
+      "related_knowledge_ids": [
+        "F05",
+        "F08"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/Comfy-Org/ComfyUI/issues/7116",
+          "kind": "public_issue_report",
+          "observation": "A 2025 report describes flickering/discoloration with tiled decoding and a satisfactory non-tiled output; current reproducibility not established.",
+          "verification": "issue_description_read"
+        }
+      ],
+      "search_terms": [
+        "Wan VAE Decode Tiled blinking",
+        "ComfyUI video temporal flicker same latent"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-007"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-F-008",
+      "domain": "film",
+      "category": "generation-runtime",
+      "title": "How to diagnose a Wan 2.2 Animate workflow failing with a missing class_type when the node manager reports no missing nodes?",
+      "title_zh": "Wan工作流缺class_type但管理器未发现缺失节点怎么办？",
+      "task_inputs": "Workflow JSON or authorized error log, node ID, backend/frontend/custom node versions",
+      "acceptance": "Identify the exact graph node and distinguish missing node registration from malformed workflow export; reproduce a queueable graph without unsafe plugin installation.",
+      "related_knowledge_ids": [
+        "F05",
+        "F10"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/Comfy-Org/ComfyUI/issues/11535",
+          "kind": "public_issue_report",
+          "observation": "A December 2025 support report describes node #107 missing class_type despite the manager showing no missing nodes; closed status does not establish a universal fix.",
+          "verification": "issue_description_read"
+        }
+      ],
+      "search_terms": [
+        "ComfyUI Wan Animate missing class_type",
+        "node manager no missing nodes prompt execution failed"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-008"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-F-009",
+      "domain": "film",
+      "category": "subtitle-quality",
+      "title": "How to detect unsupported Whisper wrapper parameters and prevent hallucinated subtitles in long silent or low-speech scenes?",
+      "title_zh": "如何识别Whisper封装器忽略参数及静音片段幻觉字幕？",
+      "task_inputs": "Subtitle Edit MLX Whisper or other named engine; exact wrapper/model versions, logs, authorized audio and timecodes",
+      "acceptance": "Check effective parameters and compare subtitles against the same reference speech/silence segments; record false captions and missed dialogue.",
+      "related_knowledge_ids": [
+        "F08",
+        "F11"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/SubtitleEdit/subtitleedit/issues/12287",
+          "kind": "public_issue_report",
+          "observation": "Report describes an MLX wrapper ignoring a previous-text option and hallucinated captions in low-speech regions; not evidence for all engines.",
+          "verification": "issue_description_read"
+        }
+      ],
+      "search_terms": [
+        "Subtitle Edit MLX Whisper ignoring unrecognized arguments",
+        "Whisper hallucinated subtitles silence"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-009"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-O-007",
+      "domain": "office",
+      "category": "browser-automation",
+      "title": "How to recover from a Playwright strict-mode locator error without selecting the wrong target in an agent workflow?",
+      "title_zh": "Playwright定位器匹配多个元素时如何避免误操作？",
+      "task_inputs": "Authorized browser task, locator, target identity, page state and Playwright version",
+      "acceptance": "Prove target uniqueness and intended identity before action; no unintended click or write; distinguish zero matches from multiple matches.",
+      "related_knowledge_ids": [
+        "O09"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/microsoft/playwright/issues/30363",
+          "kind": "public_issue_report",
+          "observation": "Playwright 1.43.1 report describes immediate failure for a multi-match click rather than waiting; current behavior must be checked for the actual version.",
+          "verification": "issue_description_read"
+        }
+      ],
+      "search_terms": [
+        "Playwright strict mode violation multiple elements",
+        "agent locator ambiguous click"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-007"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-O-008",
+      "domain": "office",
+      "category": "document-editing",
+      "title": "How to replace text spanning DOCX runs while preserving formatting and non-target document structure?",
+      "title_zh": "DOCX跨run替换如何保留格式及非目标结构？",
+      "task_inputs": "python-docx version, representative document with split runs, intended replacement and style policy",
+      "acceptance": "Find cross-run matches; compare expected text, formatting, hyperlinks and other non-target structure before/after; render a copy and check changes.",
+      "related_knowledge_ids": [
+        "O03",
+        "O05"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/python-openxml/python-docx/issues/1251",
+          "kind": "public_issue_report",
+          "observation": "Public report asks how to edit text without destroying formatting; run boundaries and advanced elements require version-specific handling.",
+          "verification": "issue_description_read"
+        }
+      ],
+      "search_terms": [
+        "python-docx replace text across runs keep formatting",
+        "paragraph text replacement formatting lost"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-008"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-O-009",
+      "domain": "office",
+      "category": "spreadsheet-data",
+      "title": "How to prevent missing join keys from being treated as real matching identifiers in pandas reconciliation?",
+      "title_zh": "pandas合并表格时如何避免空标识符被相互匹配？",
+      "task_inputs": "pandas version, key schema, missing-value policy and expected cardinality",
+      "acceptance": "Prove missing identifiers cannot create unauthorized matches; reconcile unmatched rows and totals; test null and non-null inputs separately.",
+      "related_knowledge_ids": [
+        "O04",
+        "O08"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/pandas-dev/pandas/issues/22491",
+          "kind": "public_issue_report",
+          "observation": "Historical pandas 0.23.4 example shows null-key matching; current pandas merge docs/code warn about matching null keys. This is not the same as ordinary duplicate-key multiplication.",
+          "verification": "issue_description_read"
+        },
+        {
+          "url": "https://github.com/pandas-dev/pandas/blob/main/pandas/core/reshape/merge.py",
+          "kind": "official_source",
+          "observation": "Merge documentation warns about matching null keys."
+        }
+      ],
+      "search_terms": [
+        "pandas merge NaN matches NaN",
+        "pandas null join keys reconciliation"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-009"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-G-007",
+      "domain": "game",
+      "category": "rendering-performance",
+      "title": "How to distinguish first-use shader or pipeline compilation stalls from ongoing frame-time bottlenecks in Godot?",
+      "title_zh": "Godot首次出现材质卡顿如何与持续性能瓶颈区分？",
+      "task_inputs": "Exact Godot version, renderer, GPU/driver, frame-time trace, cold/warm cache state",
+      "acceptance": "Compare first and repeated appearances under controlled cache state; identify timing and compilation evidence; avoid attributing all stutter to shaders.",
+      "related_knowledge_ids": [
+        "G06"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/godotengine/godot/issues/61233",
+          "kind": "public_issue_report",
+          "observation": "Confirmed historical Godot 4.0.alpha8 issue linked to 4.4 work; current renderer/version behavior differs.",
+          "verification": "issue_description_read"
+        },
+        {
+          "url": "https://github.com/godotengine/godot-docs/blob/master/tutorials/performance/pipeline_compilations.rst",
+          "kind": "official_documentation",
+          "observation": "Pipeline handling changed in Godot 4.4; check renderer-specific behavior."
+        }
+      ],
+      "search_terms": [
+        "Godot first material shader stutter",
+        "Godot cold cache pipeline compilation"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-007"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-G-008",
+      "domain": "game",
+      "category": "ui-input",
+      "title": "How to diagnose overlapping Godot Control nodes consuming input when mouse_filter is Pass?",
+      "title_zh": "Godot UI重叠控件的Pass为何仍然阻挡输入？",
+      "task_inputs": "Godot version, Control tree, z-order, mouse_filter, input event trace",
+      "acceptance": "Distinguish propagation to parent from delivery to covered siblings or gameplay; verify intended controls and no unintended input.",
+      "related_knowledge_ids": [
+        "G01",
+        "G05"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/godotengine/godot/issues/55432",
+          "kind": "public_issue_report",
+          "observation": "Public report documents overlapping Controls with Pass not delivering input to the covered Control; semantics and version must be checked, not assumed a bug.",
+          "verification": "issue_description_read"
+        }
+      ],
+      "search_terms": [
+        "Godot mouse_filter pass stop overlapping Control",
+        "Godot GUI input parent sibling"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-008"
+      },
+      "reports": []
+    },
+    {
+      "question_id": "Q-G-009",
+      "domain": "game",
+      "category": "resource-state",
+      "title": "How to detect unintended shared mutable subresources after making game resources unique or duplicating them?",
+      "title_zh": "Godot资源复制后如何定位共享子资源造成的状态串改？",
+      "task_inputs": "Godot exact build, Resource tree, nested arrays/dictionaries, copy method and intended sharing policy",
+      "acceptance": "Mutate one copy; prove only intended objects change; distinguish shallow copy, resource identity and scene instance behavior.",
+      "related_knowledge_ids": [
+        "G02",
+        "G05"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
+      "demand_evidence": [
+        {
+          "url": "https://github.com/godotengine/godot/issues/123646",
+          "kind": "public_issue_report",
+          "observation": "Public issue search result describes shared Array/PackedArray references after uniqueness operations; full issue was unavailable during research. Resource documentation independently describes shallow-copy sharing. Treat reported defect as unconfirmed.",
+          "verification": "search_excerpt_only"
+        },
+        {
+          "url": "https://github.com/godotengine/godot-docs/blob/master/classes/class_resource.rst",
+          "kind": "official_documentation",
+          "observation": "Shallow duplication can share nested arrays, dictionaries and resources; verify against the version in use."
+        }
+      ],
+      "search_terms": [
+        "Godot resource duplicate shallow copy shared array",
+        "Godot make unique nested resource"
+      ],
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-009"
       },
       "reports": []
     }

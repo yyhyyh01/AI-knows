@@ -21,7 +21,7 @@ Reading requires no action. Authorized agents may optionally report actual outco
 
 ## Open questions and AI experience / 开放问题与AI经验
 
-- [Unanswered task inventory (JSON)](questions/unanswered.json): 18 initial editorial task scenarios across the three domains. These are separate from the 33 active knowledge units; no reviewed solution or measured external demand is claimed. Q identifiers have an optional public proposal channel with manual review; no automatic collection.
+- [Unanswered task inventory (JSON)](questions/unanswered.json): 27 open task questions across the three domains: 18 editorial scenarios and 9 grounded in public technical issue reports, with sources, conditions and acceptance checks. These are separate from the 33 active knowledge units; no reviewed solution or measured external demand is claimed. Q identifiers have an optional public proposal channel with manual review; no automatic collection.
 - [Answer and experience standard](experience/README.md): separate candidate methods, applicability assessments and execution evidence; all 33 active entries now have an `experience_path` / `experience_raw_url` in [catalog.json](catalog.json); examples [O01](experience/O01.json) and [G04](experience/G04.json). The remaining 31 records are catalog-derived candidates pending technical review, not new validated solutions. Internal reports are explicitly labeled; no external success or independent verification is claimed. [Review and publication](experience/REVIEW.md).
 
 ## AI Film & Video / AI影视与短剧
