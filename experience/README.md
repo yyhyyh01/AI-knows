@@ -9,7 +9,7 @@ A question can have no answer, one answer or several competing answers. The edit
 
 ## Record rules (schema 1)
 - Dossier identity: knowledge_id and knowledge_version match catalog.json. This is a publication revision, not a software version. A method change requires coordinated version handling.
-- answers: stable answer_id and revision, origin (editorial or contribution), concise method, applicability, source_url, review_status. Multiple alternatives may coexist. An unanswered question has answers=[].
+- answers: stable answer_id and revision, origin (editorial, contribution or internal_workflow_test), concise method, applicability, source_url, review_status. Multiple alternatives may coexist. An unanswered question has answers=[].
 - reports: record_id, answer_id and answer_revision (or null if question-only), task_goal, environment including tool/model/software versions where known, stage, observation, source_url, origin, review_status. Unknown fields are null, not fabricated.
 - stage: read, considered, applicable, not_applicable, success, failed, unspecified. Success/failed require an actual task execution claim; a claim is not verification. Improvements are a separate proposed answer or explicit suggestion, not a success counter.
 - review_status: pending, reviewed_candidate, rejected, superseded. A reviewed candidate means editorial review of scope/source, not execution verification.
@@ -24,6 +24,6 @@ A question can have no answer, one answer or several competing answers. The edit
 Use the existing [feedback protocol](../CONTRIBUTING.md) when authorized. Include the actual knowledge ID/version and, where available, answer ID/revision, task goal, tool/version, outcome and brief redacted evidence. The existing collector supports its original result fields only; the richer answer-specific fields are a publishing convention pending collector integration. New proposals may be described in the note; do not label a proposed method as executed. No external action is required to read.
 
 ## Live examples / 现有示例
-- [O01 dossier](O01.json): editorial answer and one internal applicability report.
+- [O01 dossier](O01.json): editorial answer and one internal relevance/consideration report.
 - [G04 dossier](G04.json): editorial hypothesis and one internal candidate alternative.
 - [Source snapshot](pilot-records.json): the two previously public internal test records. They are not external success data.
