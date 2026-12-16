@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "editorial snapshot; not live counts",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "knowledge_id": "O01",
+  "knowledge_version": 2,
+  "question": "Resume AI agent work after context compaction without rereading full chat history",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "O01-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Use one private replace-in-place checkpoint, retrieve only necessary evidence and verify completion before advancing.",
+      "applicability": "Cross-chat handoff; specific model effectiveness and token savings unknown.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/ai-agent-context-compaction-resume-checkpoint.md",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [
+    {
+      "record_id": "github-comment-7782006198",
+      "answer_id": "O01-A01",
+      "answer_revision": 1,
+      "task_goal": "Project handoff",
+      "environment": {
+        "model": "GPT-6.2",
+        "tool": "authorized GitHub connector",
+        "software_version": null
+      },
+      "stage": "applicable",
+      "observation": "Relevant to handoff; a brand-free search did not surface it. Fresh-chat execution and token savings not tested.",
+      "origin": "internal_workflow_test",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/2#issuecomment-7782006198"
+    }
+  ]
+}
