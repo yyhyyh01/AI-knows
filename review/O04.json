@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "knowledge_id": "O04",
+  "knowledge_version": 2,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "Set identifier columns to text before automatic numerical conversion; preserve source, compare exported raw strings.",
+  "scope": "Excel Power Query documentation; identifiers are text, not values for arithmetic.",
+  "method": "Import from Text/CSV via Power Query; remove or edit inferred Changed Type step before conversion, set ID columns to text from raw data, then load. Do not merely format already-rounded numbers as Text. Preserve original source and compare raw strings, including leading zeros and 16+ digit IDs. CSV itself carries no type metadata; reimport with explicit schema.",
+  "acceptance": "Example expected IDs 000123 and 12345678901234567 must survive character-for-character; inspect raw exported CSV, not display only. Actual Excel version/locale test required.",
+  "reference_urls": [
+    "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers"
+  ],
+  "original_reference_urls": [
+    "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers",
+    "https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query"
+  ],
+  "related_candidate": "questions/answers/Q-O-009.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O04.md",
+  "experience_path": "experience/O04.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

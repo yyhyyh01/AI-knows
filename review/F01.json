@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "F01",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "先建立获授权的角色参考图，再用固定参考图生成各镜头起始图；图生视频阶段侧重运动描述。不能保证身份完全一致。",
+  "scope": "Gen-4 Image References (not a guarantee of video identity)",
+  "method": "Build one authorized neutral identity reference; render front/side/medium framing stills with the same reference and prompt structure. Compare identity attributes before animation. If multiple references disagree, use the controlled isolation procedure Q-F-002. Lock accepted stills and record shot/reference IDs.",
+  "acceptance": "Count accepted shots and retries at the same budget; evaluate face, hair and costume independently. Identity match must survive video motion, not only the first frame.",
+  "reference_urls": [
+    "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+  ],
+  "original_reference_urls": [
+    "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+  ],
+  "related_candidate": "questions/answers/Q-F-002.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/film/F01.md",
+  "experience_path": "experience/F01.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "knowledge_id": "F11",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "Map existing video/audio and SRT; stream copy A/V, encode subtitle mov_text, write new file.",
+  "scope": "FFmpeg 7.1.5 MP4 mov_text fixture; UTF-8 SRT, ordinary supported A/V streams.",
+  "method": "Example: ffmpeg -n -i input.mp4 -i captions.srt -map 0:v:0 -map 0:a? -map 1:s:0 -c:v copy -c:a copy -c:s mov_text output.mp4 . This deliberately maps selected streams, not all metadata/attachments; verify MP4 codec compatibility. Soft subtitles are player-dependent; burn-in requires video re-encoding.",
+  "acceptance": "Local no-audio H.264 fixture produced h264+mov_text and Chinese text survived SRT roundtrip. Test target player, selection, timecodes and styling losses; check A/V stream preservation on actual delivery.",
+  "reference_urls": [
+    "https://ffmpeg.org/ffmpeg.html"
+  ],
+  "original_reference_urls": [
+    "https://ffmpeg.org/ffmpeg.html",
+    "https://ffmpeg.org/pipermail/ffmpeg-user/2022-July/055141.html"
+  ],
+  "related_candidate": "questions/answers/Q-F-009.md",
+  "internal_check": {
+    "env": "FFmpeg 7.1.5",
+    "result": "h264/mov_text and UTF-8 roundtrip",
+    "boundary": "no audio, no player test"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/film/F11.md",
+  "experience_path": "experience/F11.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

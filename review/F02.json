@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "knowledge_id": "F02",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "把输入图承担的外观信息与文本承担的运动信息分开；先描述一个清晰动作，再逐项增加镜头运动。",
+  "scope": "Runway Gen-4 / Gen-4.5; the current general image-to-video guide is optimized for Gen-4.5, not a version-pinned Gen-4 promise.",
+  "method": "Use the same start frame. Start with one subject-action prompt (e.g. subject turns head to the left), then add camera movement in a separate trial. Keep duration/settings constant; if input pose conflicts with motion, change the start frame in a separately labeled trial.",
+  "acceptance": "Log action completed, direction, camera motion and identity preservation separately. Reject invented action or ambiguous direction. Do not claim that prompts can force a particular trajectory.",
+  "reference_urls": [
+    "https://help.runwayml.com/hc/en-us/articles/39789879462419-Gen-4-Video-Prompting-Guide",
+    "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide"
+  ],
+  "original_reference_urls": [
+    "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide"
+  ],
+  "related_candidate": "questions/answers/Q-F-002.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/film/F02.md",
+  "experience_path": "experience/F02.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

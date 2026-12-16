@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "knowledge_id": "G06",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "先测实际帧时间及物理更新率；渲染与物理步进不一致可能需要插值，但不能用它掩盖性能瓶颈。",
+  "scope": "Godot 4.5 physics interpolation and performance diagnosis.",
+  "method": "Measure frame-time series and physics tick rate separately. Test a simple moving body and camera at stable versus uneven render cadence. Enable supported physics interpolation and update interpolated transforms in physics callbacks; reset interpolation after teleports as documented. Do not use interpolation to conceal slow rendering or CPU spikes.",
+  "acceptance": "Compare frame times, visible motion, input response and teleport artifacts; use representative hardware. First-use compilation is separately diagnosed by Q-G-007. No engine test here.",
+  "reference_urls": [
+    "https://docs.godotengine.org/en/4.5/tutorials/physics/interpolation/2d_and_3d_physics_interpolation.html",
+    "https://docs.godotengine.org/en/4.5/tutorials/rendering/jitter_stutter.html"
+  ],
+  "original_reference_urls": [
+    "https://github.com/godotengine/godot-docs/blob/master/tutorials/rendering/jitter_stutter.rst"
+  ],
+  "related_candidate": "questions/answers/Q-G-007.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/game/G06.md",
+  "experience_path": "experience/G06.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

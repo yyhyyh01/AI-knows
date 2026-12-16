@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "knowledge_id": "G03",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "核对速度单位及 delta 的使用；物理更新和每帧更新不要混淆。CharacterBody 的特定运动方法须按API约定使用，避免重复乘 delta。",
+  "scope": "Godot 4.5 CharacterBody2D; compare velocity units and physics step.",
+  "method": "Use velocity in pixels/s and move_and_slide() in _physics_process without multiplying velocity by delta; move_and_collide expects displacement, typically velocity*delta. For manual translation integrate velocity*delta once. Separate render FPS changes from physics tick changes and collision effects.",
+  "acceptance": "At 100 px/s for 2 s in unobstructed manual model, 30/60/120 equal time steps give 200 px; actual Godot collision/physics tests still needed. Record actual elapsed time and endpoint error.",
+  "reference_urls": [
+    "https://docs.godotengine.org/en/4.5/classes/class_characterbody2d.html",
+    "https://docs.godotengine.org/en/4.5/tutorials/physics/using_character_body_2d.html"
+  ],
+  "original_reference_urls": [
+    "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+  ],
+  "related_candidate": "questions/answers/Q-G-004.md",
+  "internal_check": {
+    "env": "JavaScript V8",
+    "result": "200 px at 30/60/120 steps/s",
+    "boundary": "manual integration, no Godot"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/game/G03.md",
+  "experience_path": "experience/G03.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

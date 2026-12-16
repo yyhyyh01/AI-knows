@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "knowledge_id": "G02",
+  "knowledge_version": 2,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "Use a small Autoload state node; initialize scene display from it; reset only on new run.",
+  "scope": "Original Godot 4.3 GDScript reference is old; pattern scoped to session state, not disk persistence.",
+  "method": "Define a long-lived owner containing only state with needed lifetime, not every UI object. Register Autoload if session-wide lifetime is justified. On scene ready read snapshot; UI listens to changes and disconnects appropriately. New-run reset is explicit, not scene-load reset. Save migration is separate G04.",
+  "acceptance": "A→B→A retains hp/gold; new run resets; repeated opening does not duplicate signal handlers. Test scene free and game restart; do not claim Autoload creates persistent disk saves.",
+  "reference_urls": [],
+  "original_reference_urls": [
+    "https://docs.godotengine.org/en/4.3/tutorials/scripting/singletons_autoload.html"
+  ],
+  "related_candidate": "questions/answers/Q-G-002.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/game/G02.md",
+  "experience_path": "experience/G02.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "knowledge_id": "O01",
+  "knowledge_version": 2,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "Maintain one private replace-in-place checkpoint (initial target ≤1500 Unicode characters): goal, constraints, completed evidence, pending, next action, risks. Read it first; retrieve only required evidence; verify completion; replace after progress. Automatic context injection is not controlled.",
+  "scope": "Editorial checkpoint method; Projects documentation supports project feature, not demonstrated token savings.",
+  "method": "Keep one private current checkpoint with goal, locked constraints, verified outputs, pending, next action, risk. Read once, retrieve exact evidence only as needed. On progress replace the state after verifying artifact; archive previous version privately. Never treat a plan as completed. If state inaccessible, ask for short state, not entire chat.",
+  "acceptance": "Fresh-session A/B study on same task: next-action correctness, repeated operations, constraints preserved, retrieved tokens if measurable. Existing internal considered report is not execution; 1500 characters is a target, not proven optimum.",
+  "reference_urls": [],
+  "original_reference_urls": [
+    "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+  ],
+  "related_candidate": "questions/answers/Q-O-005.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/ai-agent-context-compaction-resume-checkpoint.md",
+  "experience_path": "experience/O01.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

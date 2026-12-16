@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "F05",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "reported",
+  "baseline_answer": "先固定旧工作流、模型与分辨率，记录版本和显存；公开报告中提到关闭 pinned memory 后恢复，但只是该报告的条件性观察，不宜当通用修复。",
+  "scope": "Public self-report, ComfyUI 0.23.0 / comfy-aimdo 0.4.7, Windows 11, RTX 5070 Ti 16 GB, PyTorch 2.11.0+cu130; not reproduced here.",
+  "method": "Separate ordinary capacity OOM from host-buffer/weight-loading failure. Record full stack, exact build, VRAM/RAM and unchanged workflow. Report #14250 specifically describes HostBuffer.read_file_slice during weight casting and a conditional recovery using --disable-pinned-memory. Check flag availability on the actual build; compare only in an isolated authorized setup with unchanged model/frames/size. Stop on recurring OOM.",
+  "acceptance": "Record peak VRAM, host RAM, elapsed time and output completion for baseline/variant; no assertion that disabling pinned memory fixes unrelated failures or that speed is unchanged on other hardware.",
+  "reference_urls": [
+    "https://github.com/Comfy-Org/ComfyUI/issues/14250"
+  ],
+  "original_reference_urls": [
+    "https://github.com/Comfy-Org/ComfyUI/issues/14250"
+  ],
+  "related_candidate": "questions/answers/Q-F-007.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/film/F05.md",
+  "experience_path": "experience/F05.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

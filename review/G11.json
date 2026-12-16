@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "knowledge_id": "G11",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "Disable thread support if compatible; otherwise configure required isolation headers; preserve exported assets and serve over HTTP(S).",
+  "scope": "Godot 4.3+ single-thread web export; Godot 4.5 documentation; 4.2 differs.",
+  "method": "Inspect actual export preset and browser console. If game supports non-threaded mode, disable thread support and re-export; verify other features requiring isolation (e.g. extensions) separately. For threaded path serve secure context and appropriate COOP same-origin + COEP require-corp or compatible documented configuration; inspect headers on actual response and resource compatibility, not only local config. Do not weaken browser security.",
+  "acceptance": "Browser crossOriginIsolated true for required threaded configuration; verify WASM/PCK requests and actual gameplay/input/audio. Single-thread mode must meet performance and functionality; HTTP server alone is insufficient.",
+  "reference_urls": [
+    "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html",
+    "https://docs.godotengine.org/en/4.2/tutorials/export/exporting_for_web.html"
+  ],
+  "original_reference_urls": [
+    "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html",
+    "https://docs.godotengine.org/en/4.2/tutorials/export/exporting_for_web.html"
+  ],
+  "related_candidate": "questions/answers/Q-G-006.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/game/G11.md",
+  "experience_path": "experience/G11.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

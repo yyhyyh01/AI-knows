@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "O02",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "reported",
+  "baseline_answer": "公开问题报告描述了压缩后完成状态丢失的情形；候选方案是独立任务账本与完成证据检查，不能认为已修复客户端。",
+  "scope": "Public report #38931, Codex long desktop tasks; reported symptom, not established current client defect or fix.",
+  "method": "Separate task ID/status/last verified artifact from historical plan. On resume, inspect ledger before dispatch; completed steps are skipped only if evidence still valid. Unknown/in-flight writes reconciled, not rerun. Report describes old plan reintroduced after compaction, while some findings persisted.",
+  "acceptance": "In authorized repeatable read-only task compare baseline and ledger; count redundant actions and correctness. No need to artificially spend paid context; wait for naturally occurring compaction if feasible. Version-specific effect unknown.",
+  "reference_urls": [
+    "https://github.com/openai/codex/issues/38931"
+  ],
+  "original_reference_urls": [
+    "https://github.com/openai/codex/issues/38931"
+  ],
+  "related_candidate": "questions/answers/Q-O-005.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O02.md",
+  "experience_path": "experience/O02.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

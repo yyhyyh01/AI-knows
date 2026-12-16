@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "O03",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "open",
+  "baseline_answer": "待验证：为每条确认要求编号，保存修改范围和验收清单，修改后逐项比对。",
+  "scope": "Editorial requirement-preservation protocol.",
+  "method": "Assign requirement IDs and classify locked/new/superseded. For a revision define allowed change set; diff against accepted baseline and map every retained requirement to new location. Changed requirements need explicit approval; do not assume absence means repeal. Check semantic constraints as well as text.",
+  "acceptance": "Synthetic document with R1/R2/R3: modifying R2 must retain R1/R3 and associated evidence; flag removed/contradictory requirements. Actual final document needs review.",
+  "reference_urls": [],
+  "original_reference_urls": [],
+  "related_candidate": "questions/answers/Q-O-004.md",
+  "internal_check": {
+    "env": "JavaScript V8",
+    "result": "removed R3 flagged",
+    "boundary": "ID coverage only, no semantics"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O03.md",
+  "experience_path": "experience/O03.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

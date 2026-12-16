@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "knowledge_id": "O09",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "open",
+  "baseline_answer": "待验证：给操作分配唯一ID，查询已完成结果后再重试；不确定时停止重复写入。",
+  "scope": "Editorial idempotent recovery, RFC HTTP semantics; local operation ID is not server idempotency.",
+  "method": "Persist operation key, payload hash, target and dispatch state before write. After timeout query authoritative outcome. Retry with same key only if service contract guarantees deduplication and payload matches within retention window; pending -> observe, unknown -> stop. Distinguish side-effect idempotence from repeated response status. Never invent receipt.",
+  "acceptance": "Toy store applies one key once after simulated lost response; mismatched payload rejected. No actual network/service semantics tested; real fixture must inject response loss after commit and verify one durable effect.",
+  "reference_urls": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+  ],
+  "original_reference_urls": [],
+  "related_candidate": "questions/answers/Q-O-001.md",
+  "internal_check": {
+    "env": "JavaScript V8",
+    "result": "same key repeated once, changed payload rejected",
+    "boundary": "in-memory store; no network or durability"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O09.md",
+  "experience_path": "experience/O09.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

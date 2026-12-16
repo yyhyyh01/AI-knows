@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "G04",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "open",
+  "baseline_answer": "待验证：存档包含 schema version，按版本迁移并保留旧副本；未知版本不覆盖。",
+  "scope": "Editorial save migration; engine and serialization format-specific behavior unknown.",
+  "method": "Keep the original bytes; parse and validate schema_version, reject unsupported future/corrupt data. Migrate a copy with one explicit step per version and validate each result. Write a temporary file on same filesystem, flush as appropriate, verify by reopening, then replace only the intended target under the platform's documented atomicity guarantees. Keep rollback copy; never overwrite the original before validation. Avoid unsafe object deserialization.",
+  "acceptance": "Fixture covers valid old save, current save, future schema and invalid field; verify unchanged input and correct output. Production additionally needs crash recovery, concurrent writer protection and real save/load integration.",
+  "reference_urls": [],
+  "original_reference_urls": [],
+  "related_candidate": null,
+  "internal_check": {
+    "env": "JavaScript V8",
+    "result": "old/current accepted, future/invalid rejected; input untouched",
+    "boundary": "in-memory migration; no file atomicity"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/game/G04.md",
+  "experience_path": "experience/G04.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

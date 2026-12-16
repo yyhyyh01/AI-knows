@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "knowledge_id": "O07",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "open",
+  "baseline_answer": "待验证：写入前检查基线版本或哈希，冲突时返回差异而非直接覆盖。",
+  "scope": "RFC 9110 conditional request semantics plus editorial conflict handling; service must support atomic compare-and-write.",
+  "method": "Read revision/ETag and apply conditional write (If-Match where supported) with original expected revision. If conflict, retrieve latest and compare against base; merge only nonconflicting authorized edits. A separate read followed by unconditional write has a race. No force overwrite on stale baseline.",
+  "acceptance": "Toy CAS: both clients start v1; first succeeds, second stale write rejected and first content preserved. Real service must verify atomic condition and permissions; if unsupported use separate candidate artifact.",
+  "reference_urls": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
+  ],
+  "original_reference_urls": [],
+  "related_candidate": "questions/answers/Q-O-005.md",
+  "internal_check": {
+    "env": "JavaScript V8",
+    "result": "stale second write rejected",
+    "boundary": "in-memory CAS, no real service"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O07.md",
+  "experience_path": "experience/O07.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

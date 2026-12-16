@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "knowledge_id": "F08",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "open",
+  "baseline_answer": "待验证：分离固定时间偏移、随时间累积漂移、生成口型本身不匹配三类错误。",
+  "scope": "Editorial diagnostic model plus FFmpeg filter reference; audio landmarks must correspond to picture events.",
+  "method": "Let e(t)=audio event time minus picture event time, in seconds. Measure at multiple paired landmarks. Nearly constant e suggests shift (positive means audio late; advance audio, with explicit boundary policy). Linear growth suggests rate mismatch: if picture intervals 10 s correspond to audio intervals 10.1 s, audio speed factor is 1.01, not 0.9901. Nonlinear residuals or incorrect phoneme shapes require localized edit/regeneration. Inspect PTS and original audio sample rate first.",
+  "acceptance": "Re-measure start/mid/end and every cut; test declared tolerance in ms, preserve duration, pitch intent and cues. Do not apply global stretch to discontinuous shot-level errors.",
+  "reference_urls": [
+    "https://ffmpeg.org/ffmpeg-filters.html#atempo"
+  ],
+  "original_reference_urls": [],
+  "related_candidate": "questions/answers/Q-F-004.md",
+  "internal_check": {
+    "env": "JavaScript V8",
+    "result": "paired interval ratio 1.01, late error +0.1 s",
+    "boundary": "arithmetic only"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/film/F08.md",
+  "experience_path": "experience/F08.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

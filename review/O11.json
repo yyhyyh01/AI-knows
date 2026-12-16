@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "knowledge_id": "O11",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "Read formula and cached value separately; openpyxl does not calculate; recalculate with compatible authorized engine if needed.",
+  "scope": "openpyxl 3.1.5 local fixture; formula engine not provided by openpyxl.",
+  "method": "Open same workbook twice with data_only=False and True to compare formulas versus stored cache. None for a formula cell can mean absent cache; cached numbers may be stale. Use a compatible authorized calculation engine if required, save a new copy, verify formula preservation and recalculated results. Do not overwrite original using data_only workbook.",
+  "acceptance": "Local workbook A1='=1+2' read formula correctly and cached value None. No actual Excel recalculation tested. Verify complex formulas, external links, macros and unsupported content separately.",
+  "reference_urls": [
+    "https://openpyxl.readthedocs.io/en/stable/tutorial.html"
+  ],
+  "original_reference_urls": [
+    "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+    "https://openpyxl.readthedocs.io/en/3.0/usage.html"
+  ],
+  "related_candidate": "questions/answers/Q-O-004.md",
+  "internal_check": {
+    "env": "openpyxl 3.1.5",
+    "result": "formula =1+2, cached None",
+    "boundary": "no recalculation"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O11.md",
+  "experience_path": "experience/O11.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

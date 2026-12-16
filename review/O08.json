@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "O08",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "明确每列语义，分别设置文本、金额等数据类型；转换错误必须单独审查。",
+  "scope": "Power Query data types and locale; financial precision policy project-specific.",
+  "method": "Define source schema and locale before conversions. Set identifiers text, dates with explicit locale, amounts to appropriate decimal/fixed decimal with precision limits. Keep raw values; isolate conversion errors, distinguish null from zero; never silently replace errors. Compare original grain and totals.",
+  "acceptance": "Fixture includes decimal separators, empty and invalid strings, long IDs; record rejected rows, row counts and exact/rounded total per agreed precision. No actual Power Query execution here.",
+  "reference_urls": [
+    "https://learn.microsoft.com/en-us/power-query/data-types"
+  ],
+  "original_reference_urls": [
+    "https://support.microsoft.com/zh-cn/excel/add-or-change-data-types-power-query"
+  ],
+  "related_candidate": "questions/answers/Q-O-003.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/office/O08.md",
+  "experience_path": "experience/O08.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

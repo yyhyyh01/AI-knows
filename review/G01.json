@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "knowledge_id": "G01",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "核对导出模板、资源是否包含及文件路径大小写；根据导出日志定位，不能假定所有导出问题同源。",
+  "scope": "Godot 4.5 documentation; original export issue is not one universal failure.",
+  "method": "Compare editor and exported logs. For res:// path verify exact case, import state, resource references and selected preset. For a JSON or CSV opened as non-resource, include appropriate export filter; do not confuse source text resource files converted on export with ordinary data. Use a disposable minimal export with matching templates.",
+  "acceptance": "Verify one intentionally missing file and one case mismatch in isolated fixture; then open actual exported scene and load required assets. Packaging success is not runtime success.",
+  "reference_urls": [
+    "https://docs.godotengine.org/en/4.5/tutorials/troubleshooting.html"
+  ],
+  "original_reference_urls": [
+    "https://github.com/godotengine/godot-docs/blob/master/tutorials/troubleshooting.rst"
+  ],
+  "related_candidate": "questions/answers/Q-G-006.md",
+  "internal_check": null,
+  "evidence_status": "candidate_not_executed",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/game/G01.md",
+  "experience_path": "experience/G01.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}

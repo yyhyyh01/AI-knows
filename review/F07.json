@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "knowledge_id": "F07",
+  "knowledge_version": 1,
+  "review_revision": 1,
+  "date": "2026-12-17",
+  "kind": "supplemental_editorial_review",
+  "baseline_status": "documented",
+  "baseline_answer": "可用 loudnorm 测量并调整响度；目标值由发布平台与项目规范决定，不等同于仅做峰值归一化。",
+  "scope": "FFmpeg loudnorm; project-specific loudness target; synthetic mono 48 kHz checks.",
+  "method": "Measure integrated loudness, true peak and range before processing. Example measurement: ffmpeg -i dialogue.wav -af loudnorm=I=-23:TP=-2:LRA=7:print_format=json -f null - . These are illustrative targets only. For actual two-pass normalization feed measured_I, measured_TP, measured_LRA, measured_thresh and offset into the second pass; remeasure rendered output and listen. Short/silent clips can yield unreliable or non-finite measures; do not normalize silence blindly.",
+  "acceptance": "Fixture sine inputs -27.85 and -15.75 LUFS both reported -22.95 LUFS output and -19.27 dBTP in measurement runs; no real dialogue mix or two-pass delivery tested. Check target loudness, peaks, clipping and dialogue intelligibility on final mix.",
+  "reference_urls": [
+    "https://ffmpeg.org/ffmpeg-filters.html#loudnorm"
+  ],
+  "original_reference_urls": [
+    "https://ffmpeg.org/ffmpeg-filters.html"
+  ],
+  "related_candidate": "questions/answers/Q-F-004.md",
+  "internal_check": {
+    "env": "FFmpeg 7.1.5",
+    "result": "input I -27.85/-15.75; output I -22.95 each; output TP -19.27",
+    "boundary": "sine measurement runs only"
+  },
+  "evidence_status": "bounded_internal_check",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "execution_success_rate": null,
+  "original_dossier": "questions/film/F07.md",
+  "experience_path": "experience/F07.json",
+  "review_boundary": "Supplemental audit of catalog answer and technical applicability; not a new answer revision or comprehensive source/runtime certification."
+}
