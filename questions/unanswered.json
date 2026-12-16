@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "scope": "Initial uncovered or partially covered task questions, not an exhaustive taxonomy or observed user requests. Existing 33 active knowledge IDs remain unchanged. Q IDs are separate, no automatic collection yet.",
+  "questions": [
+    {
+      "question_id": "Q-F-001",
+      "domain": "film",
+      "category": "script-to-storyboard planning",
+      "title": "How to turn a multi-character script into a shot list without losing speaker, action, or continuity constraints?",
+      "task_inputs": "Given script, scene constraints, character IDs, shot duration budget",
+      "acceptance": "Every line/action mapped to a shot; explicit unresolved constraints",
+      "related_knowledge_ids": [
+        "F03",
+        "F04",
+        "F09"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-F-002",
+      "domain": "film",
+      "category": "generation conditioning",
+      "title": "How to identify which reference image causes subject/wardrobe conflicts in multi-reference video generation?",
+      "task_inputs": "Model/version, authorized input references, prompt, failed output",
+      "acceptance": "Isolate a reference conflict through controlled changes; record limitations",
+      "related_knowledge_ids": [
+        "F01",
+        "F02",
+        "F04"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-F-003",
+      "domain": "film",
+      "category": "video quality diagnosis",
+      "title": "How to distinguish optical-flow interpolation artifacts from artifacts already present in generated frames?",
+      "task_inputs": "Original and interpolated clips, timestamps, interpolation tool/version",
+      "acceptance": "Locate artifacts and compare against original frames",
+      "related_knowledge_ids": [
+        "F06",
+        "F08"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-F-004",
+      "domain": "film",
+      "category": "dialogue editing",
+      "title": "How to preserve dialogue identity and timing when replacing one line in an existing multi-shot sequence?",
+      "task_inputs": "Authorized voice/audio assets, timecodes, target duration, edit constraints",
+      "acceptance": "Changed line fits timing; unaffected shots and audio preserved",
+      "related_knowledge_ids": [
+        "F07",
+        "F08"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-F-005",
+      "domain": "film",
+      "category": "color and delivery",
+      "title": "How to diagnose inconsistent color range or transfer metadata between generated clips before delivery?",
+      "task_inputs": "Clip metadata, target display/format, sample frames",
+      "acceptance": "Identify mismatch; avoid double transforms; validate target playback",
+      "related_knowledge_ids": [
+        "F06"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-F-006",
+      "domain": "film",
+      "category": "asset lifecycle",
+      "title": "How to replace a generated shot while preserving dependent edit decisions, subtitles and sound cues?",
+      "task_inputs": "Shot IDs, asset manifest, edit timeline and revision history",
+      "acceptance": "Dependencies identified; affected timing revalidated",
+      "related_knowledge_ids": [
+        "F10",
+        "F11"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-O-001",
+      "domain": "office",
+      "category": "tool execution",
+      "title": "How to decide whether a tool timeout means a remote write happened, failed, or is still pending?",
+      "task_inputs": "Operation ID, API response, service query capability, authorization",
+      "acceptance": "No duplicate write; ambiguous status explicitly retained",
+      "related_knowledge_ids": [
+        "O09"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-O-002",
+      "domain": "office",
+      "category": "document extraction",
+      "title": "How to retain source-to-cell traceability when an agent extracts tables from multiple documents?",
+      "task_inputs": "Documents, target schema, source locators, extraction tool/version",
+      "acceptance": "Sample cells trace to correct original evidence; uncertain values labeled",
+      "related_knowledge_ids": [
+        "O10"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-O-003",
+      "domain": "office",
+      "category": "data processing",
+      "title": "How to avoid silently multiplying records when joining spreadsheets on non-unique keys?",
+      "task_inputs": "Join keys, expected cardinality, unmatched and duplicate counts",
+      "acceptance": "Unexpected many-to-many joins detected; totals reconciled",
+      "related_knowledge_ids": [
+        "O04",
+        "O08"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-O-004",
+      "domain": "office",
+      "category": "document delivery",
+      "title": "How to verify that an AI-generated document retains required tables, references and page content after export?",
+      "task_inputs": "Source requirements, rendered output, export tool/version",
+      "acceptance": "Required elements present and readable; no clipping or missing pages",
+      "related_knowledge_ids": [
+        "O03",
+        "O05"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-O-005",
+      "domain": "office",
+      "category": "workflow state",
+      "title": "How to resume a multi-step workflow when an earlier output changed after downstream work completed?",
+      "task_inputs": "Dependency graph, artifact hashes, completed steps",
+      "acceptance": "Only invalidated steps rerun; unaffected outputs preserved",
+      "related_knowledge_ids": [
+        "O01",
+        "O06",
+        "O07"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-O-006",
+      "domain": "office",
+      "category": "tool authorization",
+      "title": "How to distinguish a read-only task from a write action when an agent switches tools mid-workflow?",
+      "task_inputs": "User authorization, tool permissions, intended action",
+      "acceptance": "No unauthorized write; unresolved permission reported",
+      "related_knowledge_ids": [
+        "O09"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-G-001",
+      "domain": "game",
+      "category": "input and export",
+      "title": "How to diagnose why a game receives keyboard input in the editor but not in its exported build?",
+      "task_inputs": "Engine/version, target platform, input map, logs",
+      "acceptance": "Identify missing input path or focus/configuration difference",
+      "related_knowledge_ids": [
+        "G01",
+        "G11"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-G-002",
+      "domain": "game",
+      "category": "UI lifecycle",
+      "title": "How to keep UI state consistent when gameplay state changes while a screen is closed?",
+      "task_inputs": "Engine/version, state ownership, screen lifecycle, event subscriptions",
+      "acceptance": "Reopened UI reflects current state; no duplicate subscriptions",
+      "related_knowledge_ids": [
+        "G02"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-G-003",
+      "domain": "game",
+      "category": "combat system",
+      "title": "How to detect order-dependent damage bugs involving simultaneous attacks, buffs and death events?",
+      "task_inputs": "Combat rules, deterministic test inputs, expected state transitions",
+      "acceptance": "Conflicting event order exposed; outcome matches declared rules",
+      "related_knowledge_ids": [
+        "G05",
+        "G10"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-G-004",
+      "domain": "game",
+      "category": "navigation and performance",
+      "title": "How to distinguish pathfinding failures from crowd collision congestion when many units cannot reach a target?",
+      "task_inputs": "Navigation layout, unit size, movement logs, agent count",
+      "acceptance": "Identify blocked path versus crowd bottleneck; measurable comparison",
+      "related_knowledge_ids": [
+        "G03",
+        "G06"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-G-005",
+      "domain": "game",
+      "category": "asset integration",
+      "title": "How to detect broken animation, pivot or scale after importing AI-generated game assets?",
+      "task_inputs": "Asset source, engine import settings, rig/scale requirements",
+      "acceptance": "Correct dimensions, orientation, animation and reference linkage",
+      "related_knowledge_ids": [
+        "G07",
+        "G09"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    },
+    {
+      "question_id": "Q-G-006",
+      "domain": "game",
+      "category": "build engineering",
+      "title": "How to reproduce a build that works on one machine but fails with the same source on another?",
+      "task_inputs": "Engine/tool versions, dependency lock, platform and build logs",
+      "acceptance": "Identify environment or asset difference; reproducible build instructions",
+      "related_knowledge_ids": [
+        "G01",
+        "G08",
+        "G10"
+      ],
+      "state": "unanswered",
+      "answers": [],
+      "provenance": "editorial task scenario; actual external demand not measured",
+      "feedback_collection": "not_integrated"
+    }
+  ]
+}
