@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "editorial snapshot; not live counts",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "knowledge_id": "G04",
+  "knowledge_version": 1,
+  "question": "Godot save migration across game versions",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "G04-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Include schema version, migrate by version, preserve original; do not overwrite unknown versions.",
+      "applicability": "Godot persistence; exact engine version and migration implementation unverified.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G04.md",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified"
+    },
+    {
+      "answer_id": "G04-A02",
+      "revision": 1,
+      "origin": "internal_workflow_test",
+      "summary": "Validate and migrate a copy through sequential version steps, preserve the original, reject corrupt or unknown-version saves without overwriting.",
+      "applicability": "Godot save migration; version unspecified; engine execution not performed. Overlaps A01; not independent corroboration.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/3#issuecomment-7782606848",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": []
+}
