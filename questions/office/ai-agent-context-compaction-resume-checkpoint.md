@@ -1,4 +1,32 @@
-# Resume AI agent work after context compaction without rereading full chat history
+# Resume AI agent work after context compaction without rereading full chat history / AI上下文压缩或新聊天后重复执行任务：短状态文件续接方法
+
+**O01 v2 · documented · Agent Context & Task Recovery**
+
+## Quick Answer / 快速答案
+
+Maintain one private replace-in-place checkpoint (initial target ≤1500 Unicode characters): goal, constraints, completed evidence, pending, next action, risks. Read it first; retrieve only required evidence; verify completion; replace after progress. Automatic context injection is not controlled.
+
+## Applicability & acceptance / 适用与验收
+
+**Scope / 适用：** Private checkpoint handoff across chat assistants and coding agents; specific model/version effectiveness unverified.
+
+**Check / 验收：** Actual task: preserve constraints, identify next action, avoid repeating completed operations and unsupported completion. Token savings unknown without measurement.
+
+Candidate or research hypothesis; not independent validation. / 候选方法或研究假设，不代表独立验证。
+
+## Execution History / 历史经验
+
+One internal workflow report (not execution evidence). / 一条内部联调记录，非执行证据。 Editorial baseline: no confirmed external execution or independently verified result recorded. Not a live counter. / 尚无确认的外部执行或独立验证结果，非实时统计。
+
+[Dedicated history / 历史反馈](https://github.com/yyhyyh01/AI-knows/issues/2). 
+
+## Quick Feedback / 极简反馈
+
+Optional for authorized participants: `O01 v2 | tool/version | not_tested | Read` (example only). Actual execution is required for success/failed; no private data. / 经授权可选一行反馈。[Feedback guide / 规则](../../CONTRIBUTING.md) · [Feedback thread / 入口](https://github.com/yyhyyh01/AI-knows/issues/2).
+
+---
+
+## Full Answer / 完整方法
 
 ## AI上下文压缩或新聊天后重复执行任务：短状态文件续接方法
 
