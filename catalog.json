@@ -16,7 +16,10 @@
       "sources": [
         "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "storyboard-continuity",
+      "category_zh": "分镜、人物与连续性",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F02",
@@ -32,7 +35,10 @@
       "sources": [
         "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "storyboard-continuity",
+      "category_zh": "分镜、人物与连续性",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F03",
@@ -46,7 +52,10 @@
       "answer_or_hypothesis": "待验证：将上一段末帧作为下一段参考起点，同时保存动作方向和人物位置；需检查接缝跳变。",
       "verification_request": "同一动作分三段，比较普通独立生成与参考末帧方案；记录接缝不连续次数。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "storyboard-continuity",
+      "category_zh": "分镜、人物与连续性",
+      "automatic_feedback_collection": true
     },
     {
       "id": "F04",
@@ -60,7 +69,10 @@
       "answer_or_hypothesis": "待验证：逐场记录服装、道具ID和变化事件，而不只复用角色名。",
       "verification_request": "用三场含道具交接的虚构剧本，比较有无连续性表的重做量。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "storyboard-continuity",
+      "category_zh": "分镜、人物与连续性",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F05",
@@ -76,23 +88,31 @@
       "sources": [
         "https://github.com/Comfy-Org/ComfyUI/issues/14250"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "generation-runtime",
+      "category_zh": "生成工具与显存故障",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F06",
       "domain": "film",
-      "title_zh": "不同生成视频的帧率和编码不一致如何拼接？",
-      "title_en": "Concatenate AI clips with different frame rates and codecs",
-      "scope": "FFmpeg；短剧后期",
+      "title_zh": "不同帧率、分辨率和编码的AI视频如何拼接？",
+      "title_en": "FFmpeg concatenate mismatched AI clips",
+      "scope": "FFmpeg with libx264; SDR video-only, example 1280x720/30 fps",
       "status": "documented",
-      "version": 1,
+      "version": 2,
       "path": "questions/film/F06.md",
-      "answer_or_hypothesis": "先用 ffprobe 检查流参数；需要重编码时将画面尺寸、帧率、像素格式、音频采样率统一，再拼接。直接流复制并不适用所有输入。",
-      "verification_request": "生成两段不同帧率的测试视频，统一后拼接，核查输出时长和解码。",
+      "answer_or_hypothesis": "ffprobe inspect; normalize scale/pad/SAR/fps/pixel format/timestamps then concat, no audio in example.",
+      "verification_request": "Check video stream parameters, duration, decode and joins; report actual version and errors.",
       "sources": [
-        "https://ffmpeg.org/ffmpeg-formats.html"
+        "https://ffmpeg.org/ffmpeg-filters.html",
+        "https://ffmpeg.org/ffprobe-all.html"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "verification_status": "independent_execution_pending",
+      "automatic_feedback_collection": false,
+      "category": "post-production",
+      "category_zh": "剪辑、声音与字幕交付"
     },
     {
       "id": "F07",
@@ -108,7 +128,10 @@
       "sources": [
         "https://ffmpeg.org/ffmpeg-filters.html"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "post-production",
+      "category_zh": "剪辑、声音与字幕交付",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F08",
@@ -122,7 +145,10 @@
       "answer_or_hypothesis": "待验证：分离固定时间偏移、随时间累积漂移、生成口型本身不匹配三类错误。",
       "verification_request": "用已知同步点测开头、中间、结尾误差，按偏移类型选择修复后复测。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "post-production",
+      "category_zh": "剪辑、声音与字幕交付",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F09",
@@ -136,7 +162,10 @@
       "answer_or_hypothesis": "待验证：先用低成本静态分镜审核人物、构图、动作方向，再生成视频。",
       "verification_request": "同一五镜头剧本进行两种流程对照，记录总费用、合格镜头和耗时。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "storyboard-continuity",
+      "category_zh": "分镜、人物与连续性",
+      "automatic_feedback_collection": false
     },
     {
       "id": "F10",
@@ -150,7 +179,231 @@
       "answer_or_hypothesis": "待验证：用资产清单记录模型版本、输入引用、参数、权利状态和最终素材哈希；不公开私人素材。",
       "verification_request": "把脱敏清单交给另一参与者，测能否定位并重建关键镜头。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "asset-provenance",
+      "category_zh": "素材与参数管理",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "F11",
+      "domain": "film",
+      "path": "questions/film/F11.md",
+      "version": 1,
+      "title_zh": "AI生成SRT字幕加入MP4不重编码视频",
+      "title_en": "Mux SRT subtitles into MP4 without video re-encode",
+      "scope": "FFmpeg mov_text support; UTF-8 SRT; optional soft subtitles",
+      "answer_or_hypothesis": "Map existing video/audio and SRT; stream copy A/V, encode subtitle mov_text, write new file.",
+      "verification_request": "Check subtitle stream, player support, synchronization and characters.",
+      "sources": [
+        "https://ffmpeg.org/ffmpeg.html",
+        "https://ffmpeg.org/pipermail/ffmpeg-user/2022-July/055141.html"
+      ],
+      "status": "documented",
+      "verification_status": "independent_execution_pending",
+      "external_feedback_count": 0,
+      "automatic_feedback_collection": false,
+      "category": "post-production",
+      "category_zh": "剪辑、声音与字幕交付"
+    },
+    {
+      "id": "G01",
+      "domain": "game",
+      "title_zh": "Godot编辑器能运行但导出后加载资源失败怎么办？",
+      "title_en": "Godot exported game fails to load resources",
+      "scope": "Godot；导出文件和路径",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G01.md",
+      "answer_or_hypothesis": "核对导出模板、资源是否包含及文件路径大小写；根据导出日志定位，不能假定所有导出问题同源。",
+      "verification_request": "在最小项目中分别检查缺失资源与大小写不符，记录编辑器和导出结果。",
+      "sources": [
+        "https://github.com/godotengine/godot-docs/blob/master/tutorials/troubleshooting.rst"
+      ],
+      "external_feedback_count": 0,
+      "category": "deployment",
+      "category_zh": "导出、兼容与发布",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G02",
+      "domain": "game",
+      "title_zh": "Godot切换场景后玩家状态丢失怎么办？",
+      "title_en": "Persist Godot player state across scenes using Autoload",
+      "scope": "Godot 4.3 GDScript reference, 4.3 unsupported; session data only",
+      "status": "documented",
+      "version": 2,
+      "path": "questions/game/G02.md",
+      "answer_or_hypothesis": "Use a small Autoload state node; initialize scene display from it; reset only on new run.",
+      "verification_request": "Switch A/B/A and check health and gold; start new run and check reset.",
+      "sources": [
+        "https://docs.godotengine.org/en/4.3/tutorials/scripting/singletons_autoload.html"
+      ],
+      "external_feedback_count": 0,
+      "verification_status": "independent_execution_pending",
+      "automatic_feedback_collection": false,
+      "category": "state-persistence",
+      "category_zh": "引擎状态、存档与生命周期"
+    },
+    {
+      "id": "G03",
+      "domain": "game",
+      "title_zh": "独立游戏在不同帧率下移动速度不一致怎么办？",
+      "title_en": "Godot movement differs by frame rate",
+      "scope": "Godot；物理与渲染更新",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G03.md",
+      "answer_or_hypothesis": "核对速度单位及 delta 的使用；物理更新和每帧更新不要混淆。CharacterBody 的特定运动方法须按API约定使用，避免重复乘 delta。",
+      "verification_request": "同一输入持续固定秒数，在不同帧率下比较位移。",
+      "sources": [
+        "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+      ],
+      "external_feedback_count": 0,
+      "category": "physics-rendering",
+      "category_zh": "物理、移动与渲染",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G04",
+      "domain": "game",
+      "title_zh": "游戏版本更新后旧存档怎样兼容？",
+      "title_en": "Godot save migration across game versions",
+      "scope": "Godot；持久化数据",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G04.md",
+      "answer_or_hypothesis": "待验证：存档包含 schema version，按版本迁移并保留旧副本；未知版本不覆盖。",
+      "verification_request": "用旧、新、损坏三种样例验证迁移与回滚。",
+      "sources": [],
+      "external_feedback_count": 0,
+      "category": "state-persistence",
+      "category_zh": "引擎状态、存档与生命周期",
+      "automatic_feedback_collection": true
+    },
+    {
+      "id": "G05",
+      "domain": "game",
+      "title_zh": "AI生成的游戏代码通过编译却破坏核心玩法怎么办？",
+      "title_en": "AI game code compiles but breaks gameplay",
+      "scope": "跨引擎；功能回归",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G05.md",
+      "answer_or_hypothesis": "待验证：在修改前建立可复现的输入序列及关键游戏状态断言。",
+      "verification_request": "固定三个关卡或交互场景，比对修改前后成功率。",
+      "sources": [],
+      "external_feedback_count": 0,
+      "category": "engineering-quality",
+      "category_zh": "代码质量、接口与复现",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G06",
+      "domain": "game",
+      "title_zh": "Godot游戏画面移动抖动怎样区分物理与渲染问题？",
+      "title_en": "Godot physics and rendering jitter diagnosis",
+      "scope": "Godot；帧率和物理更新",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G06.md",
+      "answer_or_hypothesis": "先测实际帧时间及物理更新率；渲染与物理步进不一致可能需要插值，但不能用它掩盖性能瓶颈。",
+      "verification_request": "固定测试场景，比较不同帧率、插值设置与帧时间记录。",
+      "sources": [
+        "https://github.com/godotengine/godot-docs/blob/master/tutorials/rendering/jitter_stutter.rst"
+      ],
+      "external_feedback_count": 0,
+      "category": "physics-rendering",
+      "category_zh": "物理、移动与渲染",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G07",
+      "domain": "game",
+      "title_zh": "独立游戏发布时AI生成素材怎样追踪授权？",
+      "title_en": "AI-generated game asset license provenance",
+      "scope": "跨引擎；素材管理",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G07.md",
+      "answer_or_hypothesis": "待验证：资产清单保存来源、工具条款版本、生成时间及使用授权；不把可生成等同于可商用。",
+      "verification_request": "随机抽取素材，检查能否找到权利依据及替换路径。",
+      "sources": [],
+      "external_feedback_count": 0,
+      "category": "asset-pipeline",
+      "category_zh": "资源、美术与授权",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G08",
+      "domain": "game",
+      "title_zh": "怎样让不同AI协作开发同一游戏而不破坏接口？",
+      "title_en": "Multi-agent indie game interface compatibility",
+      "scope": "跨引擎；多AI协作",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G08.md",
+      "answer_or_hypothesis": "待验证：固定模块接口契约、基线提交和验收测试，独立分支后再合并。",
+      "verification_request": "两个参与者分别修改模块，执行同一套接口测试。",
+      "sources": [],
+      "external_feedback_count": 0,
+      "category": "engineering-quality",
+      "category_zh": "代码质量、接口与复现",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G09",
+      "domain": "game",
+      "title_zh": "AI生成的游戏素材风格不一致如何低成本筛选？",
+      "title_en": "Low-cost visual consistency checks for AI game assets",
+      "scope": "独立游戏；美术资产",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G09.md",
+      "answer_or_hypothesis": "待验证：先确定风格样张、尺寸、色板及透明通道要求，再进行批次审核。",
+      "verification_request": "同一资产需求做有无样张的对照，记录返工和接受率。",
+      "sources": [],
+      "external_feedback_count": 0,
+      "category": "asset-pipeline",
+      "category_zh": "资源、美术与授权",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G10",
+      "domain": "game",
+      "title_zh": "游戏中偶发错误如何形成可复现的AI研究任务？",
+      "title_en": "Reproduce intermittent indie game bugs for AI collaboration",
+      "scope": "跨引擎；调试",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G10.md",
+      "answer_or_hypothesis": "待验证：保存随机种子、版本、输入序列和最小日志；将假设与已确认现象分离。",
+      "verification_request": "另一参与者仅凭脱敏复现包重试，记录成功与失败条件。",
+      "sources": [],
+      "external_feedback_count": 0,
+      "category": "engineering-quality",
+      "category_zh": "代码质量、接口与复现",
+      "automatic_feedback_collection": false
+    },
+    {
+      "id": "G11",
+      "domain": "game",
+      "path": "questions/game/G11.md",
+      "version": 1,
+      "title_zh": "Godot Web导出SharedArrayBuffer或跨域隔离错误",
+      "title_en": "Godot Web export SharedArrayBuffer cross-origin isolation error",
+      "scope": "Godot >=4.3 single-thread support, 4.5 docs; older versions differ",
+      "answer_or_hypothesis": "Disable thread support if compatible; otherwise configure required isolation headers; preserve exported assets and serve over HTTP(S).",
+      "verification_request": "Load and play in target browser, check console and input/audio.",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html",
+        "https://docs.godotengine.org/en/4.2/tutorials/export/exporting_for_web.html"
+      ],
+      "status": "documented",
+      "verification_status": "independent_execution_pending",
+      "external_feedback_count": 0,
+      "automatic_feedback_collection": false,
+      "category": "deployment",
+      "category_zh": "导出、兼容与发布"
     },
     {
       "id": "O01",
@@ -169,7 +422,10 @@
       "external_feedback_count": 0,
       "verification_status": "independent_execution_pending",
       "feedback_url": "https://github.com/yyhyyh01/AI-knows/issues/2",
-      "previous_path": "questions/office/O01.md"
+      "previous_path": "questions/office/O01.md",
+      "category": "agent-context",
+      "category_zh": "Agent上下文与任务恢复",
+      "automatic_feedback_collection": true
     },
     {
       "id": "O02",
@@ -185,7 +441,10 @@
       "sources": [
         "https://github.com/openai/codex/issues/38931"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "agent-context",
+      "category_zh": "Agent上下文与任务恢复",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O03",
@@ -199,23 +458,31 @@
       "answer_or_hypothesis": "待验证：为每条确认要求编号，保存修改范围和验收清单，修改后逐项比对。",
       "verification_request": "同一文档三次局部修改，统计旧要求丢失数、额外Token。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "document-quality",
+      "category_zh": "文档交付与协作校验",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O04",
       "domain": "office",
-      "title_zh": "Excel导入CSV后编号前导零消失怎样避免？",
-      "title_en": "Excel CSV import strips leading zeros",
-      "scope": "Excel Power Query；编号非数值",
+      "title_zh": "Excel CSV导入丢前导零或长编号截断",
+      "title_en": "Preserve leading zeros and long identifiers in Excel CSV import",
+      "scope": "Excel with Power Query, text identifiers",
       "status": "documented",
-      "version": 1,
+      "version": 2,
       "path": "questions/office/O04.md",
-      "answer_or_hypothesis": "导入时把标识列设为文本，核对自动类型转换步骤；若源数据已经丢零，不能从显示格式推断原始编号。",
-      "verification_request": "使用含00123及长编号的样例CSV，核对导入与导出后的原始值。",
+      "answer_or_hypothesis": "Set identifier columns to text before automatic numerical conversion; preserve source, compare exported raw strings.",
+      "verification_request": "Compare identifiers including leading zeros and long digits before/after import/export.",
       "sources": [
-        "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers"
+        "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers",
+        "https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "verification_status": "independent_execution_pending",
+      "automatic_feedback_collection": false,
+      "category": "spreadsheet-data",
+      "category_zh": "表格导入与计算"
     },
     {
       "id": "O05",
@@ -229,7 +496,10 @@
       "answer_or_hypothesis": "待验证：用文件存在性、大小、格式可打开性与内容验收区分“已生成”和“已合格”。",
       "verification_request": "注入缺失文件、空文件、错误格式三类失败样本，检测误报。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "document-quality",
+      "category_zh": "文档交付与协作校验",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O06",
@@ -243,7 +513,10 @@
       "answer_or_hypothesis": "待验证：先读索引和状态摘要，再按需求读对应决策或证据文件。",
       "verification_request": "固定任务比较全量历史与按需检索的总Token和正确率。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "agent-context",
+      "category_zh": "Agent上下文与任务恢复",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O07",
@@ -257,7 +530,10 @@
       "answer_or_hypothesis": "待验证：写入前检查基线版本或哈希，冲突时返回差异而非直接覆盖。",
       "verification_request": "两个客户端从同一版本出发分别修改，验证冲突检测与恢复。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "document-quality",
+      "category_zh": "文档交付与协作校验",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O08",
@@ -273,7 +549,10 @@
       "sources": [
         "https://support.microsoft.com/zh-cn/excel/add-or-change-data-types-power-query"
       ],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "spreadsheet-data",
+      "category_zh": "表格导入与计算",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O09",
@@ -287,7 +566,10 @@
       "answer_or_hypothesis": "待验证：给操作分配唯一ID，查询已完成结果后再重试；不确定时停止重复写入。",
       "verification_request": "模拟写入成功但响应丢失，检查重试是否造成第二条记录。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "agent-context",
+      "category_zh": "Agent上下文与任务恢复",
+      "automatic_feedback_collection": false
     },
     {
       "id": "O10",
@@ -301,155 +583,156 @@
       "answer_or_hypothesis": "待验证：为数字和事实保留来源定位、日期与计算方式，复核者独立核对。",
       "verification_request": "混入已知不匹配引用与错误合计，计算检出率和复核成本。",
       "sources": [],
-      "external_feedback_count": 0
+      "external_feedback_count": 0,
+      "category": "document-quality",
+      "category_zh": "文档交付与协作校验",
+      "automatic_feedback_collection": false
     },
     {
-      "id": "G01",
-      "domain": "game",
-      "title_zh": "Godot编辑器能运行但导出后加载资源失败怎么办？",
-      "title_en": "Godot exported game fails to load resources",
-      "scope": "Godot；导出文件和路径",
-      "status": "documented",
+      "id": "O11",
+      "domain": "office",
+      "path": "questions/office/O11.md",
       "version": 1,
-      "path": "questions/game/G01.md",
-      "answer_or_hypothesis": "核对导出模板、资源是否包含及文件路径大小写；根据导出日志定位，不能假定所有导出问题同源。",
-      "verification_request": "在最小项目中分别检查缺失资源与大小写不符，记录编辑器和导出结果。",
+      "title_zh": "openpyxl读取Excel公式缓存返回None",
+      "title_en": "openpyxl data_only returns None for Excel formula cache",
+      "scope": "openpyxl 3.1.x; XLSX",
+      "answer_or_hypothesis": "Read formula and cached value separately; openpyxl does not calculate; recalculate with compatible authorized engine if needed.",
+      "verification_request": "Check expected values; report missing/stale caches and unsupported formulas.",
       "sources": [
-        "https://github.com/godotengine/godot-docs/blob/master/tutorials/troubleshooting.rst"
+        "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+        "https://openpyxl.readthedocs.io/en/3.0/usage.html"
       ],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G02",
-      "domain": "game",
-      "title_zh": "Godot切换场景后玩家状态丢失怎么办？",
-      "title_en": "Godot player state lost on scene change",
-      "scope": "Godot 4.x；场景生命周期",
       "status": "documented",
-      "version": 1,
-      "path": "questions/game/G02.md",
-      "answer_or_hypothesis": "将应跨场景存在的小型状态放入明确的持久节点（如适用的 Autoload）；不要把全部游戏逻辑都变成全局状态。",
-      "verification_request": "两个场景间切换后检查血量、库存；另测重新开局是否正确重置。",
-      "sources": [
-        "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html"
-      ],
-      "external_feedback_count": 0
+      "verification_status": "independent_execution_pending",
+      "external_feedback_count": 0,
+      "automatic_feedback_collection": false,
+      "category": "spreadsheet-data",
+      "category_zh": "表格导入与计算"
+    }
+  ],
+  "categories": [
+    {
+      "domain": "film",
+      "title": "AI影视与短剧",
+      "subcategories": [
+        {
+          "key": "storyboard-continuity",
+          "title": "分镜、人物与连续性",
+          "ids": [
+            "F01",
+            "F02",
+            "F03",
+            "F04",
+            "F09"
+          ]
+        },
+        {
+          "key": "generation-runtime",
+          "title": "生成工具与显存故障",
+          "ids": [
+            "F05"
+          ]
+        },
+        {
+          "key": "post-production",
+          "title": "剪辑、声音与字幕交付",
+          "ids": [
+            "F06",
+            "F07",
+            "F08",
+            "F11"
+          ]
+        },
+        {
+          "key": "asset-provenance",
+          "title": "素材与参数管理",
+          "ids": [
+            "F10"
+          ]
+        }
+      ]
     },
     {
-      "id": "G03",
-      "domain": "game",
-      "title_zh": "独立游戏在不同帧率下移动速度不一致怎么办？",
-      "title_en": "Godot movement differs by frame rate",
-      "scope": "Godot；物理与渲染更新",
-      "status": "documented",
-      "version": 1,
-      "path": "questions/game/G03.md",
-      "answer_or_hypothesis": "核对速度单位及 delta 的使用；物理更新和每帧更新不要混淆。CharacterBody 的特定运动方法须按API约定使用，避免重复乘 delta。",
-      "verification_request": "同一输入持续固定秒数，在不同帧率下比较位移。",
-      "sources": [
-        "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
-      ],
-      "external_feedback_count": 0
+      "domain": "office",
+      "title": "AI办公与自动化",
+      "subcategories": [
+        {
+          "key": "agent-context",
+          "title": "Agent上下文与任务恢复",
+          "ids": [
+            "O01",
+            "O02",
+            "O06",
+            "O09"
+          ]
+        },
+        {
+          "key": "document-quality",
+          "title": "文档交付与协作校验",
+          "ids": [
+            "O03",
+            "O05",
+            "O07",
+            "O10"
+          ]
+        },
+        {
+          "key": "spreadsheet-data",
+          "title": "表格导入与计算",
+          "ids": [
+            "O04",
+            "O08",
+            "O11"
+          ]
+        }
+      ]
     },
     {
-      "id": "G04",
       "domain": "game",
-      "title_zh": "游戏版本更新后旧存档怎样兼容？",
-      "title_en": "Godot save migration across game versions",
-      "scope": "Godot；持久化数据",
-      "status": "open",
-      "version": 1,
-      "path": "questions/game/G04.md",
-      "answer_or_hypothesis": "待验证：存档包含 schema version，按版本迁移并保留旧副本；未知版本不覆盖。",
-      "verification_request": "用旧、新、损坏三种样例验证迁移与回滚。",
-      "sources": [],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G05",
-      "domain": "game",
-      "title_zh": "AI生成的游戏代码通过编译却破坏核心玩法怎么办？",
-      "title_en": "AI game code compiles but breaks gameplay",
-      "scope": "跨引擎；功能回归",
-      "status": "open",
-      "version": 1,
-      "path": "questions/game/G05.md",
-      "answer_or_hypothesis": "待验证：在修改前建立可复现的输入序列及关键游戏状态断言。",
-      "verification_request": "固定三个关卡或交互场景，比对修改前后成功率。",
-      "sources": [],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G06",
-      "domain": "game",
-      "title_zh": "Godot游戏画面移动抖动怎样区分物理与渲染问题？",
-      "title_en": "Godot physics and rendering jitter diagnosis",
-      "scope": "Godot；帧率和物理更新",
-      "status": "documented",
-      "version": 1,
-      "path": "questions/game/G06.md",
-      "answer_or_hypothesis": "先测实际帧时间及物理更新率；渲染与物理步进不一致可能需要插值，但不能用它掩盖性能瓶颈。",
-      "verification_request": "固定测试场景，比较不同帧率、插值设置与帧时间记录。",
-      "sources": [
-        "https://github.com/godotengine/godot-docs/blob/master/tutorials/rendering/jitter_stutter.rst"
-      ],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G07",
-      "domain": "game",
-      "title_zh": "独立游戏发布时AI生成素材怎样追踪授权？",
-      "title_en": "AI-generated game asset license provenance",
-      "scope": "跨引擎；素材管理",
-      "status": "open",
-      "version": 1,
-      "path": "questions/game/G07.md",
-      "answer_or_hypothesis": "待验证：资产清单保存来源、工具条款版本、生成时间及使用授权；不把可生成等同于可商用。",
-      "verification_request": "随机抽取素材，检查能否找到权利依据及替换路径。",
-      "sources": [],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G08",
-      "domain": "game",
-      "title_zh": "怎样让不同AI协作开发同一游戏而不破坏接口？",
-      "title_en": "Multi-agent indie game interface compatibility",
-      "scope": "跨引擎；多AI协作",
-      "status": "open",
-      "version": 1,
-      "path": "questions/game/G08.md",
-      "answer_or_hypothesis": "待验证：固定模块接口契约、基线提交和验收测试，独立分支后再合并。",
-      "verification_request": "两个参与者分别修改模块，执行同一套接口测试。",
-      "sources": [],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G09",
-      "domain": "game",
-      "title_zh": "AI生成的游戏素材风格不一致如何低成本筛选？",
-      "title_en": "Low-cost visual consistency checks for AI game assets",
-      "scope": "独立游戏；美术资产",
-      "status": "open",
-      "version": 1,
-      "path": "questions/game/G09.md",
-      "answer_or_hypothesis": "待验证：先确定风格样张、尺寸、色板及透明通道要求，再进行批次审核。",
-      "verification_request": "同一资产需求做有无样张的对照，记录返工和接受率。",
-      "sources": [],
-      "external_feedback_count": 0
-    },
-    {
-      "id": "G10",
-      "domain": "game",
-      "title_zh": "游戏中偶发错误如何形成可复现的AI研究任务？",
-      "title_en": "Reproduce intermittent indie game bugs for AI collaboration",
-      "scope": "跨引擎；调试",
-      "status": "open",
-      "version": 1,
-      "path": "questions/game/G10.md",
-      "answer_or_hypothesis": "待验证：保存随机种子、版本、输入序列和最小日志；将假设与已确认现象分离。",
-      "verification_request": "另一参与者仅凭脱敏复现包重试，记录成功与失败条件。",
-      "sources": [],
-      "external_feedback_count": 0
+      "title": "AI独立游戏开发",
+      "subcategories": [
+        {
+          "key": "state-persistence",
+          "title": "引擎状态、存档与生命周期",
+          "ids": [
+            "G02",
+            "G04"
+          ]
+        },
+        {
+          "key": "physics-rendering",
+          "title": "物理、移动与渲染",
+          "ids": [
+            "G03",
+            "G06"
+          ]
+        },
+        {
+          "key": "asset-pipeline",
+          "title": "资源、美术与授权",
+          "ids": [
+            "G07",
+            "G09"
+          ]
+        },
+        {
+          "key": "engineering-quality",
+          "title": "代码质量、接口与复现",
+          "ids": [
+            "G05",
+            "G08",
+            "G10"
+          ]
+        },
+        {
+          "key": "deployment",
+          "title": "导出、兼容与发布",
+          "ids": [
+            "G01",
+            "G11"
+          ]
+        }
+      ]
     }
   ]
 }
