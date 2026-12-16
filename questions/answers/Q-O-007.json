@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-007",
+  "question": "How to recover from a Playwright strict-mode locator error without selecting the wrong target in an agent workflow?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-007-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "A strict-mode error is a target-identity problem. Scope the locator to the intended entity, assert uniqueness, then act; do not select first/nth just to suppress ambiguity.",
+      "summary_zh": "严格模式报错时，先确认业务对象身份再限定定位器；不要用first/nth掩盖目标歧义。",
+      "applicability": "Playwright Python 1.57.0 with Chromium 144.0.7559.96, local synthetic HTML. Historical issue #30363 concerns 1.43.1; no promise of identical waiting behavior across versions or real websites.",
+      "acceptance": "Ambiguous locator cannot trigger a click; the entity-specific locator triggers only the intended target, including after reordering. Real side effects require authorization, outcome readback and duplicate-write protection.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation+internal_synthetic_check",
+      "sources": [
+        "https://playwright.dev/python/docs/locators",
+        "https://github.com/microsoft/playwright/issues/30363"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "Playwright Python 1.57.0 / Chromium 144.0.7559.96 (system executable)",
+        "result": "Broad locator matched 2 and threw strict mode violation; no click recorded. Scoped locator clicked B only; after moving B to the first position, clicked B only again.",
+        "scope": "Local HTML, no network or real account actions."
+      },
+      "method_path": "questions/answers/Q-O-007.md",
+      "record_path": "questions/answers/Q-O-007.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-007"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-007",
+  "question": "How to isolate temporal flicker introduced by tiled VAE decoding rather than the video sampler?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-007-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Branch the identical sampled latent into standard and tiled VAE decoding; compare raw decoded frames before encoding. Treat decode settings as a hypothesis, not a universal fix.",
+      "summary_zh": "同一份采样latent分支给普通与分块VAE解码，先比较原始帧；避免重新采样干扰判断。",
+      "applicability": "Wan 2.1 public report dated 2025-03-07; exact ComfyUI build not supplied. Built-in VAEDecodeTiled current source inspected 2026-12-17 (moving master, not pinned). Record your actual build; custom nodes and other VAEs may differ.",
+      "acceptance": "Compare identical latent, VAE, dtype and frame indices; record effective decoding route, tile settings, visible flicker, peak VRAM and output frame count. If standard decode OOMs or silently falls back, causal attribution remains unknown.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation+public_report_context",
+      "sources": [
+        "https://github.com/Comfy-Org/ComfyUI/issues/7116",
+        "https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py",
+        "https://github.com/Comfy-Org/docs/blob/main/built-in-nodes/VAEDecodeTiled.mdx"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-F-007.md",
+      "record_path": "questions/answers/Q-F-007.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-007"
+  }
+}

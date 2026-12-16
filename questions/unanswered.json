@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "27 separate Q task questions: 24 unanswered, 3 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
+  "scope": "27 separate Q task questions: 21 unanswered, 6 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
   "questions": [
     {
       "question_id": "Q-F-001",
@@ -435,8 +435,29 @@
         "F05",
         "F08"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-007-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Branch the identical sampled latent into standard and tiled VAE decoding; compare raw decoded frames before encoding. Treat decode settings as a hypothesis, not a universal fix.",
+          "summary_zh": "同一份采样latent分支给普通与分块VAE解码，先比较原始帧；避免重新采样干扰判断。",
+          "applicability": "Wan 2.1 public report dated 2025-03-07; exact ComfyUI build not supplied. Built-in VAEDecodeTiled current source inspected 2026-12-17 (moving master, not pinned). Record your actual build; custom nodes and other VAEs may differ.",
+          "acceptance": "Compare identical latent, VAE, dtype and frame indices; record effective decoding route, tile settings, visible flicker, peak VRAM and output frame count. If standard decode OOMs or silently falls back, causal attribution remains unknown.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+public_report_context",
+          "sources": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/7116",
+            "https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py",
+            "https://github.com/Comfy-Org/docs/blob/main/built-in-nodes/VAEDecodeTiled.mdx"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-F-007.md",
+          "record_path": "questions/answers/Q-F-007.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
@@ -539,8 +560,33 @@
       "related_knowledge_ids": [
         "O09"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-007-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "A strict-mode error is a target-identity problem. Scope the locator to the intended entity, assert uniqueness, then act; do not select first/nth just to suppress ambiguity.",
+          "summary_zh": "严格模式报错时，先确认业务对象身份再限定定位器；不要用first/nth掩盖目标歧义。",
+          "applicability": "Playwright Python 1.57.0 with Chromium 144.0.7559.96, local synthetic HTML. Historical issue #30363 concerns 1.43.1; no promise of identical waiting behavior across versions or real websites.",
+          "acceptance": "Ambiguous locator cannot trigger a click; the entity-specific locator triggers only the intended target, including after reordering. Real side effects require authorization, outcome readback and duplicate-write protection.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+internal_synthetic_check",
+          "sources": [
+            "https://playwright.dev/python/docs/locators",
+            "https://github.com/microsoft/playwright/issues/30363"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "Playwright Python 1.57.0 / Chromium 144.0.7559.96 (system executable)",
+            "result": "Broad locator matched 2 and threw strict mode violation; no click recorded. Scoped locator clicked B only; after moving B to the first position, clicked B only again.",
+            "scope": "Local HTML, no network or real account actions."
+          },
+          "method_path": "questions/answers/Q-O-007.md",
+          "record_path": "questions/answers/Q-O-007.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
@@ -768,8 +814,30 @@
         "G02",
         "G05"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-009-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Separate resource identity from nested mutable data ownership. In Godot 4.5 shallow copies can share containers; deep duplication has resource-sharing exceptions. Verify mutation isolation rather than trusting a new outer object.",
+          "summary_zh": "区分资源对象与嵌套可变数据的所有权；浅拷贝共享容器，深拷贝亦有资源共享例外，必须做变更隔离检查。",
+          "applicability": "Godot 4.5 Resource and Array documentation. Earlier engine versions may have different duplication semantics or lack duplicate_deep. Issue #123646 remains excerpt-only; no engine available for execution.",
+          "acceptance": "With fresh copies, mutate nested container and resource separately; verify intended isolation and intended sharing, including scene instances. Check actual engine version, exported/storage properties, required constructors and duplication flags.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+public_report_context",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/classes/class_resource.html",
+            "https://docs.godotengine.org/en/4.5/classes/class_array.html",
+            "https://docs.godotengine.org/en/4.5/classes/class_dictionary.html",
+            "https://github.com/godotengine/godot/issues/123646"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-009.md",
+          "record_path": "questions/answers/Q-G-009.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {

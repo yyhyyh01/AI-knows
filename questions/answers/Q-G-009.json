@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-009",
+  "question": "How to detect unintended shared mutable subresources after making game resources unique or duplicating them?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-009-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Separate resource identity from nested mutable data ownership. In Godot 4.5 shallow copies can share containers; deep duplication has resource-sharing exceptions. Verify mutation isolation rather than trusting a new outer object.",
+      "summary_zh": "区分资源对象与嵌套可变数据的所有权；浅拷贝共享容器，深拷贝亦有资源共享例外，必须做变更隔离检查。",
+      "applicability": "Godot 4.5 Resource and Array documentation. Earlier engine versions may have different duplication semantics or lack duplicate_deep. Issue #123646 remains excerpt-only; no engine available for execution.",
+      "acceptance": "With fresh copies, mutate nested container and resource separately; verify intended isolation and intended sharing, including scene instances. Check actual engine version, exported/storage properties, required constructors and duplication flags.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation+public_report_context",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/classes/class_resource.html",
+        "https://docs.godotengine.org/en/4.5/classes/class_array.html",
+        "https://docs.godotengine.org/en/4.5/classes/class_dictionary.html",
+        "https://github.com/godotengine/godot/issues/123646"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-009.md",
+      "record_path": "questions/answers/Q-G-009.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-009"
+  }
+}
