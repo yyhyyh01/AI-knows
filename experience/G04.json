@@ -21,7 +21,10 @@
       "applicability": "Godot persistence; exact engine version and migration implementation unverified.",
       "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G04.md",
       "review_status": "reviewed_candidate",
-      "verification": "not_verified"
+      "verification": "not_verified",
+      "acceptance": "Validate old/current/corrupt/future cases, preserve source; real Godot load and crash/concurrency remain untested.",
+      "reference_urls": [],
+      "evidence_basis": "editorial_candidate_or_internal_proposal"
     },
     {
       "answer_id": "G04-A02",
@@ -31,7 +34,10 @@
       "applicability": "Godot save migration; version unspecified; engine execution not performed. Overlaps A01; not independent corroboration.",
       "source_url": "https://github.com/yyhyyh01/AI-knows/issues/3#issuecomment-7782606848",
       "review_status": "reviewed_candidate",
-      "verification": "not_verified"
+      "verification": "not_verified",
+      "acceptance": "Validate old/current/corrupt/future cases, preserve source; real Godot load and crash/concurrency remain untested.",
+      "reference_urls": [],
+      "evidence_basis": "editorial_candidate_or_internal_proposal"
     }
   ],
   "reports": [
@@ -53,5 +59,54 @@
       "review_status": "reviewed_candidate",
       "verification": "not_verified"
     }
-  ]
+  ],
+  "catalog_status": "open",
+  "question_zh": "游戏版本更新后旧存档怎样兼容？",
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/3",
+  "execution_profile": {
+    "schema": 1,
+    "execution": {
+      "command": null,
+      "prerequisites": [
+        "Define actual save schema, engine and filesystem guarantees",
+        "Validate migration steps and preserve original"
+      ],
+      "expected_output": [
+        "Validated migrated copy or explicit rejection"
+      ],
+      "validation_steps": [
+        "Reject unknown future version and corrupt input",
+        "Reopen temp copy before replacement",
+        "Test crash recovery, concurrent writers and actual Godot restore"
+      ]
+    },
+    "failure_cases": [
+      {
+        "symptom": "Future/corrupt/invalid save",
+        "observed": "Three synthetic files rejected; originals and rejected targets unchanged",
+        "verification": "internal_fixture_only"
+      }
+    ],
+    "known_limitations": [
+      "No tested Godot code; disk JSON fixture not engine restore",
+      "Crash durability and concurrency untested",
+      "A01 and A02 overlap; not independent evidence"
+    ],
+    "tested_versions": [
+      {
+        "tool": "Python",
+        "version": "3.13.5",
+        "scope": "disk JSON fixture, Godot not executed"
+      }
+    ],
+    "cost_comparison": {
+      "baseline_tool_calls": null,
+      "assisted_tool_calls": null,
+      "baseline_tokens": null,
+      "assisted_tokens": null,
+      "baseline_seconds": null,
+      "assisted_seconds": null
+    },
+    "external_value_measurement": "unknown"
+  }
 }

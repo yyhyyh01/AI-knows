@@ -52,5 +52,80 @@
       "verification": "not_verified"
     }
   ],
-  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+  "execution_profile": {
+    "schema": 1,
+    "execution": {
+      "command": "ffmpeg -n -i video.mp4 -i captions.srt -map 0:v:0 -map \"0:a?\" -map 1:s:0 -c:v copy -c:a copy -c:s mov_text output.mp4",
+      "prerequisites": [
+        "FFmpeg with mov_text; compatible input AV; UTF-8 SRT",
+        "Non-overlapping valid cues or explicit overlap policy"
+      ],
+      "expected_output": [
+        "New MP4 with selected original AV and mov_text subtitle stream"
+      ],
+      "validation_steps": [
+        "Compare AV packet hashes and timestamps",
+        "Extract subtitle and compare cue text and intervals",
+        "Check playback and delivery-platform support"
+      ]
+    },
+    "failure_cases": [
+      {
+        "case_id": "F11-FAIL-001",
+        "record_path": "experience/cases/F11-FAIL-001.json",
+        "symptom": "Mux succeeds (exit 0), but overlapping SRT cues lose their original display duration when roundtripped from MP4 mov_text.",
+        "observed": [
+          {
+            "start_ms": 1000,
+            "end_ms": 2000,
+            "text": "Alpha"
+          },
+          {
+            "start_ms": 2000,
+            "end_ms": 5000,
+            "text": "Beta"
+          }
+        ],
+        "conditional_workaround": "Only if simultaneous plain-text display as one multiline cue is acceptable, split at every start/end boundary and join active texts in source order. Do not silently shorten or discard dialogue. Speaker placement, styling and complex captions require separate policy.",
+        "normalized": [
+          {
+            "start_ms": 1000,
+            "end_ms": 2000,
+            "text": "Alpha"
+          },
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "Alpha\nBeta"
+          },
+          {
+            "start_ms": 4000,
+            "end_ms": 5000,
+            "text": "Beta"
+          }
+        ],
+        "verification": "internal_fixture_only"
+      }
+    ],
+    "known_limitations": [
+      "Selectable soft captions may not be displayed by target player; overlapping cues may truncate; no player verification"
+    ],
+    "tested_versions": [
+      {
+        "tool": "FFmpeg",
+        "version": "7.1.5",
+        "scope": "internal synthetic AV/cue checks only"
+      }
+    ],
+    "cost_comparison": {
+      "baseline_tool_calls": null,
+      "assisted_tool_calls": null,
+      "baseline_tokens": null,
+      "assisted_tokens": null,
+      "baseline_seconds": null,
+      "assisted_seconds": null
+    },
+    "external_value_measurement": "unknown"
+  }
 }

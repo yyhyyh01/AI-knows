@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "case_id": "F11-FAIL-001",
+  "knowledge_id": "F11",
+  "knowledge_version": 1,
+  "environment": {
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "video": "H.264 160x90 24fps 6s",
+    "audio": "AAC 48000 Hz",
+    "subtitle": "UTF-8 plain SRT"
+  },
+  "symptom": "Mux succeeds (exit 0), but overlapping SRT cues lose their original display duration when roundtripped from MP4 mov_text.",
+  "input": [
+    {
+      "start_ms": 1000,
+      "end_ms": 4000,
+      "text": "Alpha"
+    },
+    {
+      "start_ms": 2000,
+      "end_ms": 5000,
+      "text": "Beta"
+    }
+  ],
+  "observed": [
+    {
+      "start_ms": 1000,
+      "end_ms": 2000,
+      "text": "Alpha"
+    },
+    {
+      "start_ms": 2000,
+      "end_ms": 5000,
+      "text": "Beta"
+    }
+  ],
+  "remedy_policy": "Only if simultaneous plain-text display as one multiline cue is acceptable, split at every start/end boundary and join active texts in source order. Do not silently shorten or discard dialogue. Speaker placement, styling and complex captions require separate policy.",
+  "normalized": [
+    {
+      "start_ms": 1000,
+      "end_ms": 2000,
+      "text": "Alpha"
+    },
+    {
+      "start_ms": 2000,
+      "end_ms": 4000,
+      "text": "Alpha\nBeta"
+    },
+    {
+      "start_ms": 4000,
+      "end_ms": 5000,
+      "text": "Beta"
+    }
+  ],
+  "normalized_roundtrip": "All 3 cue intervals and normalized texts match; CRLF inside multiline text normalized to LF.",
+  "av_check": "Both muxed variants: 144 video and 283 audio packets, compared payload hashes, PTS, DTS and duration; identical to source; AV decode passed.",
+  "evidence": "actual_internal_synthetic_fixture",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "player_rendering": "not_tested",
+  "cost_comparison": {
+    "baseline_tool_calls": null,
+    "assisted_tool_calls": null,
+    "baseline_tokens": null,
+    "assisted_tokens": null,
+    "baseline_seconds": null,
+    "assisted_seconds": null
+  },
+  "source_context": [
+    "https://www.reddit.com/r/ffmpeg/comments/174lq7h/wrong_subtitle_timings_when_converting_srt_to_mov/",
+    "https://stackoverflow.com/questions/30039969/how-to-embed-subtitles-to-mp4-movie-using-ffmpeg"
+  ],
+  "reproduce": {
+    "generate": "ffmpeg -v error -f lavfi -i color=c=blue:s=160x90:r=24:d=6 -f lavfi -i sine=frequency=440:sample_rate=48000:duration=6 -c:v libx264 -c:a aac -shortest source.mp4",
+    "mux": "ffmpeg -n -i source.mp4 -i overlap.srt -map 0:v:0 -map \"0:a?\" -map 1:s:0 -c:v copy -c:a copy -c:s mov_text overlap.mp4",
+    "extract": "ffmpeg -n -i overlap.mp4 -map 0:s:0 overlap-roundtrip.srt",
+    "alternative": "Repeat with normalized cues as flattened.srt and distinct output names."
+  }
+}

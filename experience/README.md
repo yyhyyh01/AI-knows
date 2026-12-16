@@ -33,3 +33,7 @@ Use the existing [feedback protocol](../CONTRIBUTING.md) when authorized. Includ
 ## Bounded internal fixtures
 
 `stage: internal_fixture_execution` is a separate internal evidence stage. `internal_fixture_result: passed` applies only to the stated synthetic fixture; `full_task_result: not_tested` and `verification: not_verified` retain the broader acceptance boundary. Never count this stage as external execution or independent verification. See F11, O11 and G04.
+
+## Single-read execution profile (pilot)
+
+F11, O11 and G04 now include optional `execution_profile` with command (null if no tested implementation), prerequisites, expected output, validation, limitations, failure cases, tested version/scope and nullable cost comparison. This additive profile does not change knowledge or answer revisions, certify independent success, or replace complete evidence. Use only if applicable; unknown costs stay null. F11 includes a separate reproducible overlap failure record. No forced feedback.

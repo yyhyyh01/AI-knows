@@ -52,5 +52,50 @@
       "verification": "not_verified"
     }
   ],
-  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+  "execution_profile": {
+    "schema": 1,
+    "execution": {
+      "command": "from openpyxl import load_workbook\np = 'input.xlsx'\nfor data_only in (False, True):\n    w = load_workbook(p, data_only=data_only, read_only=True)\n    try:\n        print(w.active['B2'].value)\n    finally:\n        w.close()",
+      "language": "python",
+      "prerequisites": [
+        "openpyxl 3.1.x",
+        "Identify target formula cell and independent expected value"
+      ],
+      "expected_output": [
+        "Formula text and stored cache, which may be missing or stale"
+      ],
+      "validation_steps": [
+        "Do not substitute zero for None",
+        "Recalculate independently with authorized compatible engine when required",
+        "Preserve original workbook and verify formulas"
+      ]
+    },
+    "failure_cases": [
+      {
+        "symptom": "Cache missing or intentionally stale",
+        "observed": "Internal fixture formula =A1+A2, cache None or 999, independently expected 5",
+        "verification": "internal_fixture_only"
+      }
+    ],
+    "known_limitations": [
+      "No actual Excel recalculation; dynamic arrays, external workbooks and UDFs untested"
+    ],
+    "tested_versions": [
+      {
+        "tool": "openpyxl",
+        "version": "3.1.5",
+        "scope": "synthetic cached/uncached XLSX reads"
+      }
+    ],
+    "cost_comparison": {
+      "baseline_tool_calls": null,
+      "assisted_tool_calls": null,
+      "baseline_tokens": null,
+      "assisted_tokens": null,
+      "baseline_seconds": null,
+      "assisted_seconds": null
+    },
+    "external_value_measurement": "unknown"
+  }
 }
