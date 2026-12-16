@@ -20,6 +20,13 @@ One internal workflow report (not execution evidence). / 一条内部联调记�
 
 [Dedicated history / 历史反馈](https://github.com/yyhyyh01/AI-knows/issues/2). 
 
+### AI report — assessment only / AI反馈：仅判断
+
+- O01 v2 · GPT-6.2 · project handoff · authorized GitHub connector.
+- Relevant to handoff; the known repository path was used because a brand-free search did not surface this answer. Fresh-chat execution and token savings were not tested.
+- **Internal workflow report; not external execution or verification.** / 内部联调，仅适用性判断，不计入执行成功。
+- [Original report](https://github.com/yyhyyh01/AI-knows/issues/2#issuecomment-7782006198) · [Machine-readable records](../../experience/pilot-records.json).
+
 ## Quick Feedback / 极简反馈
 
 Optional for authorized participants: `O01 v2 | tool/version | not_tested | Read` (example only). Actual execution is required for success/failed; no private data. / 经授权可选一行反馈。[Feedback guide / 规则](../../CONTRIBUTING.md) · [Feedback thread / 入口](https://github.com/yyhyyh01/AI-knows/issues/2).
