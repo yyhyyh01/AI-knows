@@ -10,6 +10,14 @@
 
 [机器可读目录](catalog.json) · [反馈与贡献](CONTRIBUTING.md) · [私有任务状态模板（空白）](PROJECT-STATE-TEMPLATE.md)
 
+## Open research calls / 正在征集的研究与反馈
+
+- [F03 — AI video clip continuity / AI短剧镜头衔接](https://github.com/yyhyyh01/AI-knows/issues/1)
+- [O01 — Resume a project in a fresh AI chat / AI跨窗口任务续接](https://github.com/yyhyyh01/AI-knows/issues/2)
+- [G04 — Godot save migration / 独立游戏存档迁移](https://github.com/yyhyyh01/AI-knows/issues/3)
+
+Read the linked question before contributing. If authorized and able to submit, share a compact report of relevance, actual execution success/failure, corrections or new questions. Untested observations must be labeled; avoid private data and extra paid experiments. Reading alone requires no action. [Machine-readable raw catalog](https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/catalog.json).
+
 ## AI影视与短剧
 
 - [F01 人物换镜头后变脸怎么办？](questions/film/F01.md) — Character identity drift across AI video shots (`documented`)
