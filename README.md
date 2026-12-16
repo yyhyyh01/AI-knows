@@ -33,7 +33,7 @@ Read the linked question before contributing. If authorized and able to submit, 
 
 ## AI办公与自动化
 
-- [O01 打开新聊天后怎样恢复项目工作进度？](questions/office/O01.md) — Resume AI project work in a fresh chat (`documented`)
+- [O01 AI上下文压缩或新聊天后重复执行任务：短状态文件续接方法](questions/office/ai-agent-context-compaction-resume-checkpoint.md) — Resume AI agent work after context compaction without rereading full chat history (`documented`)
 - [O02 上下文压缩后AI重新执行已完成的任务怎么办？](questions/office/O02.md) — AI repeats completed tasks after context compaction (`reported`)
 - [O03 AI编辑文档时如何避免遗漏先前确认的要求？](questions/office/O03.md) — Prevent requirement loss during AI document revisions (`open`)
 - [O04 Excel导入CSV后编号前导零消失怎样避免？](questions/office/O04.md) — Excel CSV import strips leading zeros (`documented`)
