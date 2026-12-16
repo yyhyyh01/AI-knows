@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-003",
+  "question": "How to detect order-dependent damage bugs involving simultaneous attacks, buffs and death events?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-003-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Declare the combat event contract first, then permute same-tick inputs and compare state/event traces. Snapshot-and-commit can implement simultaneous damage, but buffs, shields and death triggers require explicit rules.",
+      "summary_zh": "先明确战斗事件合同，再排列同一tick的输入并比较状态与事件轨迹；快照提交可实现同时伤害，BUFF、护盾和死亡触发须另定规则。",
+      "applicability": "Engine-independent deterministic toy damage model; Godot 4.5 fixed physics callback documentation is timing context only. Example rules: both alive at tick start may attack, additive integer damage, deaths after commit. Not a universal gameplay design.",
+      "acceptance": "Test all permutations of small equal-priority fixtures; compare final HP, death counts and ordered gameplay event trace against declared policy. Include buff expiry, shield consumption, kill credit and triggered events with independently specified expectations before production use.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "editorial_method+internal_synthetic_check",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/tutorials/physics/physics_introduction.html"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "Python standard library itertools and Counter",
+        "result": "Two input orders in sequential mutation yielded (10,0) and (0,10); snapshot plus additive commit yielded (0,0) in both.",
+        "scope": "Mutual lethal attacks only; no buffs, shields, engine execution, network or large-scale performance."
+      },
+      "method_path": "questions/answers/Q-G-003.md",
+      "record_path": "questions/answers/Q-G-003.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-003"
+  }
+}

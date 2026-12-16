@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-003",
+  "question": "How to avoid silently multiplying records when joining spreadsheets on non-unique keys?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-003-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Declare expected join cardinality before merging, count keys on both sides, quarantine invalid keys, and enforce validate. Reconcile values at original grain; many_to_many validation does not prevent multiplication.",
+      "summary_zh": "合并前声明基数、统计两侧键重复并隔离无效键；用validate强制约束，按原始粒度核对金额，不能用many_to_many逃避检查。",
+      "applicability": "pandas 2.2.3, single non-null string key, left transactional rows and right reference rows expected many-to-one. Other cardinalities/composite keys require a declared contract.",
+      "acceptance": "Unexpected duplicate reference keys raise before output; estimated matched rows equal sum of per-key count products; unmatched keys recorded; aggregate reconciliation at intended business grain. Legitimate many-to-many relations require explicit output grain and measures.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "versioned_source+internal_synthetic_check",
+      "sources": [
+        "https://github.com/pandas-dev/pandas/blob/v2.2.3/pandas/core/reshape/merge.py",
+        "https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.merge.html"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "pandas 2.2.3",
+        "result": "Unvalidated inner join produced four matched rows, summed amount 60 from original matched amount 30; many_to_one rejected duplicate right keys.",
+        "scope": "Synthetic three-row inputs, not real spreadsheet or financial data."
+      },
+      "method_path": "questions/answers/Q-O-003.md",
+      "record_path": "questions/answers/Q-O-003.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-003"
+  }
+}

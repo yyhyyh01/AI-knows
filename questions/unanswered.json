@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "27 separate Q task questions: 18 unanswered, 9 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
+  "scope": "27 separate Q task questions: 15 unanswered, 12 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
   "questions": [
     {
       "question_id": "Q-F-001",
@@ -14,8 +14,30 @@
         "F04",
         "F09"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-001-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Translate the authorized script into stable beat IDs, then map each beat to shots and carry explicit entry/exit continuity state. Audit coverage, duration and unresolved constraints before generation.",
+          "summary_zh": "先给剧本动作和台词建立稳定事件编号，再映射分镜与镜头首尾状态；生成前检查覆盖、时长及未解决约束。",
+          "applicability": "Editorial workflow proposal for scripted multi-character AI short films; fixed-frame-rate, non-overlapping primary shot track. No specific video generation engine assumed. Internal Python coverage fixture only.",
+          "acceptance": "Every required beat has an intentional shot mapping; no unknown IDs or unexplained duplicate primary mappings; shot timing fits budget; adjacent states are compatible or explicitly justify a cut/time jump. Human/authorized review checks semantic interpretation and dialogue timing.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "editorial_method+internal_synthetic_check",
+          "sources": [],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "Python standard library Counter",
+            "result": "Three-beat, 72-frame sequence accepted; duplicated B1 and omitted B2 rejected.",
+            "scope": "Coverage and contiguous timing only; no generated footage, semantic interpretation or continuity validation."
+          },
+          "method_path": "questions/answers/Q-F-001.md",
+          "record_path": "questions/answers/Q-F-001.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -214,8 +236,33 @@
         "O04",
         "O08"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-003-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Declare expected join cardinality before merging, count keys on both sides, quarantine invalid keys, and enforce validate. Reconcile values at original grain; many_to_many validation does not prevent multiplication.",
+          "summary_zh": "合并前声明基数、统计两侧键重复并隔离无效键；用validate强制约束，按原始粒度核对金额，不能用many_to_many逃避检查。",
+          "applicability": "pandas 2.2.3, single non-null string key, left transactional rows and right reference rows expected many-to-one. Other cardinalities/composite keys require a declared contract.",
+          "acceptance": "Unexpected duplicate reference keys raise before output; estimated matched rows equal sum of per-key count products; unmatched keys recorded; aggregate reconciliation at intended business grain. Legitimate many-to-many relations require explicit output grain and measures.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "versioned_source+internal_synthetic_check",
+          "sources": [
+            "https://github.com/pandas-dev/pandas/blob/v2.2.3/pandas/core/reshape/merge.py",
+            "https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.merge.html"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "pandas 2.2.3",
+            "result": "Unvalidated inner join produced four matched rows, summed amount 60 from original matched amount 30; many_to_one rejected duplicate right keys.",
+            "scope": "Synthetic three-row inputs, not real spreadsheet or financial data."
+          },
+          "method_path": "questions/answers/Q-O-003.md",
+          "record_path": "questions/answers/Q-O-003.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -345,8 +392,32 @@
         "G05",
         "G10"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-003-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Declare the combat event contract first, then permute same-tick inputs and compare state/event traces. Snapshot-and-commit can implement simultaneous damage, but buffs, shields and death triggers require explicit rules.",
+          "summary_zh": "先明确战斗事件合同，再排列同一tick的输入并比较状态与事件轨迹；快照提交可实现同时伤害，BUFF、护盾和死亡触发须另定规则。",
+          "applicability": "Engine-independent deterministic toy damage model; Godot 4.5 fixed physics callback documentation is timing context only. Example rules: both alive at tick start may attack, additive integer damage, deaths after commit. Not a universal gameplay design.",
+          "acceptance": "Test all permutations of small equal-priority fixtures; compare final HP, death counts and ordered gameplay event trace against declared policy. Include buff expiry, shield consumption, kill credit and triggered events with independently specified expectations before production use.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "editorial_method+internal_synthetic_check",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/tutorials/physics/physics_introduction.html"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "Python standard library itertools and Counter",
+            "result": "Two input orders in sequential mutation yielded (10,0) and (0,10); snapshot plus additive commit yielded (0,0) in both.",
+            "scope": "Mutual lethal attacks only; no buffs, shields, engine execution, network or large-scale performance."
+          },
+          "method_path": "questions/answers/Q-G-003.md",
+          "record_path": "questions/answers/Q-G-003.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {

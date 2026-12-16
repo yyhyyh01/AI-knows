@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-001",
+  "question": "How to turn a multi-character script into a shot list without losing speaker, action, or continuity constraints?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-001-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Translate the authorized script into stable beat IDs, then map each beat to shots and carry explicit entry/exit continuity state. Audit coverage, duration and unresolved constraints before generation.",
+      "summary_zh": "先给剧本动作和台词建立稳定事件编号，再映射分镜与镜头首尾状态；生成前检查覆盖、时长及未解决约束。",
+      "applicability": "Editorial workflow proposal for scripted multi-character AI short films; fixed-frame-rate, non-overlapping primary shot track. No specific video generation engine assumed. Internal Python coverage fixture only.",
+      "acceptance": "Every required beat has an intentional shot mapping; no unknown IDs or unexplained duplicate primary mappings; shot timing fits budget; adjacent states are compatible or explicitly justify a cut/time jump. Human/authorized review checks semantic interpretation and dialogue timing.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "editorial_method+internal_synthetic_check",
+      "sources": [],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "Python standard library Counter",
+        "result": "Three-beat, 72-frame sequence accepted; duplicated B1 and omitted B2 rejected.",
+        "scope": "Coverage and contiguous timing only; no generated footage, semantic interpretation or continuity validation."
+      },
+      "method_path": "questions/answers/Q-F-001.md",
+      "record_path": "questions/answers/Q-F-001.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-001"
+  }
+}
