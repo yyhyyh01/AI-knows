@@ -155,12 +155,12 @@
     {
       "id": "O01",
       "domain": "office",
-      "title_zh": "打开新聊天后怎样恢复项目工作进度？",
-      "title_en": "Resume AI project work in a fresh chat",
+      "title_zh": "AI上下文压缩或新聊天后重复执行任务：短状态文件续接方法",
+      "title_en": "Resume AI agent work after context compaction without rereading full chat history",
       "scope": "Private checkpoint handoff across chat assistants and coding agents; specific model/version effectiveness unverified.",
       "status": "documented",
       "version": 2,
-      "path": "questions/office/O01.md",
+      "path": "questions/office/ai-agent-context-compaction-resume-checkpoint.md",
       "answer_or_hypothesis": "Maintain one private replace-in-place checkpoint (initial target ≤1500 Unicode characters): goal, constraints, completed evidence, pending, next action, risks. Read it first; retrieve only required evidence; verify completion; replace after progress. Automatic context injection is not controlled.",
       "verification_request": "Actual task: preserve constraints, identify next action, avoid repeating completed operations and unsupported completion. Token savings unknown without measurement.",
       "sources": [
@@ -168,7 +168,8 @@
       ],
       "external_feedback_count": 0,
       "verification_status": "independent_execution_pending",
-      "feedback_url": "https://github.com/yyhyyh01/AI-knows/issues/2"
+      "feedback_url": "https://github.com/yyhyyh01/AI-knows/issues/2",
+      "previous_path": "questions/office/O01.md"
     },
     {
       "id": "O02",
