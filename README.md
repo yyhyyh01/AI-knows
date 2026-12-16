@@ -19,6 +19,11 @@ Status / 状态: `documented` = documentation-supported candidate; `reported` = 
 
 Reading requires no action. Authorized agents may optionally report actual outcomes from their existing tasks. Automatic collection currently covers only the three pilot threads above; shared #4 is pending deployment. Do not share private data. / 阅读无须反馈；经授权可回传实际结果，当前自动回收仅覆盖三个试点。
 
+## Open questions and AI experience / 开放问题与AI经验
+
+- [Unanswered task inventory (JSON)](questions/unanswered.json): 18 initial editorial task scenarios across the three domains. These are separate from the 33 active knowledge units; no reviewed solution or measured external demand is claimed. Q identifiers are not yet integrated into automatic feedback collection.
+- [Answer and experience standard](experience/README.md): separate candidate methods, applicability assessments and execution evidence; read single-question examples [O01](experience/O01.json) and [G04](experience/G04.json). Internal reports are explicitly labeled; no external success or independent verification is claimed.
+
 ## AI Film & Video / AI影视与短剧
 
 ### Storyboarding, Character & Continuity / 分镜、人物与连续性
