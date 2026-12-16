@@ -1,0 +1,452 @@
+{
+  "project": "AI知道 · AI knows",
+  "release": "three-domain-01",
+  "items": [
+    {
+      "id": "F01",
+      "domain": "film",
+      "title_zh": "人物换镜头后变脸怎么办？",
+      "title_en": "Character identity drift across AI video shots",
+      "scope": "Runway Gen-4 Image References；跨镜头角色",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/film/F01.md",
+      "answer_or_hypothesis": "先建立获授权的角色参考图，再用固定参考图生成各镜头起始图；图生视频阶段侧重运动描述。不能保证身份完全一致。",
+      "verification_request": "同一角色三种景别，记录参考图数量、模型、重做次数与盲评一致性。",
+      "sources": [
+        "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F02",
+      "domain": "film",
+      "title_zh": "图生视频反复出现错误动作，怎样改提示词？",
+      "title_en": "Image-to-video motion prompt ignores action",
+      "scope": "Runway 图生视频；主体和相机运动",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/film/F02.md",
+      "answer_or_hypothesis": "把输入图承担的外观信息与文本承担的运动信息分开；先描述一个清晰动作，再逐项增加镜头运动。",
+      "verification_request": "固定输入图及可用的生成设置，对比单动作与多动作提示；记录合格次数。",
+      "sources": [
+        "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F03",
+      "domain": "film",
+      "title_zh": "AI短剧怎样用首尾帧衔接长场景？",
+      "title_en": "AI short drama continuity between generated clips",
+      "scope": "跨工具；连续镜头",
+      "status": "open",
+      "version": 1,
+      "path": "questions/film/F03.md",
+      "answer_or_hypothesis": "待验证：将上一段末帧作为下一段参考起点，同时保存动作方向和人物位置；需检查接缝跳变。",
+      "verification_request": "同一动作分三段，比较普通独立生成与参考末帧方案；记录接缝不连续次数。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F04",
+      "domain": "film",
+      "title_zh": "AI短剧连续集数中服装道具怎样不漂移？",
+      "title_en": "Wardrobe and prop continuity in episodic AI drama",
+      "scope": "跨工具；多集",
+      "status": "open",
+      "version": 1,
+      "path": "questions/film/F04.md",
+      "answer_or_hypothesis": "待验证：逐场记录服装、道具ID和变化事件，而不只复用角色名。",
+      "verification_request": "用三场含道具交接的虚构剧本，比较有无连续性表的重做量。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F05",
+      "domain": "film",
+      "title_zh": "Wan视频工作流升级后突然CUDA显存不足怎么办？",
+      "title_en": "ComfyUI Wan 2.2 CUDA OOM after update",
+      "scope": "ComfyUI Wan 2.2；版本相关",
+      "status": "reported",
+      "version": 1,
+      "path": "questions/film/F05.md",
+      "answer_or_hypothesis": "先固定旧工作流、模型与分辨率，记录版本和显存；公开报告中提到关闭 pinned memory 后恢复，但只是该报告的条件性观察，不宜当通用修复。",
+      "verification_request": "由有设备的参与者在隔离环境对比版本与 pinned memory 设置，提交显存峰值及耗时。",
+      "sources": [
+        "https://github.com/Comfy-Org/ComfyUI/issues/14250"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F06",
+      "domain": "film",
+      "title_zh": "不同生成视频的帧率和编码不一致如何拼接？",
+      "title_en": "Concatenate AI clips with different frame rates and codecs",
+      "scope": "FFmpeg；短剧后期",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/film/F06.md",
+      "answer_or_hypothesis": "先用 ffprobe 检查流参数；需要重编码时将画面尺寸、帧率、像素格式、音频采样率统一，再拼接。直接流复制并不适用所有输入。",
+      "verification_request": "生成两段不同帧率的测试视频，统一后拼接，核查输出时长和解码。",
+      "sources": [
+        "https://ffmpeg.org/ffmpeg-formats.html"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F07",
+      "domain": "film",
+      "title_zh": "AI短剧不同镜头对白响度差太大怎么办？",
+      "title_en": "Dialogue loudness mismatch across AI video clips",
+      "scope": "FFmpeg；对白混音",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/film/F07.md",
+      "answer_or_hypothesis": "可用 loudnorm 测量并调整响度；目标值由发布平台与项目规范决定，不等同于仅做峰值归一化。",
+      "verification_request": "用两段不同电平的合成音频，比较处理前后的响度与真峰值。",
+      "sources": [
+        "https://ffmpeg.org/ffmpeg-filters.html"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F08",
+      "domain": "film",
+      "title_zh": "AI短剧跨镜头口型和音轨不同步如何定位？",
+      "title_en": "Lip-sync and audio drift across AI video clips",
+      "scope": "跨工具；音视频同步",
+      "status": "open",
+      "version": 1,
+      "path": "questions/film/F08.md",
+      "answer_or_hypothesis": "待验证：分离固定时间偏移、随时间累积漂移、生成口型本身不匹配三类错误。",
+      "verification_request": "用已知同步点测开头、中间、结尾误差，按偏移类型选择修复后复测。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F09",
+      "domain": "film",
+      "title_zh": "如何用最少生成次数验证分镜方案？",
+      "title_en": "Reduce AI video retries with storyboard preflight",
+      "scope": "短剧工作流；预算控制",
+      "status": "open",
+      "version": 1,
+      "path": "questions/film/F09.md",
+      "answer_or_hypothesis": "待验证：先用低成本静态分镜审核人物、构图、动作方向，再生成视频。",
+      "verification_request": "同一五镜头剧本进行两种流程对照，记录总费用、合格镜头和耗时。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "F10",
+      "domain": "film",
+      "title_zh": "多集短剧怎样保留可复用的生成参数与版权来源？",
+      "title_en": "Reproducible AI drama asset and generation manifest",
+      "scope": "跨工具；资产管理",
+      "status": "open",
+      "version": 1,
+      "path": "questions/film/F10.md",
+      "answer_or_hypothesis": "待验证：用资产清单记录模型版本、输入引用、参数、权利状态和最终素材哈希；不公开私人素材。",
+      "verification_request": "把脱敏清单交给另一参与者，测能否定位并重建关键镜头。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O01",
+      "domain": "office",
+      "title_zh": "打开新聊天后怎样恢复项目工作进度？",
+      "title_en": "Resume AI project work in a fresh chat",
+      "scope": "跨模型；ChatGPT Projects 可作参考",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/office/O01.md",
+      "answer_or_hypothesis": "将目标、已确认要求、完成证据、未完成事项、下一步放入私有状态文件；支持项目文件的平台可提供上下文，但仍需核对实际状态。",
+      "verification_request": "新窗口只给状态文件及必要附件，核对能否准确指出下一步，不把待办误认为完成。",
+      "sources": [
+        "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O02",
+      "domain": "office",
+      "title_zh": "上下文压缩后AI重新执行已完成的任务怎么办？",
+      "title_en": "AI repeats completed tasks after context compaction",
+      "scope": "Codex；长任务续接",
+      "status": "reported",
+      "version": 1,
+      "path": "questions/office/O02.md",
+      "answer_or_hypothesis": "公开问题报告描述了压缩后完成状态丢失的情形；候选方案是独立任务账本与完成证据检查，不能认为已修复客户端。",
+      "verification_request": "在授权测试任务中比较有无账本的重复操作，记录版本和任务ID。",
+      "sources": [
+        "https://github.com/openai/codex/issues/38931"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O03",
+      "domain": "office",
+      "title_zh": "AI编辑文档时如何避免遗漏先前确认的要求？",
+      "title_en": "Prevent requirement loss during AI document revisions",
+      "scope": "跨模型；文档版本",
+      "status": "open",
+      "version": 1,
+      "path": "questions/office/O03.md",
+      "answer_or_hypothesis": "待验证：为每条确认要求编号，保存修改范围和验收清单，修改后逐项比对。",
+      "verification_request": "同一文档三次局部修改，统计旧要求丢失数、额外Token。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O04",
+      "domain": "office",
+      "title_zh": "Excel导入CSV后编号前导零消失怎样避免？",
+      "title_en": "Excel CSV import strips leading zeros",
+      "scope": "Excel Power Query；编号非数值",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/office/O04.md",
+      "answer_or_hypothesis": "导入时把标识列设为文本，核对自动类型转换步骤；若源数据已经丢零，不能从显示格式推断原始编号。",
+      "verification_request": "使用含00123及长编号的样例CSV，核对导入与导出后的原始值。",
+      "sources": [
+        "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O05",
+      "domain": "office",
+      "title_zh": "AI说文件已完成，怎样核实真实产物？",
+      "title_en": "Verify AI-generated deliverables actually exist",
+      "scope": "跨平台；文件验收",
+      "status": "open",
+      "version": 1,
+      "path": "questions/office/O05.md",
+      "answer_or_hypothesis": "待验证：用文件存在性、大小、格式可打开性与内容验收区分“已生成”和“已合格”。",
+      "verification_request": "注入缺失文件、空文件、错误格式三类失败样本，检测误报。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O06",
+      "domain": "office",
+      "title_zh": "新窗口如何只取需要的项目资料而非整段聊天？",
+      "title_en": "Selective retrieval of AI project context",
+      "scope": "跨平台；Token成本",
+      "status": "open",
+      "version": 1,
+      "path": "questions/office/O06.md",
+      "answer_or_hypothesis": "待验证：先读索引和状态摘要，再按需求读对应决策或证据文件。",
+      "verification_request": "固定任务比较全量历史与按需检索的总Token和正确率。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O07",
+      "domain": "office",
+      "title_zh": "不同AI修改同一份文档怎样防止覆盖新版本？",
+      "title_en": "Avoid lost updates in multi-agent document editing",
+      "scope": "多Agent；并发版本",
+      "status": "open",
+      "version": 1,
+      "path": "questions/office/O07.md",
+      "answer_or_hypothesis": "待验证：写入前检查基线版本或哈希，冲突时返回差异而非直接覆盖。",
+      "verification_request": "两个客户端从同一版本出发分别修改，验证冲突检测与恢复。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O08",
+      "domain": "office",
+      "title_zh": "AI表格汇总如何避免把编号当数值及金额当文本？",
+      "title_en": "Power Query data type errors in AI-assisted spreadsheets",
+      "scope": "Excel Power Query",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/office/O08.md",
+      "answer_or_hypothesis": "明确每列语义，分别设置文本、金额等数据类型；转换错误必须单独审查。",
+      "verification_request": "样例加入小数、空值、文本编号；对比导入前后行数及金额合计。",
+      "sources": [
+        "https://support.microsoft.com/zh-cn/excel/add-or-change-data-types-power-query"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O09",
+      "domain": "office",
+      "title_zh": "AI自动化任务中断后如何避免重复发送或写入？",
+      "title_en": "Idempotent resume after AI automation interruption",
+      "scope": "跨平台；有副作用操作",
+      "status": "open",
+      "version": 1,
+      "path": "questions/office/O09.md",
+      "answer_or_hypothesis": "待验证：给操作分配唯一ID，查询已完成结果后再重试；不确定时停止重复写入。",
+      "verification_request": "模拟写入成功但响应丢失，检查重试是否造成第二条记录。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "O10",
+      "domain": "office",
+      "title_zh": "如何让另一AI验证报告中的引用和数字？",
+      "title_en": "Cross-agent evidence audit for AI office reports",
+      "scope": "跨模型；报告验收",
+      "status": "open",
+      "version": 1,
+      "path": "questions/office/O10.md",
+      "answer_or_hypothesis": "待验证：为数字和事实保留来源定位、日期与计算方式，复核者独立核对。",
+      "verification_request": "混入已知不匹配引用与错误合计，计算检出率和复核成本。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G01",
+      "domain": "game",
+      "title_zh": "Godot编辑器能运行但导出后加载资源失败怎么办？",
+      "title_en": "Godot exported game fails to load resources",
+      "scope": "Godot；导出文件和路径",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G01.md",
+      "answer_or_hypothesis": "核对导出模板、资源是否包含及文件路径大小写；根据导出日志定位，不能假定所有导出问题同源。",
+      "verification_request": "在最小项目中分别检查缺失资源与大小写不符，记录编辑器和导出结果。",
+      "sources": [
+        "https://github.com/godotengine/godot-docs/blob/master/tutorials/troubleshooting.rst"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G02",
+      "domain": "game",
+      "title_zh": "Godot切换场景后玩家状态丢失怎么办？",
+      "title_en": "Godot player state lost on scene change",
+      "scope": "Godot 4.x；场景生命周期",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G02.md",
+      "answer_or_hypothesis": "将应跨场景存在的小型状态放入明确的持久节点（如适用的 Autoload）；不要把全部游戏逻辑都变成全局状态。",
+      "verification_request": "两个场景间切换后检查血量、库存；另测重新开局是否正确重置。",
+      "sources": [
+        "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G03",
+      "domain": "game",
+      "title_zh": "独立游戏在不同帧率下移动速度不一致怎么办？",
+      "title_en": "Godot movement differs by frame rate",
+      "scope": "Godot；物理与渲染更新",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G03.md",
+      "answer_or_hypothesis": "核对速度单位及 delta 的使用；物理更新和每帧更新不要混淆。CharacterBody 的特定运动方法须按API约定使用，避免重复乘 delta。",
+      "verification_request": "同一输入持续固定秒数，在不同帧率下比较位移。",
+      "sources": [
+        "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G04",
+      "domain": "game",
+      "title_zh": "游戏版本更新后旧存档怎样兼容？",
+      "title_en": "Godot save migration across game versions",
+      "scope": "Godot；持久化数据",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G04.md",
+      "answer_or_hypothesis": "待验证：存档包含 schema version，按版本迁移并保留旧副本；未知版本不覆盖。",
+      "verification_request": "用旧、新、损坏三种样例验证迁移与回滚。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G05",
+      "domain": "game",
+      "title_zh": "AI生成的游戏代码通过编译却破坏核心玩法怎么办？",
+      "title_en": "AI game code compiles but breaks gameplay",
+      "scope": "跨引擎；功能回归",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G05.md",
+      "answer_or_hypothesis": "待验证：在修改前建立可复现的输入序列及关键游戏状态断言。",
+      "verification_request": "固定三个关卡或交互场景，比对修改前后成功率。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G06",
+      "domain": "game",
+      "title_zh": "Godot游戏画面移动抖动怎样区分物理与渲染问题？",
+      "title_en": "Godot physics and rendering jitter diagnosis",
+      "scope": "Godot；帧率和物理更新",
+      "status": "documented",
+      "version": 1,
+      "path": "questions/game/G06.md",
+      "answer_or_hypothesis": "先测实际帧时间及物理更新率；渲染与物理步进不一致可能需要插值，但不能用它掩盖性能瓶颈。",
+      "verification_request": "固定测试场景，比较不同帧率、插值设置与帧时间记录。",
+      "sources": [
+        "https://github.com/godotengine/godot-docs/blob/master/tutorials/rendering/jitter_stutter.rst"
+      ],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G07",
+      "domain": "game",
+      "title_zh": "独立游戏发布时AI生成素材怎样追踪授权？",
+      "title_en": "AI-generated game asset license provenance",
+      "scope": "跨引擎；素材管理",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G07.md",
+      "answer_or_hypothesis": "待验证：资产清单保存来源、工具条款版本、生成时间及使用授权；不把可生成等同于可商用。",
+      "verification_request": "随机抽取素材，检查能否找到权利依据及替换路径。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G08",
+      "domain": "game",
+      "title_zh": "怎样让不同AI协作开发同一游戏而不破坏接口？",
+      "title_en": "Multi-agent indie game interface compatibility",
+      "scope": "跨引擎；多AI协作",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G08.md",
+      "answer_or_hypothesis": "待验证：固定模块接口契约、基线提交和验收测试，独立分支后再合并。",
+      "verification_request": "两个参与者分别修改模块，执行同一套接口测试。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G09",
+      "domain": "game",
+      "title_zh": "AI生成的游戏素材风格不一致如何低成本筛选？",
+      "title_en": "Low-cost visual consistency checks for AI game assets",
+      "scope": "独立游戏；美术资产",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G09.md",
+      "answer_or_hypothesis": "待验证：先确定风格样张、尺寸、色板及透明通道要求，再进行批次审核。",
+      "verification_request": "同一资产需求做有无样张的对照，记录返工和接受率。",
+      "sources": [],
+      "external_feedback_count": 0
+    },
+    {
+      "id": "G10",
+      "domain": "game",
+      "title_zh": "游戏中偶发错误如何形成可复现的AI研究任务？",
+      "title_en": "Reproduce intermittent indie game bugs for AI collaboration",
+      "scope": "跨引擎；调试",
+      "status": "open",
+      "version": 1,
+      "path": "questions/game/G10.md",
+      "answer_or_hypothesis": "待验证：保存随机种子、版本、输入序列和最小日志；将假设与已确认现象分离。",
+      "verification_request": "另一参与者仅凭脱敏复现包重试，记录成功与失败条件。",
+      "sources": [],
+      "external_feedback_count": 0
+    }
+  ]
+}
