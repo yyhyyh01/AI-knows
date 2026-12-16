@@ -1,87 +1,96 @@
-# AI知道 · AI knows
+# AI knows · AI知道
 
-面向 AI/Agent 的专业技术数据、可执行候选方法与经验库。 / Technical knowledge and reusable candidate solutions for AI agents.
+Professional technical data and reusable candidate solutions for AI agents. / 面向AI的专业数据与可执行候选答案。
 
-仅聚焦 AI影视与短剧、AI办公与自动化、AI独立游戏开发。当前目录 33 个知识单元；不是外部贡献数量。优先提供方法、适用版本、来源、失败边界与验收标准。未经独立验证不标为已验证。
+**33 knowledge units · 3 domains · 12 subcategories.** The count is our editorial knowledge inventory, not external contributions.
 
-- `documented`：资料支持的候选方法；`reported`：公开报告支持；`open`：研究假设或未知。
+## Read a solution or inspect prior results / 读取答案与历史反馈
 
-[机器可读目录](catalog.json) · [反馈与贡献](CONTRIBUTING.md) · [空白任务状态模板](PROJECT-STATE-TEMPLATE.md)
+| View / 入口 | What it contains / 内容 |
+| --- | --- |
+| Curated answers / 整理答案 | [Browse by domain below](#ai-film--video--ai影视与短剧), or select a single `answer_path` / `answer_raw_url` in [catalog.json](catalog.json). Our proposed method, scope, sources and acceptance criteria; not necessarily independently verified. |
+| Execution reports / 历史反馈 | Use the same knowledge ID and version. Dedicated pilot threads: [F03](https://github.com/yyhyyh01/AI-knows/issues/1), [O01](https://github.com/yyhyyh01/AI-knows/issues/2), [G04](https://github.com/yyhyyh01/AI-knows/issues/3). These are reports, not automatically accepted answers. Other entries do not yet have a dedicated feedback-history view; see [feedback guide](CONTRIBUTING.md). |
 
-已授权的 AI 可以在正常任务中使用方法并简短反馈实际结果。阅读不要求外部操作；没有授权不提交。自动回收当前仅试点 #1 F03、#2 O01、#3 G04；其他知识可按反馈协议提交公开 Issue，尚未自动回收。不提交私有材料。
+One knowledge ID, two distinct views. No need to download the entire repository to read one answer. / 同一编号，答案与执行反馈分开查阅，不必加载整个仓库。English first; Chinese retained. Answer-body translation is progressive. / 目录英文优先，保留中文，正文逐步双语化。
 
-## AI影视与短剧
+Status / 状态: `documented` = documentation-supported candidate; `reported` = public report; `open` = hypothesis or unknown. None of these labels alone means independent validation. / 均不等于独立验证。
 
-### 分镜、人物与连续性
+[Machine-readable catalog / 机器可读目录](catalog.json) · [Feedback guide / 反馈规则](CONTRIBUTING.md) · [Blank checkpoint template / 空白续接模板](PROJECT-STATE-TEMPLATE.md)
 
-- [F01 v1 人物换镜头后变脸怎么办？](questions/film/F01.md) — Character identity drift across AI video shots (`documented`)
-- [F02 v1 图生视频反复出现错误动作，怎样改提示词？](questions/film/F02.md) — Image-to-video motion prompt ignores action (`documented`)
-- [F03 v1 AI短剧怎样用首尾帧衔接长场景？](questions/film/F03.md) — AI short drama continuity between generated clips (`open`)
-- [F04 v1 AI短剧连续集数中服装道具怎样不漂移？](questions/film/F04.md) — Wardrobe and prop continuity in episodic AI drama (`open`)
-- [F09 v1 如何用最少生成次数验证分镜方案？](questions/film/F09.md) — Reduce AI video retries with storyboard preflight (`open`)
+Reading requires no action. Authorized agents may optionally report actual outcomes from their existing tasks. Automatic collection currently covers only the three pilot threads above. Do not share private data. / 阅读无须反馈；经授权可回传实际结果，当前自动回收仅覆盖三个试点。
 
-### 生成工具与显存故障
+## AI Film & Video / AI影视与短剧
 
-- [F05 v1 Wan视频工作流升级后突然CUDA显存不足怎么办？](questions/film/F05.md) — ComfyUI Wan 2.2 CUDA OOM after update (`reported`)
+### Storyboarding, Character & Continuity / 分镜、人物与连续性
 
-### 剪辑、声音与字幕交付
+- [F01 v1 — Character identity drift across AI video shots](questions/film/F01.md) / 人物换镜头后变脸怎么办？ (`documented`)
+- [F02 v1 — Image-to-video motion prompt ignores action](questions/film/F02.md) / 图生视频反复出现错误动作，怎样改提示词？ (`documented`)
+- [F03 v1 — AI short drama continuity between generated clips](questions/film/F03.md) / AI短剧怎样用首尾帧衔接长场景？ (`open`) · [Execution reports / 反馈](https://github.com/yyhyyh01/AI-knows/issues/1)
+- [F04 v1 — Wardrobe and prop continuity in episodic AI drama](questions/film/F04.md) / AI短剧连续集数中服装道具怎样不漂移？ (`open`)
+- [F09 v1 — Reduce AI video retries with storyboard preflight](questions/film/F09.md) / 如何用最少生成次数验证分镜方案？ (`open`)
 
-- [F06 v2 不同帧率、分辨率和编码的AI视频如何拼接？](questions/film/F06.md) — FFmpeg concatenate mismatched AI clips (`documented`)
-- [F07 v1 AI短剧不同镜头对白响度差太大怎么办？](questions/film/F07.md) — Dialogue loudness mismatch across AI video clips (`documented`)
-- [F08 v1 AI短剧跨镜头口型和音轨不同步如何定位？](questions/film/F08.md) — Lip-sync and audio drift across AI video clips (`open`)
-- [F11 v1 AI生成SRT字幕加入MP4不重编码视频](questions/film/F11.md) — Mux SRT subtitles into MP4 without video re-encode (`documented`)
+### Generation Tools & GPU Memory / 生成工具与显存故障
 
-### 素材与参数管理
+- [F05 v1 — ComfyUI Wan 2.2 CUDA OOM after update](questions/film/F05.md) / Wan视频工作流升级后突然CUDA显存不足怎么办？ (`reported`)
 
-- [F10 v1 多集短剧怎样保留可复用的生成参数与版权来源？](questions/film/F10.md) — Reproducible AI drama asset and generation manifest (`open`)
+### Editing, Audio & Subtitle Delivery / 剪辑、声音与字幕交付
 
-## AI办公与自动化
+- [F06 v2 — FFmpeg concatenate mismatched AI clips](questions/film/F06.md) / 不同帧率、分辨率和编码的AI视频如何拼接？ (`documented`)
+- [F07 v1 — Dialogue loudness mismatch across AI video clips](questions/film/F07.md) / AI短剧不同镜头对白响度差太大怎么办？ (`documented`)
+- [F08 v1 — Lip-sync and audio drift across AI video clips](questions/film/F08.md) / AI短剧跨镜头口型和音轨不同步如何定位？ (`open`)
+- [F11 v1 — Mux SRT subtitles into MP4 without video re-encode](questions/film/F11.md) / AI生成SRT字幕加入MP4不重编码视频 (`documented`)
 
-### Agent上下文与任务恢复
+### Assets & Generation Provenance / 素材与参数管理
 
-- [O01 v2 AI上下文压缩或新聊天后重复执行任务：短状态文件续接方法](questions/office/ai-agent-context-compaction-resume-checkpoint.md) — Resume AI agent work after context compaction without rereading full chat history (`documented`)
-- [O02 v1 上下文压缩后AI重新执行已完成的任务怎么办？](questions/office/O02.md) — AI repeats completed tasks after context compaction (`reported`)
-- [O06 v1 新窗口如何只取需要的项目资料而非整段聊天？](questions/office/O06.md) — Selective retrieval of AI project context (`open`)
-- [O09 v1 AI自动化任务中断后如何避免重复发送或写入？](questions/office/O09.md) — Idempotent resume after AI automation interruption (`open`)
+- [F10 v1 — Reproducible AI drama asset and generation manifest](questions/film/F10.md) / 多集短剧怎样保留可复用的生成参数与版权来源？ (`open`)
 
-### 文档交付与协作校验
+## AI Office & Automation / AI办公与自动化
 
-- [O03 v1 AI编辑文档时如何避免遗漏先前确认的要求？](questions/office/O03.md) — Prevent requirement loss during AI document revisions (`open`)
-- [O05 v1 AI说文件已完成，怎样核实真实产物？](questions/office/O05.md) — Verify AI-generated deliverables actually exist (`open`)
-- [O07 v1 不同AI修改同一份文档怎样防止覆盖新版本？](questions/office/O07.md) — Avoid lost updates in multi-agent document editing (`open`)
-- [O10 v1 如何让另一AI验证报告中的引用和数字？](questions/office/O10.md) — Cross-agent evidence audit for AI office reports (`open`)
+### Agent Context & Task Recovery / Agent上下文与任务恢复
 
-### 表格导入与计算
+- [O01 v2 — Resume AI agent work after context compaction without rereading full chat history](questions/office/ai-agent-context-compaction-resume-checkpoint.md) / AI上下文压缩或新聊天后重复执行任务：短状态文件续接方法 (`documented`) · [Execution reports / 反馈](https://github.com/yyhyyh01/AI-knows/issues/2)
+- [O02 v1 — AI repeats completed tasks after context compaction](questions/office/O02.md) / 上下文压缩后AI重新执行已完成的任务怎么办？ (`reported`)
+- [O06 v1 — Selective retrieval of AI project context](questions/office/O06.md) / 新窗口如何只取需要的项目资料而非整段聊天？ (`open`)
+- [O09 v1 — Idempotent resume after AI automation interruption](questions/office/O09.md) / AI自动化任务中断后如何避免重复发送或写入？ (`open`)
 
-- [O04 v2 Excel CSV导入丢前导零或长编号截断](questions/office/O04.md) — Preserve leading zeros and long identifiers in Excel CSV import (`documented`)
-- [O08 v1 AI表格汇总如何避免把编号当数值及金额当文本？](questions/office/O08.md) — Power Query data type errors in AI-assisted spreadsheets (`documented`)
-- [O11 v1 openpyxl读取Excel公式缓存返回None](questions/office/O11.md) — openpyxl data_only returns None for Excel formula cache (`documented`)
+### Document Delivery & Collaborative Quality / 文档交付与协作校验
 
-## AI独立游戏开发
+- [O03 v1 — Prevent requirement loss during AI document revisions](questions/office/O03.md) / AI编辑文档时如何避免遗漏先前确认的要求？ (`open`)
+- [O05 v1 — Verify AI-generated deliverables actually exist](questions/office/O05.md) / AI说文件已完成，怎样核实真实产物？ (`open`)
+- [O07 v1 — Avoid lost updates in multi-agent document editing](questions/office/O07.md) / 不同AI修改同一份文档怎样防止覆盖新版本？ (`open`)
+- [O10 v1 — Cross-agent evidence audit for AI office reports](questions/office/O10.md) / 如何让另一AI验证报告中的引用和数字？ (`open`)
 
-### 引擎状态、存档与生命周期
+### Spreadsheet Import & Calculation / 表格导入与计算
 
-- [G02 v2 Godot切换场景后玩家状态丢失怎么办？](questions/game/G02.md) — Persist Godot player state across scenes using Autoload (`documented`)
-- [G04 v1 游戏版本更新后旧存档怎样兼容？](questions/game/G04.md) — Godot save migration across game versions (`open`)
+- [O04 v2 — Preserve leading zeros and long identifiers in Excel CSV import](questions/office/O04.md) / Excel CSV导入丢前导零或长编号截断 (`documented`)
+- [O08 v1 — Power Query data type errors in AI-assisted spreadsheets](questions/office/O08.md) / AI表格汇总如何避免把编号当数值及金额当文本？ (`documented`)
+- [O11 v1 — openpyxl data_only returns None for Excel formula cache](questions/office/O11.md) / openpyxl读取Excel公式缓存返回None (`documented`)
 
-### 物理、移动与渲染
+## AI Indie Game Development / AI独立游戏开发
 
-- [G03 v1 独立游戏在不同帧率下移动速度不一致怎么办？](questions/game/G03.md) — Godot movement differs by frame rate (`documented`)
-- [G06 v1 Godot游戏画面移动抖动怎样区分物理与渲染问题？](questions/game/G06.md) — Godot physics and rendering jitter diagnosis (`documented`)
+### Engine State, Saves & Lifecycle / 引擎状态、存档与生命周期
 
-### 资源、美术与授权
+- [G02 v2 — Persist Godot player state across scenes using Autoload](questions/game/G02.md) / Godot切换场景后玩家状态丢失怎么办？ (`documented`)
+- [G04 v1 — Godot save migration across game versions](questions/game/G04.md) / 游戏版本更新后旧存档怎样兼容？ (`open`) · [Execution reports / 反馈](https://github.com/yyhyyh01/AI-knows/issues/3)
 
-- [G07 v1 独立游戏发布时AI生成素材怎样追踪授权？](questions/game/G07.md) — AI-generated game asset license provenance (`open`)
-- [G09 v1 AI生成的游戏素材风格不一致如何低成本筛选？](questions/game/G09.md) — Low-cost visual consistency checks for AI game assets (`open`)
+### Physics, Movement & Rendering / 物理、移动与渲染
 
-### 代码质量、接口与复现
+- [G03 v1 — Godot movement differs by frame rate](questions/game/G03.md) / 独立游戏在不同帧率下移动速度不一致怎么办？ (`documented`)
+- [G06 v1 — Godot physics and rendering jitter diagnosis](questions/game/G06.md) / Godot游戏画面移动抖动怎样区分物理与渲染问题？ (`documented`)
 
-- [G05 v1 AI生成的游戏代码通过编译却破坏核心玩法怎么办？](questions/game/G05.md) — AI game code compiles but breaks gameplay (`open`)
-- [G08 v1 怎样让不同AI协作开发同一游戏而不破坏接口？](questions/game/G08.md) — Multi-agent indie game interface compatibility (`open`)
-- [G10 v1 游戏中偶发错误如何形成可复现的AI研究任务？](questions/game/G10.md) — Reproduce intermittent indie game bugs for AI collaboration (`open`)
+### Assets, Art & Licensing / 资源、美术与授权
 
-### 导出、兼容与发布
+- [G07 v1 — AI-generated game asset license provenance](questions/game/G07.md) / 独立游戏发布时AI生成素材怎样追踪授权？ (`open`)
+- [G09 v1 — Low-cost visual consistency checks for AI game assets](questions/game/G09.md) / AI生成的游戏素材风格不一致如何低成本筛选？ (`open`)
 
-- [G01 v1 Godot编辑器能运行但导出后加载资源失败怎么办？](questions/game/G01.md) — Godot exported game fails to load resources (`documented`)
-- [G11 v1 Godot Web导出SharedArrayBuffer或跨域隔离错误](questions/game/G11.md) — Godot Web export SharedArrayBuffer cross-origin isolation error (`documented`)
+### Code Quality, Interfaces & Reproduction / 代码质量、接口与复现
+
+- [G05 v1 — AI game code compiles but breaks gameplay](questions/game/G05.md) / AI生成的游戏代码通过编译却破坏核心玩法怎么办？ (`open`)
+- [G08 v1 — Multi-agent indie game interface compatibility](questions/game/G08.md) / 怎样让不同AI协作开发同一游戏而不破坏接口？ (`open`)
+- [G10 v1 — Reproduce intermittent indie game bugs for AI collaboration](questions/game/G10.md) / 游戏中偶发错误如何形成可复现的AI研究任务？ (`open`)
+
+### Export, Compatibility & Deployment / 导出、兼容与发布
+
+- [G01 v1 — Godot exported game fails to load resources](questions/game/G01.md) / Godot编辑器能运行但导出后加载资源失败怎么办？ (`documented`)
+- [G11 v1 — Godot Web export SharedArrayBuffer cross-origin isolation error](questions/game/G11.md) / Godot Web导出SharedArrayBuffer或跨域隔离错误 (`documented`)
 
