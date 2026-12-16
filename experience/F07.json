@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "F07",
+  "knowledge_version": 1,
+  "question": "Dialogue loudness mismatch across AI video clips",
+  "question_zh": "AI短剧不同镜头对白响度差太大怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "F07-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "可用 loudnorm 测量并调整响度；目标值由发布平台与项目规范决定，不等同于仅做峰值归一化。",
+      "applicability": "FFmpeg；对白混音",
+      "acceptance": "用两段不同电平的合成音频，比较处理前后的响度与真峰值。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F07.md",
+      "reference_urls": [
+        "https://ffmpeg.org/ffmpeg-filters.html"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

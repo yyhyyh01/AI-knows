@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "G09",
+  "knowledge_version": 1,
+  "question": "Low-cost visual consistency checks for AI game assets",
+  "question_zh": "AI生成的游戏素材风格不一致如何低成本筛选？",
+  "question_state": "candidate_answers",
+  "catalog_status": "open",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "G09-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "待验证：先确定风格样张、尺寸、色板及透明通道要求，再进行批次审核。",
+      "applicability": "独立游戏；美术资产",
+      "acceptance": "同一资产需求做有无样张的对照，记录返工和接受率。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G09.md",
+      "reference_urls": [],
+      "evidence_basis": "hypothesis_or_unknown",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

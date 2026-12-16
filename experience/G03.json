@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "G03",
+  "knowledge_version": 1,
+  "question": "Godot movement differs by frame rate",
+  "question_zh": "独立游戏在不同帧率下移动速度不一致怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "G03-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "核对速度单位及 delta 的使用；物理更新和每帧更新不要混淆。CharacterBody 的特定运动方法须按API约定使用，避免重复乘 delta。",
+      "applicability": "Godot；物理与渲染更新",
+      "acceptance": "同一输入持续固定秒数，在不同帧率下比较位移。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G03.md",
+      "reference_urls": [
+        "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

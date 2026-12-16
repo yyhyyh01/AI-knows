@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "F02",
+  "knowledge_version": 1,
+  "question": "Image-to-video motion prompt ignores action",
+  "question_zh": "图生视频反复出现错误动作，怎样改提示词？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "F02-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "把输入图承担的外观信息与文本承担的运动信息分开；先描述一个清晰动作，再逐项增加镜头运动。",
+      "applicability": "Runway 图生视频；主体和相机运动",
+      "acceptance": "固定输入图及可用的生成设置，对比单动作与多动作提示；记录合格次数。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F02.md",
+      "reference_urls": [
+        "https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

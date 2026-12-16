@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "G01",
+  "knowledge_version": 1,
+  "question": "Godot exported game fails to load resources",
+  "question_zh": "Godot编辑器能运行但导出后加载资源失败怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "G01-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "核对导出模板、资源是否包含及文件路径大小写；根据导出日志定位，不能假定所有导出问题同源。",
+      "applicability": "Godot；导出文件和路径",
+      "acceptance": "在最小项目中分别检查缺失资源与大小写不符，记录编辑器和导出结果。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G01.md",
+      "reference_urls": [
+        "https://github.com/godotengine/godot-docs/blob/master/tutorials/troubleshooting.rst"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

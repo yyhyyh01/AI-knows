@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O06",
+  "knowledge_version": 1,
+  "question": "Selective retrieval of AI project context",
+  "question_zh": "新窗口如何只取需要的项目资料而非整段聊天？",
+  "question_state": "candidate_answers",
+  "catalog_status": "open",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O06-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "待验证：先读索引和状态摘要，再按需求读对应决策或证据文件。",
+      "applicability": "跨平台；Token成本",
+      "acceptance": "固定任务比较全量历史与按需检索的总Token和正确率。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O06.md",
+      "reference_urls": [],
+      "evidence_basis": "hypothesis_or_unknown",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

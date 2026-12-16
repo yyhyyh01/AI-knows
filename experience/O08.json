@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O08",
+  "knowledge_version": 1,
+  "question": "Power Query data type errors in AI-assisted spreadsheets",
+  "question_zh": "AI表格汇总如何避免把编号当数值及金额当文本？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O08-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "明确每列语义，分别设置文本、金额等数据类型；转换错误必须单独审查。",
+      "applicability": "Excel Power Query",
+      "acceptance": "样例加入小数、空值、文本编号；对比导入前后行数及金额合计。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O08.md",
+      "reference_urls": [
+        "https://support.microsoft.com/zh-cn/excel/add-or-change-data-types-power-query"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

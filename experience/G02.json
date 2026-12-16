@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "G02",
+  "knowledge_version": 2,
+  "question": "Persist Godot player state across scenes using Autoload",
+  "question_zh": "Godot切换场景后玩家状态丢失怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "G02-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Use a small Autoload state node; initialize scene display from it; reset only on new run.",
+      "applicability": "Godot 4.3 GDScript reference, 4.3 unsupported; session data only",
+      "acceptance": "Switch A/B/A and check health and gold; start new run and check reset.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G02.md",
+      "reference_urls": [
+        "https://docs.godotengine.org/en/4.3/tutorials/scripting/singletons_autoload.html"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

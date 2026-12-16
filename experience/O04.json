@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O04",
+  "knowledge_version": 2,
+  "question": "Preserve leading zeros and long identifiers in Excel CSV import",
+  "question_zh": "Excel CSV导入丢前导零或长编号截断",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O04-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Set identifier columns to text before automatic numerical conversion; preserve source, compare exported raw strings.",
+      "applicability": "Excel with Power Query, text identifiers",
+      "acceptance": "Compare identifiers including leading zeros and long digits before/after import/export.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O04.md",
+      "reference_urls": [
+        "https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers",
+        "https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

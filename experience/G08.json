@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "G08",
+  "knowledge_version": 1,
+  "question": "Multi-agent indie game interface compatibility",
+  "question_zh": "怎样让不同AI协作开发同一游戏而不破坏接口？",
+  "question_state": "candidate_answers",
+  "catalog_status": "open",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "G08-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "待验证：固定模块接口契约、基线提交和验收测试，独立分支后再合并。",
+      "applicability": "跨引擎；多AI协作",
+      "acceptance": "两个参与者分别修改模块，执行同一套接口测试。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G08.md",
+      "reference_urls": [],
+      "evidence_basis": "hypothesis_or_unknown",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

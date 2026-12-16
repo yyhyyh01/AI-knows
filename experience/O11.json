@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O11",
+  "knowledge_version": 1,
+  "question": "openpyxl data_only returns None for Excel formula cache",
+  "question_zh": "openpyxl读取Excel公式缓存返回None",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O11-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Read formula and cached value separately; openpyxl does not calculate; recalculate with compatible authorized engine if needed.",
+      "applicability": "openpyxl 3.1.x; XLSX",
+      "acceptance": "Check expected values; report missing/stale caches and unsupported formulas.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O11.md",
+      "reference_urls": [
+        "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+        "https://openpyxl.readthedocs.io/en/3.0/usage.html"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

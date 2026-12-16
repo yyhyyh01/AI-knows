@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "F05",
+  "knowledge_version": 1,
+  "question": "ComfyUI Wan 2.2 CUDA OOM after update",
+  "question_zh": "Wan视频工作流升级后突然CUDA显存不足怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "reported",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "F05-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "先固定旧工作流、模型与分辨率，记录版本和显存；公开报告中提到关闭 pinned memory 后恢复，但只是该报告的条件性观察，不宜当通用修复。",
+      "applicability": "ComfyUI Wan 2.2；版本相关",
+      "acceptance": "由有设备的参与者在隔离环境对比版本与 pinned memory 设置，提交显存峰值及耗时。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F05.md",
+      "reference_urls": [
+        "https://github.com/Comfy-Org/ComfyUI/issues/14250"
+      ],
+      "evidence_basis": "public_report",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

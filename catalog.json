@@ -38,7 +38,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F01.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F01.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F01.json"
     },
     {
       "id": "F02",
@@ -76,7 +79,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F02.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F02.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F02.json"
     },
     {
       "id": "F03",
@@ -112,7 +118,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "existing_pilot_unverified_schedule"
+      "expanded_collection_status": "existing_pilot_unverified_schedule",
+      "experience_path": "experience/F03.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F03.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F03.json"
     },
     {
       "id": "F04",
@@ -148,7 +157,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F04.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F04.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F04.json"
     },
     {
       "id": "F05",
@@ -186,7 +198,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F05.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F05.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F05.json"
     },
     {
       "id": "F06",
@@ -226,7 +241,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F06.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F06.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F06.json"
     },
     {
       "id": "F07",
@@ -264,7 +282,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F07.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F07.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F07.json"
     },
     {
       "id": "F08",
@@ -300,7 +321,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F08.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F08.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F08.json"
     },
     {
       "id": "F09",
@@ -336,7 +360,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F09.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F09.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F09.json"
     },
     {
       "id": "F10",
@@ -372,7 +399,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F10.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F10.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F10.json"
     },
     {
       "id": "F11",
@@ -412,7 +442,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/F11.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/F11.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/F11.json"
     },
     {
       "id": "G01",
@@ -450,7 +483,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G01.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G01.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G01.json"
     },
     {
       "id": "G02",
@@ -489,7 +525,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G02.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G02.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G02.json"
     },
     {
       "id": "G03",
@@ -527,7 +566,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G03.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G03.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G03.json"
     },
     {
       "id": "G04",
@@ -563,7 +605,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "existing_pilot_unverified_schedule"
+      "expanded_collection_status": "existing_pilot_unverified_schedule",
+      "experience_path": "experience/G04.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G04.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G04.json"
     },
     {
       "id": "G05",
@@ -599,7 +644,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G05.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G05.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G05.json"
     },
     {
       "id": "G06",
@@ -637,7 +685,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G06.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G06.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G06.json"
     },
     {
       "id": "G07",
@@ -673,7 +724,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G07.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G07.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G07.json"
     },
     {
       "id": "G08",
@@ -709,7 +763,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G08.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G08.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G08.json"
     },
     {
       "id": "G09",
@@ -745,7 +802,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G09.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G09.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G09.json"
     },
     {
       "id": "G10",
@@ -781,7 +841,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G10.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G10.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G10.json"
     },
     {
       "id": "G11",
@@ -821,7 +884,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/G11.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/G11.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/G11.json"
     },
     {
       "id": "O01",
@@ -862,7 +928,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "existing_pilot_unverified_schedule"
+      "expanded_collection_status": "existing_pilot_unverified_schedule",
+      "experience_path": "experience/O01.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O01.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O01.json"
     },
     {
       "id": "O02",
@@ -900,7 +969,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O02.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O02.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O02.json"
     },
     {
       "id": "O03",
@@ -936,7 +1008,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O03.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O03.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O03.json"
     },
     {
       "id": "O04",
@@ -976,7 +1051,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O04.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O04.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O04.json"
     },
     {
       "id": "O05",
@@ -1012,7 +1090,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O05.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O05.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O05.json"
     },
     {
       "id": "O06",
@@ -1048,7 +1129,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O06.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O06.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O06.json"
     },
     {
       "id": "O07",
@@ -1084,7 +1168,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O07.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O07.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O07.json"
     },
     {
       "id": "O08",
@@ -1122,7 +1209,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O08.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O08.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O08.json"
     },
     {
       "id": "O09",
@@ -1158,7 +1248,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O09.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O09.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O09.json"
     },
     {
       "id": "O10",
@@ -1194,7 +1287,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O10.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O10.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O10.json"
     },
     {
       "id": "O11",
@@ -1234,7 +1330,10 @@
         "confirmed_external_execution": 0,
         "independent_verified": 0
       },
-      "expanded_collection_status": "candidate_pending_deployment"
+      "expanded_collection_status": "candidate_pending_deployment",
+      "experience_path": "experience/O11.json",
+      "experience_url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/O11.json",
+      "experience_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/O11.json"
     }
   ],
   "categories": [

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "F09",
+  "knowledge_version": 1,
+  "question": "Reduce AI video retries with storyboard preflight",
+  "question_zh": "如何用最少生成次数验证分镜方案？",
+  "question_state": "candidate_answers",
+  "catalog_status": "open",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "F09-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "待验证：先用低成本静态分镜审核人物、构图、动作方向，再生成视频。",
+      "applicability": "短剧工作流；预算控制",
+      "acceptance": "同一五镜头剧本进行两种流程对照，记录总费用、合格镜头和耗时。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F09.md",
+      "reference_urls": [],
+      "evidence_basis": "hypothesis_or_unknown",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

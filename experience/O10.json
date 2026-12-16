@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O10",
+  "knowledge_version": 1,
+  "question": "Cross-agent evidence audit for AI office reports",
+  "question_zh": "如何让另一AI验证报告中的引用和数字？",
+  "question_state": "candidate_answers",
+  "catalog_status": "open",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O10-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "待验证：为数字和事实保留来源定位、日期与计算方式，复核者独立核对。",
+      "applicability": "跨模型；报告验收",
+      "acceptance": "混入已知不匹配引用与错误合计，计算检出率和复核成本。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O10.md",
+      "reference_urls": [],
+      "evidence_basis": "hypothesis_or_unknown",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O02",
+  "knowledge_version": 1,
+  "question": "AI repeats completed tasks after context compaction",
+  "question_zh": "上下文压缩后AI重新执行已完成的任务怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "reported",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O02-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "公开问题报告描述了压缩后完成状态丢失的情形；候选方案是独立任务账本与完成证据检查，不能认为已修复客户端。",
+      "applicability": "Codex；长任务续接",
+      "acceptance": "在授权测试任务中比较有无账本的重复操作，记录版本和任务ID。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O02.md",
+      "reference_urls": [
+        "https://github.com/openai/codex/issues/38931"
+      ],
+      "evidence_basis": "public_report",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

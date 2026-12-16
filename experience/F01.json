@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "F01",
+  "knowledge_version": 1,
+  "question": "Character identity drift across AI video shots",
+  "question_zh": "人物换镜头后变脸怎么办？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "F01-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "先建立获授权的角色参考图，再用固定参考图生成各镜头起始图；图生视频阶段侧重运动描述。不能保证身份完全一致。",
+      "applicability": "Runway Gen-4 Image References；跨镜头角色",
+      "acceptance": "同一角色三种景别，记录参考图数量、模型、重做次数与盲评一致性。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F01.md",
+      "reference_urls": [
+        "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

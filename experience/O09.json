@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "O09",
+  "knowledge_version": 1,
+  "question": "Idempotent resume after AI automation interruption",
+  "question_zh": "AI自动化任务中断后如何避免重复发送或写入？",
+  "question_state": "candidate_answers",
+  "catalog_status": "open",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "O09-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "待验证：给操作分配唯一ID，查询已完成结果后再重试；不确定时停止重复写入。",
+      "applicability": "跨平台；有副作用操作",
+      "acceptance": "模拟写入成功但响应丢失，检查重试是否造成第二条记录。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O09.md",
+      "reference_urls": [],
+      "evidence_basis": "hypothesis_or_unknown",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}

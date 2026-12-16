@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-17",
+  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "knowledge_id": "G06",
+  "knowledge_version": 1,
+  "question": "Godot physics and rendering jitter diagnosis",
+  "question_zh": "Godot游戏画面移动抖动怎样区分物理与渲染问题？",
+  "question_state": "candidate_answers",
+  "catalog_status": "documented",
+  "counts": {
+    "external_confirmed_execution": 0,
+    "independently_verified": 0
+  },
+  "execution_success_rate": null,
+  "answers": [
+    {
+      "answer_id": "G06-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "先测实际帧时间及物理更新率；渲染与物理步进不一致可能需要插值，但不能用它掩盖性能瓶颈。",
+      "applicability": "Godot；帧率和物理更新",
+      "acceptance": "固定测试场景，比较不同帧率、插值设置与帧时间记录。",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G06.md",
+      "reference_urls": [
+        "https://github.com/godotengine/godot-docs/blob/master/tutorials/rendering/jitter_stutter.rst"
+      ],
+      "evidence_basis": "documentation_supported_candidate",
+      "review_status": "pending",
+      "verification": "not_verified"
+    }
+  ],
+  "reports": [],
+  "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
+}
