@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "snapshot_date": "2026-12-17",
-  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "scope": "Editorial snapshot including bounded internal reuse fixture; not live counts or independent verification.",
   "knowledge_id": "O11",
   "knowledge_version": 1,
   "question": "openpyxl data_only returns None for Excel formula cache",
@@ -10,7 +10,8 @@
   "catalog_status": "documented",
   "counts": {
     "external_confirmed_execution": 0,
-    "independently_verified": 0
+    "independently_verified": 0,
+    "internal_fixture_reports": 1
   },
   "execution_success_rate": null,
   "answers": [
@@ -31,6 +32,25 @@
       "verification": "not_verified"
     }
   ],
-  "reports": [],
+  "reports": [
+    {
+      "record_id": "github-comment-7788825704",
+      "answer_id": "O11-A01",
+      "answer_revision": 1,
+      "task_goal": "Bounded internal reuse of published method",
+      "environment": {
+        "tool": "openpyxl 3.1.5"
+      },
+      "stage": "internal_fixture_execution",
+      "execution_scope": "internal_synthetic_fixture",
+      "internal_fixture_result": "passed",
+      "full_task_result": "not_tested",
+      "observation": "Two synthetic XLSX files: formula =A1+A2, cache None or deliberately stale 999, expected 5 from independent arithmetic. Original hashes unchanged; no Excel recalculation.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/4#issuecomment-7788825704",
+      "origin": "internal_workflow_test",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified"
+    }
+  ],
   "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
 }

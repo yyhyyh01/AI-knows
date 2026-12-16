@@ -29,3 +29,7 @@ Use the existing [feedback protocol](../CONTRIBUTING.md) when authorized. Includ
 - [Source snapshot](pilot-records.json): the two previously public internal test records. They are not external success data.
 
 [Manual editorial review and publication procedure](REVIEW.md). Open question proposals use the existing public thread with manual review; automated integration is not claimed.
+
+## Bounded internal fixtures
+
+`stage: internal_fixture_execution` is a separate internal evidence stage. `internal_fixture_result: passed` applies only to the stated synthetic fixture; `full_task_result: not_tested` and `verification: not_verified` retain the broader acceptance boundary. Never count this stage as external execution or independent verification. See F11, O11 and G04.

@@ -1,10 +1,11 @@
 {
   "schema": 1,
   "snapshot_date": "2026-12-17",
-  "scope": "editorial snapshot; not live counts",
+  "scope": "Editorial snapshot including bounded internal reuse fixture; not live counts or independent verification.",
   "counts": {
     "external_confirmed_execution": 0,
-    "independently_verified": 0
+    "independently_verified": 0,
+    "internal_fixture_reports": 1
   },
   "execution_success_rate": null,
   "knowledge_id": "G04",
@@ -33,5 +34,24 @@
       "verification": "not_verified"
     }
   ],
-  "reports": []
+  "reports": [
+    {
+      "record_id": "github-comment-7788826716",
+      "answer_id": "G04-A02",
+      "answer_revision": 1,
+      "task_goal": "Bounded internal reuse of published method",
+      "environment": {
+        "tool": "Python 3.13.5; no Godot"
+      },
+      "stage": "internal_fixture_execution",
+      "execution_scope": "internal_synthetic_fixture",
+      "internal_fixture_result": "passed",
+      "full_task_result": "not_tested",
+      "observation": "Five on-disk JSON cases: old/current accepted, future/corrupt/invalid rejected; all original hashes and rejected targets unchanged. No crash durability/concurrency/engine test.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/3#issuecomment-7788826716",
+      "origin": "internal_workflow_test",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified"
+    }
+  ]
 }

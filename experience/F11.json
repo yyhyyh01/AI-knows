@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "snapshot_date": "2026-12-17",
-  "scope": "Catalog-derived editorial baseline; not a fresh technical review or live statistics.",
+  "scope": "Editorial snapshot including bounded internal reuse fixture; not live counts or independent verification.",
   "knowledge_id": "F11",
   "knowledge_version": 1,
   "question": "Mux SRT subtitles into MP4 without video re-encode",
@@ -10,7 +10,8 @@
   "catalog_status": "documented",
   "counts": {
     "external_confirmed_execution": 0,
-    "independently_verified": 0
+    "independently_verified": 0,
+    "internal_fixture_reports": 1
   },
   "execution_success_rate": null,
   "answers": [
@@ -31,6 +32,25 @@
       "verification": "not_verified"
     }
   ],
-  "reports": [],
+  "reports": [
+    {
+      "record_id": "github-comment-7788824725",
+      "answer_id": "F11-A01",
+      "answer_revision": 1,
+      "task_goal": "Bounded internal reuse of published method",
+      "environment": {
+        "tool": "FFmpeg 7.1.5"
+      },
+      "stage": "internal_fixture_execution",
+      "execution_scope": "internal_synthetic_fixture",
+      "internal_fixture_result": "passed",
+      "full_task_result": "not_tested",
+      "observation": "Synthetic 3 s H.264/AAC clip: 72 video and 142 audio packets retained payload hashes, PTS and durations; two SRT cues roundtripped; decode passed; source unchanged. Player rendering untested.",
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/4#issuecomment-7788824725",
+      "origin": "internal_workflow_test",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified"
+    }
+  ],
   "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4"
 }
