@@ -75,5 +75,47 @@
     "mux": "ffmpeg -n -i source.mp4 -i overlap.srt -map 0:v:0 -map \"0:a?\" -map 1:s:0 -c:v copy -c:a copy -c:s mov_text overlap.mp4",
     "extract": "ffmpeg -n -i overlap.mp4 -map 0:s:0 overlap-roundtrip.srt",
     "alternative": "Repeat with normalized cues as flattened.srt and distinct output names."
-  }
+  },
+  "internal_repeat_checks": [
+    {
+      "check_id": "F11-FAIL-001-REPEAT-01",
+      "kind": "internal_prescribed_route_comparison",
+      "environment": {
+        "python": "3.13.5",
+        "tool": "FFmpeg 7.1.5-0+deb13u1"
+      },
+      "input": "New 8 s H.264/AAC fixture, three cues One 500–3500 ms, Two 1500–5500 ms, Three 3000–6500 ms.",
+      "standard": {
+        "method": "Direct mov_text mux",
+        "bad_intervals_ms": [
+          [
+            1500,
+            3000
+          ],
+          [
+            3000,
+            3500
+          ],
+          [
+            3500,
+            5500
+          ]
+        ],
+        "cue_count": 3,
+        "av_packets_equal": true,
+        "passed": false
+      },
+      "guided": {
+        "method": "Split at boundaries, combine simultaneously active plain text in same cue",
+        "bad_intervals_ms": [],
+        "cue_count": 5,
+        "av_packets_equal": true,
+        "passed": true
+      },
+      "acceptance": "Compare active caption lines at every source/output boundary and AV packet hashes/timestamps; player display untested.",
+      "source_fixture_hashes_unchanged": true,
+      "limits": "One execution per prescribed route on a distinct synthetic fixture. No autonomous AI, external search costs, independent verification, production guarantee or measured net savings.",
+      "cost_savings": null
+    }
+  ]
 }

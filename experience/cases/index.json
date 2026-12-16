@@ -39,7 +39,13 @@
       "cost_savings": null,
       "record_path": "experience/cases/F11-FAIL-001.json",
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F11-FAIL-001.json",
-      "reproduction_path": "experience/cases/F11-FAIL-001.md"
+      "reproduction_path": "experience/cases/F11-FAIL-001.md",
+      "internal_repeat_check": {
+        "check_id": "F11-FAIL-001-REPEAT-01",
+        "standard_passed": false,
+        "case_guided_passed": true,
+        "evidence": "bounded prescribed internal comparison; distinct fixture; not AI cost benchmark"
+      }
     },
     {
       "case_id": "F06-FAIL-001",
@@ -72,7 +78,13 @@
       "cost_savings": null,
       "record_path": "experience/cases/F06-FAIL-001.json",
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F06-FAIL-001.json",
-      "reproduction_path": "experience/cases/F06-FAIL-001.md"
+      "reproduction_path": "experience/cases/F06-FAIL-001.md",
+      "internal_repeat_check": {
+        "check_id": "F06-FAIL-001-REPEAT-01",
+        "standard_passed": false,
+        "case_guided_passed": true,
+        "evidence": "bounded prescribed internal comparison; distinct fixture; not AI cost benchmark"
+      }
     },
     {
       "case_id": "O11-FAIL-001",
@@ -106,7 +118,13 @@
       "cost_savings": null,
       "record_path": "experience/cases/O11-FAIL-001.json",
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/O11-FAIL-001.json",
-      "reproduction_path": "experience/cases/O11-FAIL-001.md"
+      "reproduction_path": "experience/cases/O11-FAIL-001.md",
+      "internal_repeat_check": {
+        "check_id": "O11-FAIL-001-REPEAT-01",
+        "standard_passed": false,
+        "case_guided_passed": true,
+        "evidence": "bounded prescribed internal comparison; distinct fixture; not AI cost benchmark"
+      }
     },
     {
       "case_id": "G05-FAIL-001",
@@ -139,8 +157,14 @@
       "cost_savings": null,
       "record_path": "experience/cases/G05-FAIL-001.json",
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/G05-FAIL-001.json",
-      "reproduction_path": "experience/cases/G05-FAIL-001.md"
+      "reproduction_path": "experience/cases/G05-FAIL-001.md",
+      "internal_repeat_check": {
+        "check_id": "G05-FAIL-001-REPEAT-01",
+        "standard_passed": false,
+        "case_guided_passed": true,
+        "evidence": "bounded prescribed internal comparison; distinct fixture; not AI cost benchmark"
+      }
     }
   ],
-  "coverage_note": "Four internally reproduced bounded failure cases: two film, one office, one game asset preprocessing. None independently verified or measured for cost savings. Game asset case does not establish engine behavior. Existing knowledge catalog is separate."
+  "coverage_note": "Four bounded failure cases across three domains; each reproduced on a second synthetic fixture with a prescribed conventional route failing and conditional case-guided route passing the stated checks. No autonomous AI cost saving or independent verification measured. Game asset case does not establish engine behavior."
 }

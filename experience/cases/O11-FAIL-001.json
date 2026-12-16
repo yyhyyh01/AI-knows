@@ -78,5 +78,41 @@
     "baseline_seconds": null,
     "assisted_seconds": null
   },
-  "execution_success_rate": null
+  "execution_success_rate": null,
+  "internal_repeat_checks": [
+    {
+      "check_id": "O11-FAIL-001-REPEAT-01",
+      "kind": "internal_prescribed_route_comparison",
+      "environment": {
+        "python": "3.13.5",
+        "tool": "openpyxl 3.1.5 / XlsxWriter 3.2.9"
+      },
+      "input": "New XLSX, Inputs 7 and 4; Report formula caches 11,33,PASS explicitly written as synthetic data.",
+      "standard": {
+        "method": "Edit unrelated Inputs!D1 and save with openpyxl",
+        "formulas_preserved": 3,
+        "caches": [
+          null,
+          null,
+          null
+        ],
+        "passed": false
+      },
+      "guided": {
+        "method": "Copy unmodified source plus permitted source-hash-bound annotation sidecar",
+        "formulas_preserved": 3,
+        "caches": [
+          11,
+          33,
+          "PASS"
+        ],
+        "source_bytes_equal": true,
+        "passed": true
+      },
+      "acceptance": "Original formula and cache pairs retained; sidecar is accepted only if embedded edit is not mandatory. No calculation-engine run.",
+      "source_fixture_hashes_unchanged": true,
+      "limits": "One execution per prescribed route on a distinct synthetic fixture. No autonomous AI, external search costs, independent verification, production guarantee or measured net savings.",
+      "cost_savings": null
+    }
+  ]
 }

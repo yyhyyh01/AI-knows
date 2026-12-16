@@ -106,5 +106,54 @@
     "baseline_seconds": null,
     "assisted_seconds": null
   },
-  "execution_success_rate": null
+  "execution_success_rate": null,
+  "internal_repeat_checks": [
+    {
+      "check_id": "G05-FAIL-001-REPEAT-01",
+      "kind": "internal_prescribed_route_comparison",
+      "environment": {
+        "python": "3.13.5",
+        "tool": "trimesh 4.11.1"
+      },
+      "input": "New GLB, one box mesh, three instance nodes; one nested transform. Centers (0,0,0),(6,0,0),(0,8,4).",
+      "standard": {
+        "method": "Concatenate unique geometry dictionary values",
+        "faces": 12,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "passed": false
+      },
+      "guided": {
+        "method": "Scene.to_geometry() for static all-mesh scene",
+        "faces": 36,
+        "bounds": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            7,
+            9,
+            5
+          ]
+        ],
+        "passed": true
+      },
+      "acceptance": "Export/reload preserves face count and expected world-space bounds; no engine/rig/material/visual validation.",
+      "source_fixture_hashes_unchanged": true,
+      "limits": "One execution per prescribed route on a distinct synthetic fixture. No autonomous AI, external search costs, independent verification, production guarantee or measured net savings.",
+      "cost_savings": null
+    }
+  ]
 }

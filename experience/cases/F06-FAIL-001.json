@@ -67,5 +67,36 @@
     "baseline_seconds": null,
     "assisted_seconds": null
   },
-  "execution_success_rate": null
+  "execution_success_rate": null,
+  "internal_repeat_checks": [
+    {
+      "check_id": "F06-FAIL-001-REPEAT-01",
+      "kind": "internal_prescribed_route_comparison",
+      "environment": {
+        "python": "3.13.5",
+        "tool": "FFmpeg 7.1.5-0+deb13u1"
+      },
+      "input": "New FFV1/PCM MKV fixture, A picture 2 s/audio 3 s, B both 1 s, 10 fps video.",
+      "standard": {
+        "method": "Concat stream copy",
+        "max_video_pts_step_ms": 1100,
+        "video_packets": 30,
+        "video_hashes_equal": true,
+        "retained_audio_hashes_equal": false,
+        "passed": false
+      },
+      "guided": {
+        "method": "Trim A to 2 s under explicit permission to discard extra audio, then stream-copy concat",
+        "max_video_pts_step_ms": 100,
+        "video_packets": 30,
+        "video_hashes_equal": true,
+        "retained_audio_hashes_equal": true,
+        "passed": true
+      },
+      "acceptance": "30 video packets, 100 ms PTS spacing, unchanged video and intended retained audio payloads; player untested.",
+      "source_fixture_hashes_unchanged": true,
+      "limits": "One execution per prescribed route on a distinct synthetic fixture. No autonomous AI, external search costs, independent verification, production guarantee or measured net savings.",
+      "cost_savings": null
+    }
+  ]
 }
