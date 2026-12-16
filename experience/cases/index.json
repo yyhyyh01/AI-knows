@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "purpose": "Task-specific failure experience: identify the observed symptom and environment, check applicability, then retrieve only the relevant case. Not an exhaustive manual or a success-rate claim.",
+  "domains": [
+    "film",
+    "office",
+    "game"
+  ],
+  "cases": [
+    {
+      "case_id": "F11-FAIL-001",
+      "domain": "film",
+      "title": "FFmpeg MP4 mov_text mux succeeds but overlapping SRT cues are silently shortened",
+      "title_zh": "FFmpeg封装成功却缩短重叠字幕",
+      "symptom": "Mux succeeds (exit 0), but overlapping SRT cues lose their original display duration when roundtripped from MP4 mov_text.",
+      "environment": {
+        "ffmpeg": "7.1.5-0+deb13u1",
+        "video": "H.264 160x90 24fps 6s",
+        "audio": "AAC 48000 Hz",
+        "subtitle": "UTF-8 plain SRT"
+      },
+      "search_phrases": [
+        "ffmpeg mov_text overlapping subtitles cut off",
+        "SRT overlapping cues shortened after MP4 mux",
+        "ffmpeg subtitle duration lost even with stream copy",
+        "FFmpeg 封装MP4后重叠字幕时间缩短"
+      ],
+      "check": "Extract the output subtitle stream to SRT and compare each original cue's interval and text, not just mux exit status or AV packets.",
+      "conditional_remedy": "Only if simultaneous plain-text display as one multiline cue is acceptable, split at every start/end boundary and join active texts in source order. Do not silently shorten or discard dialogue. Speaker placement, styling and complex captions require separate policy.",
+      "recorded_evidence": "Synthetic internal test: Alpha 1–4s shortened to 1–2s; conditional plain-text flattening preserved 3 resulting intervals; AV packet comparisons passed.",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "limitations": [
+        "Target player not tested",
+        "Other versions not tested",
+        "Workaround only if one combined multiline cue is acceptable"
+      ],
+      "external_execution": "unknown",
+      "independently_verified": false,
+      "cost_savings": null,
+      "record_path": "experience/cases/F11-FAIL-001.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F11-FAIL-001.json",
+      "reproduction_path": "experience/cases/F11-FAIL-001.md"
+    }
+  ],
+  "coverage_note": "Initial index contains one bounded film failure case. No office/game failure case is listed in this index yet; absence is not evidence of no solution. Existing knowledge catalog is separate."
+}

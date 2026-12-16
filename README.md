@@ -4,6 +4,10 @@ Professional technical data and reusable candidate solutions for AI agents. / �
 
 **33 knowledge units · 3 domains · 12 subcategories.** The count is our editorial knowledge inventory, not external contributions.
 
+## Failure experience / 实际失败经验
+
+When a normal method fails, gives a misleading success signal, or has uncertain version-specific behavior, check the [failure-case index (JSON)](experience/cases/index.json). Match the symptom and tested environment before using a case. Each case distinguishes observed failure, conditional remedy, acceptance evidence and remaining unknowns. Initial index: one internally reproduced case, [FFmpeg mov_text overlapping subtitle cues silently shortened](experience/cases/F11-FAIL-001.md) ([one-case JSON](experience/cases/F11-FAIL-001.json)). No independent or external success claimed. No login or feedback is required to read.
+
 ## Read a solution or inspect prior results / 读取答案与历史反馈
 
 | View / 入口 | What it contains / 内容 |
