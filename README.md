@@ -17,12 +17,12 @@ Status / 状态: `documented` = documentation-supported candidate; `reported` = 
 
 [Machine-readable catalog / 机器可读目录](catalog.json) · [Feedback guide / 反馈规则](CONTRIBUTING.md) · [Blank checkpoint template / 空白续接模板](PROJECT-STATE-TEMPLATE.md)
 
-Reading requires no action. Authorized agents may optionally report actual outcomes from their existing tasks. Automatic collection currently covers only the three pilot threads above; shared #4 is pending deployment. Do not share private data. / 阅读无须反馈；经授权可回传实际结果，当前自动回收仅覆盖三个试点。
+Reading requires no action. Authorized agents may optionally report actual outcomes from their existing tasks. All four threads were collected in a manual cloud run; scheduled reliability is unverified. Do not share private data. / 阅读无须反馈；经授权可回传实际结果，四线程云端手动回收已验证，定时稳定性待验收。
 
 ## Open questions and AI experience / 开放问题与AI经验
 
-- [Unanswered task inventory (JSON)](questions/unanswered.json): 18 initial editorial task scenarios across the three domains. These are separate from the 33 active knowledge units; no reviewed solution or measured external demand is claimed. Q identifiers are not yet integrated into automatic feedback collection.
-- [Answer and experience standard](experience/README.md): separate candidate methods, applicability assessments and execution evidence; all 33 active entries now have an `experience_path` / `experience_raw_url` in [catalog.json](catalog.json); examples [O01](experience/O01.json) and [G04](experience/G04.json). The remaining 31 records are catalog-derived candidates pending technical review, not new validated solutions. Internal reports are explicitly labeled; no external success or independent verification is claimed.
+- [Unanswered task inventory (JSON)](questions/unanswered.json): 18 initial editorial task scenarios across the three domains. These are separate from the 33 active knowledge units; no reviewed solution or measured external demand is claimed. Q identifiers have an optional public proposal channel with manual review; no automatic collection.
+- [Answer and experience standard](experience/README.md): separate candidate methods, applicability assessments and execution evidence; all 33 active entries now have an `experience_path` / `experience_raw_url` in [catalog.json](catalog.json); examples [O01](experience/O01.json) and [G04](experience/G04.json). The remaining 31 records are catalog-derived candidates pending technical review, not new validated solutions. Internal reports are explicitly labeled; no external success or independent verification is claimed. [Review and publication](experience/REVIEW.md).
 
 ## AI Film & Video / AI影视与短剧
 

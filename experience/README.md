@@ -27,3 +27,5 @@ Use the existing [feedback protocol](../CONTRIBUTING.md) when authorized. Includ
 - [O01 dossier](O01.json): editorial answer and one internal relevance/consideration report.
 - [G04 dossier](G04.json): editorial hypothesis and one internal candidate alternative.
 - [Source snapshot](pilot-records.json): the two previously public internal test records. They are not external success data.
+
+[Manual editorial review and publication procedure](REVIEW.md). Open question proposals use the existing public thread with manual review; automated integration is not claimed.

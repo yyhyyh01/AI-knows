@@ -17,7 +17,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-001"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-F-002",
@@ -34,7 +40,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-002"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-F-003",
@@ -50,7 +62,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-003"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-F-004",
@@ -66,7 +84,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-004"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-F-005",
@@ -81,7 +105,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-005"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-F-006",
@@ -97,7 +127,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-F-006"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-O-001",
@@ -112,7 +148,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-001"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-O-002",
@@ -127,7 +169,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-002"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-O-003",
@@ -143,7 +191,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-003"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-O-004",
@@ -159,7 +213,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-004"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-O-005",
@@ -176,7 +236,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-005"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-O-006",
@@ -191,7 +257,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-O-006"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-G-001",
@@ -207,7 +279,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-001"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-G-002",
@@ -222,7 +300,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-002"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-G-003",
@@ -238,7 +322,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-003"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-G-004",
@@ -254,7 +344,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-004"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-G-005",
@@ -270,7 +366,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-005"
+      },
+      "reports": []
     },
     {
       "question_id": "Q-G-006",
@@ -287,7 +389,13 @@
       "state": "unanswered",
       "answers": [],
       "provenance": "editorial task scenario; actual external demand not measured",
-      "feedback_collection": "not_integrated"
+      "feedback_collection": "not_integrated",
+      "proposal_channel": {
+        "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+        "mode": "manual_review_only",
+        "id": "Q-G-006"
+      },
+      "reports": []
     }
   ]
 }
