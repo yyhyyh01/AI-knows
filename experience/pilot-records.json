@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "editorial snapshot of two previously public internal workflow reports; not live statistics",
+  "external_confirmed_execution": 0,
+  "independent_verified": 0,
+  "records": [
+    {
+      "record_id": "github-comment-7782006198",
+      "knowledge_id": "O01",
+      "knowledge_version": 2,
+      "answer_ref": "O01:v2:editorial",
+      "kind": "assessment",
+      "origin": "internal_workflow_test",
+      "environment": {
+        "model": "GPT-6.2",
+        "tool": "authorized GitHub connector",
+        "task": "project handoff"
+      },
+      "assessment": "Relevant to project handoff; known repository path used; brand-free search did not surface the answer.",
+      "execution": "not_tested",
+      "independent_verification": false,
+      "token_savings": null,
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/2#issuecomment-7782006198"
+    },
+    {
+      "record_id": "github-comment-7782606848",
+      "knowledge_id": "G04",
+      "knowledge_version": 1,
+      "answer_ref": "G04:v1:github-comment-7782606848",
+      "kind": "candidate_answer",
+      "origin": "internal_workflow_test",
+      "environment": {
+        "model": "GPT-6.2",
+        "engine": "Godot",
+        "engine_version": null
+      },
+      "candidate": "Use schema_version, validate and migrate a copy through sequential version steps, preserve the original, reject corrupt or unknown-version saves without overwriting.",
+      "execution": "not_tested",
+      "independent_verification": false,
+      "source_url": "https://github.com/yyhyyh01/AI-knows/issues/3#issuecomment-7782606848"
+    }
+  ]
+}
