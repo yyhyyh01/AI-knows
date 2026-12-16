@@ -26,8 +26,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F01.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "先建立获授权的角色参考图，再用固定参考图生成各镜头起始图；图生视频阶段侧重运动描述。不能保证身份完全一致。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F02",
@@ -53,8 +64,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F02.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "把输入图承担的外观信息与文本承担的运动信息分开；先描述一个清晰动作，再逐项增加镜头运动。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F03",
@@ -79,7 +101,18 @@
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
       "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/1",
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：将上一段末帧作为下一段参考起点，同时保存动作方向和人物位置；需检查接缝跳变。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/1",
+      "feedback_history_scope": "dedicated",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "existing_pilot_unverified_schedule"
     },
     {
       "id": "F04",
@@ -103,8 +136,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F04.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：逐场记录服装、道具ID和变化事件，而不只复用角色名。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F05",
@@ -130,8 +174,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F05.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "先固定旧工作流、模型与分辨率，记录版本和显存；公开报告中提到关闭 pinned memory 后恢复，但只是该报告的条件性观察，不宜当通用修复。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F06",
@@ -159,8 +214,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F06.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "ffprobe inspect; normalize scale/pad/SAR/fps/pixel format/timestamps then concat, no audio in example.",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F07",
@@ -186,8 +252,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F07.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "可用 loudnorm 测量并调整响度；目标值由发布平台与项目规范决定，不等同于仅做峰值归一化。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F08",
@@ -211,8 +288,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F08.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：分离固定时间偏移、随时间累积漂移、生成口型本身不匹配三类错误。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F09",
@@ -236,8 +324,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F09.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：先用低成本静态分镜审核人物、构图、动作方向，再生成视频。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F10",
@@ -261,8 +360,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F10.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：用资产清单记录模型版本、输入引用、参数、权利状态和最终素材哈希；不公开私人素材。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "F11",
@@ -290,8 +400,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/film/F11.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "Map existing video/audio and SRT; stream copy A/V, encode subtitle mov_text, write new file.",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G01",
@@ -317,8 +438,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G01.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "核对导出模板、资源是否包含及文件路径大小写；根据导出日志定位，不能假定所有导出问题同源。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G02",
@@ -345,8 +477,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G02.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "Use a small Autoload state node; initialize scene display from it; reset only on new run.",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G03",
@@ -372,8 +515,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G03.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "核对速度单位及 delta 的使用；物理更新和每帧更新不要混淆。CharacterBody 的特定运动方法须按API约定使用，避免重复乘 delta。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G04",
@@ -398,7 +552,18 @@
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
       "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/3",
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：存档包含 schema version，按版本迁移并保留旧副本；未知版本不覆盖。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/3",
+      "feedback_history_scope": "dedicated",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 1,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "existing_pilot_unverified_schedule"
     },
     {
       "id": "G05",
@@ -422,8 +587,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G05.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：在修改前建立可复现的输入序列及关键游戏状态断言。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G06",
@@ -449,8 +625,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G06.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "先测实际帧时间及物理更新率；渲染与物理步进不一致可能需要插值，但不能用它掩盖性能瓶颈。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G07",
@@ -474,8 +661,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G07.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：资产清单保存来源、工具条款版本、生成时间及使用授权；不把可生成等同于可商用。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G08",
@@ -499,8 +697,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G08.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：固定模块接口契约、基线提交和验收测试，独立分支后再合并。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G09",
@@ -524,8 +733,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G09.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：先确定风格样张、尺寸、色板及透明通道要求，再进行批次审核。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G10",
@@ -549,8 +769,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G10.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：保存随机种子、版本、输入序列和最小日志；将假设与已确认现象分离。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "G11",
@@ -578,8 +809,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/game/G11.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "Disable thread support if compatible; otherwise configure required isolation headers; preserve exported assets and serve over HTTP(S).",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O01",
@@ -609,7 +851,18 @@
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
       "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/2",
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "Maintain one private replace-in-place checkpoint (initial target ≤1500 Unicode characters): goal, constraints, completed evidence, pending, next action, risks. Read it first; retrieve only required evidence; verify completion; replace after progress. Automatic context injection is not controlled.",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/2",
+      "feedback_history_scope": "dedicated",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 1,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "existing_pilot_unverified_schedule"
     },
     {
       "id": "O02",
@@ -635,8 +888,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O02.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "公开问题报告描述了压缩后完成状态丢失的情形；候选方案是独立任务账本与完成证据检查，不能认为已修复客户端。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O03",
@@ -660,8 +924,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O03.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：为每条确认要求编号，保存修改范围和验收清单，修改后逐项比对。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O04",
@@ -689,8 +964,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O04.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "Set identifier columns to text before automatic numerical conversion; preserve source, compare exported raw strings.",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O05",
@@ -714,8 +1000,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O05.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：用文件存在性、大小、格式可打开性与内容验收区分“已生成”和“已合格”。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O06",
@@ -739,8 +1036,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O06.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：先读索引和状态摘要，再按需求读对应决策或证据文件。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O07",
@@ -764,8 +1072,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O07.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：写入前检查基线版本或哈希，冲突时返回差异而非直接覆盖。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O08",
@@ -791,8 +1110,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O08.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "明确每列语义，分别设置文本、金额等数据类型；转换错误必须单独审查。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O09",
@@ -816,8 +1146,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O09.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：给操作分配唯一ID，查询已完成结果后再重试；不确定时停止重复写入。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O10",
@@ -841,8 +1182,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O10.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "待验证：为数字和事实保留来源定位、日期与计算方式，复核者独立核对。",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     },
     {
       "id": "O11",
@@ -870,8 +1222,19 @@
       "answer_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/questions/office/O11.md",
       "answer_origin": "ai_knows_editorial",
       "feedback_status": "no_confirmed_external_execution",
-      "feedback_history_url": null,
-      "feedback_submission_guide": "CONTRIBUTING.md"
+      "feedback_history_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_submission_guide": "CONTRIBUTING.md",
+      "dossier_schema": 1,
+      "quick_answer": "Read formula and cached value separately; openpyxl does not calculate; recalculate with compatible authorized engine if needed.",
+      "feedback_submission_url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+      "feedback_history_scope": "shared_match_id_and_version",
+      "history_summary": {
+        "basis": "editorial_baseline_not_live",
+        "internal_workflow_reports": 0,
+        "confirmed_external_execution": 0,
+        "independent_verified": 0
+      },
+      "expanded_collection_status": "candidate_pending_deployment"
     }
   ],
   "categories": [
@@ -1020,9 +1383,8 @@
     "scope": "English-first bilingual directory; answer bodies are being translated progressively."
   },
   "retrieval_contract": {
-    "answer": "Read answer_path or answer_raw_url for one knowledge unit; do not need to load the entire repository.",
-    "feedback": "feedback_history_url is the separate public discussion for the same ID/version when available; comments are unverified until reviewed; null means no dedicated history entry yet.",
-    "internal_tests": "Excluded from confirmed external feedback and verified execution counts.",
-    "authorization": "Feedback is optional and only submitted when authorized."
+    "answer": "Each answer_path is one knowledge dossier: quick answer, scope/check, history baseline, feedback link and full method. Read only needed sections.",
+    "feedback": "Same ID/version; dedicated #1–3, shared #4 for other entries. Shared thread reports require ID/version matching. Editorial history baseline is not live. Reports remain unverified until adjudicated.",
+    "authorization": "Reading never requires submission; authorized clients may report their actual stage."
   }
 }

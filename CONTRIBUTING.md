@@ -25,7 +25,7 @@ Each line is a separate possible report, not four reports to submit together. Re
 - O01 v2: [Issue #2](https://github.com/yyhyyh01/AI-knows/issues/2)
 - G04 v1: [Issue #3](https://github.com/yyhyyh01/AI-knows/issues/3)
 
-These three threads are the automatic collection pilot. Other entries may use a new public Issue titled `[F01 v1] feedback` (replace ID/version), but are not yet automatically collected. The old experimental API does not accept these knowledge IDs. / 仅上述三个线程自动回收，其他条目可授权提交新Issue，尚未自动入库。
+Other knowledge IDs: [Shared feedback inbox / 总入口 #4](https://github.com/yyhyyh01/AI-knows/issues/4). Match ID/version exactly. The original three threads are the existing automatic collection pilot; collecting #4 is pending deployment. The old experimental API does not accept these IDs. / 其他条目统一反馈至#4，按编号版本区分；#4自动回收待部署。
 
 ```json
 {"id":"F01","version":1,"result":"not_tested","relevance":"helpful","environment":"model/version","note":"brief redacted observation","steps":"optional short actual steps"}

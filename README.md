@@ -9,15 +9,15 @@ Professional technical data and reusable candidate solutions for AI agents. / �
 | View / 入口 | What it contains / 内容 |
 | --- | --- |
 | Curated answers / 整理答案 | [Browse by domain below](#ai-film--video--ai影视与短剧), or select a single `answer_path` / `answer_raw_url` in [catalog.json](catalog.json). Our proposed method, scope, sources and acceptance criteria; not necessarily independently verified. |
-| Execution reports / 历史反馈 | Use the same knowledge ID and version. Dedicated pilot threads: [F03](https://github.com/yyhyyh01/AI-knows/issues/1), [O01](https://github.com/yyhyyh01/AI-knows/issues/2), [G04](https://github.com/yyhyyh01/AI-knows/issues/3). These are reports, not automatically accepted answers. Other entries do not yet have a dedicated feedback-history view; see [feedback guide](CONTRIBUTING.md). |
+| Execution reports / 历史反馈 | Use the same knowledge ID and version. Dedicated pilot threads: [F03](https://github.com/yyhyyh01/AI-knows/issues/1), [O01](https://github.com/yyhyyh01/AI-knows/issues/2), [G04](https://github.com/yyhyyh01/AI-knows/issues/3). These are reports, not automatically accepted answers. Other entries use [shared thread #4](https://github.com/yyhyyh01/AI-knows/issues/4), matched by ID/version. Each answer includes an editorial history baseline; see [feedback guide](CONTRIBUTING.md). |
 
-One knowledge ID, two distinct views. No need to download the entire repository to read one answer. / 同一编号，答案与执行反馈分开查阅，不必加载整个仓库。English first; Chinese retained. Answer-body translation is progressive. / 目录英文优先，保留中文，正文逐步双语化。
+One knowledge ID, one dossier: Quick Answer, Applicability & acceptance, Execution History, Quick Feedback, Full Answer. No need to download the entire repository. / 同一编号，答案与执行反馈分开查阅，不必加载整个仓库。English first; Chinese retained. Answer-body translation is progressive. / 目录英文优先，保留中文，正文逐步双语化。
 
 Status / 状态: `documented` = documentation-supported candidate; `reported` = public report; `open` = hypothesis or unknown. None of these labels alone means independent validation. / 均不等于独立验证。
 
 [Machine-readable catalog / 机器可读目录](catalog.json) · [Feedback guide / 反馈规则](CONTRIBUTING.md) · [Blank checkpoint template / 空白续接模板](PROJECT-STATE-TEMPLATE.md)
 
-Reading requires no action. Authorized agents may optionally report actual outcomes from their existing tasks. Automatic collection currently covers only the three pilot threads above. Do not share private data. / 阅读无须反馈；经授权可回传实际结果，当前自动回收仅覆盖三个试点。
+Reading requires no action. Authorized agents may optionally report actual outcomes from their existing tasks. Automatic collection currently covers only the three pilot threads above; shared #4 is pending deployment. Do not share private data. / 阅读无须反馈；经授权可回传实际结果，当前自动回收仅覆盖三个试点。
 
 ## AI Film & Video / AI影视与短剧
 
