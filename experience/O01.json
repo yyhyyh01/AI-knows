@@ -34,8 +34,8 @@
         "tool": "authorized GitHub connector",
         "software_version": null
       },
-      "stage": "applicable",
-      "observation": "Relevant to handoff; a brand-free search did not surface it. Fresh-chat execution and token savings not tested.",
+      "stage": "considered",
+      "observation": "Read and found relevant to project handoff; a brand-free search did not surface it. Fresh-chat execution, executable applicability and token savings were not verified.",
       "origin": "internal_workflow_test",
       "review_status": "reviewed_candidate",
       "verification": "not_verified",
