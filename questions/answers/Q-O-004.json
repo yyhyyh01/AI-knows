@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-004",
+  "question": "How to verify that an AI-generated document retains required tables, references and page content after export?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-004-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Use both requirement-to-content checks and rendered-page inspection; neither text extraction nor file existence proves a faithful export.",
+      "summary_zh": "逐条核对需求、内容和渲染页面；文件存在或文字可提取不等于交付合格。",
+      "applicability": "Tool-independent DOCX-to-PDF/document export QA; W3C PDF reading-order guidance is background. No rendered document tested here.",
+      "acceptance": "Every required element verified against actual output, including layout; preserve exception list and delivered artifact hash. No pass from extracted text alone.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://www.w3.org/TR/WCAG20-TECHS/PDF3.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-O-004.md",
+      "record_path": "questions/answers/Q-O-004.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-004"
+  }
+}

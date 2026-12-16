@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-004",
+  "question": "How to distinguish pathfinding failures from crowd collision congestion when many units cannot reach a target?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-004-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Separate reachability, path following, avoidance and body collision using single-agent and increasing-density controls; record actual versus desired velocity.",
+      "summary_zh": "通过单单位与密度递增对照，分离路径不可达、路径跟随、避障和碰撞拥堵。",
+      "applicability": "Godot 4.5 NavigationAgent2D; 3D needs corresponding API. No game engine run.",
+      "acceptance": "Produce single versus crowded path and motion evidence; demonstrate the selected fix improves intended throughput without allowing invalid overlap or bypassing obstacles. Engine and performance unknown until measured.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/classes/class_navigationagent2d.html",
+        "https://docs.godotengine.org/en/4.5/tutorials/navigation/navigation_using_navigationagents.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-004.md",
+      "record_path": "questions/answers/Q-G-004.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-004"
+  }
+}

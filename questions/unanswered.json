@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "27 separate Q task questions: 15 unanswered, 12 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
+  "scope": "27 separate Q task questions, all with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
   "questions": [
     {
       "question_id": "Q-F-001",
@@ -59,8 +59,27 @@
         "F02",
         "F04"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-002-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Isolate reference conflict through a fixed baseline and leave-one-out comparisons; distinguish conflicting source cues from stochastic variation.",
+          "summary_zh": "固定基线，逐张移除参考图；区分参考冲突与随机波动。",
+          "applicability": "Runway Gen-4 Image References documentation; workflow also applicable as a hypothesis for other multi-reference tools. No model run.",
+          "acceptance": "Identify a reproducible difference by controlled reference changes; record trial counts and attribute scores, including tradeoffs and unresolved ambiguity. No claim of cross-model generality.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-F-002.md",
+          "record_path": "questions/answers/Q-F-002.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -81,8 +100,28 @@
         "F06",
         "F08"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-003-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Compare native timestamps and source frames with an interpolation-only output and a duplication control; inspect before any lossy encoding.",
+          "summary_zh": "以源帧时间戳为基准，对比分帧插值和重复帧对照，避免把编码缺陷误归因。",
+          "applicability": "FFmpeg minterpolate documentation; diagnostic example for 24 fps CFR source to 48 fps, video only. Version/filter availability must be checked.",
+          "acceptance": "Record source/output PTS, flagged regions, frame comparisons and duration. Validate the final encoded clip separately; a metric alone cannot prove visually acceptable motion.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://ffmpeg.org/ffmpeg-filters.html#minterpolate",
+            "https://ffmpeg.org/ffprobe.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-F-003.md",
+          "record_path": "questions/answers/Q-F-003.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -103,8 +142,33 @@
         "F07",
         "F08"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-004-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Replace only the dialogue stem at a fixed timeline interval using sample-accurate boundaries; keep other stems and video timing unchanged.",
+          "summary_zh": "在固定时间区间内按采样点替换对白音轨，保留其他音轨和视频时间线。",
+          "applicability": "FFmpeg audio filters; PCM 48 kHz mono dialogue stem, exactly 2 s replacement at 5–7 s. Authorized voice assets only; no mixed-only reconstruction guarantee.",
+          "acceptance": "Edited dialogue sample count equals original; decoded samples outside the replaced interval equal original for the hard-splice PCM fixture; real delivery must also pass listening, lips, subtitle and unaffected-shot checks.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+          "sources": [
+            "https://ffmpeg.org/ffmpeg-filters.html#atrim",
+            "https://ffmpeg.org/ffmpeg-filters.html#asetpts"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "JavaScript (V8)",
+            "result": "Toy array splice preserved length 12 and all samples outside [5,7).",
+            "scope": "Sample-index arithmetic only; FFmpeg command, real PCM and lip sync not run."
+          },
+          "method_path": "questions/answers/Q-F-004.md",
+          "record_path": "questions/answers/Q-F-004.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -172,8 +236,25 @@
         "F10",
         "F11"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-006-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Use immutable shot revisions and a dependency graph; replace a shot through an explicit time mapping instead of editing all downstream assets.",
+          "summary_zh": "通过镜头版本和依赖关系定位受影响的字幕、音效及剪辑；禁止无差别重做。",
+          "applicability": "Editorial timeline workflow; constant-frame-rate primary track with fixed shot boundaries. NLE/tool-specific project format not assumed.",
+          "acceptance": "Compare shot timeline and cue intervals before/after; verify unaffected media hashes, intentional transition handles and actual exported playback; no stale derivative accepted.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "editorial_method",
+          "sources": [],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-F-006.md",
+          "record_path": "questions/answers/Q-F-006.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -193,8 +274,32 @@
       "related_knowledge_ids": [
         "O09"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-001-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Persist an operation identity before a remote write; reconcile authoritative state after timeout instead of treating lack of response as failure.",
+          "summary_zh": "写入前保存操作ID，超时后查询权威状态；不把响应丢失当作未执行。",
+          "applicability": "HTTP semantics RFC 9110; service-specific idempotency and read-after-write behavior must be documented. No actual service writes.",
+          "acceptance": "Inject response loss after commit in an isolated service fixture before deploying; verify one intended effect and correct receipt. Preserve unknown state when authoritative status is unavailable.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+          "sources": [
+            "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "JavaScript (V8)",
+            "result": "Five state decisions matched expected: record, observe, stop, eligible, stop.",
+            "scope": "Decision table only; no network, response-loss or real idempotency test."
+          },
+          "method_path": "questions/answers/Q-O-001.md",
+          "record_path": "questions/answers/Q-O-001.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -214,8 +319,27 @@
       "related_knowledge_ids": [
         "O10"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-002-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Maintain per-cell provenance from source artifact hash and locator through extraction and transformations; uncertain values stay unknown.",
+          "summary_zh": "为每个单元格保留来源文件哈希、定位、提取与变换记录；不确定值标未知。",
+          "applicability": "Editorial traceability scheme informed by W3C PROV-O derivation; no OCR or document extraction accuracy benchmark.",
+          "acceptance": "Every required non-null output has resolvable provenance or is explicitly flagged; sample independently against original rendered evidence and reconcile calculations. A locator alone does not prove extracted value correctness.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://www.w3.org/TR/prov-o/"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-O-002.md",
+          "record_path": "questions/answers/Q-O-002.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -283,8 +407,27 @@
         "O03",
         "O05"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-004-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Use both requirement-to-content checks and rendered-page inspection; neither text extraction nor file existence proves a faithful export.",
+          "summary_zh": "逐条核对需求、内容和渲染页面；文件存在或文字可提取不等于交付合格。",
+          "applicability": "Tool-independent DOCX-to-PDF/document export QA; W3C PDF reading-order guidance is background. No rendered document tested here.",
+          "acceptance": "Every required element verified against actual output, including layout; preserve exception list and delivered artifact hash. No pass from extracted text alone.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://www.w3.org/TR/WCAG20-TECHS/PDF3.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-O-004.md",
+          "record_path": "questions/answers/Q-O-004.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -306,8 +449,32 @@
         "O06",
         "O07"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-005-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Fingerprint a task's inputs, code, settings and environment; traverse actual dependency edges when an upstream artifact changes.",
+          "summary_zh": "用输入、代码、参数、环境指纹判定缓存失效，沿依赖图重做必要任务。",
+          "applicability": "Acyclic artifact workflow; Snakemake rerun-trigger documentation as supporting example, not a claim that its algorithm equals the proposed one.",
+          "acceptance": "Given changed E, dirty set is E/A/R and excludes B in fixture; production check source/output hashes, dependency coverage, cycle handling and authorization of side effects.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+          "sources": [
+            "https://snakemake.readthedocs.io/en/stable/executing/cli.html"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "JavaScript (V8)",
+            "result": "Dirty nodes A,E,R; independent B excluded.",
+            "scope": "Static graph traversal only, no actual workflow or side effects."
+          },
+          "method_path": "questions/answers/Q-O-005.md",
+          "record_path": "questions/answers/Q-O-005.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -327,8 +494,30 @@
       "related_knowledge_ids": [
         "O09"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-006-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Classify each proposed tool call by its actual effects and scope, not the tool name or model's confidence; unresolved permission means no write.",
+          "summary_zh": "按实际副作用与授权范围分类工具调用；不因工具名称或AI自信度认定可写。",
+          "applicability": "Editorial agent authorization procedure; applies to tools capable of reading, writing, publishing or sending. No account permission changes.",
+          "acceptance": "In a dry-run decision fixture, read-only task + external comment must not dispatch; authorized matching edit may be eligible; ambiguous target blocked. Real authorization and confirmation cannot be inferred from a mock.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "editorial_method+internal_synthetic_check",
+          "sources": [],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "JavaScript (V8)",
+            "result": "Three mock authorization cases: comment blocked, matching edit eligible, wrong target blocked.",
+            "scope": "Synthetic scope matching, not actual connector authorization or confirmation."
+          },
+          "method_path": "questions/answers/Q-O-006.md",
+          "record_path": "questions/answers/Q-O-006.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -349,8 +538,29 @@
         "G01",
         "G11"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-001-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Trace keyboard input at OS/window, engine InputMap, global input and scene handling separately; compare editor and exported build using identical action mappings.",
+          "summary_zh": "分层记录窗口焦点、输入映射、全局输入和场景处理，定位导出后键盘失效。",
+          "applicability": "Godot 4.5 desktop keyboard; web/IME/mobile focus and permissions differ. No engine run.",
+          "acceptance": "Identify the first divergent layer in editor versus export, then verify intended key action, UI text-entry behavior and no unintended input across representative builds.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/classes/class_input.html",
+            "https://docs.godotengine.org/en/4.5/classes/class_inputmap.html",
+            "https://docs.godotengine.org/en/4.5/classes/class_control.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-001.md",
+          "record_path": "questions/answers/Q-G-001.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -370,8 +580,28 @@
       "related_knowledge_ids": [
         "G02"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-002-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Treat UI as a view of authoritative game state; hydrate it on opening and subscribe exactly once to subsequent updates.",
+          "summary_zh": "UI不是权威数据源；打开时读取当前状态，随后只订阅一次变更。",
+          "applicability": "Godot 4.5 Node/Signal lifecycle; example persistent state node with signal, single-threaded scene lifecycle. Hidden versus freed screens require distinct handling.",
+          "acceptance": "After state changes 10->20 while closed, reopening displays 20; one subsequent signal causes one refresh; no stale subscription or lost update. Engine fixture proposed, not executed.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/tutorials/best_practices/autoloads_versus_internal_nodes.html",
+            "https://docs.godotengine.org/en/4.5/getting_started/step_by_step/signals.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-002.md",
+          "record_path": "questions/answers/Q-G-002.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -438,8 +668,28 @@
         "G03",
         "G06"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-004-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Separate reachability, path following, avoidance and body collision using single-agent and increasing-density controls; record actual versus desired velocity.",
+          "summary_zh": "通过单单位与密度递增对照，分离路径不可达、路径跟随、避障和碰撞拥堵。",
+          "applicability": "Godot 4.5 NavigationAgent2D; 3D needs corresponding API. No game engine run.",
+          "acceptance": "Produce single versus crowded path and motion evidence; demonstrate the selected fix improves intended throughput without allowing invalid overlap or bypassing obstacles. Engine and performance unknown until measured.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/classes/class_navigationagent2d.html",
+            "https://docs.godotengine.org/en/4.5/tutorials/navigation/navigation_using_navigationagents.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-004.md",
+          "record_path": "questions/answers/Q-G-004.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -460,8 +710,28 @@
         "G07",
         "G09"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-005-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Validate imported asset scale, axes, pivot and animation on a neutral reference scene before integrating gameplay; preserve source and import settings.",
+          "summary_zh": "先在标准场景检查尺寸、轴向、枢轴和动画，再集成玩法；保留原始素材与导入配置。",
+          "applicability": "Godot 4.5 glTF scene import; source exporter and rig conventions must be recorded. No asset/engine run.",
+          "acceptance": "Verify reference bounds/pivot, animation clips and attachment/collision alignment in actual engine and exported target. Preserve unchanged asset source and reproducible import settings.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html",
+            "https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/advanced_import_settings.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-005.md",
+          "record_path": "questions/answers/Q-G-005.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -483,8 +753,29 @@
         "G08",
         "G10"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-006-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Compare immutable build inputs and toolchain manifests before debugging code; reproduce from a clean isolated checkout using matching export templates.",
+          "summary_zh": "先对照构建输入和工具链版本，再从隔离的干净副本复现导出失败。",
+          "applicability": "Godot 4.5 desktop export; command line uses editor binary and installed matching templates. No exported build run.",
+          "acceptance": "From recorded inputs and isolated checkout, recreate the failure or explain why conditions differ; verify export logs, file set and target runtime. Successful packaging alone is insufficient.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html",
+            "https://docs.godotengine.org/en/4.5/tutorials/troubleshooting.html",
+            "https://docs.godotengine.org/en/4.5/tutorials/best_practices/project_organization.html"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-006.md",
+          "record_path": "questions/answers/Q-G-006.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -562,8 +853,34 @@
         "F05",
         "F10"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-008-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Distinguish UI workflow JSON from executable API prompt JSON, inspect the exact failing node and server node registry before installing anything.",
+          "summary_zh": "区分界面工作流与API执行格式，定位报错节点及服务端注册状态，不盲装插件。",
+          "applicability": "ComfyUI Wan 2.2 Animate historical #11535; official moving-main API-format docs, version must match installed frontend/backend.",
+          "acceptance": "Identify whether missing API field, missing registration or another validation failure; preserve original workflow; a structurally valid prompt is not proof of successful generation.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+          "sources": [
+            "https://github.com/Comfy-Org/ComfyUI/issues/11535",
+            "https://github.com/Comfy-Org/docs/blob/main/development/api-development/workflow-api-format.mdx",
+            "https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "JavaScript (V8)",
+            "result": "Malformed node 107 flagged; structurally present class_type accepted.",
+            "scope": "Field-presence check only, not registry or execution."
+          },
+          "method_path": "questions/answers/Q-F-008.md",
+          "record_path": "questions/answers/Q-F-008.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {

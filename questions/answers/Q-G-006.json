@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-006",
+  "question": "How to reproduce a build that works on one machine but fails with the same source on another?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-006-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Compare immutable build inputs and toolchain manifests before debugging code; reproduce from a clean isolated checkout using matching export templates.",
+      "summary_zh": "先对照构建输入和工具链版本，再从隔离的干净副本复现导出失败。",
+      "applicability": "Godot 4.5 desktop export; command line uses editor binary and installed matching templates. No exported build run.",
+      "acceptance": "From recorded inputs and isolated checkout, recreate the failure or explain why conditions differ; verify export logs, file set and target runtime. Successful packaging alone is insufficient.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/tutorials/editor/command_line_tutorial.html",
+        "https://docs.godotengine.org/en/4.5/tutorials/troubleshooting.html",
+        "https://docs.godotengine.org/en/4.5/tutorials/best_practices/project_organization.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-006.md",
+      "record_path": "questions/answers/Q-G-006.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-006"
+  }
+}

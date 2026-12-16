@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-002",
+  "question": "How to keep UI state consistent when gameplay state changes while a screen is closed?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-002-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Treat UI as a view of authoritative game state; hydrate it on opening and subscribe exactly once to subsequent updates.",
+      "summary_zh": "UI不是权威数据源；打开时读取当前状态，随后只订阅一次变更。",
+      "applicability": "Godot 4.5 Node/Signal lifecycle; example persistent state node with signal, single-threaded scene lifecycle. Hidden versus freed screens require distinct handling.",
+      "acceptance": "After state changes 10->20 while closed, reopening displays 20; one subsequent signal causes one refresh; no stale subscription or lost update. Engine fixture proposed, not executed.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/tutorials/best_practices/autoloads_versus_internal_nodes.html",
+        "https://docs.godotengine.org/en/4.5/getting_started/step_by_step/signals.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-002.md",
+      "record_path": "questions/answers/Q-G-002.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-002"
+  }
+}

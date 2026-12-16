@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-006",
+  "question": "How to replace a generated shot while preserving dependent edit decisions, subtitles and sound cues?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-006-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Use immutable shot revisions and a dependency graph; replace a shot through an explicit time mapping instead of editing all downstream assets.",
+      "summary_zh": "通过镜头版本和依赖关系定位受影响的字幕、音效及剪辑；禁止无差别重做。",
+      "applicability": "Editorial timeline workflow; constant-frame-rate primary track with fixed shot boundaries. NLE/tool-specific project format not assumed.",
+      "acceptance": "Compare shot timeline and cue intervals before/after; verify unaffected media hashes, intentional transition handles and actual exported playback; no stale derivative accepted.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "editorial_method",
+      "sources": [],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-F-006.md",
+      "record_path": "questions/answers/Q-F-006.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-006"
+  }
+}

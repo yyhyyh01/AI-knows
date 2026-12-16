@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-008",
+  "question": "How to diagnose a Wan 2.2 Animate workflow failing with a missing class_type when the node manager reports no missing nodes?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-008-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Distinguish UI workflow JSON from executable API prompt JSON, inspect the exact failing node and server node registry before installing anything.",
+      "summary_zh": "区分界面工作流与API执行格式，定位报错节点及服务端注册状态，不盲装插件。",
+      "applicability": "ComfyUI Wan 2.2 Animate historical #11535; official moving-main API-format docs, version must match installed frontend/backend.",
+      "acceptance": "Identify whether missing API field, missing registration or another validation failure; preserve original workflow; a structurally valid prompt is not proof of successful generation.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+      "sources": [
+        "https://github.com/Comfy-Org/ComfyUI/issues/11535",
+        "https://github.com/Comfy-Org/docs/blob/main/development/api-development/workflow-api-format.mdx",
+        "https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "JavaScript (V8)",
+        "result": "Malformed node 107 flagged; structurally present class_type accepted.",
+        "scope": "Field-presence check only, not registry or execution."
+      },
+      "method_path": "questions/answers/Q-F-008.md",
+      "record_path": "questions/answers/Q-F-008.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-008"
+  }
+}

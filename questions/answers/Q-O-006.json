@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-006",
+  "question": "How to distinguish a read-only task from a write action when an agent switches tools mid-workflow?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-006-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Classify each proposed tool call by its actual effects and scope, not the tool name or model's confidence; unresolved permission means no write.",
+      "summary_zh": "按实际副作用与授权范围分类工具调用；不因工具名称或AI自信度认定可写。",
+      "applicability": "Editorial agent authorization procedure; applies to tools capable of reading, writing, publishing or sending. No account permission changes.",
+      "acceptance": "In a dry-run decision fixture, read-only task + external comment must not dispatch; authorized matching edit may be eligible; ambiguous target blocked. Real authorization and confirmation cannot be inferred from a mock.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "editorial_method+internal_synthetic_check",
+      "sources": [],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "JavaScript (V8)",
+        "result": "Three mock authorization cases: comment blocked, matching edit eligible, wrong target blocked.",
+        "scope": "Synthetic scope matching, not actual connector authorization or confirmation."
+      },
+      "method_path": "questions/answers/Q-O-006.md",
+      "record_path": "questions/answers/Q-O-006.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-006"
+  }
+}

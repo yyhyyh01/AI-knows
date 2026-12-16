@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-002",
+  "question": "How to identify which reference image causes subject/wardrobe conflicts in multi-reference video generation?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-002-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Isolate reference conflict through a fixed baseline and leave-one-out comparisons; distinguish conflicting source cues from stochastic variation.",
+      "summary_zh": "固定基线，逐张移除参考图；区分参考冲突与随机波动。",
+      "applicability": "Runway Gen-4 Image References documentation; workflow also applicable as a hypothesis for other multi-reference tools. No model run.",
+      "acceptance": "Identify a reproducible difference by controlled reference changes; record trial counts and attribute scores, including tradeoffs and unresolved ambiguity. No claim of cross-model generality.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-F-002.md",
+      "record_path": "questions/answers/Q-F-002.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-002"
+  }
+}

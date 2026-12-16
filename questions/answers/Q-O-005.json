@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-005",
+  "question": "How to resume a multi-step workflow when an earlier output changed after downstream work completed?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-005-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Fingerprint a task's inputs, code, settings and environment; traverse actual dependency edges when an upstream artifact changes.",
+      "summary_zh": "用输入、代码、参数、环境指纹判定缓存失效，沿依赖图重做必要任务。",
+      "applicability": "Acyclic artifact workflow; Snakemake rerun-trigger documentation as supporting example, not a claim that its algorithm equals the proposed one.",
+      "acceptance": "Given changed E, dirty set is E/A/R and excludes B in fixture; production check source/output hashes, dependency coverage, cycle handling and authorization of side effects.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+      "sources": [
+        "https://snakemake.readthedocs.io/en/stable/executing/cli.html"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "JavaScript (V8)",
+        "result": "Dirty nodes A,E,R; independent B excluded.",
+        "scope": "Static graph traversal only, no actual workflow or side effects."
+      },
+      "method_path": "questions/answers/Q-O-005.md",
+      "record_path": "questions/answers/Q-O-005.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-005"
+  }
+}

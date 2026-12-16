@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-001",
+  "question": "How to decide whether a tool timeout means a remote write happened, failed, or is still pending?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-001-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Persist an operation identity before a remote write; reconcile authoritative state after timeout instead of treating lack of response as failure.",
+      "summary_zh": "写入前保存操作ID，超时后查询权威状态；不把响应丢失当作未执行。",
+      "applicability": "HTTP semantics RFC 9110; service-specific idempotency and read-after-write behavior must be documented. No actual service writes.",
+      "acceptance": "Inject response loss after commit in an isolated service fixture before deploying; verify one intended effect and correct receipt. Preserve unknown state when authoritative status is unavailable.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "JavaScript (V8)",
+        "result": "Five state decisions matched expected: record, observe, stop, eligible, stop.",
+        "scope": "Decision table only; no network, response-loss or real idempotency test."
+      },
+      "method_path": "questions/answers/Q-O-001.md",
+      "record_path": "questions/answers/Q-O-001.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-001"
+  }
+}

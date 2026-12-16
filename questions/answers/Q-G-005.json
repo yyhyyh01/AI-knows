@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-005",
+  "question": "How to detect broken animation, pivot or scale after importing AI-generated game assets?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-005-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Validate imported asset scale, axes, pivot and animation on a neutral reference scene before integrating gameplay; preserve source and import settings.",
+      "summary_zh": "先在标准场景检查尺寸、轴向、枢轴和动画，再集成玩法；保留原始素材与导入配置。",
+      "applicability": "Godot 4.5 glTF scene import; source exporter and rig conventions must be recorded. No asset/engine run.",
+      "acceptance": "Verify reference bounds/pivot, animation clips and attachment/collision alignment in actual engine and exported target. Preserve unchanged asset source and reproducible import settings.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html",
+        "https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/advanced_import_settings.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-005.md",
+      "record_path": "questions/answers/Q-G-005.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-005"
+  }
+}

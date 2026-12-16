@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-004",
+  "question": "How to preserve dialogue identity and timing when replacing one line in an existing multi-shot sequence?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-004-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Replace only the dialogue stem at a fixed timeline interval using sample-accurate boundaries; keep other stems and video timing unchanged.",
+      "summary_zh": "在固定时间区间内按采样点替换对白音轨，保留其他音轨和视频时间线。",
+      "applicability": "FFmpeg audio filters; PCM 48 kHz mono dialogue stem, exactly 2 s replacement at 5–7 s. Authorized voice assets only; no mixed-only reconstruction guarantee.",
+      "acceptance": "Edited dialogue sample count equals original; decoded samples outside the replaced interval equal original for the hard-splice PCM fixture; real delivery must also pass listening, lips, subtitle and unaffected-shot checks.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method+internal_synthetic_check",
+      "sources": [
+        "https://ffmpeg.org/ffmpeg-filters.html#atrim",
+        "https://ffmpeg.org/ffmpeg-filters.html#asetpts"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "JavaScript (V8)",
+        "result": "Toy array splice preserved length 12 and all samples outside [5,7).",
+        "scope": "Sample-index arithmetic only; FFmpeg command, real PCM and lip sync not run."
+      },
+      "method_path": "questions/answers/Q-F-004.md",
+      "record_path": "questions/answers/Q-F-004.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-004"
+  }
+}

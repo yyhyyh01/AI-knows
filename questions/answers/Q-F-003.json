@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-003",
+  "question": "How to distinguish optical-flow interpolation artifacts from artifacts already present in generated frames?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-003-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Compare native timestamps and source frames with an interpolation-only output and a duplication control; inspect before any lossy encoding.",
+      "summary_zh": "以源帧时间戳为基准，对比分帧插值和重复帧对照，避免把编码缺陷误归因。",
+      "applicability": "FFmpeg minterpolate documentation; diagnostic example for 24 fps CFR source to 48 fps, video only. Version/filter availability must be checked.",
+      "acceptance": "Record source/output PTS, flagged regions, frame comparisons and duration. Validate the final encoded clip separately; a metric alone cannot prove visually acceptable motion.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://ffmpeg.org/ffmpeg-filters.html#minterpolate",
+        "https://ffmpeg.org/ffprobe.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-F-003.md",
+      "record_path": "questions/answers/Q-F-003.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-003"
+  }
+}

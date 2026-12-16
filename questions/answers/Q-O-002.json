@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-002",
+  "question": "How to retain source-to-cell traceability when an agent extracts tables from multiple documents?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-002-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Maintain per-cell provenance from source artifact hash and locator through extraction and transformations; uncertain values stay unknown.",
+      "summary_zh": "为每个单元格保留来源文件哈希、定位、提取与变换记录；不确定值标未知。",
+      "applicability": "Editorial traceability scheme informed by W3C PROV-O derivation; no OCR or document extraction accuracy benchmark.",
+      "acceptance": "Every required non-null output has resolvable provenance or is explicitly flagged; sample independently against original rendered evidence and reconcile calculations. A locator alone does not prove extracted value correctness.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://www.w3.org/TR/prov-o/"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-O-002.md",
+      "record_path": "questions/answers/Q-O-002.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-002"
+  }
+}

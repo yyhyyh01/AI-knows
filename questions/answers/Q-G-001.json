@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-001",
+  "question": "How to diagnose why a game receives keyboard input in the editor but not in its exported build?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-001-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Trace keyboard input at OS/window, engine InputMap, global input and scene handling separately; compare editor and exported build using identical action mappings.",
+      "summary_zh": "分层记录窗口焦点、输入映射、全局输入和场景处理，定位导出后键盘失效。",
+      "applicability": "Godot 4.5 desktop keyboard; web/IME/mobile focus and permissions differ. No engine run.",
+      "acceptance": "Identify the first divergent layer in editor versus export, then verify intended key action, UI text-entry behavior and no unintended input across representative builds.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "documentation_and_editorial_method",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/classes/class_input.html",
+        "https://docs.godotengine.org/en/4.5/classes/class_inputmap.html",
+        "https://docs.godotengine.org/en/4.5/classes/class_control.html"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-001.md",
+      "record_path": "questions/answers/Q-G-001.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-001"
+  }
+}
