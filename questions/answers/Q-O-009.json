@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "question_id": "Q-O-009",
+  "question": "How to prevent missing join keys from being treated as real matching identifiers in pandas reconciliation?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-O-009-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Quarantine missing join keys on both sides before merging; validate cardinality and reconcile unmatched rows. Preserve original ID strings.",
+      "summary_zh": "两侧空标识符先隔离，再按预期基数合并；保留原始ID，独立核对未匹配记录。",
+      "applicability": "pandas 2.2.3 synthetic check; reference pandas 2.3.3 docs. Single string identifier, expected one-to-one reconciliation. Adapt explicit policy for composite keys or legitimate duplicates.",
+      "acceptance": "No null key may match; preserve quarantined rows and unmatched non-null rows; duplicate valid keys raise under one-to-one policy. No automatic blank-string normalization unless business rules authorize it.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation+internal_synthetic_check",
+      "sources": [
+        "https://pandas.pydata.org/pandas-docs/version/2.3.3/reference/api/pandas.DataFrame.merge.html",
+        "https://github.com/pandas-dev/pandas/issues/22491"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "pandas 2.2.3",
+        "result": "ordinary inner merge 5 rows, 4 null matches; filtered outer merge 3 rows, 1 both; 2 quarantined rows per side",
+        "scope": "synthetic single string key; no real financial data"
+      },
+      "method_path": "questions/answers/Q-O-009.md",
+      "record_path": "questions/answers/Q-O-009.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-O-009"
+  }
+}

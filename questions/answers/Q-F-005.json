@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "question_id": "Q-F-005",
+  "question": "How to diagnose inconsistent color range or transfer metadata between generated clips before delivery?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-F-005-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "Inspect color metadata first; distinguish incorrect labels from actual full/limited-range or SDR color conversion. Do not retag pixels as a substitute for conversion.",
+      "summary_zh": "先检测色彩标签；区分标签错误与真实像素转换。已知全范围转有限范围必须转换像素，不能只改标签。",
+      "applicability": "FFmpeg 7.1.5 local synthetic YUV420P check; SDR BT.709, known source range only. HDR, unknown source characteristics and creative grading excluded.",
+      "acceptance": "Preserve source; inspect both frame and stream labels, known pixel values and target playback; compare against a known reference. Tags alone cannot prove correctness.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation+internal_synthetic_check",
+      "sources": [
+        "https://ffmpeg.org/ffmpeg-filters.html#colorspace",
+        "https://ffmpeg.org/ffmpeg-filters.html#setparams",
+        "https://ffmpeg.org/ffprobe.html"
+      ],
+      "internal_check": {
+        "kind": "internal_synthetic_check",
+        "environment": "FFmpeg 7.1.5",
+        "result": "retag preserved [0,255,128,64,128,128]; conversion returned [16,235,126,71,128,128]",
+        "scope": "2x2 raw YUV420P sample; not actual generated video or encoded delivery"
+      },
+      "method_path": "questions/answers/Q-F-005.md",
+      "record_path": "questions/answers/Q-F-005.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-F-005"
+  }
+}

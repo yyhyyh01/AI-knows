@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "question_id": "Q-G-008",
+  "question": "How to diagnose overlapping Godot Control nodes consuming input when mouse_filter is Pass?",
+  "question_state": "candidate_answers",
+  "answers": [
+    {
+      "answer_id": "Q-G-008-A01",
+      "revision": 1,
+      "origin": "editorial",
+      "summary": "PASS propagates along the parent chain, not through to a covered sibling. Use IGNORE for a decorative overlay; keep interactive children separately governed.",
+      "summary_zh": "PASS沿父节点传播，不等于点击穿透到下层兄弟控件；纯装饰覆盖层用IGNORE，交互区域单独处理。",
+      "applicability": "Godot 4.5 Control documentation; actual engine build, platform and scene hierarchy must be checked. No runtime execution in this review.",
+      "acceptance": "In minimal scene trace front overlay, rear button, parent and gameplay handler. Decorative overlay must not block intended button; interactive overlay must not cause unintended gameplay input.",
+      "review_status": "reviewed_candidate",
+      "verification": "not_verified",
+      "evidence_basis": "official_documentation",
+      "sources": [
+        "https://docs.godotengine.org/en/4.5/classes/class_control.html#enum-control-mousefilter",
+        "https://github.com/godotengine/godot/issues/55432"
+      ],
+      "internal_check": null,
+      "method_path": "questions/answers/Q-G-008.md",
+      "record_path": "questions/answers/Q-G-008.json"
+    }
+  ],
+  "reports": [],
+  "external_confirmed_execution": 0,
+  "independently_verified": 0,
+  "execution_success_rate": null,
+  "proposal_channel": {
+    "url": "https://github.com/yyhyyh01/AI-knows/issues/4",
+    "mode": "manual_review_only",
+    "id": "Q-G-008"
+  }
+}

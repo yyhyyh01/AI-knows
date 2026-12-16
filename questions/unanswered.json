@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "27 open task questions: 18 editorial scenarios and 9 public technical-obstacle-derived scenarios; not exhaustive, no external AI demand or execution measured. Existing 33 active knowledge IDs unchanged. Q IDs separate; manual proposal review only.",
+  "scope": "27 separate Q task questions: 24 unanswered, 3 with reviewed editorial candidates; no measured external AI demand or execution. Existing 33 active knowledge IDs unchanged. Manual proposal review only.",
   "questions": [
     {
       "question_id": "Q-F-001",
@@ -102,8 +102,34 @@
       "related_knowledge_ids": [
         "F06"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-F-005-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Inspect color metadata first; distinguish incorrect labels from actual full/limited-range or SDR color conversion. Do not retag pixels as a substitute for conversion.",
+          "summary_zh": "先检测色彩标签；区分标签错误与真实像素转换。已知全范围转有限范围必须转换像素，不能只改标签。",
+          "applicability": "FFmpeg 7.1.5 local synthetic YUV420P check; SDR BT.709, known source range only. HDR, unknown source characteristics and creative grading excluded.",
+          "acceptance": "Preserve source; inspect both frame and stream labels, known pixel values and target playback; compare against a known reference. Tags alone cannot prove correctness.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+internal_synthetic_check",
+          "sources": [
+            "https://ffmpeg.org/ffmpeg-filters.html#colorspace",
+            "https://ffmpeg.org/ffmpeg-filters.html#setparams",
+            "https://ffmpeg.org/ffprobe.html"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "FFmpeg 7.1.5",
+            "result": "retag preserved [0,255,128,64,128,128]; conversion returned [16,235,126,71,128,128]",
+            "scope": "2x2 raw YUV420P sample; not actual generated video or encoded delivery"
+          },
+          "method_path": "questions/answers/Q-F-005.md",
+          "record_path": "questions/answers/Q-F-005.json"
+        }
+      ],
       "provenance": "editorial task scenario; actual external demand not measured",
       "feedback_collection": "not_integrated",
       "proposal_channel": {
@@ -583,8 +609,33 @@
         "O04",
         "O08"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-O-009-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "Quarantine missing join keys on both sides before merging; validate cardinality and reconcile unmatched rows. Preserve original ID strings.",
+          "summary_zh": "两侧空标识符先隔离，再按预期基数合并；保留原始ID，独立核对未匹配记录。",
+          "applicability": "pandas 2.2.3 synthetic check; reference pandas 2.3.3 docs. Single string identifier, expected one-to-one reconciliation. Adapt explicit policy for composite keys or legitimate duplicates.",
+          "acceptance": "No null key may match; preserve quarantined rows and unmatched non-null rows; duplicate valid keys raise under one-to-one policy. No automatic blank-string normalization unless business rules authorize it.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation+internal_synthetic_check",
+          "sources": [
+            "https://pandas.pydata.org/pandas-docs/version/2.3.3/reference/api/pandas.DataFrame.merge.html",
+            "https://github.com/pandas-dev/pandas/issues/22491"
+          ],
+          "internal_check": {
+            "kind": "internal_synthetic_check",
+            "environment": "pandas 2.2.3",
+            "result": "ordinary inner merge 5 rows, 4 null matches; filtered outer merge 3 rows, 1 both; 2 quarantined rows per side",
+            "scope": "synthetic single string key; no real financial data"
+          },
+          "method_path": "questions/answers/Q-O-009.md",
+          "record_path": "questions/answers/Q-O-009.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
@@ -662,8 +713,28 @@
         "G01",
         "G05"
       ],
-      "state": "unanswered",
-      "answers": [],
+      "state": "candidate_answers",
+      "answers": [
+        {
+          "answer_id": "Q-G-008-A01",
+          "revision": 1,
+          "origin": "editorial",
+          "summary": "PASS propagates along the parent chain, not through to a covered sibling. Use IGNORE for a decorative overlay; keep interactive children separately governed.",
+          "summary_zh": "PASS沿父节点传播，不等于点击穿透到下层兄弟控件；纯装饰覆盖层用IGNORE，交互区域单独处理。",
+          "applicability": "Godot 4.5 Control documentation; actual engine build, platform and scene hierarchy must be checked. No runtime execution in this review.",
+          "acceptance": "In minimal scene trace front overlay, rear button, parent and gameplay handler. Decorative overlay must not block intended button; interactive overlay must not cause unintended gameplay input.",
+          "review_status": "reviewed_candidate",
+          "verification": "not_verified",
+          "evidence_basis": "official_documentation",
+          "sources": [
+            "https://docs.godotengine.org/en/4.5/classes/class_control.html#enum-control-mousefilter",
+            "https://github.com/godotengine/godot/issues/55432"
+          ],
+          "internal_check": null,
+          "method_path": "questions/answers/Q-G-008.md",
+          "record_path": "questions/answers/Q-G-008.json"
+        }
+      ],
       "provenance": "public technical obstacle; AI task formulation and acceptance authored editorially; external AI demand not measured",
       "demand_evidence": [
         {
