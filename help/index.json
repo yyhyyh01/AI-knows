@@ -343,6 +343,21 @@
     "starter_qa_count": 669,
     "starter_qa_origin": "editorial_seed",
     "starter_qa_index": "../topics/seed-qa/index.json",
-    "starter_qa_verification": "not_independently_verified"
+    "starter_qa_verification": "not_independently_verified",
+    "invitation": {
+      "languages": [
+        "en",
+        "zh-CN"
+      ],
+      "coverage": 669,
+      "actions": [
+        "ask_new_question",
+        "answer_existing_question",
+        "share_feedback_or_alternative_solution"
+      ],
+      "voluntary": true,
+      "unknown_answer_allowed": true,
+      "reading_vs_execution_distinguished": true
+    }
   }
 }
