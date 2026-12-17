@@ -580,6 +580,14 @@
             7
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/mesh-instancing/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/glb/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            7
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/glb/failure-trials-B02.json"
         }
       ]
     },
@@ -2893,6 +2901,22 @@
             87
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-export/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/asset-export/failure-trial-01.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            87
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-export/failure-trial-01.json"
+        },
+        {
+          "path": "topics/obj/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            87
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/obj/failure-trials-B03.json"
         }
       ]
     },
@@ -2959,7 +2983,7 @@
       "related_knowledge_slugs": [
         "game-logic-bug"
       ],
-      "evidence_status": "open_or_candidate",
+      "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
       "case_sources": [
         {
@@ -2977,6 +3001,14 @@
             90
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G10.md"
+        },
+        {
+          "path": "topics/game-logic-bug/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            90
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-logic-bug/failure-trials-B02.json"
         }
       ]
     },
@@ -3352,6 +3384,14 @@
             105
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-javascript.json"
+        },
+        {
+          "path": "topics/javascript/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            105
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/javascript/failure-trials-B05.json"
         }
       ]
     }
