@@ -218,7 +218,8 @@
         "openpyxl",
         "xlsxwriter",
         "formula-loss",
-        "missing-formula-cache"
+        "missing-formula-cache",
+        "excel-formulas"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -262,6 +263,22 @@
             6
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/openpyxl/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/excel-formulas/failure-trial-01.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            6
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-formulas/failure-trial-01.json"
+        },
+        {
+          "path": "topics/excel-formulas/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            6
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-formulas/failure-trials-B02.json"
         }
       ]
     },
@@ -467,7 +484,8 @@
         "data-merge",
         "null-handling",
         "deduplication",
-        "data-matching"
+        "data-matching",
+        "data-cleaning"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -503,6 +521,14 @@
             18
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-matching/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/data-cleaning/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            18
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-cleaning/failure-trials-B02.json"
         }
       ]
     },
@@ -1005,7 +1031,8 @@
       ],
       "related_knowledge_slugs": [
         "sql",
-        "database-query"
+        "database-query",
+        "sqlite"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1025,6 +1052,14 @@
             28
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/database-query/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/sqlite/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            28
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/sqlite/failure-trials-B03.json"
         }
       ]
     },
@@ -1656,7 +1691,8 @@
       "related_knowledge_slugs": [
         "pivot-table",
         "data-integrity",
-        "data-analysis"
+        "data-analysis",
+        "pandas"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1684,6 +1720,14 @@
             45
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-analysis/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/pandas/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            45
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pandas/failure-trials-B05.json"
         }
       ]
     },
