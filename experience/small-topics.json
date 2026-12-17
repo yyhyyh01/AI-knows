@@ -825,7 +825,8 @@
       ],
       "related_knowledge_slugs": [
         "video-cropping",
-        "aspect-ratio-conversion"
+        "aspect-ratio-conversion",
+        "quality-loss"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -845,6 +846,14 @@
             23
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/aspect-ratio-conversion/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/quality-loss/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            23
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/quality-loss/failure-trials-B02.json"
         }
       ]
     },
@@ -963,7 +972,8 @@
       ],
       "related_knowledge_slugs": [
         "presentation-generation",
-        "editable-powerpoint"
+        "editable-powerpoint",
+        "pptx"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -983,6 +993,14 @@
             26
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/editable-powerpoint/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/pptx/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            26
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pptx/failure-trials-B03.json"
         }
       ]
     },
@@ -1074,7 +1092,8 @@
       ],
       "related_knowledge_slugs": [
         "json-processing",
-        "structured-output"
+        "structured-output",
+        "json"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1094,6 +1113,14 @@
             29
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/structured-output/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/json/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            29
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/json/failure-trials-B05.json"
         }
       ]
     },
@@ -1287,7 +1314,8 @@
       ],
       "related_knowledge_slugs": [
         "color-correction",
-        "color-grading"
+        "color-grading",
+        "image-to-image"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1307,6 +1335,14 @@
             35
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/color-grading/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/image-to-image/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            35
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/image-to-image/failure-trials-B04.json"
         }
       ]
     },
@@ -2283,7 +2319,8 @@
       ],
       "related_knowledge_slugs": [
         "power-query",
-        "etl"
+        "etl",
+        "xlsx"
       ],
       "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
@@ -2303,6 +2340,14 @@
             65
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O08.md"
+        },
+        {
+          "path": "topics/xlsx/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            65
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/xlsx/failure-trials-B03.json"
         }
       ]
     },
