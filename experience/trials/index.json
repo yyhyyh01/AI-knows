@@ -5,7 +5,7 @@
  "target_per_topic": 100,
  "target_total": 66900,
  "observed_this_batch": 40,
- "unexecuted_slots": 66805,
+ "unexecuted_slots": 66765,
  "topics": [
   {
    "topic_id": "AIKTOPIC0001",
@@ -146,8 +146,10 @@
    "topic_id": "AIKTOPIC0020",
    "topic": "image-to-image",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/image-to-image/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0021",
@@ -360,15 +362,19 @@
    "topic_id": "AIKTOPIC0050",
    "topic": "video-editing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/video-editing/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0051",
    "topic": "video-compositing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/video-compositing/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0052",
@@ -438,22 +444,28 @@
    "topic_id": "AIKTOPIC0060",
    "topic": "frame-interpolation",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/frame-interpolation/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0061",
    "topic": "video-upscaling",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/video-upscaling/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0062",
    "topic": "denoising",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/denoising/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0063",
@@ -484,8 +496,10 @@
    "topic_id": "AIKTOPIC0066",
    "topic": "color-grading",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/color-grading/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0067",
@@ -615,8 +629,10 @@
    "topic_id": "AIKTOPIC0083",
    "topic": "audio-denoising",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/audio-denoising/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0084",
@@ -647,8 +663,10 @@
    "topic_id": "AIKTOPIC0087",
    "topic": "subtitle-timeline",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/subtitle-timeline/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0088",
@@ -672,8 +690,10 @@
    "topic_id": "AIKTOPIC0090",
    "topic": "batch-rendering",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/batch-rendering/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0091",
@@ -1156,8 +1176,10 @@
    "topic_id": "AIKTOPIC0158",
    "topic": "subtitle-encoding-error",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/subtitle-encoding-error/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0159",
@@ -1433,8 +1455,10 @@
    "topic_id": "AIKTOPIC0195",
    "topic": "batch-replacement",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/batch-replacement/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0196",
@@ -1454,8 +1478,10 @@
    "topic_id": "AIKTOPIC0198",
    "topic": "document-diff",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/document-diff/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0199",
@@ -1479,8 +1505,10 @@
    "topic_id": "AIKTOPIC0201",
    "topic": "pdf-merge",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pdf-merge/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0202",
@@ -1504,8 +1532,10 @@
    "topic_id": "AIKTOPIC0204",
    "topic": "pdf-table-extraction",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pdf-table-extraction/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0205",
@@ -1546,8 +1576,10 @@
    "topic_id": "AIKTOPIC0210",
    "topic": "structured-document-extraction",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/structured-document-extraction/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0211",
@@ -1560,8 +1592,10 @@
    "topic_id": "AIKTOPIC0212",
    "topic": "editable-powerpoint",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/editable-powerpoint/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0213",
@@ -1598,8 +1632,10 @@
    "topic_id": "AIKTOPIC0217",
    "topic": "pivot-table",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pivot-table/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0218",
@@ -1660,8 +1696,10 @@
    "topic_id": "AIKTOPIC0225",
    "topic": "null-handling",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/null-handling/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0226",
@@ -1733,8 +1771,10 @@
    "topic_id": "AIKTOPIC0234",
    "topic": "financial-spreadsheets",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/financial-spreadsheets/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0235",
@@ -1962,8 +2002,10 @@
    "topic_id": "AIKTOPIC0265",
    "topic": "concurrency-control",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/concurrency-control/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0266",
@@ -1976,8 +2018,10 @@
    "topic_id": "AIKTOPIC0267",
    "topic": "execution-logs",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/execution-logs/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0268",
@@ -1990,8 +2034,10 @@
    "topic_id": "AIKTOPIC0269",
    "topic": "structured-output",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/structured-output/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0270",
@@ -2200,8 +2246,10 @@
    "topic_id": "AIKTOPIC0299",
    "topic": "xlsxwriter",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/xlsxwriter/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0300",
@@ -2451,8 +2499,10 @@
    "topic_id": "AIKTOPIC0334",
    "topic": "tsv",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/tsv/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0335",
@@ -2610,8 +2660,10 @@
    "topic_id": "AIKTOPIC0355",
    "topic": "document-layout-corruption",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/document-layout-corruption/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0356",
@@ -3052,15 +3104,19 @@
    "topic_id": "AIKTOPIC0415",
    "topic": "pixel-art",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pixel-art/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0416",
    "topic": "tilemaps",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/tilemaps/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0417",
@@ -3112,8 +3168,10 @@
    "topic_id": "AIKTOPIC0423",
    "topic": "rigging",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/rigging/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0424",
@@ -3133,29 +3191,37 @@
    "topic_id": "AIKTOPIC0426",
    "topic": "animation-state-machine",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/animation-state-machine/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0427",
    "topic": "mesh-optimization",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/mesh-optimization/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0428",
    "topic": "mesh-merging",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/mesh-merging/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0429",
    "topic": "mesh-instancing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/mesh-instancing/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0430",
@@ -3294,8 +3360,10 @@
    "topic_id": "AIKTOPIC0448",
    "topic": "state-machine",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/state-machine/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0449",
@@ -3338,8 +3406,10 @@
    "topic_id": "AIKTOPIC0454",
    "topic": "frame-rate",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/frame-rate/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0455",
@@ -3386,8 +3456,10 @@
    "topic_id": "AIKTOPIC0460",
    "topic": "event-system",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/event-system/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0461",
@@ -3400,8 +3472,10 @@
    "topic_id": "AIKTOPIC0462",
    "topic": "serialization",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/serialization/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0463",
@@ -3691,8 +3765,10 @@
    "topic_id": "AIKTOPIC0503",
    "topic": "headless-testing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/headless-testing/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0504",
@@ -3866,8 +3942,10 @@
    "topic_id": "AIKTOPIC0528",
    "topic": "build-pipeline",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/build-pipeline/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0529",
@@ -4172,8 +4250,10 @@
    "topic_id": "AIKTOPIC0570",
    "topic": "save-corruption",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/save-corruption/failure-trials-B04.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0571",
@@ -4876,7 +4956,7 @@
    "observed_count": 0
   }
  ],
- "observed_total": 95,
+ "observed_total": 135,
  "legacy_cases_outside_coverage": 4,
  "batches": [
   {
@@ -4893,6 +4973,12 @@
    "id": "B03",
    "count": 40,
    "scope": "synthetic FFmpeg, office, data and game-model regressions",
+   "topic_count": 40
+  },
+  {
+   "id": "B04",
+   "count": 40,
+   "scope": "Synthetic image, office and game-model regression fixtures",
    "topic_count": 40
   }
  ]

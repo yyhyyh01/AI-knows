@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "pdf-merge",
+      "title": "Sorting input PDF filenames lexically changes intended numeric page order",
+      "expected": [
+        "1",
+        "2",
+        "10"
+      ],
+      "observed": [
+        "1",
+        "10",
+        "2"
+      ],
+      "corrected": [
+        "1",
+        "2",
+        "10"
+      ],
+      "remedy": "Use explicit numeric manifest order; verify output text.",
+      "reproduce": "docs={}\nfor n in [1,10,2]:\n d=fitz.open(); p=d.new_page(); p.insert_text((50,50),str(n)); docs[f'{n}.pdf']=d\n def merge(keys):\n  out=fitz.open()\n  for k in keys: out.insert_pdf(docs[k])\n  return [p.get_text().strip() for p in out]\nbad=merge(sorted(docs)); good=merge(sorted(docs,key=lambda x:int(x.split('.')[0])))",
+      "limits": "Synthetic fixture; no production application acceptance.",
+      "case_id": "AIK-B04-012",
+      "topic_id": "AIKTOPIC0201",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

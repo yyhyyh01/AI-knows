@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "serialization",
+      "title": "Tuple type lost in JSON roundtrip",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Use explicit schema decoding for tuple-valued fields.",
+      "reproduce": "a=(1,2); b=json.loads(json.dumps(a)); bad=isinstance(b,tuple); good=isinstance(tuple(b),tuple)",
+      "limits": "Synthetic fixture; no production application acceptance.",
+      "case_id": "AIK-B04-035",
+      "topic_id": "AIKTOPIC0462",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

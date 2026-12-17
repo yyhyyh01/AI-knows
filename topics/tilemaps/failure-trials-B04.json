@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "tilemaps",
+      "title": "Negative tile coordinate is truncated toward zero rather than floored",
+      "expected": -1,
+      "observed": 0,
+      "corrected": -1,
+      "remedy": "Use floor for origin-aligned cells spanning negative coordinates.",
+      "reproduce": "x=-.1; size=1; bad=int(x/size); good=math.floor(x/size)",
+      "limits": "Grid coordinate model only.",
+      "case_id": "AIK-B04-032",
+      "topic_id": "AIKTOPIC0416",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

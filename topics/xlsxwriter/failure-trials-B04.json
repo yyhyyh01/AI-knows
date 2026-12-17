@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "xlsxwriter",
+      "title": "Formula-like untrusted text becomes formula by default",
+      "expected": "s",
+      "observed": "f",
+      "corrected": "s",
+      "remedy": "Disable strings_to_formulas for data-only imports, or write_string.",
+      "reproduce": "import xlsxwriter\nb=BytesIO(); w=xlsxwriter.Workbook(b); w.add_worksheet().write(0,0,'=1+2'); w.close(); bad=load_workbook(BytesIO(b.getvalue())).active['A1'].data_type\nb=BytesIO(); w=xlsxwriter.Workbook(b,{'strings_to_formulas':False}); w.add_worksheet().write(0,0,'=1+2'); w.close(); good=load_workbook(BytesIO(b.getvalue())).active['A1'].data_type",
+      "limits": "Synthetic fixture; no production application acceptance.",
+      "case_id": "AIK-B04-022",
+      "topic_id": "AIKTOPIC0299",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

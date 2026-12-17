@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "pdf-table-extraction",
+      "title": "Plain PDF whitespace split destroys cells containing spaces",
+      "expected": [
+        "New York",
+        "10"
+      ],
+      "observed": [
+        "New",
+        "York",
+        "10"
+      ],
+      "corrected": [
+        "New York",
+        "10"
+      ],
+      "remedy": "Extract cell bounds or a verified structured table rather than splitting on spaces.",
+      "reproduce": "d=fitz.open(); p=d.new_page(); p.insert_text((20,40),'New York'); p.insert_text((200,40),'10'); bad=p.get_text().split(); good=[p.get_text(clip=fitz.Rect(0,0,150,80)).strip(),p.get_text(clip=fitz.Rect(150,0,300,80)).strip()]",
+      "limits": "Known two-cell geometry; not automatic table detection.",
+      "case_id": "AIK-B04-013",
+      "topic_id": "AIKTOPIC0204",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

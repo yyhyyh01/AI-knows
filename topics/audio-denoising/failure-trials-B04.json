@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "audio-denoising",
+      "title": "Hard gate erases low-amplitude desired signal",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Preserve known quiet signal region rather than threshold all samples blindly.",
+      "reproduce": "a=np.array([1,2,100],dtype=np.int16); b=np.where(abs(a)<10,0,a); bad=bool(np.array_equal(b[:2],a[:2])); b[:2]=a[:2]; good=bool(np.array_equal(b[:2],a[:2]))",
+      "limits": "Known signal coordinates only; no actual noise separation quality test.",
+      "case_id": "AIK-B04-010",
+      "topic_id": "AIKTOPIC0083",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

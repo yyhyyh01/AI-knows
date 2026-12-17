@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "batch-rendering",
+      "title": "Lexical filename sort puts frame 10 before frame 2",
+      "expected": [
+        "frame1.png",
+        "frame2.png",
+        "frame10.png"
+      ],
+      "observed": [
+        "frame1.png",
+        "frame10.png",
+        "frame2.png"
+      ],
+      "corrected": [
+        "frame1.png",
+        "frame2.png",
+        "frame10.png"
+      ],
+      "remedy": "Sort by parsed frame number or use zero-padded filenames.",
+      "reproduce": "files=['frame1.png','frame10.png','frame2.png']; bad=sorted(files); good=sorted(files,key=lambda x:int(re.search(r'\\d+',x).group()))",
+      "limits": "Synthetic fixture; no production application acceptance.",
+      "case_id": "AIK-B04-011",
+      "topic_id": "AIKTOPIC0090",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

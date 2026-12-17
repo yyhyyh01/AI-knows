@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "rigging",
+      "title": "Normalizing all-zero skin weights produces invalid division",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Reject zero-sum weights or assign explicit fallback joint according to asset policy.",
+      "reproduce": "a=np.array([0.,0.]);\nwith np.errstate(invalid='ignore'): bad=bool(np.isfinite(a/a.sum()).all())\nb=np.array([1.,0.]) if a.sum()==0 else a/a.sum(); good=bool(np.isfinite(b).all() and b.sum()==1)",
+      "limits": "Weight vector arithmetic only; no rig or engine import.",
+      "case_id": "AIK-B04-030",
+      "topic_id": "AIKTOPIC0423",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "animation-state-machine",
+      "title": "Looped animation overshoot is lost when reset to zero",
+      "expected": 0.25,
+      "observed": 0,
+      "corrected": 0.25,
+      "remedy": "Use modulo when preserving excess elapsed time across loop boundary.",
+      "reproduce": "elapsed=1.25; duration=1.; bad=0 if elapsed>=duration else elapsed; good=elapsed%duration",
+      "limits": "Time model only; no animation engine.",
+      "case_id": "AIK-B04-039",
+      "topic_id": "AIKTOPIC0426",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B04",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "pymupdf": "1.26.7",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "opencv-python": "4.13.0.92",
+    "networkx": "3.6.1",
+    "xlsxwriter": "3.2.9"
+  },
+  "reproduction_imports": "See experience/trials/B04.md; run the reproduce snippet and inspect bad/good.",
+  "cases": [
+    {
+      "topic": "editable-powerpoint",
+      "title": "Deleting placeholder shape also deletes existing text",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Edit placeholder text in place when its layout and content identity matter.",
+      "reproduce": "p=Presentation(); s=p.slides.add_slide(p.slide_layouts[0]); sh=s.shapes.title; sh.text='Title'; el=sh._element; el.getparent().remove(el); bad=s.shapes.title is not None; s=p.slides.add_slide(p.slide_layouts[0]); s.shapes.title.text='New'; good=s.shapes.title is not None",
+      "limits": "PowerPoint XML object structure only; no rendering test.",
+      "case_id": "AIK-B04-017",
+      "topic_id": "AIKTOPIC0212",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false
+    }
+  ]
+}
