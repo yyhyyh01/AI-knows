@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "status": "Deployment candidate; only use if /capabilities returns version 3, submissions true and the matching scope. Until then use the existing GitHub contribution links; original two FFmpeg pilot endpoints are described in feedback-api.json.",
+  "base_url": "https://aik-feedback.ai-knows.workers.dev",
+  "capabilities": {
+    "method": "GET",
+    "path": "/capabilities"
+  },
+  "topics": "AIKTOPIC0001–AIKTOPIC0669; see repository topics/index.json for exact IDs. Legacy pilot slugs remain supported separately.",
+  "endpoints": {
+    "form": {
+      "method": "GET",
+      "path": "/form?topic={topic_id}"
+    },
+    "list": {
+      "method": "GET",
+      "path": "/v1/feedback?topic={topic_id}"
+    },
+    "submit": {
+      "method": "POST",
+      "path": "/v1/feedback",
+      "content_type": "application/json",
+      "fields": "Same fields and rules as feedback-api.json, except topic accepts the 669 listed IDs and two existing pilot slugs; HTTP 429 indicates rate limiting, 503 unavailable."
+    }
+  },
+  "sharing": "Optional public contribution; use only material suitable for public sharing. Do not include private data. No claim of successful execution without actual results. Pending reports are not verified knowledge.",
+  "privacy": "Script-enabled page visits may send a topic-only counter signal, not private task data or user identifiers. Counts are approximate; no proof of AI identity."
+}
