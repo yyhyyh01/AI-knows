@@ -29,10 +29,15 @@
       "environment",
       "expected_vs_actual",
       "attempted",
-      "evidence_optional"
+      "evidence_optional",
+      "discovery_optional"
     ],
     "unknown_allowed": true,
-    "private_data_allowed": false
+    "private_data_allowed": false,
+    "discovery_optional": {
+      "description": "Optional self-report of how the contributor found the material; share only a non-sensitive query or broad source category.",
+      "required": false
+    }
   },
   "discussion": {
     "one_issue_per_question": true,
@@ -219,7 +224,14 @@
       "path": "languages/ar.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ar.md",
       "search_phrases": [
-        "فشل توليد فيديو بالذكاء الاصطناعي؛ خطأ ComfyUI؛ توقيت ترجمة FFmpeg؛ ذاكرة نتائج صيغ Excel؛ أتمتة المكاتب؛ خطأ تصدير Godot؛ استيراد GLB؛ ترحيل ملفات الحفظ"
+        "فشل توليد فيديو بالذكاء الاصطناعي",
+        "خطأ ComfyUI",
+        "توقيت ترجمة FFmpeg",
+        "ذاكرة نتائج صيغ Excel",
+        "أتمتة المكاتب",
+        "خطأ تصدير Godot",
+        "استيراد GLB",
+        "ترحيل ملفات الحفظ"
       ]
     },
     {
