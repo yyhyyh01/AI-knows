@@ -72,6 +72,22 @@
             8
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-concatenation/failure-trial-01.json"
+        },
+        {
+          "path": "topics/subtitle-muxing/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            8
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/subtitle-muxing/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/ffmpeg/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            8
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/ffmpeg/failure-trials-B05.json"
         }
       ]
     },
@@ -238,6 +254,14 @@
             6
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/missing-formula-cache/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/openpyxl/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            6
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/openpyxl/failure-trials-B05.json"
         }
       ]
     },
@@ -290,6 +314,14 @@
             9
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-leading-zeros-csv-import/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/csv-import/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            9
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/csv-import/failure-trials-B02.json"
         }
       ]
     },
@@ -592,6 +624,14 @@
             11
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-corruption/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/save-migration/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            3
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-migration/failure-trials-B02.json"
         }
       ]
     },
