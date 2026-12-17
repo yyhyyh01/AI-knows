@@ -1,0 +1,36 @@
+name: Test deployed feedback v2
+on:
+  push:
+    branches: [aik-topic-build-01]
+    paths: ['.github/workflows/aik-feedback-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Production HTTP smoke test
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, uuid
+          base='https://aik-feedback.ai-knows.workers.dev'
+          topic='ffmpeg-concat-video-freeze-audio-longer-than-video'
+          def get(path):
+              with urllib.request.urlopen(base+path,timeout=15) as r:
+                  return r.status,r.read().decode()
+          status,s=get('/health')
+          assert status==200 and json.loads(s)['version']==2,s
+          status,s=get('/form?topic='+topic)
+          assert status==200 and 'authorized:true' in s and 'id="consent"' not in s
+          test_id='ea9e255b-cd78-4fa9-85b8-63a99e4d20c1'
+          data=dict(id=test_id,topic=topic,kind='question',parent_id=None,message='[INTERNAL TEST FEEDBACK-V2] Production API smoke test only; not a technical question.',environment='HTTP smoke test',stage='not_executed',authorized=True)
+          req=urllib.request.Request(base+'/v1/feedback',data=json.dumps(data).encode(),headers={'Content-Type':'application/json'},method='POST')
+          with urllib.request.urlopen(req,timeout=15) as r:
+              result=json.load(r)
+              assert r.status in (200,201) and result['id']==test_id and result['received'] is True and result['review_required'] is True,result
+          status,s=get('/v1/feedback?topic='+topic)
+          assert status==200 and all(i['id']!=test_id for i in json.loads(s)['items'])
+          print('PASS deployed V2 health, form, authorized POST receipt, pending row absent from public GET. Internal test only; never approve '+test_id)
+          PY
