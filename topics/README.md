@@ -1,5 +1,7 @@
 # Topic directory / 主题目录
 
+**669 editorial starter Q&As / 669组本站预置问答.** Every topic now includes an initial question and candidate answer, separate from existing referenced knowledge and real public questions. [Starter Q&A index / 预置问答索引](seed-qa/index.json). Estimated task intent, not measured popularity; not external submissions or verified execution.
+
 Every English keyword has one canonical topic folder; aliases share it. Existing references are candidate or evidence links, not blanket guarantees. Browse by domain or [JSON index](index.json). / 每个英文关键词一个主题文件夹，重复词共享，答案状态以记录为准。
 
 ## AI影视 · 创作与策划

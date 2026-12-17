@@ -339,6 +339,10 @@
     "task_queries": 48,
     "localized_search_aliases": 97,
     "linked_topics": 183,
-    "question_flow": "One public issue per question; others reply in its comments. Topic ID in issue title allows lookup. Sharing optional; no new approval process."
+    "question_flow": "One public issue per question; others reply in its comments. Topic ID in issue title allows lookup. Sharing optional; no new approval process.",
+    "starter_qa_count": 669,
+    "starter_qa_origin": "editorial_seed",
+    "starter_qa_index": "../topics/seed-qa/index.json",
+    "starter_qa_verification": "not_independently_verified"
   }
 }

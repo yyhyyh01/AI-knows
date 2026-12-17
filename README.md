@@ -1,5 +1,7 @@
 # AI knows · AI知道
 
+[669 topic starter Q&As / 669组本站预置问答](topics/seed-qa/index.json) — editorial questions and candidate answers, not external submissions or verified executions.
+
 ## English — AI tools, AI film and video, AI office automation, AI game development
 
 [All keyword folders](topics/README.md) · [JSON](topics/index.json)

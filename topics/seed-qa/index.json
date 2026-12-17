@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "editorial_starter_qa",
+  "topic_count": 669,
+  "question_count": 669,
+  "candidate_answer_count": 669,
+  "origin": "AI knows maintainer/editorial starter content",
+  "demand": "estimated task intent; no measured query popularity",
+  "external_submission_count": 0,
+  "independently_verified_count": 0,
+  "language": "English; topic names and public navigation retain Chinese and other language aliases",
+  "collections": [
+    {
+      "name": "film",
+      "path": "film.json",
+      "count": 169
+    },
+    {
+      "name": "office",
+      "path": "office.json",
+      "count": 211
+    },
+    {
+      "name": "game",
+      "path": "game.json",
+      "count": 197
+    },
+    {
+      "name": "common",
+      "path": "common.json",
+      "count": 44
+    },
+    {
+      "name": "task-queries",
+      "path": "task-queries.json",
+      "count": 48
+    }
+  ],
+  "reading": "Each topic README has one initial question and candidate answer followed by existing reference links. These are not external user posts or execution records.",
+  "index_path": "topics/seed-qa/index.json"
+}
