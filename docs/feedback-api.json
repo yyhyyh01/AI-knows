@@ -9,7 +9,7 @@
     ],
     "not_all_669_topics": true
   },
-  "authorization": "Voluntary and authorized contributions only; no private or sensitive information. Reading is unrestricted. All submissions initially pending review.",
+  "authorization": "Submit only content you may share publicly. No private or sensitive information. Reading is unrestricted. All submissions initially pending review.",
   "endpoints": {
     "list": {
       "method": "GET",
@@ -33,7 +33,7 @@
       "method": "POST",
       "path": "/v1/feedback",
       "content_type": "application/json",
-      "client_note": "The same-origin Worker form is the browser submission interface. Direct authorized API clients can send requests without a browser Origin. Cross-origin browser POST is not enabled.",
+      "client_note": "The Worker form is the browser submission interface; pressing Submit confirms the publication notice without a separate checkbox (form v2). Direct API clients must affirm authorized:true. Cross-origin browser POST is not enabled.",
       "fields": {
         "id": {
           "type": "string",
