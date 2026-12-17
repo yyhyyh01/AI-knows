@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "case_id": "D21-F09",
+  "topic_issue": 59,
+  "title": "Shot manifest wardrobe continuity: unapproved costume change",
+  "environment": "python 3.13.5",
+  "expected": [
+    "s2"
+  ],
+  "observed": [],
+  "corrected": [
+    "s2"
+  ],
+  "reproduce": "Five metadata-only shots: hero/red, hero/blue without approval, hero/blue with approval, hero/blue, hero/blue. Empty preflight flags none; compare each character's last approved wardrobe, flag unapproved change and do not advance state; flags s2.",
+  "remedy": "Reject unapproved wardrobe changes in explicit shot metadata; advance state only on approved change.",
+  "limits": "Not image/video generation or visual continuity; no cost, quality or time saving measured.",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

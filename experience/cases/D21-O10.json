@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "case_id": "D21-O10",
+  "topic_issue": 64,
+  "title": "Existing citation row does not establish claim correctness",
+  "environment": "python 3.13.5 Decimal",
+  "expected": [
+    "r2",
+    "total"
+  ],
+  "observed": [],
+  "corrected": [
+    "r2",
+    "total"
+  ],
+  "reproduce": "Source r1=12.10,r2=5.20; claims r1=12.10,r2=5.02, total=17.12. Baseline checks row presence only; compare Decimal per row and total to sum(source).",
+  "remedy": "Verify exact source value and independently recompute total; flag r2 and total separately.",
+  "limits": "Two seeded errors in synthetic data; no live citations, independent agent, semantic inference or audit cost measurement.",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

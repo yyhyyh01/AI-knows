@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D21-O05",
+  "topic_issue": 64,
+  "title": "DOCX filename existence accepts empty, invalid and wrong-content deliverables",
+  "environment": "python 3.13.5; python-docx 1.2.0",
+  "expected": [
+    "good.docx"
+  ],
+  "observed": [
+    "empty.docx",
+    "fake.docx",
+    "wrong.docx",
+    "good.docx"
+  ],
+  "corrected": [
+    "good.docx"
+  ],
+  "reproduce": "Create empty.docx zero bytes; fake.docx plain text; wrong.docx valid DOCX containing Other text; good.docx valid DOCX containing Required section; absent.docx missing. Compare path exists with is_file/nonempty, ZIP read word/document.xml, XML parse and required marker check.",
+  "remedy": "Separate existence, byte size, package parsing and required content; require layout and substantive checks separately when relevant.",
+  "limits": "ZIP/XML and marker test only; not complete OOXML validity, rendering, or semantic acceptance.",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

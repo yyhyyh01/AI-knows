@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "case_id": "D21-F10",
+  "topic_issue": 60,
+  "title": "Same filename conceals replaced media asset bytes",
+  "environment": "python 3.13.5",
+  "expected": false,
+  "observed": true,
+  "corrected": false,
+  "reproduce": "Write fixture-v1 bytes to hero.png, record SHA256, overwrite with fixture-v2; compare exists() against exists() and sha256(current_bytes)==recorded_hash.",
+  "remedy": "Bind manifest entry to content hash as well as path. A mismatch requires re-identification or authorized replacement.",
+  "limits": "Arbitrary bytes, not a valid PNG; no regeneration, licensing determination or independent participant.",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "case_id": "D21-G08",
+  "topic_issue": 63,
+  "title": "Clean Git merge breaks producer-consumer field contract",
+  "environment": "python 3.13.5; git 2.47.3",
+  "expected": 0,
+  "observed": 1,
+  "corrected": 0,
+  "reproduce": "Temporary Git repo: combat.py hit() returns {'damage':7}; hud.py show(result) reads result['damage']. Producer branch changes field to amount; consumer branch changes show to str(result['damage']); merge both branches cleanly. Run assert show(hit())=='7', exits 1 with KeyError. Restore producer field damage and run again, exits 0.",
+  "remedy": "Gate merge on executable producer-consumer contract tests, not merge conflict status alone; keep interface stable or version coordinated changes.",
+  "limits": "Actual local Git merge and Python subprocess, not independent agents or game-engine integration.",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "case_id": "D21-FCACHE",
+  "topic_issue": null,
+  "title": "AI video batch render resumes with stale output after prompt or source change",
+  "environment": "python 3.13.5",
+  "expected": false,
+  "observed": true,
+  "corrected": false,
+  "reproduce": "Write input.txt='shot A' and a placeholder shot.mp4; hash canonical JSON of source SHA256, prompt='wide', seed=42. Change source to 'shot B' and prompt='close'; existence-only reuse returns true; comparison of current and saved keys returns false.",
+  "remedy": "Reuse only when input fingerprint and output validation match; include all render-affecting inputs, model/version, parameters and pipeline revision in production cache key.",
+  "limits": "Placeholder bytes are not a video; input-key policy tested, not renderer, cache performance, determinism, or production output validation.",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}
