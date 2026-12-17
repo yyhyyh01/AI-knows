@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 61,
+  "answer": "Godot 4.5 Autoload nodes survive change_scene_to_file. Treat persistent session fields as explicit lifecycle state: compare two transitions, then new-run reset; not a disk save. Keep scene-specific nodes separate from the global session.",
+  "version": "Godot 4.5",
+  "source": "https://docs.godotengine.org/en/4.5/tutorials/best_practices/autoloads_versus_internal_nodes.html",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

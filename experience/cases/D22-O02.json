@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-O02",
+  "topic_issue": null,
+  "domain": "AI办公",
+  "task_family": "文件自动化",
+  "title": "Python ZIP duplicate member names: ambiguous file content on read",
+  "title_zh": "ZIP同名条目导致交付文件读取歧义",
+  "web_slug": "zip-duplicate-members",
+  "related_knowledge_slugs": [
+    "batch-file-processing",
+    "output-validation"
+  ],
+  "environment": "Python 3.13.5 zipfile",
+  "observed": "different",
+  "corrected": "rejected",
+  "expected": "rejected",
+  "reproduce": "With ZipFile('duplicate.zip','w'), writestr('report.txt','approved'); writestr('report.txt','different') (duplicate-name warning suppressed for fixture). Reopen; read('report.txt') yields 'different'; len(namelist())!=len(set(namelist())) => reject.",
+  "remedy": "Reject duplicate member names when archive contract requires unique paths; if intentionally supported, inspect ZipInfo entries and use explicit identity.",
+  "limits": "Exact same names only; not case-folded paths, archive bomb, traversal or complete archive safety test.",
+  "reference": "https://github.com/python/cpython/issues/117779",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

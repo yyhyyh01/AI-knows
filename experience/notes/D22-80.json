@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 80,
+  "answer": "Godot 4.5 Resource docs: resource duplication recursively handles containers under deep mode, but nested resource duplication depends on locality/mode; duplicate_deep exposes a subresource policy. Test two instances with nested arrays and external resources, not just outer identity.",
+  "version": "Godot 4.5",
+  "source": "https://docs.godotengine.org/en/4.5/classes/class_resource.html",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

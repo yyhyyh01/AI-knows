@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 69,
+  "answer": "Upstream Whisper transcribe.py main: a high no_speech_prob sets should_skip, but sufficiently high avg_logprob can override it; fallback also depends on thresholds. Inspect the installed wrapper and pinned source before changing thresholds; measure both false captions and missing speech.",
+  "version": "Whisper upstream main retrieved 2026-12-18; installed version not tested",
+  "source": "https://github.com/openai/whisper/blob/main/whisper/transcribe.py",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

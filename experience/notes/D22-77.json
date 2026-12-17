@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 77,
+  "answer": "Godot 4.5 Control docs distinguish draw order from GUI input order: z_index alone does not decide which Control gets input. Record target/ancestor focus, bounds, mouse_filter and callback; compare GUI and gameplay handlers. Do not disable interactive overlays blindly.",
+  "version": "Godot 4.5",
+  "source": "https://docs.godotengine.org/en/4.5/classes/class_control.html",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

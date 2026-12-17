@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "case_id": "D22-E01",
+  "topic_issue": 1,
+  "domain": "AI影视",
+  "task_family": "视频生成",
+  "title": "Equal mean brightness does not establish frame continuity",
+  "title_zh": "平均亮度相同不能证明镜头连续",
+  "web_slug": null,
+  "related_knowledge_slugs": [],
+  "environment": "NumPy 2.3.5",
+  "observed": true,
+  "corrected": false,
+  "expected": false,
+  "reproduce": "a=zeros((8,8),uint8); a[:,:4]=255; b=fliplr(a). a.mean()==b.mean() true; array_equal(a,b) false.",
+  "remedy": "For intended identical boundary images compare spatially aligned frames, not global mean alone. For lossy/moving shots use task-appropriate tolerance and human/visual checks.",
+  "limits": "Synthetic mirrored binary frames; no generated character, perceptual metric or video identity test.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

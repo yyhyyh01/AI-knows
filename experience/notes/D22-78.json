@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 78,
+  "answer": "Godot 4.5 Signal.connect can fail for an already-connected callable (reference-counted mode differs). Check is_connected for the actual callable, manage lifecycle explicitly, and hydrate current authoritative state before relying on future events. No engine run.",
+  "version": "Godot 4.5",
+  "source": "https://docs.godotengine.org/en/4.5/classes/class_signal.html",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

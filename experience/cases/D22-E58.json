@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "case_id": "D22-E58",
+  "topic_issue": 58,
+  "domain": "AI影视",
+  "task_family": "模型工作流",
+  "title": "Small PyTorch tensor view retains backing storage",
+  "title_zh": "PyTorch小视图仍引用完整底层存储",
+  "web_slug": null,
+  "related_knowledge_slugs": [],
+  "environment": "PyTorch 2.10.0+cpu",
+  "observed": 4096,
+  "corrected": 4,
+  "expected": 4,
+  "reproduce": "a=torch.zeros(1024,dtype=torch.float32); view=a[:1]; clone=view.clone(); inspect untyped_storage().nbytes() of each (4096 vs 4).",
+  "remedy": "Inspect storage ownership when retaining small slices. A clone creates separate storage in this fixture; release unused references only when safe.",
+  "limits": "CPU backing storage bytes, not memory freed, peak CUDA VRAM, Wan/ComfyUI or pinned memory test.",
+  "reference": "https://docs.pytorch.org/docs/stable/notes/cuda",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

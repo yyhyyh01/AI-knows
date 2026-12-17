@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-O01",
+  "topic_issue": null,
+  "domain": "AI办公",
+  "task_family": "表格处理",
+  "title": "openpyxl data validation not enforced when assigning cell values",
+  "title_zh": "openpyxl写入绕过Excel数据验证",
+  "web_slug": "openpyxl-data-validation-not-enforced",
+  "related_knowledge_slugs": [
+    "spreadsheet-automation",
+    "data-validation"
+  ],
+  "environment": "Python 3.13.5, openpyxl 3.1.5",
+  "observed": true,
+  "corrected": false,
+  "expected": false,
+  "reproduce": "Create Workbook; DataValidation(type='whole',operator='between',formula1=1,formula2=5); add A1; set A1=99; save/reload, got=99. Baseline accepts saved value; explicit 1<=got<=5 returns False.",
+  "remedy": "Validate application inputs against the required domain before save and recheck stored values; validation metadata alone is not enforcement.",
+  "limits": "One integer-range rule only; not Excel interactive validation, formula-based rules or all validation types.",
+  "reference": "https://openpyxl.readthedocs.io/en/stable/validation.html",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

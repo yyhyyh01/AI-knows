@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-O04",
+  "topic_issue": null,
+  "domain": "AI办公",
+  "task_family": "文档处理",
+  "title": "PDF redaction: black rectangle does not remove underlying text",
+  "title_zh": "PDF黑框遮挡不等于删除敏感文字",
+  "web_slug": "pdf-redaction-overlay-text",
+  "related_knowledge_slugs": [
+    "pdf-text-extraction",
+    "output-validation"
+  ],
+  "environment": "Python 3.13.5, PyMuPDF 1.26.7",
+  "observed": true,
+  "corrected": false,
+  "expected": false,
+  "reproduce": "Insert SYNTHETIC-SECRET into one PDF page; draw filled black rectangle over search_for hit and save. Reopen, get_text still contains string. Add redact annotation, apply_redactions(), save new file garbage=4, reopen; get_text no longer contains it.",
+  "remedy": "Use actual redaction, not an overlay, and validate the sanitized copy; separately check metadata, annotations, attachments, OCR/images and other sensitive material.",
+  "limits": "Synthetic single text object; absence in get_text alone does not prove full sanitization. No private data.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

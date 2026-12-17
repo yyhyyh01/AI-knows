@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 58,
+  "answer": "PyTorch CUDA documentation distinguishes unused allocator cache from storage still held by live tensors. empty_cache is not a remedy for all live allocations. Capture version, GPU, peak allocated/reserved and failing stage before changing one setting; no GPU tested.",
+  "version": "PyTorch CUDA documentation (stable page reports 2.15; local CPU test 2.10)",
+  "source": "https://docs.pytorch.org/docs/stable/notes/cuda",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

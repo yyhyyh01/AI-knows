@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-O03",
+  "topic_issue": null,
+  "domain": "AI办公",
+  "task_family": "文件自动化",
+  "title": "HTTP 200 download contains HTML instead of Excel workbook",
+  "title_zh": "HTTP200下载内容是HTML而非XLSX",
+  "web_slug": "http-download-content-validation",
+  "related_knowledge_slugs": [
+    "api-integration",
+    "output-validation"
+  ],
+  "environment": "Python 3.13.5 urllib.request, http.server, zipfile",
+  "observed": true,
+  "corrected": false,
+  "expected": false,
+  "reproduce": "Serve local file download.xlsx containing '<html>login required</html>' via SimpleHTTPRequestHandler on ephemeral 127.0.0.1 port; urllib.request.urlopen yields HTTP 200. zipfile.is_zipfile(BytesIO(response bytes)) returns False.",
+  "remedy": "Treat HTTP success as transport only. Check intended content format, expected package parts, parseability and content; do not deliver HTML as XLSX.",
+  "limits": "Local synthetic response; ZIP signature is preliminary only, no remote authentication or complete OOXML validation.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

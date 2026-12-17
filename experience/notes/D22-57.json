@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 57,
+  "answer": "Wan 2.1 has a separate camera-control example with the Fun Camera v1.1 model and CLIP vision input. Do not assume a generic text prompt exposes identical controls. Compare subject and camera changes independently, fixed model/input/seed where supported.",
+  "version": "Wan 2.1 examples",
+  "source": "https://comfyanonymous.github.io/ComfyUI_examples/wan/",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

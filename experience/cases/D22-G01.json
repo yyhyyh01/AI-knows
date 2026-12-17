@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "case_id": "D22-G01",
+  "topic_issue": null,
+  "domain": "AI游戏",
+  "task_family": "程序与运行机制",
+  "title": "Collision layers and masks: layer number is not the bitmask",
+  "title_zh": "游戏碰撞层编号与掩码位运算",
+  "web_slug": "collision-layer-bitmask",
+  "related_knowledge_slugs": [
+    "collision-shapes"
+  ],
+  "environment": "Python 3.13.5 integer bitmask model",
+  "observed": false,
+  "corrected": true,
+  "expected": true,
+  "reproduce": "For one-based layer 5, target layer bit=1<<4. bool(5 & layer) is false; bool((1<<(5-1)) & layer) is true.",
+  "remedy": "Distinguish a one-based layer number from a bitmask; check both participating masks and intended engine semantics.",
+  "limits": "Pure bit arithmetic; no Godot/Unity execution or actual physics collision.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

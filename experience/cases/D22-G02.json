@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "case_id": "D22-G02",
+  "topic_issue": 53,
+  "domain": "AI游戏",
+  "task_family": "网络同步",
+  "title": "16-bit sequence wraparound breaks ordinary greater-than ordering",
+  "title_zh": "16位序列号回绕破坏普通比较",
+  "web_slug": null,
+  "related_knowledge_slugs": [],
+  "environment": "Python 3.13.5 integer model",
+  "observed": false,
+  "corrected": true,
+  "expected": true,
+  "reproduce": "old=65535,new=0; new>old false; 0<((new-old)&0xffff)<0x8000 true.",
+  "remedy": "For a wrapping uint16 counter use modular comparison only within an agreed half-range; reject/handle ambiguous half-range and stale sessions.",
+  "limits": "One wrap boundary, no actual networking, reorder window or session reset test.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

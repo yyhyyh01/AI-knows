@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 89,
+  "answer": "Godot 4.5 NavigationAgent3D updates path logic via get_next_path_position once per physics frame after setting target_position; avoidance and navigation data are separate concerns. Compare desired, safe and actual velocity and path reachability, then test density. No crowd or engine test.",
+  "version": "Godot 4.5",
+  "source": "https://docs.godotengine.org/en/4.5/classes/class_navigationagent3d.html",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

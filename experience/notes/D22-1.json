@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 1,
+  "answer": "Wan 2.1 example distinguishes starting-frame I2V from VACE reference conditioning; a reference need not appear as a literal frame. Use the intended conditioning type and inspect decoded boundary frames and identity separately. No generation acceptance.",
+  "version": "Wan 2.1 examples",
+  "source": "https://comfyanonymous.github.io/ComfyUI_examples/wan/",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

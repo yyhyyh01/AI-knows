@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "case_id": "D22-F03",
+  "topic_issue": null,
+  "domain": "AI影视",
+  "task_family": "视频剪辑",
+  "title": "29.97 drop-frame timecode conversion: skipped labels and ten-minute boundary",
+  "title_zh": "29.97 DF时间码跳号与十分钟边界",
+  "web_slug": "drop-frame-timecode",
+  "related_knowledge_slugs": [
+    "frame-rate-conversion",
+    "video-editing"
+  ],
+  "environment": "Python 3.13.5 arithmetic",
+  "observed": [
+    "00:01:00;00",
+    "00:09:59;12"
+  ],
+  "corrected": [
+    "00:01:00;02",
+    "00:10:00;00"
+  ],
+  "expected": [
+    "00:01:00;02",
+    "00:10:00;00"
+  ],
+  "reproduce": "Zero-based n=1800,17982; ordinary nominal 30 fps divmod formatting gives wrong DF labels. Compute d,m=divmod(n,17982); label=n+18*d+2*max(0,(m-2)//1798); hh,r=divmod(label,108000); mm,r=divmod(r,1800); ss,f=divmod(r,30); format HH:MM:SS;FF.",
+  "remedy": "Keep actual frame rate 30000/1001 and separate timecode numbering from media frames; DF skips labels, not pictures.",
+  "limits": "Only two boundary values from zero start; no 24h wrap, nonzero start, editor import or other rates.",
+  "reference": "https://www.bouncecolor.com/blogs/blogs/drop-frame-timecode-2997",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 82,
+  "answer": "ComfyUI upstream VAEDecodeTiled uses temporal_size/temporal_overlap for video VAEs and accounts for compression ratios. Record requested and effective settings; branch the same latent, compare spatial/temporal seams before final encoding. Main/master can change; inspect installed revision. No GPU test.",
+  "version": "ComfyUI master retrieved 2026-12-18",
+  "source": "https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

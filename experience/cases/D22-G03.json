@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-G03",
+  "topic_issue": null,
+  "domain": "AI游戏",
+  "task_family": "程序与运行机制",
+  "title": "Large world coordinates: float32 movement lost far from origin",
+  "title_zh": "大世界坐标float32精度丢失",
+  "web_slug": "large-world-float-precision",
+  "related_knowledge_slugs": [
+    "3d-games",
+    "game-assets"
+  ],
+  "environment": "NumPy 2.3.5, Python 3.13.5",
+  "observed": 0,
+  "corrected": 1,
+  "expected": 1,
+  "reproduce": "base=np.float32(1e8); float(np.float32(base+np.float32(1))-base) is 0.0; local float(np.float32(0)+np.float32(1)) is 1.0.",
+  "remedy": "Keep small relative coordinates or evaluate engine-supported higher precision; retain world origin/offset separately in a real rebase design.",
+  "limits": "Scalar demonstration, not a complete origin-shifting system or engine rendering/physics test.",
+  "reference": "https://docs.godotengine.org/en/stable/tutorials/physics/large_world_coordinates.html",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

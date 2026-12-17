@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "case_id": "D22-F02",
+  "topic_issue": 16,
+  "domain": "AI影视",
+  "task_family": "声音后期",
+  "title": "FFmpeg mono downmix cancels opposite-polarity stereo channels",
+  "title_zh": "FFmpeg反相立体声混成单声道抵消",
+  "web_slug": null,
+  "related_knowledge_slugs": [],
+  "environment": "FFmpeg 7.1.5, NumPy 2.3.5",
+  "observed": 0,
+  "corrected": 10000,
+  "expected": 10000,
+  "reproduce": "Generate 200 int16 samples L alternating +10000/-10000; R=-L, interleave stereo raw s16le, 8000 Hz. FFmpeg -f s16le -ar 8000 -ac 2 -i phase.raw -af 'pan=mono|c0=0.5*c0+0.5*c1' -f s16le mono.raw; repeat pan=mono|c0=c0. Measure max(abs(int32(samples))).",
+  "remedy": "Check channel correlation and per-channel peak before mono conversion. Select left channel only when the specification permits; don't apply universally.",
+  "limits": "Synthetic samples, peak only, no listening test, real dialogue or production mix.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

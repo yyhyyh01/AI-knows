@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-F01",
+  "topic_issue": null,
+  "domain": "AI影视",
+  "task_family": "视频剪辑",
+  "title": "FFmpeg segment muxer keyframes: fewer segments than requested",
+  "title_zh": "FFmpeg分段关键帧与实际分段数量",
+  "web_slug": "ffmpeg-segment-keyframes",
+  "related_knowledge_slugs": [
+    "ffmpeg",
+    "video-transcoding"
+  ],
+  "environment": "FFmpeg 7.1.5 (libx264), Python 3.13.5",
+  "observed": 1,
+  "corrected": 2,
+  "expected": 2,
+  "reproduce": "Create a 2 s 64x64 10 fps red clip with libx264 -g 40 -keyint_min 40 -sc_threshold 0 -bf 0. Segment with -c copy -f segment -segment_time 1 -reset_timestamps 1; count output files (1). Repeat with -c:v libx264 -force_key_frames 'expr:gte(t,n_forced*1)' -g 10 -sc_threshold 0 -bf 0 and same segment options; count (2).",
+  "remedy": "For exact split boundaries, encode matching keyframes when re-encoding is authorized, then check segment counts, timestamps and decode. Otherwise accept available keyframe boundaries.",
+  "limits": "Synthetic single-color video; count verified, not individual frame boundary duration, audio, quality or player acceptance.",
+  "reference": "https://www.ffmpeg.org/ffmpeg-formats.html",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

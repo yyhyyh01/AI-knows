@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issue": 62,
+  "answer": "Godot 4.5 threaded web exports require cross-origin isolation; single-thread builds avoid that specific requirement but may have limitations. Check actual response headers, crossOriginIsolated, resources, console and audio/input in target browser. Local Chromium attempt was blocked by net::ERR_BLOCKED_BY_ADMINISTRATOR before navigation; no browser or engine result.",
+  "version": "Godot 4.5",
+  "source": "https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html",
+  "checked": "2026-12-18",
+  "status": "documentation_supported_candidate",
+  "execution": "not_executed",
+  "external_verification": "unconfirmed"
+}

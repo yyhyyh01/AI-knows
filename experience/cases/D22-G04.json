@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "case_id": "D22-G04",
+  "topic_issue": null,
+  "domain": "AI游戏",
+  "task_family": "游戏AI",
+  "title": "Spatial hash grid: negative coordinates require floor not truncation",
+  "title_zh": "空间哈希网格负坐标分桶错误",
+  "web_slug": "spatial-hash-negative-coordinates",
+  "related_knowledge_slugs": [
+    "collision-shapes",
+    "pathfinding"
+  ],
+  "environment": "Python 3.13.5",
+  "observed": 0,
+  "corrected": -1,
+  "expected": -1,
+  "reproduce": "cell size=1, x=-0.1. int(x/1)=0 while math.floor(x/1)=-1.",
+  "remedy": "If cells are half-open intervals [i*s,(i+1)*s), floor division matches cell boundaries; test negatives and exact boundaries.",
+  "limits": "One scalar boundary, not a spatial hash performance, collision broad-phase or engine test.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}

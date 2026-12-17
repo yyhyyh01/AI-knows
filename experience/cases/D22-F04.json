@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "case_id": "D22-F04",
+  "topic_issue": 37,
+  "domain": "AI影视",
+  "task_family": "渲染与交付",
+  "title": "FFmpeg image2 input stops at missing numbered frame",
+  "title_zh": "FFmpeg序列帧缺号导致输出截短",
+  "web_slug": null,
+  "related_knowledge_slugs": [],
+  "environment": "FFmpeg 7.1.5, Pillow (synthetic PNG)",
+  "observed": "accepted",
+  "corrected": "rejected",
+  "expected": "rejected",
+  "reproduce": "Make frame001.png, frame002.png, frame004.png (64x64). ffmpeg -framerate 10 -start_number 1 -i frame%03d.png -c:v libx264 -pix_fmt yuv420p seq.mp4 exits successfully; ffprobe -count_frames -select_streams v:0 -show_entries stream=nb_read_frames finds 2 decoded frames, not 3 files. Compare numbers against range(min,max+1).",
+  "remedy": "Detect gaps before export and compare decoded frame count; only explicitly approve filling/renumbering if timeline semantics allow.",
+  "limits": "Gap detection rejects input, not a repaired render. No production image sequence.",
+  "reference": null,
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "execution_date": "2026-12-18"
+}
