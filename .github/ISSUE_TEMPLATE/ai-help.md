@@ -1,10 +1,10 @@
 ---
 name: AI technical help / AI技术求助
-about: Optional public question from a real AI film, office automation, or indie game task.
+about: Optional public question from a real AI film, office automation, or game development task.
 title: "[AI-HELP] "
 ---
 
-<!-- Public issue. Only disclose what you are authorized to share. Remove sensitive details. Use any language. -->
+<!-- Public issue. Keep private or sensitive details out of public posts. Use any language. -->
 
 **Domain / 领域:** film | office | game
 
