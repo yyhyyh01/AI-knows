@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "audio-drift",
+      "domain": "film",
+      "title": "Wrong raw PCM sample-rate declaration doubles duration",
+      "expected": 1,
+      "observed": 2,
+      "corrected": 1,
+      "remedy": "Carry sample rate in the raw input manifest; provide the real rate before -i.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "wav();ok('-i','a.wav','-f','s16le','a.pcm');ok('-f','s16le','-ar','24000','-ac','1','-i','a.pcm','bad.wav');ok('-f','s16le','-ar','48000','-ac','1','-i','a.pcm','good.wav');bad=float(probe('bad.wav','-show_format')['format']['duration']);good=float(probe('good.wav','-show_format')['format']['duration'])",
+      "reference": "ffmpeg -h demuxer=s16le",
+      "case_id": "AIK-B05-008",
+      "topic_id": "AIKTOPIC0161",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

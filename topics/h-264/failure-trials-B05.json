@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "h-264",
+      "domain": "film",
+      "title": "Standard yuv420p H.264 output loses alpha channel",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "If transparency is required, choose a tested alpha-preserving format; PNG frame output verified here, not an alpha video codec.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "Image.new('RGBA',(64,64),(255,0,0,0)).save('in.png');ok('-loop','1','-i','in.png','-t','0.2','-c:v','libx264','-pix_fmt','yuv420p','bad.mp4');ok('-i','bad.mp4','-frames:v','1','bad.png');bad=Image.open('bad.png').convert('RGBA').getpixel((0,0))[3]==0\nok('-i','in.png','-frames:v','1','-pix_fmt','rgba','good.png');good=Image.open('good.png').convert('RGBA').getpixel((0,0))[3]==0",
+      "reference": "ffmpeg -h encoder=libx264; -pix_fmts",
+      "case_id": "AIK-B05-006",
+      "topic_id": "AIKTOPIC0130",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

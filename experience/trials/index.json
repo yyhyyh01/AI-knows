@@ -4,8 +4,8 @@
  "topic_count": 669,
  "target_per_topic": 100,
  "target_total": 66900,
- "observed_this_batch": 40,
- "unexecuted_slots": 66765,
+ "observed_this_batch": 33,
+ "unexecuted_slots": 66732,
  "topics": [
   {
    "topic_id": "AIKTOPIC0001",
@@ -398,15 +398,19 @@
    "topic_id": "AIKTOPIC0054",
    "topic": "stream-copy-muxing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/stream-copy-muxing/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0055",
    "topic": "subtitle-extraction",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/subtitle-extraction/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0056",
@@ -706,15 +710,19 @@
    "topic_id": "AIKTOPIC0092",
    "topic": "ffmpeg",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/ffmpeg/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0093",
    "topic": "ffprobe",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/ffprobe/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0094",
@@ -825,22 +833,28 @@
    "topic_id": "AIKTOPIC0109",
    "topic": "pytorch",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pytorch/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0110",
    "topic": "opencv",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/opencv/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0111",
    "topic": "moviepy",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/moviepy/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0112",
@@ -965,15 +979,19 @@
    "topic_id": "AIKTOPIC0129",
    "topic": "webm",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/webm/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0130",
    "topic": "h-264",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/h-264/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0131",
@@ -1000,8 +1018,10 @@
    "topic_id": "AIKTOPIC0134",
    "topic": "aac",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/aac/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0135",
@@ -1016,8 +1036,10 @@
    "topic_id": "AIKTOPIC0136",
    "topic": "flac",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/flac/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0137",
@@ -1071,8 +1093,10 @@
    "topic_id": "AIKTOPIC0143",
    "topic": "safetensors",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/safetensors/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0144",
@@ -1199,8 +1223,10 @@
    "topic_id": "AIKTOPIC0161",
    "topic": "audio-drift",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/audio-drift/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0162",
@@ -1321,8 +1347,10 @@
    "topic_id": "AIKTOPIC0177",
    "topic": "data-entry",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/data-entry/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0178",
@@ -1671,8 +1699,10 @@
    "topic_id": "AIKTOPIC0222",
    "topic": "deduplication",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/deduplication/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0223",
@@ -1757,8 +1787,10 @@
    "topic_id": "AIKTOPIC0232",
    "topic": "external-workbooks",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/external-workbooks/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0233",
@@ -1780,8 +1812,10 @@
    "topic_id": "AIKTOPIC0235",
    "topic": "etl",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/etl/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0236",
@@ -2218,8 +2252,10 @@
    "topic_id": "AIKTOPIC0295",
    "topic": "pandas",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pandas/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0296",
@@ -2232,15 +2268,19 @@
    "topic_id": "AIKTOPIC0297",
    "topic": "numpy",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/numpy/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0298",
    "topic": "openpyxl",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/openpyxl/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0299",
@@ -2276,8 +2316,10 @@
    "topic_id": "AIKTOPIC0303",
    "topic": "pypdf",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pypdf/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0304",
@@ -2547,8 +2589,10 @@
    "topic_id": "AIKTOPIC0340",
    "topic": "json",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/json/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0341",
@@ -2570,8 +2614,10 @@
    "topic_id": "AIKTOPIC0343",
    "topic": "html",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/html/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0344",
@@ -2605,8 +2651,10 @@
    "topic_id": "AIKTOPIC0348",
    "topic": "office-open-xml",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/office-open-xml/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0349",
@@ -3131,15 +3179,19 @@
    "topic_id": "AIKTOPIC0418",
    "topic": "texture-maps",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/texture-maps/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0419",
    "topic": "materials",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/materials/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0420",
@@ -3161,8 +3213,10 @@
    "topic_id": "AIKTOPIC0422",
    "topic": "3d-model-generation",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/3d-model-generation/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0423",
@@ -3283,8 +3337,10 @@
    "topic_id": "AIKTOPIC0437",
    "topic": "asset-pipeline",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/asset-pipeline/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0438",
@@ -3318,8 +3374,10 @@
    "topic_id": "AIKTOPIC0442",
    "topic": "javascript",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/javascript/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0443",
@@ -3751,8 +3809,10 @@
    "topic_id": "AIKTOPIC0501",
    "topic": "game-compilation",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/game-compilation/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0502",
@@ -3976,8 +4036,10 @@
    "topic_id": "AIKTOPIC0532",
    "topic": "gltf",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/gltf/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0533",
@@ -4111,8 +4173,10 @@
    "topic_id": "AIKTOPIC0551",
    "topic": "script-compilation-error",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/script-compilation-error/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0552",
@@ -4139,8 +4203,10 @@
    "topic_id": "AIKTOPIC0555",
    "topic": "missing-model",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/missing-model/failure-trials-B05.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0556",
@@ -4956,7 +5022,7 @@
    "observed_count": 0
   }
  ],
- "observed_total": 135,
+ "observed_total": 168,
  "legacy_cases_outside_coverage": 4,
  "batches": [
   {
@@ -4980,6 +5046,14 @@
    "count": 40,
    "scope": "Synthetic image, office and game-model regression fixtures",
    "topic_count": 40
+  },
+  {
+   "id": "B05",
+   "count": 33,
+   "scope": "Local FFmpeg, Python libraries, asset formats, Node and C++ CLI tests",
+   "topic_count": 33,
+   "executed_fixture_count": 34,
+   "excluded_overlap": 1
   }
  ]
 }

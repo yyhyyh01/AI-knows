@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "office-open-xml",
+      "domain": "office",
+      "title": "Truncated XLSX ZIP is not a usable document even with correct extension",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Validate the package as ZIP and reopen through a workbook parser before declaring delivery successful.",
+      "limits": "Synthetic local library test; no production data or application GUI acceptance.",
+      "reproduce": "w=Workbook();w.active['A1']='ok';w.save('good.xlsx');p=pathlib.Path('good.xlsx');pathlib.Path('bad.xlsx').write_bytes(p.read_bytes()[:-50]);bad=zipfile.is_zipfile('bad.xlsx');good=zipfile.is_zipfile(p) and load_workbook(p).active['A1'].value=='ok'",
+      "reference": "Python zipfile and openpyxl load_workbook local APIs",
+      "case_id": "AIK-B05-021",
+      "topic_id": "AIKTOPIC0348",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

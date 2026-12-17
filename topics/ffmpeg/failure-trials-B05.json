@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "ffmpeg",
+      "domain": "film",
+      "title": "Optional missing audio stream makes unconditional mapping fail",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "When audio is optional, map 0:a? and verify the required video stream exists.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "video(); bad=ff('-i','in.mp4','-map','0:v','-map','0:a','-c','copy','bad.mp4').returncode==0\nr=ff('-i','in.mp4','-map','0:v','-map','0:a?','-c','copy','good.mp4'); good=r.returncode==0 and len(probe('good.mp4','-select_streams','v','-show_streams')['streams'])==1",
+      "reference": "ffmpeg -h full; stream mapping",
+      "case_id": "AIK-B05-001",
+      "topic_id": "AIKTOPIC0092",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

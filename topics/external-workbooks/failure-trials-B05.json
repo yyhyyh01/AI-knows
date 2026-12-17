@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "external-workbooks",
+      "domain": "office",
+      "title": "Formula cell stores an external workbook reference rather than a computed value",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Detect and flag unresolved external references; use a verified input snapshot or a calculation engine with authorized source access.",
+      "limits": "Synthetic local library test; no production data or application GUI acceptance.",
+      "reproduce": "w=Workbook();w.active['A1']='=[other.xlsx]Sheet1!A1';w.save('a.xlsx');f=load_workbook('a.xlsx').active['A1'].value;c=load_workbook('a.xlsx',data_only=True).active['A1'].value;bad=isinstance(c,(int,float));good='[other.xlsx]' in f and c is None",
+      "reference": "openpyxl formula versus data_only load; detection only, no resolution claimed",
+      "case_id": "AIK-B05-023",
+      "topic_id": "AIKTOPIC0232",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "unresolved_reference_detection",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "materials",
+      "domain": "game",
+      "title": "Material alpha factor alone does not specify blended glTF rendering",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Set explicit alphaMode BLEND when transparency is intended; inspect exported material metadata. Sorting and engine rendering need separate tests.",
+      "limits": "Synthetic mesh or asset-format test; no target game-engine acceptance.",
+      "reproduce": "from trimesh.visual.material import PBRMaterial\nfrom trimesh.visual.texture import TextureVisuals\ndef material(mode):\n m=trimesh.creation.box();m.visual=TextureVisuals(uv=np.zeros((len(m.vertices),2)),material=PBRMaterial(baseColorFactor=[255,255,255,128],alphaMode=mode));b=m.export(file_type='glb');n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n])['materials'][0]\nbad=material('OPAQUE').get('alphaMode')=='BLEND';good=material('BLEND').get('alphaMode')=='BLEND'",
+      "reference": "trimesh PBRMaterial / GLB JSON chunk",
+      "case_id": "AIK-B05-027",
+      "topic_id": "AIKTOPIC0419",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

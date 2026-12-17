@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "ffprobe",
+      "domain": "film",
+      "title": "Matroska stream nb_frames is unavailable without counting frames",
+      "expected": 12,
+      "observed": 0,
+      "corrected": 12,
+      "remedy": "Use -count_frames and nb_read_frames if frame count is not stored; decoding may be expensive.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "video();ok('-i','in.mp4','-c','copy','in.mkv'); s=probe('in.mkv','-select_streams','v','-show_entries','stream=nb_frames')['streams'][0];bad=int(s.get('nb_frames',0)) if s.get('nb_frames','N/A')!='N/A' else 0\ngood=int(probe('in.mkv','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames')['streams'][0]['nb_read_frames'])",
+      "reference": "ffprobe -h full; -count_frames",
+      "case_id": "AIK-B05-003",
+      "topic_id": "AIKTOPIC0093",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

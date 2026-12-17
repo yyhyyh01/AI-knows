@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "asset-pipeline",
+      "domain": "game",
+      "title": "Case-sensitive asset path mismatch breaks file resolution on Linux",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Use exact case in asset manifests and validate on target filesystem; case-insensitive systems may hide this error.",
+      "limits": "Synthetic mesh or asset-format test; no target game-engine acceptance.",
+      "reproduce": "pathlib.Path('Hero.obj').write_text('v 0 0 0\\n');bad=pathlib.Path('hero.obj').is_file();good=pathlib.Path('Hero.obj').is_file()",
+      "reference": "local filesystem path resolution",
+      "case_id": "AIK-B05-032",
+      "topic_id": "AIKTOPIC0437",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

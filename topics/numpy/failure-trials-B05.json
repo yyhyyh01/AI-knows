@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "numpy",
+      "domain": "office",
+      "title": "Saving an object array cannot be loaded with allow_pickle=False",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Use a non-object representation for simple text arrays; do not enable pickle for untrusted files.",
+      "limits": "Synthetic local library test; no production data or application GUI acceptance.",
+      "reproduce": "a=np.array(['A','B'],dtype=object);np.save('bad.npy',a)\ntry:np.load('bad.npy',allow_pickle=False);bad=True\nexcept ValueError:bad=False\nnp.save('good.npy',a.astype(str));good=np.load('good.npy',allow_pickle=False).tolist()==['A','B']",
+      "reference": "numpy.load local API",
+      "case_id": "AIK-B05-014",
+      "topic_id": "AIKTOPIC0297",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

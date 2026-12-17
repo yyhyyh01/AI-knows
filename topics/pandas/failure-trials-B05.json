@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "pandas",
+      "domain": "office",
+      "title": "GroupBy first can combine values from different input rows",
+      "expected": [
+        1,
+        null
+      ],
+      "observed": [
+        1,
+        2
+      ],
+      "corrected": [
+        1,
+        null
+      ],
+      "remedy": "If the first physical row is intended, use nth(0) rather than per-column first non-null aggregation.",
+      "limits": "Synthetic local library test; no production data or application GUI acceptance.",
+      "reproduce": "d=pd.DataFrame({'g':['a','a'],'x':[1,None],'y':[None,2]});v=d.groupby('g').first().iloc[0];bad=[None if pd.isna(v[k]) else int(v[k]) for k in ['x','y']];v=d.groupby('g').nth(0).iloc[0];good=[None if pd.isna(v[k]) else int(v[k]) for k in ['x','y']]",
+      "reference": "pandas GroupBy.first and nth local APIs",
+      "case_id": "AIK-B05-015",
+      "topic_id": "AIKTOPIC0295",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

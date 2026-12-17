@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "subtitle-extraction",
+      "domain": "film",
+      "title": "MP4 mov_text packets cannot be stream-copied to SRT",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Decode and encode as SRT for a text sidecar; validate cue content and timing.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "video();pathlib.Path('a.srt').write_text('1\\n00:00:00,000 --> 00:00:00,900\\nhello\\n');ok('-i','in.mp4','-i','a.srt','-map','0:v','-map','1:s','-c:v','copy','-c:s','mov_text','s.mp4');bad=ff('-i','s.mp4','-map','0:s:0','-c:s','copy','bad.srt').returncode==0\nok('-i','s.mp4','-map','0:s:0','-c:s','srt','good.srt');good='hello' in pathlib.Path('good.srt').read_text()",
+      "reference": "ffmpeg -h muxer=srt; subtitle codec compatibility",
+      "case_id": "AIK-B05-004",
+      "topic_id": "AIKTOPIC0055",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

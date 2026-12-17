@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "safetensors",
+      "domain": "film",
+      "title": "Shared tensor storage is rejected by safetensors direct serialization",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "For independent tensors where alias identity is not required, clone one before serialization; tied weights need model-aware save/load.",
+      "limits": "Synthetic local library test; no production data or application GUI acceptance.",
+      "reproduce": "a=torch.arange(4);d={'a':a,'b':a.view(4)}\ntry: stsave(d);bad=True\nexcept RuntimeError:bad=False\nr=stload(stsave({'a':a,'b':a.clone()}));good=torch.equal(r['a'],a) and torch.equal(r['b'],a)",
+      "reference": "safetensors.torch.save local API",
+      "case_id": "AIK-B05-012",
+      "topic_id": "AIKTOPIC0143",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

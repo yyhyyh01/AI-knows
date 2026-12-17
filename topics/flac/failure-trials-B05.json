@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "flac",
+      "domain": "film",
+      "title": "Forcing s16 before FLAC encoding loses low-level 24-bit samples",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Preserve source bit depth and verify decoded PCM; lossless codec does not undo prior quantization.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "pcm=np.array([1,-1,257,-257,65537,-65537],dtype='<i4');pathlib.Path('a.raw').write_bytes((pcm<<8).tobytes());ok('-f','s32le','-ar','48000','-ac','1','-i','a.raw','-c:a','flac','-sample_fmt','s16','bad.flac');ok('-f','s32le','-ar','48000','-ac','1','-i','a.raw','-c:a','flac','-sample_fmt','s32','good.flac');ok('-i','bad.flac','-f','s32le','bad.raw');ok('-i','good.flac','-f','s32le','good.raw');bad=pathlib.Path('bad.raw').read_bytes()==pathlib.Path('a.raw').read_bytes();good=pathlib.Path('good.raw').read_bytes()==pathlib.Path('a.raw').read_bytes()",
+      "reference": "ffmpeg -h encoder=flac",
+      "case_id": "AIK-B05-009",
+      "topic_id": "AIKTOPIC0136",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

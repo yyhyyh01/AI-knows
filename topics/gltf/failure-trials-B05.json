@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "gltf",
+      "domain": "game",
+      "title": "GLTF JSON alone cannot load when external buffer is absent",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Deliver the complete multi-file glTF export or a self-contained GLB; reopen exported scene.",
+      "limits": "Synthetic mesh or asset-format test; no target game-engine acceptance.",
+      "reproduce": "s=trimesh.Scene(trimesh.creation.box());files=trimesh.exchange.gltf.export_gltf(s);name=next(k for k in files if k.endswith('.gltf'));pathlib.Path(name).write_bytes(files[name])\ntry:trimesh.load(name,force='scene');bad=True\nexcept Exception:bad=False\nfor k,v in files.items():pathlib.Path(k).write_bytes(v)\ngood=len(trimesh.load(name,force='scene').geometry)==1",
+      "reference": "trimesh.exchange.gltf.export_gltf local API",
+      "case_id": "AIK-B05-025",
+      "topic_id": "AIKTOPIC0532",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}

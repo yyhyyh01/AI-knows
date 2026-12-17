@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "batch": "B05",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "opencv-python": "4.13.0.92",
+    "torch": "2.10.0+cpu",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "pypdf": "5.9.0",
+    "beautifulsoup4": "4.14.3",
+    "safetensors": "0.7.0",
+    "moviepy": "2.2.1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v22.16.0",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "cases": [
+    {
+      "topic": "stream-copy-muxing",
+      "domain": "film",
+      "title": "Video filter cannot be used with stream copy",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "When the delivery requires scaling, decode/filter/re-encode and verify resolution; do not claim stream-copy preservation.",
+      "limits": "FFmpeg local CLI execution; tiny synthetic inputs; no target-player acceptance.",
+      "reproduce": "video(); bad=ff('-i','in.mp4','-vf','scale=32:32','-c:v','copy','bad.mp4').returncode==0\nok('-i','in.mp4','-vf','scale=32:32','-c:v','libx264','good.mp4'); s=probe('good.mp4','-show_streams')['streams'][0];good=(s['width'],s['height'])==(32,32)",
+      "reference": "ffmpeg -h full; filters and stream copy",
+      "case_id": "AIK-B05-002",
+      "topic_id": "AIKTOPIC0054",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "verification_stage": "bounded_corrective_condition",
+      "reproduction_harness": "experience/trials/B05-reproduce.py"
+    }
+  ]
+}
