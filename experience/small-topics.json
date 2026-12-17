@@ -485,7 +485,8 @@
         "null-handling",
         "deduplication",
         "data-matching",
-        "data-cleaning"
+        "data-cleaning",
+        "duplicate-data"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -529,6 +530,14 @@
             18
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-cleaning/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/duplicate-data/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            18
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/duplicate-data/failure-trials-B02.json"
         }
       ]
     },
@@ -630,7 +639,9 @@
       "related_knowledge_slugs": [
         "save-migration",
         "save-corruption",
-        "save-compatibility"
+        "save-compatibility",
+        "game-saves",
+        "serialization"
       ],
       "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
@@ -666,6 +677,22 @@
             3
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-migration/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/game-saves/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            3
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-saves/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/serialization/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            3
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/serialization/failure-trials-B04.json"
         }
       ]
     },
@@ -1237,7 +1264,8 @@
       ],
       "related_knowledge_slugs": [
         "animation-state-machine",
-        "event-system"
+        "event-system",
+        "state-machine"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1257,6 +1285,14 @@
             33
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/event-system/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/state-machine/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            33
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/state-machine/failure-trials-B04.json"
         }
       ]
     },
@@ -1728,7 +1764,8 @@
         "pivot-table",
         "data-integrity",
         "data-analysis",
-        "pandas"
+        "pandas",
+        "incorrect-calculation"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1764,6 +1801,14 @@
             45
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pandas/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/incorrect-calculation/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            45
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/incorrect-calculation/failure-trials-B02.json"
         }
       ]
     },
