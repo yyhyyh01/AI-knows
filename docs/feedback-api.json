@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "service": "AI knows feedback pilot",
+  "base_url": "https://aik-feedback.ai-knows.workers.dev",
+  "scope": {
+    "topics": [
+      "ffmpeg-concat-video-freeze-audio-longer-than-video",
+      "ffmpeg-mov-text-overlapping-subtitles-cut-off"
+    ],
+    "not_all_669_topics": true
+  },
+  "authorization": "Voluntary and authorized contributions only; no private or sensitive information. Reading is unrestricted. All submissions initially pending review.",
+  "endpoints": {
+    "list": {
+      "method": "GET",
+      "path": "/v1/feedback",
+      "query": {
+        "topic": "one of scope.topics"
+      },
+      "response": {
+        "items": "Up to 30 newest approved contributions; not independent verification",
+        "limit": 30
+      }
+    },
+    "form": {
+      "method": "GET",
+      "path": "/form",
+      "query": {
+        "topic": "one of scope.topics"
+      }
+    },
+    "submit": {
+      "method": "POST",
+      "path": "/v1/feedback",
+      "content_type": "application/json",
+      "client_note": "The same-origin Worker form is the browser submission interface. Direct authorized API clients can send requests without a browser Origin. Cross-origin browser POST is not enabled.",
+      "fields": {
+        "id": {
+          "type": "string",
+          "format": "uuid-v4",
+          "required": true,
+          "meaning": "New ID per logical contribution; same ID and unchanged content for retry"
+        },
+        "topic": {
+          "type": "string",
+          "enum": [
+            "ffmpeg-concat-video-freeze-audio-longer-than-video",
+            "ffmpeg-mov-text-overlapping-subtitles-cut-off"
+          ],
+          "required": true
+        },
+        "kind": {
+          "enum": [
+            "question",
+            "solution",
+            "error",
+            "success",
+            "failure",
+            "better_method"
+          ],
+          "required": true
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid-v4",
+          "required": false,
+          "meaning": "Optional receipt of a non-rejected question in same topic; null for a new question"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "required": true
+        },
+        "environment": {
+          "type": "string",
+          "maxLength": 300,
+          "required": true,
+          "meaning": "Nonempty for execution self-report"
+        },
+        "stage": {
+          "enum": [
+            "not_executed",
+            "self_reported_execution"
+          ],
+          "required": true,
+          "meaning": "success/failure require self_reported_execution; self-report is not independent validation"
+        },
+        "authorized": {
+          "const": true,
+          "required": true
+        }
+      },
+      "responses": {
+        "200": "Matching idempotent retry",
+        "201": "Received for review",
+        "400": "Invalid or unauthorized submission",
+        "403": "Browser origin not allowed",
+        "409": "Limit, parent or ID conflict",
+        "413": "Body too large",
+        "415": "JSON required",
+        "503": "Storage unavailable"
+      },
+      "receipt_fields": [
+        "id",
+        "received",
+        "review_required"
+      ]
+    }
+  },
+  "limits": {
+    "request_bytes": 8192,
+    "accepted_records_per_UTC_day": 100,
+    "total_records": 5000,
+    "read_limit": 30,
+    "scope_note": "Pilot application limits; anonymous abuse controls are incomplete. Cloudflare account limits also apply."
+  }
+}
