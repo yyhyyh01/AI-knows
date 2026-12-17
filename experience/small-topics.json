@@ -1203,6 +1203,162 @@
       ],
       "evidence_status": "open_or_candidate",
       "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "模型工作流",
+      "issue": 81,
+      "topic": "ComfyUI workflow JSON and API prompt validation: missing class_type, node registry and custom nodes / ComfyUI工作流与API节点校验",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/81",
+      "related_discussions": [
+        81
+      ],
+      "related_knowledge_slugs": [
+        "comfyui-workflows",
+        "missing-workflow-node"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "模型工作流",
+      "issue": 82,
+      "topic": "Video generation VAE decoding: tiled decode, temporal flicker and color shifts / 视频生成VAE解码、分块与闪烁",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/82",
+      "related_discussions": [
+        82
+      ],
+      "related_knowledge_slugs": [
+        "video-flicker"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "声音后期",
+      "issue": 83,
+      "topic": "Dialogue audio cleanup and loudness normalization: quiet speech preservation and noise gates / 对白降噪、响度归一化与安静信号保护",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/83",
+      "related_discussions": [
+        83
+      ],
+      "related_knowledge_slugs": [
+        "audio-denoising",
+        "loudness-normalization"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据导入",
+      "issue": 84,
+      "topic": "CSV and TSV text parsing: UTF-8 BOM, quoted delimiters and field boundaries / CSV TSV文本解析、BOM与引号分隔符",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/84",
+      "related_discussions": [
+        84
+      ],
+      "related_knowledge_slugs": [
+        "csv-encoding-error",
+        "tsv"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "PDF处理",
+      "issue": 85,
+      "topic": "Encrypted PDF processing with pypdf: authorized passwords and page access validation / 加密PDF处理、授权密码与页面访问校验",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/85",
+      "related_discussions": [
+        85
+      ],
+      "related_knowledge_slugs": [
+        "pypdf"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "自动化验收",
+      "issue": 86,
+      "topic": "Agent execution logging and audit trails: append-only events and evidence retention / Agent执行日志、事件追加与证据保留",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/86",
+      "related_discussions": [
+        86
+      ],
+      "related_knowledge_slugs": [
+        "execution-logs"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "素材导入导出",
+      "issue": 87,
+      "topic": "OBJ and GLB asset format roundtrip: vertex topology, alpha and import processing / OBJ与GLB素材往返、顶点拓扑与透明度",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/87",
+      "related_discussions": [
+        87
+      ],
+      "related_knowledge_slugs": [
+        "asset-import",
+        "asset-export",
+        "obj"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "二维美术",
+      "issue": 88,
+      "topic": "Pixel art scaling and texture sampling: nearest neighbor, palette preservation and display resolution / 像素美术缩放、采样与色板保护",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/88",
+      "related_discussions": [
+        88
+      ],
+      "related_knowledge_slugs": [
+        "pixel-art"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "游戏AI",
+      "issue": 89,
+      "topic": "Godot navigation agents and crowd congestion: reachability, avoidance and collision diagnostics / Godot导航代理、避障与群体拥堵诊断",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/89",
+      "related_discussions": [
+        89
+      ],
+      "related_knowledge_slugs": [
+        "navigation-mesh",
+        "pathfinding-failed"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "调试与验收",
+      "issue": 90,
+      "topic": "Gameplay regression testing and reproducible bug reports: seeds, input traces and state assertions / 游戏玩法回归测试、随机种子与输入轨迹",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/90",
+      "related_discussions": [
+        90
+      ],
+      "related_knowledge_slugs": [
+        "game-logic-bug"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
     }
   ]
 }

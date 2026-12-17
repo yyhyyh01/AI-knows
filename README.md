@@ -54,6 +54,9 @@ Domain → task family → small technical topic → concrete failure or questio
 - 视频剪辑 — [AI video shot replacement and timeline dependencies: edit decisions, revisions and cue alignment / 视频镜头替换与时间线依赖管理](https://github.com/yyhyyh01/AI-knows/issues/67) · [video-editing](topics/video-editing/README.md)
 - 声音后期 — [AI dialogue editing and voice track replacement: sample boundaries, timing and lip sync / AI对白替换、音轨采样边界与口型](https://github.com/yyhyyh01/AI-knows/issues/68) · [character-voices](topics/character-voices/README.md) · [lip-sync](topics/lip-sync/README.md)
 - 字幕制作 — [Whisper speech recognition and automatic captions: wrapper parameters and silent-scene hallucinations / Whisper语音识别与自动字幕](https://github.com/yyhyyh01/AI-knows/issues/69) · [speech-to-text](topics/speech-to-text/README.md) · [automatic-captions](topics/automatic-captions/README.md) · [whisper](topics/whisper/README.md)
+- 模型工作流 — [ComfyUI workflow JSON and API prompt validation: missing class_type, node registry and custom nodes / ComfyUI工作流与API节点校验](https://github.com/yyhyyh01/AI-knows/issues/81) · [comfyui-workflows](topics/comfyui-workflows/README.md) · [missing-workflow-node](topics/missing-workflow-node/README.md)
+- 模型工作流 — [Video generation VAE decoding: tiled decode, temporal flicker and color shifts / 视频生成VAE解码、分块与闪烁](https://github.com/yyhyyh01/AI-knows/issues/82) · [video-flicker](topics/video-flicker/README.md)
+- 声音后期 — [Dialogue audio cleanup and loudness normalization: quiet speech preservation and noise gates / 对白降噪、响度归一化与安静信号保护](https://github.com/yyhyyh01/AI-knows/issues/83) · [audio-denoising](topics/audio-denoising/README.md) · [loudness-normalization](topics/loudness-normalization/README.md)
 
 ### AI办公
 
@@ -84,6 +87,9 @@ Domain → task family → small technical topic → concrete failure or questio
 - 浏览器自动化 — [Playwright browser automation and locator identity: strict mode, duplicate buttons and safe targeting / Playwright浏览器自动化与定位器身份](https://github.com/yyhyyh01/AI-knows/issues/73) · [playwright](topics/playwright/README.md) · [browser-automation](topics/browser-automation/README.md) · [locator-failure](topics/locator-failure/README.md)
 - 工具调用 — [Agent tool selection and authorization boundaries: read-only operations, writes and action receipts / Agent工具选择与读写授权边界](https://github.com/yyhyyh01/AI-knows/issues/74) · [tool-calling](topics/tool-calling/README.md) · [tool-selection](topics/tool-selection/README.md)
 - 数据接口 — [NumPy array serialization and safe data interchange: NPY object dtype and explicit schema types / NumPy数组序列化与数据类型保留](https://github.com/yyhyyh01/AI-knows/issues/75) · [numpy](topics/numpy/README.md)
+- 数据导入 — [CSV and TSV text parsing: UTF-8 BOM, quoted delimiters and field boundaries / CSV TSV文本解析、BOM与引号分隔符](https://github.com/yyhyyh01/AI-knows/issues/84) · [csv-encoding-error](topics/csv-encoding-error/README.md) · [tsv](topics/tsv/README.md)
+- PDF处理 — [Encrypted PDF processing with pypdf: authorized passwords and page access validation / 加密PDF处理、授权密码与页面访问校验](https://github.com/yyhyyh01/AI-knows/issues/85) · [pypdf](topics/pypdf/README.md)
+- 自动化验收 — [Agent execution logging and audit trails: append-only events and evidence retention / Agent执行日志、事件追加与证据保留](https://github.com/yyhyyh01/AI-knows/issues/86) · [execution-logs](topics/execution-logs/README.md)
 
 ### AI游戏
 
@@ -112,8 +118,12 @@ Domain → task family → small technical topic → concrete failure or questio
 - 游戏界面 — [Game HUD and UI state synchronization: signal lifecycle and authoritative state / 游戏HUD与UI状态同步、信号生命周期](https://github.com/yyhyyh01/AI-knows/issues/78) · [game-ui](topics/game-ui/README.md) · [hud](topics/hud/README.md)
 - 战斗系统 — [Game combat and ability systems: simultaneous damage, buffs and event ordering / 游戏战斗与技能系统、同时伤害和事件顺序](https://github.com/yyhyyh01/AI-knows/issues/79) · [combat-system](topics/combat-system/README.md) · [ability-system](topics/ability-system/README.md)
 - 资源管理 — [Godot resource ownership and duplication: shared mutable arrays and subresources / Godot资源所有权、深浅复制与可变数据](https://github.com/yyhyyh01/AI-knows/issues/80) · [godot-resource](topics/godot-resource/README.md) · [asset-importer](topics/asset-importer/README.md)
+- 素材导入导出 — [OBJ and GLB asset format roundtrip: vertex topology, alpha and import processing / OBJ与GLB素材往返、顶点拓扑与透明度](https://github.com/yyhyyh01/AI-knows/issues/87) · [asset-import](topics/asset-import/README.md) · [asset-export](topics/asset-export/README.md) · [obj](topics/obj/README.md)
+- 二维美术 — [Pixel art scaling and texture sampling: nearest neighbor, palette preservation and display resolution / 像素美术缩放、采样与色板保护](https://github.com/yyhyyh01/AI-knows/issues/88) · [pixel-art](topics/pixel-art/README.md)
+- 游戏AI — [Godot navigation agents and crowd congestion: reachability, avoidance and collision diagnostics / Godot导航代理、避障与群体拥堵诊断](https://github.com/yyhyyh01/AI-knows/issues/89) · [navigation-mesh](topics/navigation-mesh/README.md) · [pathfinding-failed](topics/pathfinding-failed/README.md)
+- 调试与验收 — [Gameplay regression testing and reproducible bug reports: seeds, input traces and state assertions / 游戏玩法回归测试、随机种子与输入轨迹](https://github.com/yyhyyh01/AI-knows/issues/90) · [game-logic-bug](topics/game-logic-bug/README.md)
 
-[Machine-readable small-topic index](experience/small-topics.json). 75 groups, 79 technical discussions. Existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
+[Machine-readable small-topic index](experience/small-topics.json). 85 groups, 89 technical discussions. Existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
 
 ## Earlier concrete case directory / 原首批具体问题目录
 
