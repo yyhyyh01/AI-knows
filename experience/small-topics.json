@@ -472,6 +472,497 @@
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频后期",
+      "issue": 35,
+      "topic": "Image and video color processing: RGB/BGR conversion, brightness and pixel ranges / 图像视频色彩处理、RGB/BGR与亮度",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/35",
+      "related_discussions": [
+        35
+      ],
+      "related_knowledge_slugs": [
+        "color-correction",
+        "color-grading"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "素材处理",
+      "issue": 36,
+      "topic": "Image asset formats and metadata: PNG alpha, JPEG conversion and EXIF orientation / 图像素材格式、PNG透明度与EXIF方向",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/36",
+      "related_discussions": [
+        36
+      ],
+      "related_knowledge_slugs": [
+        "png",
+        "image-assets"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "渲染与交付",
+      "issue": 37,
+      "topic": "Image sequence and batch rendering: frame numbering, asset identities and ordering / 序列帧批量渲染、素材标识与顺序",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/37",
+      "related_discussions": [
+        37
+      ],
+      "related_knowledge_slugs": [
+        "batch-rendering",
+        "asset-management"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "音频交付",
+      "issue": 38,
+      "topic": "Audio file encoding and delivery: WAV, FLAC, MP3, AAC and sample precision / 音频编码交付、WAV FLAC MP3 AAC与精度",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/38",
+      "related_discussions": [
+        38
+      ],
+      "related_knowledge_slugs": [
+        "wav",
+        "flac",
+        "mp3",
+        "aac"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "模型工作流",
+      "issue": 39,
+      "topic": "PyTorch tensor handling and safetensors model asset serialization / PyTorch张量处理与safetensors模型序列化",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/39",
+      "related_discussions": [
+        39
+      ],
+      "related_knowledge_slugs": [
+        "pytorch",
+        "safetensors"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "渲染与交付",
+      "issue": 40,
+      "topic": "Media output validation: ffprobe frame counts, MoviePy export and OpenCV image writes / 媒体交付验收、ffprobe帧数与输出文件",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/40",
+      "related_discussions": [
+        40
+      ],
+      "related_knowledge_slugs": [
+        "ffprobe",
+        "moviepy",
+        "opencv"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "编码交付",
+      "issue": 41,
+      "topic": "Video codec compatibility: H.264 pixel formats and encoder dimensions / 视频编码兼容、H.264像素格式与尺寸",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/41",
+      "related_discussions": [
+        41
+      ],
+      "related_knowledge_slugs": [
+        "codec-compatibility"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档模板",
+      "issue": 42,
+      "topic": "Word DOCX templates and layout preservation: placeholders, runs and nested tables / Word模板填充、跨run占位符与版式保护",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/42",
+      "related_discussions": [
+        42
+      ],
+      "related_knowledge_slugs": [
+        "document-templates",
+        "document-formatting",
+        "document-layout-corruption"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "Excel交付验收",
+      "issue": 43,
+      "topic": "Excel workbook structure and delivery checks: merged cells, invalid characters and OOXML packages / Excel工作簿结构与交付检查、合并单元格与OOXML",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/43",
+      "related_discussions": [
+        43
+      ],
+      "related_knowledge_slugs": [
+        "spreadsheet-automation",
+        "data-entry",
+        "office-open-xml"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据验收",
+      "issue": 44,
+      "topic": "Decimal precision and allocation in spreadsheet reports: rounding and total reconciliation / 表格数值精度、舍入与金额合计核对",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/44",
+      "related_discussions": [
+        44
+      ],
+      "related_knowledge_slugs": [
+        "financial-spreadsheets",
+        "data-validation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据分析",
+      "issue": 45,
+      "topic": "Pandas data aggregation and alignment: pivot tables, missing groups and indexes / pandas数据聚合、透视表与索引对齐",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/45",
+      "related_discussions": [
+        45
+      ],
+      "related_knowledge_slugs": [
+        "pivot-table",
+        "data-integrity"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据接口",
+      "issue": 46,
+      "topic": "XML and HTML document parsing: namespaces, text boundaries and extraction / XML HTML文档解析、命名空间与文本边界",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/46",
+      "related_discussions": [
+        46
+      ],
+      "related_knowledge_slugs": [
+        "xml",
+        "html"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档转换",
+      "issue": 47,
+      "topic": "PDF page geometry and rendering conversion: rotation-aware dimensions / PDF页面几何、旋转与渲染转换",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/47",
+      "related_discussions": [
+        47
+      ],
+      "related_knowledge_slugs": [
+        "pdf-conversion"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "模型制作",
+      "issue": 48,
+      "topic": "Game mesh validation and geometry cleanup: degenerate faces, vertex identity and winding / 游戏网格几何校验、退化面与顶点面序",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/48",
+      "related_discussions": [
+        48
+      ],
+      "related_knowledge_slugs": [
+        "mesh-optimization",
+        "3d-model-generation",
+        "3d-models"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "角色制作",
+      "issue": 49,
+      "topic": "Game character rigging and skin weight validation / 游戏角色骨骼绑定与蒙皮权重校验",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/49",
+      "related_discussions": [
+        49
+      ],
+      "related_knowledge_slugs": [
+        "rigging"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "游戏AI",
+      "issue": 50,
+      "topic": "Game AI pathfinding: weighted navigation costs and shortest paths / 游戏AI寻路、权重与导航路径",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/50",
+      "related_discussions": [
+        50
+      ],
+      "related_knowledge_slugs": [
+        "pathfinding"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "玩法系统",
+      "issue": 51,
+      "topic": "Game inventory and reward systems: transaction rules, capacities and integer distribution / 游戏背包与奖励系统、容量与事务规则",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/51",
+      "related_discussions": [
+        51
+      ],
+      "related_knowledge_slugs": [
+        "inventory-system",
+        "game-balancing"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "关卡与内容生成",
+      "issue": 52,
+      "topic": "Procedural game generation and deterministic random streams / 游戏程序化生成与随机种子复现",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/52",
+      "related_discussions": [
+        52
+      ],
+      "related_knowledge_slugs": [
+        "procedural-generation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "网络同步",
+      "issue": 53,
+      "topic": "Multiplayer game state synchronization and packet ordering / 多人游戏状态同步、序列号与乱序快照",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/53",
+      "related_discussions": [
+        53
+      ],
+      "related_knowledge_slugs": [
+        "network-synchronization"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "性能优化",
+      "issue": 54,
+      "topic": "Game performance profiling and asset cache budgets: frame stalls and cache eviction / 游戏性能分析与素材缓存预算",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/54",
+      "related_discussions": [
+        54
+      ],
+      "related_knowledge_slugs": [
+        "game-performance-profiling-tools",
+        "asset-loading-hitch"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "程序与运行机制",
+      "issue": 55,
+      "topic": "Game object pooling and lifecycle reset: reused entities and gameplay state / 游戏对象池与实体复用状态重置",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/55",
+      "related_discussions": [
+        55
+      ],
+      "related_knowledge_slugs": [
+        "object-pooling"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据接口",
+      "issue": 56,
+      "topic": "YAML configuration parsing: implicit scalar types, quoted strings and schema validation / YAML配置解析与隐式类型转换",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/56",
+      "related_discussions": [
+        56
+      ],
+      "related_knowledge_slugs": [
+        "yaml"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频生成",
+      "issue": 57,
+      "topic": "Image-to-video prompting and motion control: subject action, camera motion and reference images / 图生视频提示词与运动控制",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/57",
+      "related_discussions": [
+        57
+      ],
+      "related_knowledge_slugs": [
+        "image-to-video",
+        "motion-control"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "模型工作流",
+      "issue": 58,
+      "topic": "ComfyUI video generation and GPU memory troubleshooting: Wan workflows, CUDA OOM and pinned memory / ComfyUI Wan视频生成与CUDA显存排查",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/58",
+      "related_discussions": [
+        58
+      ],
+      "related_knowledge_slugs": [
+        "comfyui",
+        "wan",
+        "cuda-out-of-memory"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "创作与策划",
+      "issue": 59,
+      "topic": "AI film storyboard and shot planning: preflight checks before video generation / AI影视分镜与镜头预审",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/59",
+      "related_discussions": [
+        59
+      ],
+      "related_knowledge_slugs": [
+        "storyboard",
+        "shot-planning"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "素材管理",
+      "issue": 60,
+      "topic": "AI-generated media and game asset provenance: generation manifests and license records / AI影视游戏素材来源、生成清单与授权记录",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/60",
+      "related_discussions": [
+        60
+      ],
+      "related_knowledge_slugs": [
+        "generation-manifest",
+        "asset-licensing"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "程序与运行机制",
+      "issue": 61,
+      "topic": "Godot scene lifecycle and persistent session state: Autoload, transitions and reset rules / Godot场景切换与会话状态",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/61",
+      "related_discussions": [
+        61
+      ],
+      "related_knowledge_slugs": [
+        "persistent-state"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "构建发布与调试",
+      "issue": 62,
+      "topic": "Godot web export and browser compatibility: SharedArrayBuffer and cross-origin isolation / Godot Web导出与浏览器兼容",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/62",
+      "related_discussions": [
+        62
+      ],
+      "related_knowledge_slugs": [
+        "godot-web-sharedarraybuffer-cross-origin-isolation"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "开发协作",
+      "issue": 63,
+      "topic": "Multi-agent game development integration: module interface contracts and regression tests / 多Agent游戏开发接口契约与集成测试",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/63",
+      "related_discussions": [
+        63
+      ],
+      "related_knowledge_slugs": [
+        "multi-agent-collaboration"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "报告验收",
+      "issue": 64,
+      "topic": "AI office report evidence audit: citation verification, numerical reconciliation and deliverable checks / AI办公报告证据审计与交付核验",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/64",
+      "related_discussions": [
+        64
+      ],
+      "related_knowledge_slugs": [
+        "report-audit"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据导入",
+      "issue": 65,
+      "topic": "Excel Power Query and ETL data types: text identifiers, numeric storage and conversion errors / Power Query与ETL字段类型及转换错误",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/65",
+      "related_discussions": [
+        65
+      ],
+      "related_knowledge_slugs": [
+        "power-query",
+        "etl"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
     }
   ]
 }
