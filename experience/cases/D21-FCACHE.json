@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "case_id": "D21-FCACHE",
-  "topic_issue": null,
+  "topic_issue": 106,
   "title": "AI video batch render resumes with stale output after prompt or source change",
   "environment": "python 3.13.5",
   "expected": false,

@@ -2225,7 +2225,7 @@
         "storyboard",
         "shot-planning"
       ],
-      "evidence_status": "open_or_candidate",
+      "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
       "case_sources": [
         {
@@ -2235,6 +2235,14 @@
             59
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F09.md"
+        },
+        {
+          "path": "experience/cases/D21-F09.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            59
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-F09.json"
         }
       ]
     },
@@ -2251,7 +2259,7 @@
         "generation-manifest",
         "asset-licensing"
       ],
-      "evidence_status": "open_or_candidate",
+      "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
       "case_sources": [
         {
@@ -2269,6 +2277,14 @@
             60
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G07.md"
+        },
+        {
+          "path": "experience/cases/D21-F10.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            60
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-F10.json"
         }
       ]
     },
@@ -2334,7 +2350,7 @@
       "related_knowledge_slugs": [
         "multi-agent-collaboration"
       ],
-      "evidence_status": "open_or_candidate",
+      "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
       "case_sources": [
         {
@@ -2344,6 +2360,14 @@
             63
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G08.md"
+        },
+        {
+          "path": "experience/cases/D21-G08.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            63
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-G08.json"
         }
       ]
     },
@@ -2359,7 +2383,7 @@
       "related_knowledge_slugs": [
         "report-audit"
       ],
-      "evidence_status": "open_or_candidate",
+      "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
       "case_sources": [
         {
@@ -2377,6 +2401,22 @@
             64
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O05.md"
+        },
+        {
+          "path": "experience/cases/D21-O10.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            64
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-O10.json"
+        },
+        {
+          "path": "experience/cases/D21-O05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            64
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-O05.json"
         }
       ]
     },
@@ -3562,6 +3602,32 @@
             105
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/javascript/failure-trials-B05.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "渲染与交付",
+      "issue": 106,
+      "topic": "AI video batch render cache invalidation: stale clips after prompt or input changes / AI视频批量渲染缓存失效与旧镜头误复用",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/106",
+      "related_discussions": [
+        106
+      ],
+      "related_knowledge_slugs": [
+        "batch-rendering",
+        "generation-manifest"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D21-FCACHE.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            106
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-FCACHE.json"
         }
       ]
     }

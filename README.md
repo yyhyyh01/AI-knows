@@ -31,6 +31,8 @@ Domain → task family → small technical topic → concrete failure or questio
 
 ### AI影视
 
+- 渲染与交付 — [AI video batch render cache invalidation: stale clips after prompt or input changes / AI视频批量渲染缓存失效与旧镜头误复用](https://github.com/yyhyyh01/AI-knows/issues/106) · [Knowledge page](docs/ai-video-render-cache-stale-inputs/index.html)
+
 - 视频剪辑 — [FFmpeg video processing / FFmpeg视频处理](https://github.com/yyhyyh01/AI-knows/issues/8) · [ffmpeg](topics/ffmpeg/README.md) · [video-transcoding](topics/video-transcoding/README.md) · [video-concatenation](topics/video-concatenation/README.md) · [subtitle-muxing](topics/subtitle-muxing/README.md) · [stream-copy-muxing](topics/stream-copy-muxing/README.md) · [frame-rate-conversion](topics/frame-rate-conversion/README.md)
 - 视频生成 — [AI video clip continuity / AI视频片段连续性](https://github.com/yyhyyh01/AI-knows/issues/1) · [character-consistency](topics/character-consistency/README.md) · [first-and-last-frame](topics/first-and-last-frame/README.md)
 - 视频后期 — [Video compositing, alpha and chroma key / 视频合成与抠像](https://github.com/yyhyyh01/AI-knows/issues/15) · [video-compositing](topics/video-compositing/README.md) · [chroma-key](topics/chroma-key/README.md) · [masking](topics/masking/README.md) · [alpha-channel](topics/alpha-channel/README.md)
@@ -138,7 +140,7 @@ Domain → task family → small technical topic → concrete failure or questio
 - 故障诊断 — [Game progression deadlocks: wait dependencies and bounded no-progress detection / 游戏进程卡死、等待依赖与无进展检测](https://github.com/yyhyyh01/AI-knows/issues/104) · [game-deadlock](topics/game-deadlock/README.md)
 - 程序与运行机制 — [JavaScript game data ordering: numeric leaderboard sorting and tie policy / JavaScript游戏数据排序、排行榜与同分规则](https://github.com/yyhyyh01/AI-knows/issues/105) · [javascript](topics/javascript/README.md)
 
-[Machine-readable small-topic index](experience/small-topics.json). 100 groups, 104 technical discussions, 217 source-file references (not execution counts). Existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
+[Machine-readable small-topic index](experience/small-topics.json). 101 groups, 105 technical discussions, 223 source-file references (not execution counts). Existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
 
 ## Earlier concrete case directory / 原首批具体问题目录
 
