@@ -304,7 +304,7 @@
       ]
     }
   ],
-  "discovery_boundary": "Full English and Chinese keyword inventories, expanded localized terms and twelve contiguous invitation/case sections are on README. Search rank and traffic impact unmeasured.",
+  "discovery_boundary": "Full English and Chinese keyword inventories, expanded localized terms and twelve contiguous invitation/case sections are on README. Search rank and traffic impact unmeasured. Keyword links lead to topic folders, including existing related records where available and question/experience routes where none are indexed.",
   "homepage_vocabulary": {
     "path": "../README.md",
     "language_order": [
@@ -330,5 +330,15 @@
     "language_sections_contiguous": true,
     "other_ten_languages": "Expanded localized vocabulary with original technical tool names; not a complete per-term translation of all 628 pairs.",
     "scope": "Three domains. Tool names indicate discussion topics rather than downloads or verified fixes."
+  },
+  "topic_directory": {
+    "path": "../topics/README.md",
+    "index": "../topics/index.json",
+    "canonical_folders": 669,
+    "keyword_rows": 628,
+    "task_queries": 48,
+    "localized_search_aliases": 97,
+    "linked_topics": 183,
+    "question_flow": "One public issue per question; others reply in its comments. Topic ID in issue title allows lookup. Sharing optional; no new approval process."
   }
 }

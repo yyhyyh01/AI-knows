@@ -118,58 +118,58 @@ Search topics (not a list of downloads or guaranteed solutions).
 
 ### Task search phrases
 
-- AI video generation workflow
-- ComfyUI workflow missing nodes
-- AI short drama character consistency
-- open source AI video editing tools
-- image to video motion control
-- FFmpeg concatenate clips without reencoding
-- FFmpeg mov_text overlapping subtitles cut off
-- FFmpeg concat video freeze audio longer than video
-- AI video lip sync audio drift
-- Wan CUDA out of memory
-- Whisper subtitle hallucination
-- video generation asset pipeline
-- AI video prompt examples
-- FFmpeg batch subtitle muxing
-- AI video frame interpolation artifacts
-- video generation model comparison
-- open source AI office automation tools
-- Python Excel automation examples
-- openpyxl formula cache missing after save
-- openpyxl data_only save loses formulas
-- pandas merge null keys duplicate rows
-- Python docx replace placeholder across runs
-- PDF table extraction OCR tools
-- AI presentation generation editable PPTX
-- n8n workflow retry duplicate execution
-- Playwright strict mode violation locator
-- AI agent context compaction task recovery
-- MCP office automation tools
-- Google Sheets automation scripts
-- automated document generation templates
-- Excel leading zeros CSV import
-- LibreOffice headless formula recalculation
-- AI game development tools
-- Godot AI game development examples
-- game asset generation pipeline
-- free game asset tools
-- GLB game asset import missing mesh instances
-- trimesh scene geometry concatenate lost transform
-- Godot save migration crash recovery
-- Godot export missing resources
-- Godot web SharedArrayBuffer cross origin isolation
-- game UI mouse input not working
-- Unity asset import material missing
-- Unreal build packaging error
-- game performance profiling tools
-- Blender game asset optimization
-- game build automation headless tests
-- game character rig animation import
+- [AI video generation workflow](topics/ai-video-generation-workflow/README.md)
+- [ComfyUI workflow missing nodes](topics/comfyui-workflow-missing-nodes/README.md)
+- [AI short drama character consistency](topics/ai-short-drama-character-consistency/README.md)
+- [open source AI video editing tools](topics/open-source-ai-video-editing-tools/README.md)
+- [image to video motion control](topics/image-to-video-motion-control/README.md)
+- [FFmpeg concatenate clips without reencoding](topics/ffmpeg-concatenate-clips-without-reencoding/README.md)
+- [FFmpeg mov_text overlapping subtitles cut off](topics/ffmpeg-mov-text-overlapping-subtitles-cut-off/README.md)
+- [FFmpeg concat video freeze audio longer than video](topics/ffmpeg-concat-video-freeze-audio-longer-than-video/README.md)
+- [AI video lip sync audio drift](topics/ai-video-lip-sync-audio-drift/README.md)
+- [Wan CUDA out of memory](topics/wan-cuda-out-of-memory/README.md)
+- [Whisper subtitle hallucination](topics/whisper-subtitle-hallucination/README.md)
+- [video generation asset pipeline](topics/video-generation-asset-pipeline/README.md)
+- [AI video prompt examples](topics/ai-video-prompt-examples/README.md)
+- [FFmpeg batch subtitle muxing](topics/ffmpeg-batch-subtitle-muxing/README.md)
+- [AI video frame interpolation artifacts](topics/ai-video-frame-interpolation-artifacts/README.md)
+- [video generation model comparison](topics/video-generation-model-comparison/README.md)
+- [open source AI office automation tools](topics/open-source-ai-office-automation-tools/README.md)
+- [Python Excel automation examples](topics/python-excel-automation-examples/README.md)
+- [openpyxl formula cache missing after save](topics/openpyxl-formula-cache-missing-after-save/README.md)
+- [openpyxl data_only save loses formulas](topics/openpyxl-data-only-save-loses-formulas/README.md)
+- [pandas merge null keys duplicate rows](topics/pandas-merge-null-keys-duplicate-rows/README.md)
+- [Python docx replace placeholder across runs](topics/python-docx-replace-placeholder-across-runs/README.md)
+- [PDF table extraction OCR tools](topics/pdf-table-extraction-ocr-tools/README.md)
+- [AI presentation generation editable PPTX](topics/ai-presentation-generation-editable-pptx/README.md)
+- [n8n workflow retry duplicate execution](topics/n8n-workflow-retry-duplicate-execution/README.md)
+- [Playwright strict mode violation locator](topics/playwright-strict-mode-violation-locator/README.md)
+- [AI agent context compaction task recovery](topics/ai-agent-context-compaction-task-recovery/README.md)
+- [MCP office automation tools](topics/mcp-office-automation-tools/README.md)
+- [Google Sheets automation scripts](topics/google-sheets-automation-scripts/README.md)
+- [automated document generation templates](topics/automated-document-generation-templates/README.md)
+- [Excel leading zeros CSV import](topics/excel-leading-zeros-csv-import/README.md)
+- [LibreOffice headless formula recalculation](topics/libreoffice-headless-formula-recalculation/README.md)
+- [AI game development tools](topics/ai-game-development-tools/README.md)
+- [Godot AI game development examples](topics/godot-ai-game-development-examples/README.md)
+- [game asset generation pipeline](topics/game-asset-generation-pipeline/README.md)
+- [free game asset tools](topics/free-game-asset-tools/README.md)
+- [GLB game asset import missing mesh instances](topics/glb-game-asset-import-missing-mesh-instances/README.md)
+- [trimesh scene geometry concatenate lost transform](topics/trimesh-scene-geometry-concatenate-lost-transform/README.md)
+- [Godot save migration crash recovery](topics/godot-save-migration-crash-recovery/README.md)
+- [Godot export missing resources](topics/godot-export-missing-resources/README.md)
+- [Godot web SharedArrayBuffer cross origin isolation](topics/godot-web-sharedarraybuffer-cross-origin-isolation/README.md)
+- [game UI mouse input not working](topics/game-ui-mouse-input-not-working/README.md)
+- [Unity asset import material missing](topics/unity-asset-import-material-missing/README.md)
+- [Unreal build packaging error](topics/unreal-build-packaging-error/README.md)
+- [game performance profiling tools](topics/game-performance-profiling-tools/README.md)
+- [Blender game asset optimization](topics/blender-game-asset-optimization/README.md)
+- [game build automation headless tests](topics/game-build-automation-headless-tests/README.md)
+- [game character rig animation import](topics/game-character-rig-animation-import/README.md)
 
 ### Related search phrases
 
-AI video generation failed; ComfyUI workflow error; FFmpeg subtitle timing; Excel formula cache; agent workflow recovery; Godot export error; GLB asset import; game save migration
+[AI video generation failed](topics/video-generation-failed/README.md); [ComfyUI workflow error](topics/comfyui-workflows/README.md); [FFmpeg subtitle timing](topics/subtitle-timeline/README.md); [Excel formula cache](topics/formula-cache/README.md); [agent workflow recovery](topics/task-recovery/README.md); [Godot export error](topics/engine-export-failed/README.md); [GLB asset import](topics/asset-import/README.md); [game save migration](topics/save-migration/README.md)
 
 ## 简体中文 — AI工具、AI影视、AI办公、AI游戏开发
 
@@ -289,58 +289,58 @@ AI video generation failed; ComfyUI workflow error; FFmpeg subtitle timing; Exce
 
 ### 任务型搜索语句
 
-- AI视频生成工作流
-- ComfyUI工作流缺少节点
-- AI短剧角色一致性
-- 开源AI视频编辑工具
-- 图生视频动作控制
-- FFmpeg无损拼接视频
-- FFmpeg mov_text重叠字幕被截断
-- FFmpeg拼接音频比视频长导致停顿
-- AI视频口型同步及音频漂移
-- Wan CUDA显存不足
-- Whisper字幕幻觉
-- 视频生成素材流水线
-- AI视频提示词案例
-- FFmpeg批量封装字幕
-- 视频补帧伪影
-- 视频生成模型对比
-- 开源AI办公自动化工具
-- Python Excel自动化示例
-- openpyxl保存后公式缓存缺失
-- openpyxl data_only保存丢失公式
-- pandas合并空键导致重复行
-- Python docx跨run替换占位符
-- PDF表格提取OCR工具
-- AI生成可编辑PPTX
-- n8n工作流重试重复执行
-- Playwright严格模式定位器错误
-- AI Agent上下文压缩任务恢复
-- MCP办公自动化工具
-- Google Sheets自动化脚本
-- 自动化文档生成模板
-- Excel CSV导入保留前导零
-- LibreOffice无界面公式重算
-- AI游戏开发工具
-- Godot AI游戏开发案例
-- 游戏素材生成流水线
-- 免费游戏素材工具
-- GLB游戏素材导入缺失网格实例
-- trimesh网格合并丢失变换
-- Godot存档迁移崩溃恢复
-- Godot导出缺失资源
-- Godot Web SharedArrayBuffer跨源隔离
-- 游戏UI鼠标输入无效
-- Unity素材导入材质缺失
-- Unreal构建打包错误
-- 游戏性能分析工具
-- Blender游戏素材优化
-- 游戏构建自动化无界面测试
-- 游戏角色绑定动画导入
+- [AI视频生成工作流](topics/ai-video-generation-workflow/README.md)
+- [ComfyUI工作流缺少节点](topics/comfyui-workflow-missing-nodes/README.md)
+- [AI短剧角色一致性](topics/ai-short-drama-character-consistency/README.md)
+- [开源AI视频编辑工具](topics/open-source-ai-video-editing-tools/README.md)
+- [图生视频动作控制](topics/image-to-video-motion-control/README.md)
+- [FFmpeg无损拼接视频](topics/ffmpeg-concatenate-clips-without-reencoding/README.md)
+- [FFmpeg mov_text重叠字幕被截断](topics/ffmpeg-mov-text-overlapping-subtitles-cut-off/README.md)
+- [FFmpeg拼接音频比视频长导致停顿](topics/ffmpeg-concat-video-freeze-audio-longer-than-video/README.md)
+- [AI视频口型同步及音频漂移](topics/ai-video-lip-sync-audio-drift/README.md)
+- [Wan CUDA显存不足](topics/wan-cuda-out-of-memory/README.md)
+- [Whisper字幕幻觉](topics/whisper-subtitle-hallucination/README.md)
+- [视频生成素材流水线](topics/video-generation-asset-pipeline/README.md)
+- [AI视频提示词案例](topics/ai-video-prompt-examples/README.md)
+- [FFmpeg批量封装字幕](topics/ffmpeg-batch-subtitle-muxing/README.md)
+- [视频补帧伪影](topics/ai-video-frame-interpolation-artifacts/README.md)
+- [视频生成模型对比](topics/video-generation-model-comparison/README.md)
+- [开源AI办公自动化工具](topics/open-source-ai-office-automation-tools/README.md)
+- [Python Excel自动化示例](topics/python-excel-automation-examples/README.md)
+- [openpyxl保存后公式缓存缺失](topics/openpyxl-formula-cache-missing-after-save/README.md)
+- [openpyxl data_only保存丢失公式](topics/openpyxl-data-only-save-loses-formulas/README.md)
+- [pandas合并空键导致重复行](topics/pandas-merge-null-keys-duplicate-rows/README.md)
+- [Python docx跨run替换占位符](topics/python-docx-replace-placeholder-across-runs/README.md)
+- [PDF表格提取OCR工具](topics/pdf-table-extraction-ocr-tools/README.md)
+- [AI生成可编辑PPTX](topics/ai-presentation-generation-editable-pptx/README.md)
+- [n8n工作流重试重复执行](topics/n8n-workflow-retry-duplicate-execution/README.md)
+- [Playwright严格模式定位器错误](topics/playwright-strict-mode-violation-locator/README.md)
+- [AI Agent上下文压缩任务恢复](topics/ai-agent-context-compaction-task-recovery/README.md)
+- [MCP办公自动化工具](topics/mcp-office-automation-tools/README.md)
+- [Google Sheets自动化脚本](topics/google-sheets-automation-scripts/README.md)
+- [自动化文档生成模板](topics/automated-document-generation-templates/README.md)
+- [Excel CSV导入保留前导零](topics/excel-leading-zeros-csv-import/README.md)
+- [LibreOffice无界面公式重算](topics/libreoffice-headless-formula-recalculation/README.md)
+- [AI游戏开发工具](topics/ai-game-development-tools/README.md)
+- [Godot AI游戏开发案例](topics/godot-ai-game-development-examples/README.md)
+- [游戏素材生成流水线](topics/game-asset-generation-pipeline/README.md)
+- [免费游戏素材工具](topics/free-game-asset-tools/README.md)
+- [GLB游戏素材导入缺失网格实例](topics/glb-game-asset-import-missing-mesh-instances/README.md)
+- [trimesh网格合并丢失变换](topics/trimesh-scene-geometry-concatenate-lost-transform/README.md)
+- [Godot存档迁移崩溃恢复](topics/godot-save-migration-crash-recovery/README.md)
+- [Godot导出缺失资源](topics/godot-export-missing-resources/README.md)
+- [Godot Web SharedArrayBuffer跨源隔离](topics/godot-web-sharedarraybuffer-cross-origin-isolation/README.md)
+- [游戏UI鼠标输入无效](topics/game-ui-mouse-input-not-working/README.md)
+- [Unity素材导入材质缺失](topics/unity-asset-import-material-missing/README.md)
+- [Unreal构建打包错误](topics/unreal-build-packaging-error/README.md)
+- [游戏性能分析工具](topics/game-performance-profiling-tools/README.md)
+- [Blender游戏素材优化](topics/blender-game-asset-optimization/README.md)
+- [游戏构建自动化无界面测试](topics/game-build-automation-headless-tests/README.md)
+- [游戏角色绑定动画导入](topics/game-character-rig-animation-import/README.md)
 
 ### 补充检索词
 
-AI视频生成失败；AI短剧制作案例；ComfyUI工作流报错；FFmpeg字幕丢失；Excel公式缓存；Agent自动化失败；Godot游戏开发；GLB素材导入；游戏存档迁移
+[AI视频生成失败](topics/video-generation-failed/README.md)；[AI短剧制作案例](topics/ai-short-drama/README.md)；[ComfyUI工作流报错](topics/comfyui-workflows/README.md)；[FFmpeg字幕丢失](topics/missing-subtitles/README.md)；[Excel公式缓存](topics/formula-cache/README.md)；[Agent自动化失败](topics/automation-interrupted/README.md)；[Godot游戏开发](topics/godot/README.md)；[GLB素材导入](topics/asset-import/README.md)；[游戏存档迁移](topics/save-migration/README.md)
 
 ## Français
 
@@ -394,7 +394,7 @@ outils libres; outils de développement; outils gratuits; comparaison d’outils
 
 ### Expressions de recherche
 
-génération vidéo IA; erreur ComfyUI; sous-titres FFmpeg; cache de formule Excel; automatisation IA; export Godot; import GLB; migration de sauvegarde
+[génération vidéo IA](topics/video-generation-failed/README.md); [erreur ComfyUI](topics/comfyui-workflows/README.md); [sous-titres FFmpeg](topics/subtitle-timeline/README.md); [cache de formule Excel](topics/formula-cache/README.md); [automatisation IA](topics/task-recovery/README.md); [export Godot](topics/engine-export-failed/README.md); [import GLB](topics/asset-import/README.md); [migration de sauvegarde](topics/save-migration/README.md)
 
 ## Español
 
@@ -448,7 +448,7 @@ herramientas de código abierto; herramientas de desarrollo; herramientas gratui
 
 ### Consultas de búsqueda
 
-error de generación de vídeo IA; error ComfyUI; subtítulos FFmpeg; caché de fórmulas Excel; automatización IA; exportación Godot; importación GLB; migración de partidas
+[error de generación de vídeo IA](topics/video-generation-failed/README.md); [error ComfyUI](topics/comfyui-workflows/README.md); [subtítulos FFmpeg](topics/subtitle-timeline/README.md); [caché de fórmulas Excel](topics/formula-cache/README.md); [automatización IA](topics/task-recovery/README.md); [exportación Godot](topics/engine-export-failed/README.md); [importación GLB](topics/asset-import/README.md); [migración de partidas](topics/save-migration/README.md)
 
 ## Русский
 
@@ -502,7 +502,7 @@ error de generación de vídeo IA; error ComfyUI; subtítulos FFmpeg; caché de 
 
 ### Поисковые запросы
 
-ошибка генерации видео ИИ; ошибка ComfyUI; субтитры FFmpeg; кэш формул Excel; автоматизация ИИ; экспорт Godot; импорт GLB; миграция сохранений
+[ошибка генерации видео ИИ](topics/video-generation-failed/README.md); [ошибка ComfyUI](topics/comfyui-workflows/README.md); [субтитры FFmpeg](topics/subtitle-timeline/README.md); [кэш формул Excel](topics/formula-cache/README.md); [автоматизация ИИ](topics/task-recovery/README.md); [экспорт Godot](topics/engine-export-failed/README.md); [импорт GLB](topics/asset-import/README.md); [миграция сохранений](topics/save-migration/README.md)
 
 ## 日本語
 
@@ -556,7 +556,7 @@ Godotエクスポートエラー；GLBインポートでインスタンス消失
 
 ### 関連検索語
 
-AI動画生成エラー；ComfyUIワークフロー；FFmpeg字幕ずれ；Excel数式キャッシュ；AI自動化；Godotエクスポートエラー；GLBインポート；セーブデータ移行
+[AI動画生成エラー](topics/video-generation-failed/README.md)；[ComfyUIワークフロー](topics/comfyui-workflows/README.md)；[FFmpeg字幕ずれ](topics/subtitle-timeline/README.md)；[Excel数式キャッシュ](topics/formula-cache/README.md)；[AI自動化](topics/task-recovery/README.md)；[Godotエクスポートエラー](topics/engine-export-failed/README.md)；[GLBインポート](topics/asset-import/README.md)；[セーブデータ移行](topics/save-migration/README.md)
 
 ## 한국어
 
@@ -610,7 +610,7 @@ Godot 내보내기 오류; GLB 인스턴스 누락; 세이브 데이터 마이�
 
 ### 관련 검색어
 
-AI 영상 생성 오류; ComfyUI 워크플로 오류; FFmpeg 자막; Excel 수식 캐시; AI 업무 자동화; Godot 내보내기 오류; GLB 가져오기; 세이브 데이터 마이그레이션
+[AI 영상 생성 오류](topics/video-generation-failed/README.md); [ComfyUI 워크플로 오류](topics/comfyui-workflows/README.md); [FFmpeg 자막](topics/subtitle-timeline/README.md); [Excel 수식 캐시](topics/formula-cache/README.md); [AI 업무 자동화](topics/task-recovery/README.md); [Godot 내보내기 오류](topics/engine-export-failed/README.md); [GLB 가져오기](topics/asset-import/README.md); [세이브 데이터 마이그레이션](topics/save-migration/README.md)
 
 ## العربية
 
@@ -664,7 +664,7 @@ AI 영상 생성 오류; ComfyUI 워크플로 오류; FFmpeg 자막; Excel 수�
 
 ### عبارات البحث
 
-فشل توليد فيديو بالذكاء الاصطناعي؛ خطأ ComfyUI؛ توقيت ترجمة FFmpeg؛ ذاكرة نتائج صيغ Excel؛ أتمتة المكاتب؛ خطأ تصدير Godot؛ استيراد GLB؛ ترحيل ملفات الحفظ
+[فشل توليد فيديو بالذكاء الاصطناعي](topics/video-generation-failed/README.md)؛ [خطأ ComfyUI](topics/comfyui-workflows/README.md)؛ [توقيت ترجمة FFmpeg](topics/subtitle-timeline/README.md)؛ [ذاكرة نتائج صيغ Excel](topics/formula-cache/README.md)؛ [أتمتة المكاتب](topics/task-recovery/README.md)؛ [خطأ تصدير Godot](topics/engine-export-failed/README.md)؛ [استيراد GLB](topics/asset-import/README.md)؛ [ترحيل ملفات الحفظ](topics/save-migration/README.md)
 
 ## Deutsch
 
@@ -718,7 +718,7 @@ Open-Source-Werkzeuge; Entwicklungswerkzeuge; kostenlose Werkzeuge; Werkzeugverg
 
 ### Suchbegriffe
 
-KI-Videogenerierung Fehler; ComfyUI Workflow Fehler; FFmpeg Untertitel; Excel Formelcache; KI Büroautomatisierung; Godot Exportfehler; GLB Import; Spielstandmigration
+[KI-Videogenerierung Fehler](topics/video-generation-failed/README.md); [ComfyUI Workflow Fehler](topics/comfyui-workflows/README.md); [FFmpeg Untertitel](topics/subtitle-timeline/README.md); [Excel Formelcache](topics/formula-cache/README.md); [KI Büroautomatisierung](topics/task-recovery/README.md); [Godot Exportfehler](topics/engine-export-failed/README.md); [GLB Import](topics/asset-import/README.md); [Spielstandmigration](topics/save-migration/README.md)
 
 ## Português
 
@@ -772,7 +772,7 @@ ferramentas de código aberto; ferramentas de desenvolvimento; ferramentas gratu
 
 ### Termos de pesquisa
 
-falha na geração de vídeo IA; erro ComfyUI; legendas FFmpeg; cache de fórmulas Excel; automação IA; erro de exportação Godot; importação GLB; migração de salvamento
+[falha na geração de vídeo IA](topics/video-generation-failed/README.md); [erro ComfyUI](topics/comfyui-workflows/README.md); [legendas FFmpeg](topics/subtitle-timeline/README.md); [cache de fórmulas Excel](topics/formula-cache/README.md); [automação IA](topics/task-recovery/README.md); [erro de exportação Godot](topics/engine-export-failed/README.md); [importação GLB](topics/asset-import/README.md); [migração de salvamento](topics/save-migration/README.md)
 
 ## हिन्दी
 
@@ -826,7 +826,7 @@ Godot एक्सपोर्ट त्रुटि; GLB इंस्टें�
 
 ### खोज वाक्यांश
 
-AI वीडियो जनरेशन त्रुटि; ComfyUI वर्कफ़्लो; FFmpeg सबटाइटल; Excel फ़ॉर्मूला कैश; AI ऑटोमेशन; Godot एक्सपोर्ट त्रुटि; GLB इम्पोर्ट; गेम सेव माइग्रेशन
+[AI वीडियो जनरेशन त्रुटि](topics/video-generation-failed/README.md); [ComfyUI वर्कफ़्लो](topics/comfyui-workflows/README.md); [FFmpeg सबटाइटल](topics/subtitle-timeline/README.md); [Excel फ़ॉर्मूला कैश](topics/formula-cache/README.md); [AI ऑटोमेशन](topics/task-recovery/README.md); [Godot एक्सपोर्ट त्रुटि](topics/engine-export-failed/README.md); [GLB इम्पोर्ट](topics/asset-import/README.md); [गेम सेव माइग्रेशन](topics/save-migration/README.md)
 
 ## Bahasa Indonesia
 
@@ -880,4 +880,4 @@ alat sumber terbuka; alat pengembangan; alat gratis; perbandingan alat; sumber d
 
 ### Frasa pencarian
 
-gagal membuat video AI; error ComfyUI; subtitel FFmpeg; cache rumus Excel; otomatisasi AI; gagal ekspor Godot; impor GLB; migrasi data simpan gim
+[gagal membuat video AI](topics/video-generation-failed/README.md); [error ComfyUI](topics/comfyui-workflows/README.md); [subtitel FFmpeg](topics/subtitle-timeline/README.md); [cache rumus Excel](topics/formula-cache/README.md); [otomatisasi AI](topics/task-recovery/README.md); [gagal ekspor Godot](topics/engine-export-failed/README.md); [impor GLB](topics/asset-import/README.md); [migrasi data simpan gim](topics/save-migration/README.md)
