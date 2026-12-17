@@ -1,0 +1,26 @@
+name: Build verified topic pages
+on:
+  push:
+    branches: [aik-topic-build-01]
+    paths: ['tools/build_topic_pages.py', '.github/workflows/aik-topic-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/aik-topic-build-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify static site
+        run: python3 tools/build_topic_pages.py
+      - name: Commit generated public knowledge only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- topics docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Build 669 topic pages and normalize bilingual invitation"
+            git push origin HEAD:aik-topic-build-01
+          fi
