@@ -35,6 +35,10 @@ Domain → task family → small technical topic → concrete failure or questio
 - 视频生成 — [AI video clip continuity / AI视频片段连续性](https://github.com/yyhyyh01/AI-knows/issues/1) · [character-consistency](topics/character-consistency/README.md) · [first-and-last-frame](topics/first-and-last-frame/README.md)
 - 视频后期 — [Video compositing, alpha and chroma key / 视频合成与抠像](https://github.com/yyhyyh01/AI-knows/issues/15) · [video-compositing](topics/video-compositing/README.md) · [chroma-key](topics/chroma-key/README.md)
 - 声音后期 — [Audio mixing and PCM processing / 音频混合与PCM处理](https://github.com/yyhyyh01/AI-knows/issues/16) · [audio-mixing](topics/audio-mixing/README.md) · [audio-clipping](topics/audio-clipping/README.md)
+- 视频后期 — [Video image enhancement / 视频画质增强、插帧与超分](https://github.com/yyhyyh01/AI-knows/issues/22) · [frame-interpolation](topics/frame-interpolation/README.md) · [video-upscaling](topics/video-upscaling/README.md) · [denoising](topics/denoising/README.md)
+- 视频后期 — [Video resize and crop / 视频裁剪、缩放与画幅适配](https://github.com/yyhyyh01/AI-knows/issues/23) · [video-cropping](topics/video-cropping/README.md) · [aspect-ratio-conversion](topics/aspect-ratio-conversion/README.md)
+- 声音后期 — [Audio-video synchronization / 音画同步、时长与采样率](https://github.com/yyhyyh01/AI-knows/issues/24) · [audio-video-synchronization](topics/audio-video-synchronization/README.md) · [audio-drift](topics/audio-drift/README.md)
+- 字幕制作 — [Subtitle editing and delivery / 字幕编辑、编码与时间轴](https://github.com/yyhyyh01/AI-knows/issues/25) · [subtitle-timeline](topics/subtitle-timeline/README.md) · [subtitle-encoding-error](topics/subtitle-encoding-error/README.md) · [multilingual-subtitles](topics/multilingual-subtitles/README.md)
 
 ### AI办公
 
@@ -45,6 +49,11 @@ Domain → task family → small technical topic → concrete failure or questio
 - 文档处理 — [Word DOCX text extraction and editing / Word文档读取与编辑](https://github.com/yyhyyh01/AI-knows/issues/17) · [word-documents](topics/word-documents/README.md) · [batch-replacement](topics/batch-replacement/README.md)
 - 表格数据处理 — [pandas data cleaning and merge / pandas数据清洗与合并](https://github.com/yyhyyh01/AI-knows/issues/18) · [data-merge](topics/data-merge/README.md) · [null-handling](topics/null-handling/README.md)
 - 自动化执行 — [Agent workflow reliability / Agent工作流可靠性](https://github.com/yyhyyh01/AI-knows/issues/19) · [idempotent-retries](topics/idempotent-retries/README.md) · [concurrency-control](topics/concurrency-control/README.md)
+- 演示文稿 — [PowerPoint PPTX editing / PowerPoint编辑、格式与占位符](https://github.com/yyhyyh01/AI-knows/issues/26) · [presentation-generation](topics/presentation-generation/README.md) · [editable-powerpoint](topics/editable-powerpoint/README.md)
+- 文档处理 — [PDF page operations / PDF合并拆分与页码顺序](https://github.com/yyhyyh01/AI-knows/issues/27) · [pdf-merge](topics/pdf-merge/README.md) · [pdf-split](topics/pdf-split/README.md)
+- 数据库处理 — [SQLite and SQL queries / SQLite数据库查询与空值处理](https://github.com/yyhyyh01/AI-knows/issues/28) · [sql](topics/sql/README.md) · [database-query](topics/database-query/README.md)
+- 数据接口 — [JSON structured output and parsing / JSON结构化输出与严格解析](https://github.com/yyhyyh01/AI-knows/issues/29) · [json-processing](topics/json-processing/README.md) · [structured-output](topics/structured-output/README.md)
+- 文件自动化 — [Batch file automation / 批量文件处理与覆盖保护](https://github.com/yyhyyh01/AI-knows/issues/30) · [batch-file-processing](topics/batch-file-processing/README.md) · [file-overwrite](topics/file-overwrite/README.md)
 
 ### AI游戏
 
@@ -53,8 +62,12 @@ Domain → task family → small technical topic → concrete failure or questio
 - 素材处理 — [Game asset pipeline and packaging / 游戏素材管线与打包](https://github.com/yyhyyh01/AI-knows/issues/14) · [asset-pipeline](topics/asset-pipeline/README.md)
 - 程序与运行机制 — [Game collision detection and tunneling / 游戏碰撞检测与穿透](https://github.com/yyhyyh01/AI-knows/issues/20) · [collision-shapes](topics/collision-shapes/README.md) · [physics-tunneling](topics/physics-tunneling/README.md)
 - 素材制作 — [Game textures and materials / 游戏纹理与材质](https://github.com/yyhyyh01/AI-knows/issues/21) · [textures](topics/textures/README.md) · [texture-maps](topics/texture-maps/README.md) · [materials](topics/materials/README.md)
+- 二维游戏制作 — [2D game assets and tilemaps / 2D游戏素材与瓦片地图](https://github.com/yyhyyh01/AI-knows/issues/31) · [sprites](topics/sprites/README.md) · [tilemaps](topics/tilemaps/README.md)
+- 程序与运行机制 — [Game loop timing / 游戏循环、时间步长与帧率](https://github.com/yyhyyh01/AI-knows/issues/32) · [frame-rate](topics/frame-rate/README.md) · [timestep](topics/timestep/README.md)
+- 程序与运行机制 — [Game state machines and event dispatch / 游戏状态机与事件监听](https://github.com/yyhyyh01/AI-knows/issues/33) · [animation-state-machine](topics/animation-state-machine/README.md) · [event-system](topics/event-system/README.md)
+- 构建发布与调试 — [Game build automation and headless testing / 游戏构建与无界面测试](https://github.com/yyhyyh01/AI-knows/issues/34) · [game-compilation](topics/game-compilation/README.md) · [headless-testing](topics/headless-testing/README.md) · [build-pipeline](topics/build-pipeline/README.md)
 
-[Machine-readable small-topic index](experience/small-topics.json). 16 groups, 20 technical discussions; existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
+[Machine-readable small-topic index](experience/small-topics.json). 29 groups, 33 technical discussions; existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
 
 ## Earlier concrete case directory / 原首批具体问题目录
 

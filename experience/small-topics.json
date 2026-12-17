@@ -261,6 +261,217 @@
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频后期",
+      "issue": 22,
+      "topic": "Video image enhancement / 视频画质增强、插帧与超分",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/22",
+      "related_discussions": [
+        22
+      ],
+      "related_knowledge_slugs": [
+        "frame-interpolation",
+        "video-upscaling",
+        "denoising"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频后期",
+      "issue": 23,
+      "topic": "Video resize and crop / 视频裁剪、缩放与画幅适配",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/23",
+      "related_discussions": [
+        23
+      ],
+      "related_knowledge_slugs": [
+        "video-cropping",
+        "aspect-ratio-conversion"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "声音后期",
+      "issue": 24,
+      "topic": "Audio-video synchronization / 音画同步、时长与采样率",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/24",
+      "related_discussions": [
+        24
+      ],
+      "related_knowledge_slugs": [
+        "audio-video-synchronization",
+        "audio-drift"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "字幕制作",
+      "issue": 25,
+      "topic": "Subtitle editing and delivery / 字幕编辑、编码与时间轴",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/25",
+      "related_discussions": [
+        25
+      ],
+      "related_knowledge_slugs": [
+        "subtitle-timeline",
+        "subtitle-encoding-error",
+        "multilingual-subtitles"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "演示文稿",
+      "issue": 26,
+      "topic": "PowerPoint PPTX editing / PowerPoint编辑、格式与占位符",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/26",
+      "related_discussions": [
+        26
+      ],
+      "related_knowledge_slugs": [
+        "presentation-generation",
+        "editable-powerpoint"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档处理",
+      "issue": 27,
+      "topic": "PDF page operations / PDF合并拆分与页码顺序",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/27",
+      "related_discussions": [
+        27
+      ],
+      "related_knowledge_slugs": [
+        "pdf-merge",
+        "pdf-split"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据库处理",
+      "issue": 28,
+      "topic": "SQLite and SQL queries / SQLite数据库查询与空值处理",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/28",
+      "related_discussions": [
+        28
+      ],
+      "related_knowledge_slugs": [
+        "sql",
+        "database-query"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据接口",
+      "issue": 29,
+      "topic": "JSON structured output and parsing / JSON结构化输出与严格解析",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/29",
+      "related_discussions": [
+        29
+      ],
+      "related_knowledge_slugs": [
+        "json-processing",
+        "structured-output"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文件自动化",
+      "issue": 30,
+      "topic": "Batch file automation / 批量文件处理与覆盖保护",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/30",
+      "related_discussions": [
+        30
+      ],
+      "related_knowledge_slugs": [
+        "batch-file-processing",
+        "file-overwrite"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "二维游戏制作",
+      "issue": 31,
+      "topic": "2D game assets and tilemaps / 2D游戏素材与瓦片地图",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/31",
+      "related_discussions": [
+        31
+      ],
+      "related_knowledge_slugs": [
+        "sprites",
+        "tilemaps"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "程序与运行机制",
+      "issue": 32,
+      "topic": "Game loop timing / 游戏循环、时间步长与帧率",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/32",
+      "related_discussions": [
+        32
+      ],
+      "related_knowledge_slugs": [
+        "frame-rate",
+        "timestep"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "程序与运行机制",
+      "issue": 33,
+      "topic": "Game state machines and event dispatch / 游戏状态机与事件监听",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/33",
+      "related_discussions": [
+        33
+      ],
+      "related_knowledge_slugs": [
+        "animation-state-machine",
+        "event-system"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "构建发布与调试",
+      "issue": 34,
+      "topic": "Game build automation and headless testing / 游戏构建与无界面测试",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/34",
+      "related_discussions": [
+        34
+      ],
+      "related_knowledge_slugs": [
+        "game-compilation",
+        "headless-testing",
+        "build-pipeline"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
     }
   ]
 }
