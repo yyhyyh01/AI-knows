@@ -64,6 +64,14 @@
             12
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-transcoding/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/video-concatenation/failure-trial-01.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            8
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-concatenation/failure-trial-01.json"
         }
       ]
     },
@@ -192,7 +200,9 @@
       "related_knowledge_slugs": [
         "formula-cache",
         "openpyxl",
-        "xlsxwriter"
+        "xlsxwriter",
+        "formula-loss",
+        "missing-formula-cache"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -212,6 +222,22 @@
             13
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/xlsxwriter/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/formula-loss/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            6
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/formula-loss/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/missing-formula-cache/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            6
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/missing-formula-cache/failure-trials-B03.json"
         }
       ]
     },
@@ -227,7 +253,8 @@
       "related_knowledge_slugs": [
         "csv-import",
         "excel-leading-zeros-csv-import",
-        "long-identifiers"
+        "long-identifiers",
+        "csv"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -247,6 +274,22 @@
             9
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/long-identifiers/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/csv/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            9
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/csv/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/excel-leading-zeros-csv-import/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            9
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-leading-zeros-csv-import/failure-trials-B02.json"
         }
       ]
     },
@@ -294,9 +337,10 @@
         2
       ],
       "related_knowledge_slugs": [
-        "task-recovery"
+        "task-recovery",
+        "checkpoint"
       ],
-      "evidence_status": "open_or_candidate",
+      "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed",
       "case_sources": [
         {
@@ -306,6 +350,14 @@
             2
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O01.md"
+        },
+        {
+          "path": "topics/checkpoint/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            2
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/checkpoint/failure-trials-B03.json"
         }
       ]
     },
@@ -322,7 +374,8 @@
         "word-documents",
         "batch-replacement",
         "structured-document-extraction",
-        "table-extraction"
+        "table-extraction",
+        "document-processing"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -358,6 +411,14 @@
             17
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/table-extraction/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/document-processing/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            17
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/document-processing/failure-trials-B02.json"
         }
       ]
     },
