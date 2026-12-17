@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-001",
+      "topic": "csv-encoding-error",
+      "title": "UTF-8 BOM breaks first field name under raw UTF-8 decoding",
+      "expected": "id",
+      "observed": "U+FEFF followed by id",
+      "remedy_observed": "id",
+      "remedy": "Decode BOM-prefixed UTF-8 with utf-8-sig before CSV parsing.",
+      "reproduce": "Python csv; bytes EF BB BF + id,value newline 1,2; compare first field after utf-8 and utf-8-sig decoding.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0361"
+    }
+  ]
+}

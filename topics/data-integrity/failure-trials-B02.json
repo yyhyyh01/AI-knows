@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-022",
+      "topic": "data-integrity",
+      "title": "Pandas arithmetic aligns mismatched indexes and creates missing values",
+      "expected": "0 missing",
+      "observed": "2",
+      "remedy_observed": "0",
+      "remedy": "Use explicit alignment; reset index only if positional correspondence is known.",
+      "reproduce": "Series [1,2] index [1,2] plus [3,4] index [2,3]; compare isna count with reset_index(drop=True) both.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0379"
+    }
+  ]
+}

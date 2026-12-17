@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-051",
+      "topic": "video-export",
+      "title": "Explicit video-only map silently excludes input audio",
+      "expected": "2 streams",
+      "observed": "1",
+      "remedy_observed": "2",
+      "remedy": "Map intended audio explicitly and check output stream count.",
+      "reproduce": "ffmpeg -f lavfi -i color=red:s=64x64:r=1:d=1 -f lavfi -i sine=d=1 -map 0:v -c:v libx264 a.mp4; add -map 1:a -c:a aac; ffprobe -show_streams.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0086"
+    }
+  ]
+}

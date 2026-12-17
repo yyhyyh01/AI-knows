@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-012",
+      "topic": "cross-sheet-references",
+      "title": "Worksheet rename leaves another sheet formula unchanged",
+      "expected": "='New'!A1",
+      "observed": "='Old'!A1",
+      "remedy_observed": "='New'!A1",
+      "remedy": "Audit and rewrite affected references; fixture only verifies literal formula text, not recalculation.",
+      "reproduce": "Workbook sheets Old and Calc; Calc A1 references Old; rename Old to New, inspect Calc A1, then explicitly update it.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0231"
+    }
+  ]
+}

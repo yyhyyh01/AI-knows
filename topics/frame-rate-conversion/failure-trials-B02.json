@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-033",
+      "topic": "frame-rate-conversion",
+      "title": "Treating fractional frame rate as integer accumulates timing error",
+      "expected": "0.000 s",
+      "observed": "3.600 s",
+      "remedy_observed": "0.000 s",
+      "remedy": "Use exact 30000/1001 rate instead of 30 in timing calculation.",
+      "reproduce": "108000 frames; compare n/30 with n/(30000/1001); arithmetic fixture, not a playback test.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0069"
+    }
+  ]
+}

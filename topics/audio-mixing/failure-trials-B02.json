@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-032",
+      "topic": "audio-mixing",
+      "title": "Averaging opposite-phase stereo channels cancels intended signal",
+      "expected": "1000",
+      "observed": "0",
+      "remedy_observed": "1000",
+      "remedy": "Choose the intended channel for this fixture; inspect phase before downmixing. Not a universal downmix remedy.",
+      "reproduce": "np.array([[1000,-1000]],dtype=np.int16); mean(axis=1) vs select first channel.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0085"
+    }
+  ]
+}

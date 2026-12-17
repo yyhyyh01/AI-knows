@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-049",
+      "topic": "codec-compatibility",
+      "title": "H.264 yuv420p rejects odd dimensions",
+      "expected": "encode success",
+      "observed": "nonzero exit",
+      "remedy_observed": "zero exit",
+      "remedy": "Pad to even width/height if acceptable for target format.",
+      "reproduce": "ffmpeg -f lavfi -i testsrc=size=161x91:rate=1:duration=1 -c:v libx264 -pix_fmt yuv420p out.mp4; add -vf pad=ceil(iw/2)*2:ceil(ih/2)*2 before encoder.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0089"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-021",
+      "topic": "incorrect-calculation",
+      "title": "Pandas sum of all-missing series silently reports zero",
+      "expected": "missing",
+      "observed": "isna=False",
+      "remedy_observed": "isna=True",
+      "remedy": "Set min_count=1 when all-missing should remain unknown.",
+      "reproduce": "pd.Series([float('nan')]).sum() vs sum(min_count=1); compare pd.isna.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0354"
+    }
+  ]
+}

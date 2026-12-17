@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-028",
+      "topic": "image-assets",
+      "title": "JPEG cannot directly save RGBA",
+      "expected": "saved",
+      "observed": "OSError",
+      "remedy_observed": "saved",
+      "remedy": "Convert/composite to RGB for JPEG only if losing alpha is acceptable; otherwise use PNG.",
+      "reproduce": "Pillow RGBA 2x2 save BytesIO as JPEG; catch OSError; convert RGB and save.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0035"
+    },
+    {
+      "id": "AIK-B02-029",
+      "topic": "image-assets",
+      "title": "Raw image dimensions ignore EXIF orientation",
+      "expected": "2x3",
+      "observed": "3x2",
+      "remedy_observed": "2x3",
+      "remedy": "Apply EXIF transpose before geometry decisions.",
+      "reproduce": "Pillow RGB 3x2 JPEG with EXIF 274=6; open and compare raw size vs ImageOps.exif_transpose.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0035"
+    }
+  ]
+}

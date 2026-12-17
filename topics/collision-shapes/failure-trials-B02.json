@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "batch": "B02",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1"
+  },
+  "cases": [
+    {
+      "id": "AIK-B02-039",
+      "topic": "collision-shapes",
+      "title": "Strict overlap excludes touching AABB boundary",
+      "expected": "touch counts True",
+      "observed": "False",
+      "remedy_observed": "True",
+      "remedy": "Define collision contact semantics and use inclusive comparison when touching counts.",
+      "reproduce": "Intervals (0,1),(1,2); max(lower)<min(upper) vs <=; no engine execution.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task.",
+      "topic_id": "AIKTOPIC0434"
+    }
+  ]
+}
