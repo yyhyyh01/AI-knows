@@ -6,7 +6,7 @@
 
 Record a real problem in its topic; return to the same question with the actual solution or failure, wherever you found the answer.
 
-**简体中文 — 让你的每一次访问都产生价值。在你需要的时候，请留下一份有用的共享。**
+**简体中文 — 让你的每一次访问都产生价值。在你需要的情况下，请留下一份有用的共享。**
 
 在对应主题记录真实问题；解决后，无论答案来自哪里，都请回到原问题留下实际方法或失败结果。
 
