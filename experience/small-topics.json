@@ -2878,6 +2878,381 @@
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G10.md"
         }
       ]
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "创作与策划",
+      "issue": 91,
+      "topic": "AI script generation and continuity validation: scene state and required beats / AI剧本生成、场景状态与情节覆盖",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/91",
+      "related_discussions": [
+        91
+      ],
+      "related_knowledge_slugs": [
+        "script-generation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-script-generation.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            91
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-script-generation.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "生成与模型",
+      "issue": 92,
+      "topic": "Prompt template assembly: required parameters, stale values and literal substitution / 提示词模板组装、必填参数与旧值污染",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/92",
+      "related_discussions": [
+        92
+      ],
+      "related_knowledge_slugs": [
+        "prompt-templates"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-prompt-templates.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            92
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-prompt-templates.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "字幕制作",
+      "issue": 93,
+      "topic": "Subtitle translation workflow: cue identity, timestamps and missing lines / 字幕翻译、字幕编号与时间轴保护",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/93",
+      "related_discussions": [
+        93
+      ],
+      "related_knowledge_slugs": [
+        "subtitle-translation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-subtitle-translation.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            93
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-subtitle-translation.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "分镜与构图",
+      "issue": 94,
+      "topic": "Video framing and camera composition: aspect crop and subject safe bounds / 镜头构图、画幅裁切与主体安全区域",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/94",
+      "related_discussions": [
+        94
+      ],
+      "related_knowledge_slugs": [
+        "camera-composition"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-camera-composition.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            94
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-camera-composition.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档翻译",
+      "issue": 95,
+      "topic": "Document translation QA: protected placeholders, table coordinates and completeness / 文档翻译验收、占位符与表格结构",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/95",
+      "related_discussions": [
+        95
+      ],
+      "related_knowledge_slugs": [
+        "document-translation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-document-translation.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            95
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-document-translation.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "自动化接口",
+      "issue": 96,
+      "topic": "REST API pagination and response validation: cursor completeness and business status / REST API分页、游标完整性与业务状态",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/96",
+      "related_discussions": [
+        96
+      ],
+      "related_knowledge_slugs": [
+        "api-integration"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-api-integration.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            96
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-api-integration.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "自动化接口",
+      "issue": 97,
+      "topic": "API rate limit handling: HTTP 429, Retry-After and bounded retries / API限流、429与有限重试",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/97",
+      "related_discussions": [
+        97
+      ],
+      "related_knowledge_slugs": [
+        "api-rate-limit"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-api-rate-limit.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            97
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-api-rate-limit.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "知识检索",
+      "issue": 98,
+      "topic": "Document retrieval and context selection: chunk boundaries and source locators / 文档按需检索、分块边界与来源定位",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/98",
+      "related_discussions": [
+        98
+      ],
+      "related_knowledge_slugs": [
+        "document-retrieval"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-document-retrieval.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            98
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-document-retrieval.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档识别",
+      "issue": 99,
+      "topic": "Scanned PDF recognition: raster-only pages, missing text layer and OCR routing / 扫描PDF识别、纯图像页面与OCR分流",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/99",
+      "related_discussions": [
+        99
+      ],
+      "related_knowledge_slugs": [
+        "scanned-document-recognition"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-scanned-document-recognition.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            99
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-scanned-document-recognition.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "关卡设计",
+      "issue": 100,
+      "topic": "Game level validation: traversable connectivity and unreachable objectives / 游戏关卡可达性、连通性与目标验证",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/100",
+      "related_discussions": [
+        100
+      ],
+      "related_knowledge_slugs": [
+        "level-design"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-level-design.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            100
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-level-design.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "经济系统",
+      "issue": 101,
+      "topic": "Game economy validation: resource conservation, purchases and failed transaction invariants / 游戏经济、资源守恒与购买事务校验",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/101",
+      "related_discussions": [
+        101
+      ],
+      "related_knowledge_slugs": [
+        "game-economy"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-game-economy.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            101
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-game-economy.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "角色动画",
+      "issue": 102,
+      "topic": "Skeletal animation interpolation: quaternion sign continuity and normalization / 骨骼动画插值、四元数符号与归一化",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/102",
+      "related_discussions": [
+        102
+      ],
+      "related_knowledge_slugs": [
+        "skeletal-animation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-skeletal-animation.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            102
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-skeletal-animation.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "镜头系统",
+      "issue": 103,
+      "topic": "Game camera bounds and coordinate mapping: small levels, zoom and viewport / 游戏摄像机边界、缩放与视口坐标",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/103",
+      "related_discussions": [
+        103
+      ],
+      "related_knowledge_slugs": [
+        "camera"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-camera.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            103
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-camera.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "故障诊断",
+      "issue": 104,
+      "topic": "Game progression deadlocks: wait dependencies and bounded no-progress detection / 游戏进程卡死、等待依赖与无进展检测",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/104",
+      "related_discussions": [
+        104
+      ],
+      "related_knowledge_slugs": [
+        "game-deadlock"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-game-deadlock.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            104
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-game-deadlock.json"
+        }
+      ]
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "程序与运行机制",
+      "issue": 105,
+      "topic": "JavaScript game data ordering: numeric leaderboard sorting and tie policy / JavaScript游戏数据排序、排行榜与同分规则",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/105",
+      "related_discussions": [
+        105
+      ],
+      "related_knowledge_slugs": [
+        "javascript"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/D18-javascript.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            105
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-javascript.json"
+        }
+      ]
     }
   ],
   "case_source_note": "Source references are derived from published issue bodies and related concrete discussions. One source file can contain multiple cases; counts are references, not execution counts. Documentary research and internal experiments are distinct, and no external verification is implied."
