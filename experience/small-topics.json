@@ -18,10 +18,54 @@
         "ffmpeg",
         "video-transcoding",
         "video-concatenation",
-        "subtitle-muxing"
+        "subtitle-muxing",
+        "stream-copy-muxing",
+        "frame-rate-conversion"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/F11-FAIL-001.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            5
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/F11-FAIL-001.json"
+        },
+        {
+          "path": "experience/cases/F06-FAIL-001.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            8
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/F06-FAIL-001.json"
+        },
+        {
+          "path": "topics/stream-copy-muxing/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            8
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/stream-copy-muxing/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/frame-rate-conversion/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            8
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/frame-rate-conversion/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/video-transcoding/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            12
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-transcoding/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -37,7 +81,17 @@
         "first-and-last-frame"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/film/F03.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            1
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F03.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -50,10 +104,46 @@
       ],
       "related_knowledge_slugs": [
         "video-compositing",
-        "chroma-key"
+        "chroma-key",
+        "masking",
+        "alpha-channel"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/video-compositing/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            15
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-compositing/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/chroma-key/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            15
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/chroma-key/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/masking/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            15
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/masking/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/alpha-channel/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            15
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/alpha-channel/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -69,7 +159,25 @@
         "audio-clipping"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/audio-mixing/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            16
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/audio-mixing/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/audio-clipping/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            16
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/audio-clipping/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -87,7 +195,25 @@
         "xlsxwriter"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/O11-FAIL-001.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            6
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/O11-FAIL-001.json"
+        },
+        {
+          "path": "topics/xlsxwriter/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            13
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/xlsxwriter/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -99,10 +225,30 @@
         9
       ],
       "related_knowledge_slugs": [
-        "csv-import"
+        "csv-import",
+        "excel-leading-zeros-csv-import",
+        "long-identifiers"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/excel-leading-zeros-csv-import/failure-trial-01.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            9
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-leading-zeros-csv-import/failure-trial-01.json"
+        },
+        {
+          "path": "topics/long-identifiers/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            9
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/long-identifiers/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -114,10 +260,29 @@
         10
       ],
       "related_knowledge_slugs": [
-        "pdf-table-extraction"
+        "pdf-table-extraction",
+        "pdf-text-extraction"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pdf-table-extraction/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            10
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-table-extraction/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/pdf-text-extraction/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            10
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-text-extraction/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -132,7 +297,17 @@
         "task-recovery"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/office/O01.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            2
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O01.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -145,10 +320,46 @@
       ],
       "related_knowledge_slugs": [
         "word-documents",
-        "batch-replacement"
+        "batch-replacement",
+        "structured-document-extraction",
+        "table-extraction"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/word-documents/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            17
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/word-documents/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/batch-replacement/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            17
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/batch-replacement/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/structured-document-extraction/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            17
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/structured-document-extraction/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/table-extraction/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            17
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/table-extraction/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -161,10 +372,46 @@
       ],
       "related_knowledge_slugs": [
         "data-merge",
-        "null-handling"
+        "null-handling",
+        "deduplication",
+        "data-matching"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/data-merge/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            18
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-merge/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/null-handling/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            18
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/null-handling/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/deduplication/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            18
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/deduplication/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/data-matching/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            18
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-matching/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -180,7 +427,25 @@
         "concurrency-control"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/idempotent-retries/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            19
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/idempotent-retries/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/concurrency-control/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            19
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/concurrency-control/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -192,10 +457,38 @@
         7
       ],
       "related_knowledge_slugs": [
-        "glb"
+        "glb",
+        "mesh-merging",
+        "mesh-instancing"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "experience/cases/G05-FAIL-001.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            7
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/G05-FAIL-001.json"
+        },
+        {
+          "path": "topics/mesh-merging/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            7
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/mesh-merging/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/mesh-instancing/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            7
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/mesh-instancing/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -209,10 +502,37 @@
       ],
       "related_knowledge_slugs": [
         "save-migration",
-        "save-corruption"
+        "save-corruption",
+        "save-compatibility"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/game/G04.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            3
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G04.md"
+        },
+        {
+          "path": "topics/save-compatibility/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            3
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-compatibility/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/save-corruption/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            11
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-corruption/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -227,7 +547,17 @@
         "asset-pipeline"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/asset-pipeline/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            14
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-pipeline/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -243,7 +573,25 @@
         "physics-tunneling"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/collision-shapes/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            20
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/collision-shapes/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/physics-tunneling/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            20
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/physics-tunneling/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -260,7 +608,33 @@
         "materials"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/textures/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            21
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/textures/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/texture-maps/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            21
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/texture-maps/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/materials/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            21
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/materials/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -277,7 +651,33 @@
         "denoising"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/frame-interpolation/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            22
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/frame-interpolation/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/video-upscaling/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            22
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-upscaling/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/denoising/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            22
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/denoising/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -293,7 +693,25 @@
         "aspect-ratio-conversion"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/video-cropping/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            23
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-cropping/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/aspect-ratio-conversion/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            23
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/aspect-ratio-conversion/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -309,7 +727,25 @@
         "audio-drift"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/audio-video-synchronization/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            24
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/audio-video-synchronization/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/audio-drift/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            24
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/audio-drift/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -323,10 +759,63 @@
       "related_knowledge_slugs": [
         "subtitle-timeline",
         "subtitle-encoding-error",
-        "multilingual-subtitles"
+        "multilingual-subtitles",
+        "subtitle-extraction",
+        "soft-subtitles",
+        "vtt"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/subtitle-timeline/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            25
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/subtitle-timeline/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/subtitle-encoding-error/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            25
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/subtitle-encoding-error/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/multilingual-subtitles/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            25
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/multilingual-subtitles/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/subtitle-extraction/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            25
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/subtitle-extraction/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/soft-subtitles/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            25
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/soft-subtitles/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/vtt/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            25
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/vtt/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -342,7 +831,25 @@
         "editable-powerpoint"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/presentation-generation/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            26
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/presentation-generation/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/editable-powerpoint/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            26
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/editable-powerpoint/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -358,7 +865,25 @@
         "pdf-split"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pdf-merge/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            27
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-merge/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/pdf-split/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            27
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-split/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -374,7 +899,25 @@
         "database-query"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/sql/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            28
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/sql/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/database-query/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            28
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/database-query/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -390,7 +933,25 @@
         "structured-output"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/json-processing/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            29
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/json-processing/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/structured-output/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            29
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/structured-output/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -406,7 +967,25 @@
         "file-overwrite"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/batch-file-processing/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            30
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/batch-file-processing/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/file-overwrite/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            30
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/file-overwrite/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -422,7 +1001,25 @@
         "tilemaps"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/sprites/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            31
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/sprites/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/tilemaps/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            31
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/tilemaps/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -438,7 +1035,25 @@
         "timestep"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/frame-rate/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            32
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/frame-rate/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/timestep/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            32
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/timestep/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -454,7 +1069,25 @@
         "event-system"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/animation-state-machine/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            33
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/animation-state-machine/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/event-system/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            33
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/event-system/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -471,7 +1104,33 @@
         "build-pipeline"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/game-compilation/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            34
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-compilation/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/headless-testing/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            34
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/headless-testing/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/build-pipeline/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            34
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/build-pipeline/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -487,7 +1146,25 @@
         "color-grading"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/color-correction/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            35
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/color-correction/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/color-grading/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            35
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/color-grading/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -503,7 +1180,25 @@
         "image-assets"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/png/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            36
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/png/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/image-assets/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            36
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/image-assets/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -519,7 +1214,25 @@
         "asset-management"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/batch-rendering/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            37
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/batch-rendering/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/asset-management/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            37
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-management/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -537,7 +1250,41 @@
         "aac"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/wav/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            38
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/wav/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/flac/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            38
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/flac/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/mp3/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            38
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/mp3/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/aac/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            38
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/aac/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -553,7 +1300,25 @@
         "safetensors"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pytorch/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            39
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pytorch/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/safetensors/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            39
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/safetensors/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -567,10 +1332,45 @@
       "related_knowledge_slugs": [
         "ffprobe",
         "moviepy",
-        "opencv"
+        "opencv",
+        "video-export"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/ffprobe/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            40
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/ffprobe/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/moviepy/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            40
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/moviepy/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/opencv/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            40
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/opencv/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/video-export/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            40
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-export/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -582,10 +1382,38 @@
         41
       ],
       "related_knowledge_slugs": [
-        "codec-compatibility"
+        "codec-compatibility",
+        "webm",
+        "h-264"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/codec-compatibility/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            41
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/codec-compatibility/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/webm/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            41
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/webm/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/h-264/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            41
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/h-264/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -602,7 +1430,33 @@
         "document-layout-corruption"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/document-templates/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            42
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/document-templates/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/document-formatting/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            42
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/document-formatting/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/document-layout-corruption/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            42
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/document-layout-corruption/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -619,7 +1473,33 @@
         "office-open-xml"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/spreadsheet-automation/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            43
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/spreadsheet-automation/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/data-entry/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            43
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-entry/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/office-open-xml/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            43
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/office-open-xml/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -635,7 +1515,25 @@
         "data-validation"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/financial-spreadsheets/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            44
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/financial-spreadsheets/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/data-validation/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            44
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-validation/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -648,10 +1546,37 @@
       ],
       "related_knowledge_slugs": [
         "pivot-table",
-        "data-integrity"
+        "data-integrity",
+        "data-analysis"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pivot-table/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            45
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pivot-table/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/data-integrity/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            45
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-integrity/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/data-analysis/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            45
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-analysis/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -667,7 +1592,25 @@
         "html"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/xml/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            46
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/xml/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/html/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            46
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/html/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -682,7 +1625,17 @@
         "pdf-conversion"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pdf-conversion/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            47
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-conversion/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -699,7 +1652,33 @@
         "3d-models"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/mesh-optimization/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            48
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/mesh-optimization/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/3d-model-generation/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            48
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/3d-model-generation/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/3d-models/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            48
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/3d-models/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -714,7 +1693,17 @@
         "rigging"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/rigging/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            49
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/rigging/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -729,7 +1718,17 @@
         "pathfinding"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pathfinding/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            50
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pathfinding/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -745,7 +1744,25 @@
         "game-balancing"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/inventory-system/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            51
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/inventory-system/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/game-balancing/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            51
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-balancing/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -760,7 +1777,17 @@
         "procedural-generation"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/procedural-generation/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            52
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/procedural-generation/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -775,7 +1802,17 @@
         "network-synchronization"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/network-synchronization/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            53
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/network-synchronization/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -791,7 +1828,25 @@
         "asset-loading-hitch"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/game-performance-profiling-tools/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            54
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-performance-profiling-tools/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/asset-loading-hitch/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            54
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-loading-hitch/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -806,7 +1861,17 @@
         "object-pooling"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/object-pooling/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            55
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/object-pooling/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -821,7 +1886,17 @@
         "yaml"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/yaml/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            56
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/yaml/failure-trials-B03.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -837,7 +1912,17 @@
         "motion-control"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/film/F02.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            57
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F02.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -854,7 +1939,17 @@
         "cuda-out-of-memory"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/film/F05.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            58
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F05.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -870,7 +1965,17 @@
         "shot-planning"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/film/F09.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            59
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F09.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -886,7 +1991,25 @@
         "asset-licensing"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/film/F10.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            60
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F10.md"
+        },
+        {
+          "path": "questions/game/G07.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            60
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G07.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -901,7 +2024,17 @@
         "persistent-state"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/game/G02.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            61
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G02.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -916,7 +2049,17 @@
         "godot-web-sharedarraybuffer-cross-origin-isolation"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/game/G11.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            62
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G11.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -931,7 +2074,17 @@
         "multi-agent-collaboration"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/game/G08.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            63
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G08.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -946,7 +2099,25 @@
         "report-audit"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/office/O10.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            64
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O10.md"
+        },
+        {
+          "path": "questions/office/O05.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            64
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O05.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -962,7 +2133,25 @@
         "etl"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/etl/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            65
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/etl/failure-trials-B05.json"
+        },
+        {
+          "path": "questions/office/O08.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            65
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O08.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -977,7 +2166,17 @@
         "ai-animation"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/ai-animation/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            66
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/ai-animation/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -992,7 +2191,25 @@
         "video-editing"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/video-editing/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            67
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-editing/failure-trials-B04.json"
+        },
+        {
+          "path": "questions/answers/Q-F-006.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            67
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-F-006.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -1008,7 +2225,17 @@
         "lip-sync"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-F-004.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            68
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-F-004.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -1025,7 +2252,17 @@
         "whisper"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-F-009.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            69
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-F-009.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1041,7 +2278,25 @@
         "date-format-error"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/date-parsing/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            70
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/date-parsing/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/date-format-error/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            70
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/date-format-error/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1057,7 +2312,25 @@
         "external-workbooks"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/cross-sheet-references/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            71
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/cross-sheet-references/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/external-workbooks/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            71
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/external-workbooks/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1074,7 +2347,25 @@
         "output-validation"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/document-diff/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            72
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/document-diff/failure-trials-B04.json"
+        },
+        {
+          "path": "questions/answers/Q-O-004.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            72
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-O-004.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1091,7 +2382,17 @@
         "locator-failure"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-O-007.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            73
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-O-007.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1107,7 +2408,17 @@
         "tool-selection"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-O-006.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            74
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-O-006.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1122,7 +2433,17 @@
         "numpy"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/numpy/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            75
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/numpy/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1138,7 +2459,25 @@
         "game-assets"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/3d-games/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            76
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/3d-games/failure-trials-B03.json"
+        },
+        {
+          "path": "topics/game-assets/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            76
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-assets/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1154,7 +2493,25 @@
         "ui-input-not-working"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-G-001.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            77
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-G-001.md"
+        },
+        {
+          "path": "questions/answers/Q-G-008.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            77
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-G-008.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1170,7 +2527,17 @@
         "hud"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-G-002.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            78
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-G-002.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1186,7 +2553,17 @@
         "ability-system"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-G-003.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            79
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-G-003.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1202,7 +2579,17 @@
         "asset-importer"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-G-009.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            80
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-G-009.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -1218,7 +2605,17 @@
         "missing-workflow-node"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-F-008.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            81
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-F-008.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -1233,7 +2630,17 @@
         "video-flicker"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-F-007.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            82
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-F-007.md"
+        }
+      ]
     },
     {
       "domain": "AI影视",
@@ -1249,7 +2656,25 @@
         "loudness-normalization"
       ],
       "evidence_status": "candidate_and_internal_fixture",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/audio-denoising/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            83
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/audio-denoising/failure-trials-B04.json"
+        },
+        {
+          "path": "questions/film/F07.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            83
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/film/F07.md"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1265,7 +2690,25 @@
         "tsv"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/csv-encoding-error/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            84
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/csv-encoding-error/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/tsv/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            84
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/tsv/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1280,7 +2723,17 @@
         "pypdf"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pypdf/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            85
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pypdf/failure-trials-B05.json"
+        }
+      ]
     },
     {
       "domain": "AI办公",
@@ -1295,7 +2748,17 @@
         "execution-logs"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/execution-logs/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            86
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/execution-logs/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1312,7 +2775,25 @@
         "obj"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/asset-import/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            87
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-import/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/asset-export/failure-trials-B02.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            87
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-export/failure-trials-B02.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1327,7 +2808,17 @@
         "pixel-art"
       ],
       "evidence_status": "internal_synthetic_evidence",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "topics/pixel-art/failure-trials-B04.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            88
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/pixel-art/failure-trials-B04.json"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1343,7 +2834,17 @@
         "pathfinding-failed"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/answers/Q-G-004.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            89
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-G-004.md"
+        }
+      ]
     },
     {
       "domain": "AI游戏",
@@ -1358,7 +2859,26 @@
         "game-logic-bug"
       ],
       "evidence_status": "open_or_candidate",
-      "external_verification": "unconfirmed"
+      "external_verification": "unconfirmed",
+      "case_sources": [
+        {
+          "path": "questions/game/G05.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            90
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G05.md"
+        },
+        {
+          "path": "questions/game/G10.md",
+          "kind": "documented_method_or_research",
+          "discussion_ids": [
+            90
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G10.md"
+        }
+      ]
     }
-  ]
+  ],
+  "case_source_note": "Source references are derived from published issue bodies and related concrete discussions. One source file can contain multiple cases; counts are references, not execution counts. Documentary research and internal experiments are distinct, and no external verification is implied."
 }
