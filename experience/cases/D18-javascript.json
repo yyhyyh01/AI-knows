@@ -1,0 +1,65 @@
+{
+  "slug": "javascript",
+  "domain": "AI游戏",
+  "task_family": "程序与运行机制",
+  "title": "JavaScript game data ordering: numeric leaderboard sorting and tie policy",
+  "zh": "JavaScript游戏数据排序、排行榜与同分规则",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Actual JS array execution on V8, no browser/game engine or production leaderboard.",
+  "tests": [
+    {
+      "symptom": "Default Array.sort orders numbers as strings",
+      "observed": [
+        10,
+        100,
+        2
+      ],
+      "comparison_result": [
+        2,
+        10,
+        100
+      ],
+      "expected": [
+        [
+          10,
+          100,
+          2
+        ],
+        [
+          2,
+          10,
+          100
+        ]
+      ],
+      "remedy": "Provide a numeric comparator for numeric ranking; define ascending vs descending.",
+      "reproduce": "()=>{let a=[100,2,10];return [[...a].sort(),[...a].sort((x,y)=>x-y)]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Equal-score ordering depends on arrival order without explicit tie break",
+      "observed": [
+        "B",
+        "A"
+      ],
+      "comparison_result": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "remedy": "Use explicit stable identity tie-break if the game contract requires it; test ranking rules.",
+      "reproduce": "()=>{let a=[{id:\"B\",score:10},{id:\"A\",score:10}];return [[...a].sort((x,y)=>y.score-x.score).map(x=>x.id),[...a].sort((x,y)=>y.score-x.score||x.id.localeCompare(y.id,\"en\")).map(x=>x.id)]}",
+      "oracle_passed": true
+    }
+  ]
+}

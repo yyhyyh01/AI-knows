@@ -1,0 +1,37 @@
+{
+  "slug": "game-deadlock",
+  "domain": "AI游戏",
+  "task_family": "故障诊断",
+  "title": "Game progression deadlocks: wait dependencies and bounded no-progress detection",
+  "zh": "游戏进程卡死、等待依赖与无进展检测",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Toy dependency/progress models only; no threaded engine or actual deadlock reproduction.",
+  "tests": [
+    {
+      "symptom": "Circular waits have no runnable participant",
+      "observed": 2,
+      "comparison_result": true,
+      "expected": [
+        2,
+        true
+      ],
+      "remedy": "Detect cycles in the stated wait graph; not every stall is a deadlock.",
+      "reproduce": "()=>{let wait={A:\"B\",B:\"A\"},seen=new Set(),k=\"A\";while(wait[k]&&!seen.has(k)){seen.add(k);k=wait[k]}return [Object.keys(wait).length,seen.has(k)]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Active ticks mistaken for gameplay progress",
+      "observed": 4,
+      "comparison_result": 0,
+      "expected": [
+        4,
+        0
+      ],
+      "remedy": "Monitor task-specific progress indicators over a defined window; distinguish intentional waiting from fault.",
+      "reproduce": "()=>{let states=[5,5,5,5];return [states.length,states.slice(1).filter((v,i)=>v!==states[i]).length]}",
+      "oracle_passed": true
+    }
+  ]
+}

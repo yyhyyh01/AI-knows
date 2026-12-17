@@ -1,0 +1,41 @@
+{
+  "slug": "prompt-templates",
+  "domain": "AI影视",
+  "task_family": "生成与模型",
+  "title": "Prompt template assembly: required parameters, stale values and literal substitution",
+  "zh": "提示词模板组装、必填参数与旧值污染",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "String fixtures only; no claims about model adherence or prompt effectiveness.",
+  "tests": [
+    {
+      "symptom": "Unresolved parameter silently becomes empty",
+      "observed": "subject=A; action=",
+      "comparison_result": [
+        "action"
+      ],
+      "expected": [
+        "subject=A; action=",
+        [
+          "action"
+        ]
+      ],
+      "remedy": "Validate required fields before assembling; explicitly permit optional blanks only.",
+      "reproduce": "()=>{let t=\"subject={{actor}}; action={{action}}\",v={actor:\"A\"};let bad=t.replace(/\\{\\{(\\w+)\\}\\}/g,(_,k)=>v[k]??\"\");let missing=[...t.matchAll(/\\{\\{(\\w+)\\}\\}/g)].map(x=>x[1]).filter(k=>!Object.hasOwn(v,k));return [bad,missing]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Sequential expansion unintentionally interprets inserted literal",
+      "observed": "walk / walk",
+      "comparison_result": "{{action}} / walk",
+      "expected": [
+        "walk / walk",
+        "{{action}} / walk"
+      ],
+      "remedy": "Use one-pass substitution if inserted values are literal; nested templates need a separate contract.",
+      "reproduce": "()=>{let t=\"{{name}} / {{action}}\",v={name:\"{{action}}\",action:\"walk\"};return [t.replaceAll(\"{{name}}\",v.name).replaceAll(\"{{action}}\",v.action),t.replace(/\\{\\{(\\w+)\\}\\}/g,(_,k)=>v[k])]}",
+      "oracle_passed": true
+    }
+  ]
+}

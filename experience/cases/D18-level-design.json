@@ -1,0 +1,37 @@
+{
+  "slug": "level-design",
+  "domain": "AI游戏",
+  "task_family": "关卡设计",
+  "title": "Game level validation: traversable connectivity and unreachable objectives",
+  "zh": "游戏关卡可达性、连通性与目标验证",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Toy grid and key predicates; no real level or game engine execution.",
+  "tests": [
+    {
+      "symptom": "Valid spawn and exit still disconnected by wall",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Test reachable required objectives from spawn using actual traversal rules.",
+      "reproduce": "()=>{let grid=[\"S#G\",\"###\",\"...\"];let q=[[0,0]],seen=new Set([\"0,0\"]);while(q.length){let [x,y]=q.shift();for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let a=x+dx,b=y+dy,k=a+\",\"+b;if(grid[b]?.[a]&&grid[b][a]!==\"#\"&&!seen.has(k)){seen.add(k);q.push([a,b])}}}return [grid[0].includes(\"S\")&&grid[0].includes(\"G\"),seen.has(\"2,0\")]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Reachability check ignores locked objective requirement",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Validate progression state, inventory prerequisites and soft-locks in addition to geometry.",
+      "reproduce": "()=>{let items=[\"door\",\"exit\"],keys=[];return [items.includes(\"exit\"),!items.includes(\"door\")||keys.includes(\"door-key\")]}",
+      "oracle_passed": true
+    }
+  ]
+}

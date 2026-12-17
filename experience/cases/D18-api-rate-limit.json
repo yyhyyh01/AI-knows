@@ -1,0 +1,37 @@
+{
+  "slug": "api-rate-limit",
+  "domain": "AI办公",
+  "task_family": "自动化接口",
+  "title": "API rate limit handling: HTTP 429, Retry-After and bounded retries",
+  "zh": "API限流、429与有限重试",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Policy arithmetic on mock status sequence; no actual network, sleep, provider quota or distributed test.",
+  "tests": [
+    {
+      "symptom": "Immediate retry violates fixture Retry-After delay",
+      "observed": 0,
+      "comparison_result": 3000,
+      "expected": [
+        0,
+        3000
+      ],
+      "remedy": "Honor supported Retry-After values within authorized time budget; stop if waiting/retrying is not appropriate.",
+      "reproduce": "()=>{let retryAfterSeconds=3;return [0,retryAfterSeconds*1000]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Unbounded retry loop exceeds allowed attempts",
+      "observed": 4,
+      "comparison_result": 2,
+      "expected": [
+        4,
+        2
+      ],
+      "remedy": "Cap attempts and distinguish incomplete from success; never retry side-effectful calls blindly.",
+      "reproduce": "()=>{let statuses=[429,429,429,200],max=2,attempts=0;for(let x of statuses){if(attempts>=max)break;attempts++;if(x===200)break}return [statuses.indexOf(200)+1,attempts]}",
+      "oracle_passed": true
+    }
+  ]
+}

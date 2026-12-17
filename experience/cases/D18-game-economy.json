@@ -1,0 +1,49 @@
+{
+  "slug": "game-economy",
+  "domain": "AI游戏",
+  "task_family": "经济系统",
+  "title": "Game economy validation: resource conservation, purchases and failed transaction invariants",
+  "zh": "游戏经济、资源守恒与购买事务校验",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Synthetic integer economy only; no engine, real money or multiplayer transaction guarantees.",
+  "tests": [
+    {
+      "symptom": "Debit omitted on successful purchase",
+      "observed": 100,
+      "comparison_result": 70,
+      "expected": [
+        100,
+        70
+      ],
+      "remedy": "Verify ledger delta and item grant together under declared purchase rules.",
+      "reproduce": "()=>{let gold=100,cost=30;return [gold,gold-cost]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Failed purchase grants item despite insufficient funds",
+      "observed": {
+        "gold": 10,
+        "items": 1
+      },
+      "comparison_result": {
+        "gold": 10,
+        "items": 0
+      },
+      "expected": [
+        {
+          "gold": 10,
+          "items": 1
+        },
+        {
+          "gold": 10,
+          "items": 0
+        }
+      ],
+      "remedy": "Validate affordability before committing, and assert no unauthorized state change on failure.",
+      "reproduce": "()=>{let gold=10,cost=30;return [{gold,items:1},{gold,items:gold>=cost?1:0}]}",
+      "oracle_passed": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "script-generation",
+  "domain": "AI影视",
+  "task_family": "创作与策划",
+  "title": "AI script generation and continuity validation: scene state and required beats",
+  "zh": "AI剧本生成、场景状态与情节覆盖",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Editorial data-model tests, not script quality or video generation. Related Q-F-001.",
+  "tests": [
+    {
+      "symptom": "Omitted required beat passes a shot-count-only check",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Compare stable beat IDs and coverage multiplicity, not merely shot count.",
+      "reproduce": "()=>{let required=[\"B1\",\"B2\",\"B3\"],shots=[\"B1\",\"B1\",\"B3\"];return [shots.length===required.length,required.every(x=>shots.filter(s=>s===x).length===1)]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Adjacent scene state contradicts previous exit",
+      "observed": true,
+      "comparison_result": [
+        "door",
+        "prop"
+      ],
+      "expected": [
+        true,
+        [
+          "door",
+          "prop"
+        ]
+      ],
+      "remedy": "Check entry/exit state and account for intentional transitions; do not infer missing story events.",
+      "reproduce": "()=>{let exit={door:\"closed\",prop:\"A\"},entry={door:\"open\",prop:\"B\"};return [true,Object.keys(exit).filter(k=>exit[k]!==entry[k])]}",
+      "oracle_passed": true
+    }
+  ]
+}

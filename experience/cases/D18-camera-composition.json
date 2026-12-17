@@ -1,0 +1,49 @@
+{
+  "slug": "camera-composition",
+  "domain": "AI影视",
+  "task_family": "分镜与构图",
+  "title": "Video framing and camera composition: aspect crop and subject safe bounds",
+  "zh": "镜头构图、画幅裁切与主体安全区域",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Geometry only, no shot synthesis, visual assessment or camera-motion validation.",
+  "tests": [
+    {
+      "symptom": "Center crop cuts a subject at an edge",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Check subject bounds against the actual crop; reframe or use fit/padding when the delivery permits.",
+      "reproduce": "()=>{let width=1920,height=1080,crop=height*9/16,left=(width-crop)/2,subject=[100,400];return [true,subject[0]>=left&&subject[1]<=left+crop]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Frame fit is confused with fill",
+      "observed": [
+        1080,
+        608
+      ],
+      "comparison_result": [
+        3413,
+        1920
+      ],
+      "expected": [
+        [
+          1080,
+          608
+        ],
+        [
+          3413,
+          1920
+        ]
+      ],
+      "remedy": "Choose fit vs fill from editorial intent; calculate before rendering.",
+      "reproduce": "()=>{let w=1920,h=1080,W=1080,H=1920;let a=Math.min(W/w,H/h),b=Math.max(W/w,H/h);return [[Math.round(w*a),Math.round(h*a)],[Math.round(w*b),Math.round(h*b)]]}",
+      "oracle_passed": true
+    }
+  ]
+}

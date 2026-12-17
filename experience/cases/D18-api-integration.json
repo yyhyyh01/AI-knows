@@ -1,0 +1,51 @@
+{
+  "slug": "api-integration",
+  "domain": "AI办公",
+  "task_family": "自动化接口",
+  "title": "REST API pagination and response validation: cursor completeness and business status",
+  "zh": "REST API分页、游标完整性与业务状态",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Local mock responses only; no real external service requests or provider-specific contract.",
+  "tests": [
+    {
+      "symptom": "First successful page is treated as entire dataset",
+      "observed": [
+        1,
+        2
+      ],
+      "comparison_result": [
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "remedy": "Follow documented pagination until terminal cursor; verify expected totals where available.",
+      "reproduce": "()=>{let p={first:{items:[1,2],next:\"second\"},second:{items:[3],next:null}},all=[],k=\"first\";while(k){all.push(...p[k].items);k=p[k].next}return [p.first.items,all]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "HTTP 200 hides application-level failure",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Validate response schema and documented business success indicator; distinguish transport and application status.",
+      "reproduce": "()=>{let r={status:200,body:{ok:false,error:\"fixture\"}};return [r.status===200,r.status===200&&r.body.ok===true]}",
+      "oracle_passed": true
+    }
+  ]
+}

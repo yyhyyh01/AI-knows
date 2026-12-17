@@ -1,0 +1,37 @@
+{
+  "slug": "document-translation",
+  "domain": "AI办公",
+  "task_family": "文档翻译",
+  "title": "Document translation QA: protected placeholders, table coordinates and completeness",
+  "zh": "文档翻译验收、占位符与表格结构",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Synthetic text and table models; no translation accuracy, DOCX rendering or actual bilingual review.",
+  "tests": [
+    {
+      "symptom": "Translated placeholder changes identity",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Compare protected placeholder identities and counts; use explicit mapping only when required.",
+      "reproduce": "()=>{let a=\"Dear {{name}}, total {{amount}}\",b=\"您好 {{姓名}}，总计 {{amount}}\";let keys=s=>[...s.matchAll(/\\{\\{([^}]+)\\}\\}/g)].map(m=>m[1]).sort();return [a.length>0&&b.length>0,JSON.stringify(keys(a))===JSON.stringify(keys(b))]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Flattened text hides swapped table positions",
+      "observed": true,
+      "comparison_result": false,
+      "expected": [
+        true,
+        false
+      ],
+      "remedy": "Check cell coordinates and structural identity, not unordered text alone.",
+      "reproduce": "()=>{let a=[[\"ID\",\"Amount\"],[\"A\",\"10\"]],b=[[\"Amount\",\"ID\"],[\"10\",\"A\"]];return [JSON.stringify(a.flat().sort())===JSON.stringify(b.flat().sort()),JSON.stringify(a)===JSON.stringify(b)]}",
+      "oracle_passed": true
+    }
+  ]
+}

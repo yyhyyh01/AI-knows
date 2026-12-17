@@ -1,0 +1,37 @@
+{
+  "slug": "camera",
+  "domain": "AI游戏",
+  "task_family": "镜头系统",
+  "title": "Game camera bounds and coordinate mapping: small levels, zoom and viewport",
+  "zh": "游戏摄像机边界、缩放与视口坐标",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Simple axis-aligned geometry, not jitter, smoothing or real engine camera validation.",
+  "tests": [
+    {
+      "symptom": "Camera clamp has inverted range when viewport wider than level",
+      "observed": 60,
+      "comparison_result": 50,
+      "expected": [
+        60,
+        50
+      ],
+      "remedy": "Define small-level policy explicitly; centered viewport is one permitted policy, not a universal solution.",
+      "reproduce": "()=>{let world=100,view=120,target=20,half=view/2;return [Math.max(half,Math.min(world-half,target)),world<=view?world/2:Math.max(half,Math.min(world-half,target))]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Screen coordinate delta treated as world delta at zoom",
+      "observed": 100,
+      "comparison_result": 50,
+      "expected": [
+        100,
+        50
+      ],
+      "remedy": "Use the actual camera transform and zoom convention; verify mapping with known points.",
+      "reproduce": "()=>{let screenDelta=100,zoom=2;return [screenDelta,screenDelta/zoom]}",
+      "oracle_passed": true
+    }
+  ]
+}

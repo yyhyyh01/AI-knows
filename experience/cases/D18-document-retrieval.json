@@ -1,0 +1,37 @@
+{
+  "slug": "document-retrieval",
+  "domain": "AI办公",
+  "task_family": "知识检索",
+  "title": "Document retrieval and context selection: chunk boundaries and source locators",
+  "zh": "文档按需检索、分块边界与来源定位",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Literal substring and locator model only; no embedding/search service or measured token savings.",
+  "tests": [
+    {
+      "symptom": "Nonoverlapping chunks miss a phrase across boundary",
+      "observed": false,
+      "comparison_result": true,
+      "expected": [
+        false,
+        true
+      ],
+      "remedy": "Use boundary-aware splitting or overlap suited to retrieval units; measure recall/cost on actual documents.",
+      "reproduce": "()=>{let s=\"AAAAKEYWORDZZZZ\",n=8;let chunks=[];for(let i=0;i<s.length;i+=n)chunks.push(s.slice(i,i+n));let overlap=[];for(let i=0;i<s.length;i+=4)overlap.push(s.slice(i,i+n));return [chunks.some(x=>x.includes(\"KEYWORD\")),overlap.some(x=>x.includes(\"KEYWORD\"))]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Identical excerpts do not identify source",
+      "observed": 1,
+      "comparison_result": 2,
+      "expected": [
+        1,
+        2
+      ],
+      "remedy": "Retain document ID and precise locator alongside text; do not deduplicate away provenance.",
+      "reproduce": "()=>{let docs=[{id:\"A\",text:\"approved\"},{id:\"B\",text:\"approved\"}];return [new Set(docs.map(d=>d.text)).size,new Set(docs.map(d=>d.id+\":\"+d.text)).size]}",
+      "oracle_passed": true
+    }
+  ]
+}

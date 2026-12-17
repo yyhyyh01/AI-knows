@@ -1,0 +1,37 @@
+{
+  "slug": "skeletal-animation",
+  "domain": "AI游戏",
+  "task_family": "角色动画",
+  "title": "Skeletal animation interpolation: quaternion sign continuity and normalization",
+  "zh": "骨骼动画插值、四元数符号与归一化",
+  "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+  "evidence_kind": "internal_synthetic_fixture",
+  "external_verification": "unconfirmed",
+  "limits": "Quaternion arithmetic only; no skeleton import, retargeting or engine animation.",
+  "tests": [
+    {
+      "symptom": "Equivalent opposite-sign quaternions linearly cancel",
+      "observed": 0,
+      "comparison_result": 1,
+      "expected": [
+        0,
+        1
+      ],
+      "remedy": "For shortest-path interpolation when intended, resolve quaternion sign and normalize; handle long-arc requirements separately.",
+      "reproduce": "()=>{let a=[0,0,0,1],b=[0,0,0,-1],dot=a.reduce((s,v,i)=>s+v*b[i],0),mix=x=>a.map((v,i)=>(v+x[i])/2);return [Math.hypot(...mix(b)),Math.hypot(...mix(dot<0?b.map(x=>-x):b))]}",
+      "oracle_passed": true
+    },
+    {
+      "symptom": "Unnormalized interpolation midpoint has nonunit norm",
+      "observed": 0.707107,
+      "comparison_result": 1,
+      "expected": [
+        0.707107,
+        1
+      ],
+      "remedy": "Normalize nonzero interpolated quaternion or use the appropriate engine interpolation; test rotations visually.",
+      "reproduce": "()=>{let a=[0,0,0,1],b=[0,0,1,0],m=a.map((v,i)=>(v+b[i])/2),n=Math.hypot(...m);return [Math.round(n*1000000)/1000000,Math.round(Math.hypot(...m.map(v=>v/n))*1000000)/1000000]}",
+      "oracle_passed": true
+    }
+  ]
+}
