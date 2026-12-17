@@ -25,7 +25,31 @@ trimesh 合并 GLB 后实例和世界坐标丢失 — trimesh 4.11.1: merging un
 
 ## English — AI tools, AI film and video, AI office automation, AI game development
 
-## 10 technical problem entrances / 首批10个技术议题
+## Small technical topics / 小型议题：主要搜索入口
+
+Domain → task family → small technical topic → concrete failure or question. The topic groups related search concepts; each concrete case keeps its own evidence and limits. / 大型领域 → 中型任务 → 小型议题 → 具体问题。小型议题作为主要搜索入口，具体问题保留证据及适用限制。
+
+### AI影视
+
+- [FFmpeg video processing / FFmpeg视频处理](https://github.com/yyhyyh01/AI-knows/issues/8) — [case #5](https://github.com/yyhyyh01/AI-knows/issues/5) · [case #8](https://github.com/yyhyyh01/AI-knows/issues/8) · [case #12](https://github.com/yyhyyh01/AI-knows/issues/12)
+- [AI video clip continuity / AI视频片段连续性](https://github.com/yyhyyh01/AI-knows/issues/1) — [case #1](https://github.com/yyhyyh01/AI-knows/issues/1)
+
+### AI办公
+
+- [Excel workbook read/write and save / Excel文件读写与保存](https://github.com/yyhyyh01/AI-knows/issues/6) — [case #6](https://github.com/yyhyyh01/AI-knows/issues/6) · [case #13](https://github.com/yyhyyh01/AI-knows/issues/13)
+- [CSV data import / CSV数据导入](https://github.com/yyhyyh01/AI-knows/issues/9) — [case #9](https://github.com/yyhyyh01/AI-knows/issues/9)
+- [PDF text and table extraction / PDF文字与表格提取](https://github.com/yyhyyh01/AI-knows/issues/10) — [case #10](https://github.com/yyhyyh01/AI-knows/issues/10)
+- [AI agent project handoff / AI工程续接](https://github.com/yyhyyh01/AI-knows/issues/2) — [case #2](https://github.com/yyhyyh01/AI-knows/issues/2)
+
+### AI游戏
+
+- [GLB glTF mesh processing / GLB模型处理](https://github.com/yyhyyh01/AI-knows/issues/7) — [case #7](https://github.com/yyhyyh01/AI-knows/issues/7)
+- [Game save compatibility and migration / 游戏存档兼容迁移](https://github.com/yyhyyh01/AI-knows/issues/3) — [case #3](https://github.com/yyhyyh01/AI-knows/issues/3) · [case #11](https://github.com/yyhyyh01/AI-knows/issues/11)
+- [Game asset pipeline and packaging / 游戏素材路径与打包](https://github.com/yyhyyh01/AI-knows/issues/14) — [case #14](https://github.com/yyhyyh01/AI-knows/issues/14)
+
+These nine groups organize the existing 13 technical discussions; they are not nine independently verified solutions. Reading is free. Contributions require authorization and actual environment/result evidence where available.
+
+## Earlier concrete case directory / 原首批具体问题目录
 
 Seven internally reproduced failure records; three open research/candidate questions. / 七个内部实测故障入口、三个开放研究或候选议题。
 
