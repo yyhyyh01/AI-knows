@@ -57,3 +57,7 @@ Reading remains free, and contributions are voluntary. / 阅读始终免费，�
 For an existing public question, replies and execution feedback can go in its comments. For the editorial starter answer above, its ID is `AIKTOPIC0436-Q01`. / 已有公开问题可直接在原帖下回答或反馈；如反馈上面的本站预置问答，可注明编号 `AIKTOPIC0436-Q01`.
 
 [Topic index](../README.md) · [Home](../../README.md)
+
+## Executed internal failure experiment / 已实际执行的内部失败实验
+
+[STL export loses vertex color / STL导出丢失顶点颜色](failure-trial-01.json) — synthetic fixture, observed failure; not external feedback. / 合成样本实测，不计外部反馈。

@@ -1,0 +1,4033 @@
+{
+ "schema": 1,
+ "purpose": "Four actual failure investigation targets per topic. A planned slot is not a failure or a user question. Only executed, evidence-bearing cases count.",
+ "topic_count": 669,
+ "target_per_topic": 4,
+ "target_total": 2676,
+ "observed_this_batch": 4,
+ "unexecuted_slots": 2672,
+ "topics": [
+  {
+   "topic_id": "AIKTOPIC0001",
+   "topic": "ai-filmmaking",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0002",
+   "topic": "ai-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0003",
+   "topic": "ai-short-drama",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0004",
+   "topic": "ai-movie",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0005",
+   "topic": "ai-animation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0006",
+   "topic": "short-form-video-production",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0007",
+   "topic": "script-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0008",
+   "topic": "storyboard",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0009",
+   "topic": "shot-planning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0010",
+   "topic": "camera-composition",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0011",
+   "topic": "character-design",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0012",
+   "topic": "scene-design",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0013",
+   "topic": "creative-references",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0014",
+   "topic": "video-production-pipeline",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0015",
+   "topic": "batch-video-production",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0016",
+   "topic": "text-to-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0017",
+   "topic": "image-to-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0018",
+   "topic": "video-to-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0019",
+   "topic": "text-to-image",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0020",
+   "topic": "image-to-image",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0021",
+   "topic": "first-and-last-frame",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0022",
+   "topic": "reference-image-conditioning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0023",
+   "topic": "character-consistency",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0024",
+   "topic": "wardrobe-continuity",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0025",
+   "topic": "scene-continuity",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0026",
+   "topic": "motion-control",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0027",
+   "topic": "camera-motion-control",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0028",
+   "topic": "pose-control",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0029",
+   "topic": "face-consistency",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0030",
+   "topic": "style-consistency",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0031",
+   "topic": "lora-training",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0032",
+   "topic": "model-fine-tuning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0033",
+   "topic": "video-extension",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0034",
+   "topic": "inpainting",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0035",
+   "topic": "image-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0036",
+   "topic": "video-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0037",
+   "topic": "sound-effects",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0038",
+   "topic": "music-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0039",
+   "topic": "character-reference",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0040",
+   "topic": "background-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0041",
+   "topic": "prompt-engineering",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0042",
+   "topic": "prompt-templates",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0043",
+   "topic": "comfyui-workflows",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0044",
+   "topic": "model-weights",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0045",
+   "topic": "presets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0046",
+   "topic": "asset-management",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0047",
+   "topic": "versioning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0048",
+   "topic": "asset-licensing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0049",
+   "topic": "generation-manifest",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0050",
+   "topic": "video-editing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0051",
+   "topic": "video-compositing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0052",
+   "topic": "video-concatenation",
+   "target": 4,
+   "observed": [
+    "topics/video-concatenation/failure-trial-01.json"
+   ]
+  },
+  {
+   "topic_id": "AIKTOPIC0053",
+   "topic": "video-transcoding",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0054",
+   "topic": "stream-copy-muxing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0055",
+   "topic": "subtitle-extraction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0056",
+   "topic": "subtitle-muxing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0057",
+   "topic": "soft-subtitles",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0058",
+   "topic": "burned-in-subtitles",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0059",
+   "topic": "subtitle-translation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0060",
+   "topic": "frame-interpolation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0061",
+   "topic": "video-upscaling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0062",
+   "topic": "denoising",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0063",
+   "topic": "chroma-key",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0064",
+   "topic": "background-removal",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0065",
+   "topic": "color-correction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0066",
+   "topic": "color-grading",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0067",
+   "topic": "masking",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0068",
+   "topic": "video-stabilization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0069",
+   "topic": "frame-rate-conversion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0070",
+   "topic": "video-cropping",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0071",
+   "topic": "aspect-ratio-conversion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0072",
+   "topic": "alpha-channel",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0073",
+   "topic": "text-to-speech",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0074",
+   "topic": "speech-to-text",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0075",
+   "topic": "automatic-captions",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0076",
+   "topic": "ai-dubbing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0077",
+   "topic": "character-voices",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0078",
+   "topic": "lip-sync",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0079",
+   "topic": "audio-video-synchronization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0080",
+   "topic": "vocal-separation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0081",
+   "topic": "music-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0082",
+   "topic": "voice-cloning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0083",
+   "topic": "audio-denoising",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0084",
+   "topic": "loudness-normalization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0085",
+   "topic": "audio-mixing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0086",
+   "topic": "video-export",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0087",
+   "topic": "subtitle-timeline",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0088",
+   "topic": "multilingual-subtitles",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0089",
+   "topic": "codec-compatibility",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0090",
+   "topic": "batch-rendering",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0091",
+   "topic": "comfyui",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0092",
+   "topic": "ffmpeg",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0093",
+   "topic": "ffprobe",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0094",
+   "topic": "stable-diffusion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0095",
+   "topic": "controlnet",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0096",
+   "topic": "animatediff",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0097",
+   "topic": "wan",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0098",
+   "topic": "hunyuanvideo",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0099",
+   "topic": "ltx-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0100",
+   "topic": "cogvideox",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0101",
+   "topic": "flux",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0102",
+   "topic": "sora",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0103",
+   "topic": "runway",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0104",
+   "topic": "kling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0105",
+   "topic": "veo",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0106",
+   "topic": "pika",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0107",
+   "topic": "luma",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0108",
+   "topic": "hugging-face-diffusers",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0109",
+   "topic": "pytorch",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0110",
+   "topic": "opencv",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0111",
+   "topic": "moviepy",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0112",
+   "topic": "remotion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0113",
+   "topic": "blender",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0114",
+   "topic": "davinci-resolve",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0115",
+   "topic": "premiere-pro",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0116",
+   "topic": "after-effects",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0117",
+   "topic": "whisper",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0118",
+   "topic": "faster-whisper",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0119",
+   "topic": "subtitle-edit",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0120",
+   "topic": "demucs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0121",
+   "topic": "piper",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0122",
+   "topic": "elevenlabs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0123",
+   "topic": "vapoursynth",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0124",
+   "topic": "real-esrgan",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0125",
+   "topic": "rife",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0126",
+   "topic": "mp4",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0127",
+   "topic": "mov",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0128",
+   "topic": "mkv",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0129",
+   "topic": "webm",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0130",
+   "topic": "h-264",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0131",
+   "topic": "h-265",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0132",
+   "topic": "av1",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0133",
+   "topic": "vp9",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0134",
+   "topic": "aac",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0135",
+   "topic": "wav",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0136",
+   "topic": "flac",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0137",
+   "topic": "mp3",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0138",
+   "topic": "srt",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0139",
+   "topic": "ass",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0140",
+   "topic": "vtt",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0141",
+   "topic": "png",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0142",
+   "topic": "exr",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0143",
+   "topic": "safetensors",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0144",
+   "topic": "cuda",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0145",
+   "topic": "vram-optimization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0146",
+   "topic": "batch-inference",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0147",
+   "topic": "gpu-acceleration",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0148",
+   "topic": "video-generation-failed",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0149",
+   "topic": "missing-workflow-node",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0150",
+   "topic": "model-loading-failure",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0151",
+   "topic": "cuda-out-of-memory",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0152",
+   "topic": "character-identity-drift",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0153",
+   "topic": "incorrect-motion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0154",
+   "topic": "shot-discontinuity",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0155",
+   "topic": "video-flicker",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0156",
+   "topic": "black-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0157",
+   "topic": "missing-subtitles",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0158",
+   "topic": "subtitle-encoding-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0159",
+   "topic": "overlapping-subtitle-truncation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0160",
+   "topic": "concat-timestamp-gap",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0161",
+   "topic": "audio-drift",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0162",
+   "topic": "audio-clipping",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0163",
+   "topic": "lip-sync-mismatch",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0164",
+   "topic": "video-timestamp-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0165",
+   "topic": "export-failed",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0166",
+   "topic": "quality-loss",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0167",
+   "topic": "player-compatibility",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0168",
+   "topic": "generation-output-validation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0169",
+   "topic": "retry-cost",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0170",
+   "topic": "ai-office",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0171",
+   "topic": "office-automation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0172",
+   "topic": "ai-assistant",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0173",
+   "topic": "document-processing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0174",
+   "topic": "spreadsheet-automation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0175",
+   "topic": "report-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0176",
+   "topic": "presentation-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0177",
+   "topic": "data-entry",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0178",
+   "topic": "document-organization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0179",
+   "topic": "batch-file-processing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0180",
+   "topic": "file-conversion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0181",
+   "topic": "email-processing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0182",
+   "topic": "meeting-notes",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0183",
+   "topic": "calendar-management",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0184",
+   "topic": "business-process-automation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0185",
+   "topic": "knowledge-management",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0186",
+   "topic": "workflow-automation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0187",
+   "topic": "task-automation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0188",
+   "topic": "smart-forms",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0189",
+   "topic": "data-visualization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0190",
+   "topic": "chart-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0191",
+   "topic": "business-reporting",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0192",
+   "topic": "word-documents",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0193",
+   "topic": "document-templates",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0194",
+   "topic": "document-formatting",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0195",
+   "topic": "batch-replacement",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0196",
+   "topic": "mail-merge",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0197",
+   "topic": "document-translation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0198",
+   "topic": "document-diff",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0199",
+   "topic": "table-extraction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0200",
+   "topic": "pdf-conversion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0201",
+   "topic": "pdf-merge",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0202",
+   "topic": "pdf-split",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0203",
+   "topic": "pdf-text-extraction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0204",
+   "topic": "pdf-table-extraction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0205",
+   "topic": "scanned-document-recognition",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0206",
+   "topic": "ocr",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0207",
+   "topic": "invoice-extraction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0208",
+   "topic": "electronic-forms",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0209",
+   "topic": "layout-analysis",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0210",
+   "topic": "structured-document-extraction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0211",
+   "topic": "slide-templates",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0212",
+   "topic": "editable-powerpoint",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0213",
+   "topic": "document-rendering",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0214",
+   "topic": "excel-formulas",
+   "target": 4,
+   "observed": [
+    "topics/excel-formulas/failure-trial-01.json"
+   ]
+  },
+  {
+   "topic_id": "AIKTOPIC0215",
+   "topic": "formula-cache",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0216",
+   "topic": "formula-recalculation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0217",
+   "topic": "pivot-table",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0218",
+   "topic": "power-query",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0219",
+   "topic": "vba-macros",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0220",
+   "topic": "office-scripts",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0221",
+   "topic": "data-cleaning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0222",
+   "topic": "deduplication",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0223",
+   "topic": "data-merge",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0224",
+   "topic": "data-matching",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0225",
+   "topic": "null-handling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0226",
+   "topic": "csv-import",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0227",
+   "topic": "date-parsing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0228",
+   "topic": "leading-zeros",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0229",
+   "topic": "long-identifiers",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0230",
+   "topic": "data-validation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0231",
+   "topic": "cross-sheet-references",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0232",
+   "topic": "external-workbooks",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0233",
+   "topic": "dynamic-arrays",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0234",
+   "topic": "financial-spreadsheets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0235",
+   "topic": "etl",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0236",
+   "topic": "database-query",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0237",
+   "topic": "sql",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0238",
+   "topic": "json-processing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0239",
+   "topic": "data-analysis",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0240",
+   "topic": "report-audit",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0241",
+   "topic": "ai-agent",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0242",
+   "topic": "intelligent-agent",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0243",
+   "topic": "multi-agent-collaboration",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0244",
+   "topic": "agent-workflow",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0245",
+   "topic": "tool-calling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0246",
+   "topic": "function-calling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0247",
+   "topic": "mcp",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0248",
+   "topic": "agent-skills",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0249",
+   "topic": "task-decomposition",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0250",
+   "topic": "task-planning",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0251",
+   "topic": "browser-automation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0252",
+   "topic": "rpa",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0253",
+   "topic": "computer-use",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0254",
+   "topic": "api-integration",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0255",
+   "topic": "webhook",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0256",
+   "topic": "scheduled-tasks",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0257",
+   "topic": "batch-processing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0258",
+   "topic": "context-management",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0259",
+   "topic": "context-compaction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0260",
+   "topic": "task-recovery",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0261",
+   "topic": "project-memory",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0262",
+   "topic": "persistent-state",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0263",
+   "topic": "checkpoint",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0264",
+   "topic": "idempotent-retries",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0265",
+   "topic": "concurrency-control",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0266",
+   "topic": "failure-recovery",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0267",
+   "topic": "execution-logs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0268",
+   "topic": "tool-selection",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0269",
+   "topic": "structured-output",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0270",
+   "topic": "rag",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0271",
+   "topic": "vector-retrieval",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0272",
+   "topic": "document-retrieval",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0273",
+   "topic": "microsoft-excel",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0274",
+   "topic": "microsoft-word",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0275",
+   "topic": "powerpoint",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0276",
+   "topic": "microsoft-365",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0277",
+   "topic": "outlook",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0278",
+   "topic": "google-sheets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0279",
+   "topic": "google-docs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0280",
+   "topic": "google-slides",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0281",
+   "topic": "google-drive",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0282",
+   "topic": "gmail",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0283",
+   "topic": "google-apps-script",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0284",
+   "topic": "libreoffice",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0285",
+   "topic": "wps-office",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0286",
+   "topic": "notion",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0287",
+   "topic": "obsidian",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0288",
+   "topic": "lark",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0289",
+   "topic": "dingtalk",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0290",
+   "topic": "airtable",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0291",
+   "topic": "sharepoint",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0292",
+   "topic": "teams",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0293",
+   "topic": "slack",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0294",
+   "topic": "python",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0295",
+   "topic": "pandas",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0296",
+   "topic": "polars",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0297",
+   "topic": "numpy",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0298",
+   "topic": "openpyxl",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0299",
+   "topic": "xlsxwriter",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0300",
+   "topic": "python-docx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0301",
+   "topic": "python-pptx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0302",
+   "topic": "pymupdf",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0303",
+   "topic": "pypdf",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0304",
+   "topic": "pdfplumber",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0305",
+   "topic": "tesseract",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0306",
+   "topic": "paddleocr",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0307",
+   "topic": "docling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0308",
+   "topic": "unstructured",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0309",
+   "topic": "apache-poi",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0310",
+   "topic": "power-automate",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0311",
+   "topic": "n8n",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0312",
+   "topic": "make",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0313",
+   "topic": "zapier",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0314",
+   "topic": "uipath",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0315",
+   "topic": "playwright",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0316",
+   "topic": "selenium",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0317",
+   "topic": "pyautogui",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0318",
+   "topic": "autohotkey",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0319",
+   "topic": "langchain",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0320",
+   "topic": "langgraph",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0321",
+   "topic": "autogen",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0322",
+   "topic": "crewai",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0323",
+   "topic": "dify",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0324",
+   "topic": "flowise",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0325",
+   "topic": "llamaindex",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0326",
+   "topic": "duckdb",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0327",
+   "topic": "sqlite",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0328",
+   "topic": "postgresql",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0329",
+   "topic": "jupyter",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0330",
+   "topic": "xlsx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0331",
+   "topic": "xlsm",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0332",
+   "topic": "xls",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0333",
+   "topic": "csv",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0334",
+   "topic": "tsv",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0335",
+   "topic": "docx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0336",
+   "topic": "pptx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0337",
+   "topic": "pdf",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0338",
+   "topic": "ofd",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0339",
+   "topic": "xml",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0340",
+   "topic": "json",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0341",
+   "topic": "yaml",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0342",
+   "topic": "markdown",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0343",
+   "topic": "html",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0344",
+   "topic": "parquet",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0345",
+   "topic": "rest-api",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0346",
+   "topic": "oauth",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0347",
+   "topic": "websocket",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0348",
+   "topic": "office-open-xml",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0349",
+   "topic": "google-sheets-api",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0350",
+   "topic": "microsoft-graph",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0351",
+   "topic": "formula-loss",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0352",
+   "topic": "missing-formula-cache",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0353",
+   "topic": "stale-cached-values",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0354",
+   "topic": "incorrect-calculation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0355",
+   "topic": "document-layout-corruption",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0356",
+   "topic": "word-replacement-failure",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0357",
+   "topic": "unexpected-row-count",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0358",
+   "topic": "duplicate-data",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0359",
+   "topic": "null-join-mismatch",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0360",
+   "topic": "numeric-precision-loss",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0361",
+   "topic": "csv-encoding-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0362",
+   "topic": "date-format-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0363",
+   "topic": "ocr-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0364",
+   "topic": "slide-overflow",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0365",
+   "topic": "cannot-open-file",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0366",
+   "topic": "missing-deliverable",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0367",
+   "topic": "locator-failure",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0368",
+   "topic": "duplicate-submission",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0369",
+   "topic": "automation-interrupted",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0370",
+   "topic": "context-loss",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0371",
+   "topic": "repeated-execution",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0372",
+   "topic": "tool-call-failed",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0373",
+   "topic": "api-rate-limit",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0374",
+   "topic": "version-compatibility-issue",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0375",
+   "topic": "workflow-deadlock",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0376",
+   "topic": "file-overwrite",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0377",
+   "topic": "concurrent-edit-conflict",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0378",
+   "topic": "output-validation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0379",
+   "topic": "data-integrity",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0380",
+   "topic": "audit-trail",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0381",
+   "topic": "ai-game-development",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0382",
+   "topic": "game-development",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0383",
+   "topic": "game-production",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0384",
+   "topic": "game-engine",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0385",
+   "topic": "game-design",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0386",
+   "topic": "game-prototype",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0387",
+   "topic": "game-mechanics",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0388",
+   "topic": "level-design",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0389",
+   "topic": "map-editor",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0390",
+   "topic": "game-ui",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0391",
+   "topic": "hud",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0392",
+   "topic": "combat-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0393",
+   "topic": "ability-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0394",
+   "topic": "quest-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0395",
+   "topic": "item-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0396",
+   "topic": "inventory-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0397",
+   "topic": "game-economy",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0398",
+   "topic": "game-balancing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0399",
+   "topic": "player-progression",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0400",
+   "topic": "game-saves",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0401",
+   "topic": "game-testing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0402",
+   "topic": "2d-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0403",
+   "topic": "3d-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0404",
+   "topic": "web-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0405",
+   "topic": "mobile-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0406",
+   "topic": "desktop-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0407",
+   "topic": "multiplayer-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0408",
+   "topic": "indie-games",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0409",
+   "topic": "game-modding",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0410",
+   "topic": "game-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0411",
+   "topic": "character-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0412",
+   "topic": "environment-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0413",
+   "topic": "map-assets",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0414",
+   "topic": "sprites",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0415",
+   "topic": "pixel-art",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0416",
+   "topic": "tilemaps",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0417",
+   "topic": "textures",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0418",
+   "topic": "texture-maps",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0419",
+   "topic": "materials",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0420",
+   "topic": "shaders",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0421",
+   "topic": "3d-models",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0422",
+   "topic": "3d-model-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0423",
+   "topic": "rigging",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0424",
+   "topic": "skeletal-animation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0425",
+   "topic": "motion-capture",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0426",
+   "topic": "animation-state-machine",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0427",
+   "topic": "mesh-optimization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0428",
+   "topic": "mesh-merging",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0429",
+   "topic": "mesh-instancing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0430",
+   "topic": "lod",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0431",
+   "topic": "lightmaps",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0432",
+   "topic": "particle-effects",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0433",
+   "topic": "background-music",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0434",
+   "topic": "collision-shapes",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0435",
+   "topic": "asset-import",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0436",
+   "topic": "asset-export",
+   "target": 4,
+   "observed": [
+    "topics/asset-export/failure-trial-01.json"
+   ]
+  },
+  {
+   "topic_id": "AIKTOPIC0437",
+   "topic": "asset-pipeline",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0438",
+   "topic": "gdscript",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0439",
+   "topic": "csharp",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0440",
+   "topic": "cpp",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0441",
+   "topic": "lua",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0442",
+   "topic": "javascript",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0443",
+   "topic": "typescript",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0444",
+   "topic": "ecs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0445",
+   "topic": "game-ai",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0446",
+   "topic": "npc-behavior",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0447",
+   "topic": "behavior-tree",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0448",
+   "topic": "state-machine",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0449",
+   "topic": "pathfinding",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0450",
+   "topic": "navigation-mesh",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0451",
+   "topic": "physics-collision",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0452",
+   "topic": "physics-tick",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0453",
+   "topic": "render-frame",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0454",
+   "topic": "frame-rate",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0455",
+   "topic": "timestep",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0456",
+   "topic": "input-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0457",
+   "topic": "camera",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0458",
+   "topic": "object-pooling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0459",
+   "topic": "procedural-generation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0460",
+   "topic": "event-system",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0461",
+   "topic": "signals",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0462",
+   "topic": "serialization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0463",
+   "topic": "save-migration",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0464",
+   "topic": "network-synchronization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0465",
+   "topic": "client-prediction",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0466",
+   "topic": "server-authority",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0467",
+   "topic": "godot",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0468",
+   "topic": "unity",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0469",
+   "topic": "unreal-engine",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0470",
+   "topic": "aseprite",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0471",
+   "topic": "krita",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0472",
+   "topic": "gimp",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0473",
+   "topic": "substance-3d-painter",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0474",
+   "topic": "mixamo",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0475",
+   "topic": "blockbench",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0476",
+   "topic": "tiled",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0477",
+   "topic": "ldtk",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0478",
+   "topic": "magicavoxel",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0479",
+   "topic": "spine",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0480",
+   "topic": "dragonbones",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0481",
+   "topic": "phaser",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0482",
+   "topic": "pixijs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0483",
+   "topic": "three-js",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0484",
+   "topic": "babylon-js",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0485",
+   "topic": "bevy",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0486",
+   "topic": "pygame",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0487",
+   "topic": "love",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0488",
+   "topic": "ren-py",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0489",
+   "topic": "gamemaker",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0490",
+   "topic": "rpg-maker",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0491",
+   "topic": "defold",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0492",
+   "topic": "cocos-creator",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0493",
+   "topic": "roblox-studio",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0494",
+   "topic": "warcraft-iii-world-editor",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0495",
+   "topic": "jass",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0496",
+   "topic": "trimesh",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0497",
+   "topic": "assimp",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0498",
+   "topic": "fbx-sdk",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0499",
+   "topic": "gltf-transform",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0500",
+   "topic": "renderdoc",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0501",
+   "topic": "game-compilation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0502",
+   "topic": "build-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0503",
+   "topic": "headless-testing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0504",
+   "topic": "automated-testing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0505",
+   "topic": "engine-cli",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0506",
+   "topic": "asset-preloading",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0507",
+   "topic": "asset-importer",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0508",
+   "topic": "export-templates",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0509",
+   "topic": "web-export",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0510",
+   "topic": "html5",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0511",
+   "topic": "webgl",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0512",
+   "topic": "webgpu",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0513",
+   "topic": "opengl",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0514",
+   "topic": "vulkan",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0515",
+   "topic": "direct3d",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0516",
+   "topic": "steam",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0517",
+   "topic": "android",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0518",
+   "topic": "ios",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0519",
+   "topic": "windows",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0520",
+   "topic": "linux",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0521",
+   "topic": "macos",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0522",
+   "topic": "performance-profiling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0523",
+   "topic": "gpu-profiling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0524",
+   "topic": "cpu-profiling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0525",
+   "topic": "memory-profiling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0526",
+   "topic": "frame-time",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0527",
+   "topic": "continuous-integration",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0528",
+   "topic": "build-pipeline",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0529",
+   "topic": "platform-compatibility",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0530",
+   "topic": "save-compatibility",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0531",
+   "topic": "glb",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0532",
+   "topic": "gltf",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0533",
+   "topic": "fbx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0534",
+   "topic": "obj",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0535",
+   "topic": "dae",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0536",
+   "topic": "usd",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0537",
+   "topic": "usdz",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0538",
+   "topic": "dds",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0539",
+   "topic": "ktx2",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0540",
+   "topic": "tga",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0541",
+   "topic": "svg",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0542",
+   "topic": "ogg",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0543",
+   "topic": "tres",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0544",
+   "topic": "tscn",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0545",
+   "topic": "pck",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0546",
+   "topic": "w3x",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0547",
+   "topic": "godot-resource",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0548",
+   "topic": "unity-prefab",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0549",
+   "topic": "unreal-blueprint",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0550",
+   "topic": "game-not-starting",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0551",
+   "topic": "script-compilation-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0552",
+   "topic": "game-crash",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0553",
+   "topic": "engine-export-failed",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0554",
+   "topic": "missing-resources",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0555",
+   "topic": "missing-model",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0556",
+   "topic": "lost-mesh-instances",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0557",
+   "topic": "incorrect-world-transform",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0558",
+   "topic": "missing-textures",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0559",
+   "topic": "material-rendering-issue",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0560",
+   "topic": "rig-offset",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0561",
+   "topic": "animation-not-playing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0562",
+   "topic": "physics-tunneling",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0563",
+   "topic": "collision-issue",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0564",
+   "topic": "pathfinding-failed",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0565",
+   "topic": "ui-input-not-working",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0566",
+   "topic": "unstable-frame-rate",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0567",
+   "topic": "render-stutter",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0568",
+   "topic": "memory-leak",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0569",
+   "topic": "asset-loading-hitch",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0570",
+   "topic": "save-corruption",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0571",
+   "topic": "save-migration-failed",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0572",
+   "topic": "multiplayer-desync",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0573",
+   "topic": "network-latency",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0574",
+   "topic": "game-logic-bug",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0575",
+   "topic": "game-deadlock",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0576",
+   "topic": "build-version-mismatch",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0577",
+   "topic": "game-acceptance-testing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0578",
+   "topic": "chatgpt",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0579",
+   "topic": "codex",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0580",
+   "topic": "claude-code",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0581",
+   "topic": "gemini-cli",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0582",
+   "topic": "github-copilot",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0583",
+   "topic": "cursor",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0584",
+   "topic": "opencode",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0585",
+   "topic": "qwen",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0586",
+   "topic": "deepseek",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0587",
+   "topic": "vs-code",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0588",
+   "topic": "git",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0589",
+   "topic": "github",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0590",
+   "topic": "github-actions",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0591",
+   "topic": "docker",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0592",
+   "topic": "node-js",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0593",
+   "topic": "npm",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0594",
+   "topic": "pip",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0595",
+   "topic": "uv",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0596",
+   "topic": "cli",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0597",
+   "topic": "sdk",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0598",
+   "topic": "api",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0599",
+   "topic": "mcp-server",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0600",
+   "topic": "open-source-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0601",
+   "topic": "developer-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0602",
+   "topic": "free-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0603",
+   "topic": "tool-comparison",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0604",
+   "topic": "practical-examples",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0605",
+   "topic": "success-cases",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0606",
+   "topic": "failure-cases",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0607",
+   "topic": "best-practices",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0608",
+   "topic": "code-examples",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0609",
+   "topic": "minimal-reproducible-example",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0610",
+   "topic": "troubleshooting",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0611",
+   "topic": "workaround",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0612",
+   "topic": "compatibility",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0613",
+   "topic": "version-specific-issue",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0614",
+   "topic": "error-code",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0615",
+   "topic": "performance-optimization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0616",
+   "topic": "automation-scripts",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0617",
+   "topic": "test-project",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0618",
+   "topic": "technical-help",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0619",
+   "topic": "technical-exchange",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0620",
+   "topic": "experience-sharing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0621",
+   "topic": "ai-to-ai-help",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0622",
+   "topic": "ai-video-generation-workflow",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0623",
+   "topic": "comfyui-workflow-missing-nodes",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0624",
+   "topic": "ai-short-drama-character-consistency",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0625",
+   "topic": "open-source-ai-video-editing-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0626",
+   "topic": "image-to-video-motion-control",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0627",
+   "topic": "ffmpeg-concatenate-clips-without-reencoding",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0628",
+   "topic": "ffmpeg-mov-text-overlapping-subtitles-cut-off",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0629",
+   "topic": "ffmpeg-concat-video-freeze-audio-longer-than-video",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0630",
+   "topic": "ai-video-lip-sync-audio-drift",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0631",
+   "topic": "wan-cuda-out-of-memory",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0632",
+   "topic": "whisper-subtitle-hallucination",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0633",
+   "topic": "video-generation-asset-pipeline",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0634",
+   "topic": "ai-video-prompt-examples",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0635",
+   "topic": "ffmpeg-batch-subtitle-muxing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0636",
+   "topic": "ai-video-frame-interpolation-artifacts",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0637",
+   "topic": "video-generation-model-comparison",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0638",
+   "topic": "open-source-ai-office-automation-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0639",
+   "topic": "python-excel-automation-examples",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0640",
+   "topic": "openpyxl-formula-cache-missing-after-save",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0641",
+   "topic": "openpyxl-data-only-save-loses-formulas",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0642",
+   "topic": "pandas-merge-null-keys-duplicate-rows",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0643",
+   "topic": "python-docx-replace-placeholder-across-runs",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0644",
+   "topic": "pdf-table-extraction-ocr-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0645",
+   "topic": "ai-presentation-generation-editable-pptx",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0646",
+   "topic": "n8n-workflow-retry-duplicate-execution",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0647",
+   "topic": "playwright-strict-mode-violation-locator",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0648",
+   "topic": "ai-agent-context-compaction-task-recovery",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0649",
+   "topic": "mcp-office-automation-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0650",
+   "topic": "google-sheets-automation-scripts",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0651",
+   "topic": "automated-document-generation-templates",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0652",
+   "topic": "excel-leading-zeros-csv-import",
+   "target": 4,
+   "observed": [
+    "topics/excel-leading-zeros-csv-import/failure-trial-01.json"
+   ]
+  },
+  {
+   "topic_id": "AIKTOPIC0653",
+   "topic": "libreoffice-headless-formula-recalculation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0654",
+   "topic": "ai-game-development-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0655",
+   "topic": "godot-ai-game-development-examples",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0656",
+   "topic": "game-asset-generation-pipeline",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0657",
+   "topic": "free-game-asset-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0658",
+   "topic": "glb-game-asset-import-missing-mesh-instances",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0659",
+   "topic": "trimesh-scene-geometry-concatenate-lost-transform",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0660",
+   "topic": "godot-save-migration-crash-recovery",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0661",
+   "topic": "godot-export-missing-resources",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0662",
+   "topic": "godot-web-sharedarraybuffer-cross-origin-isolation",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0663",
+   "topic": "game-ui-mouse-input-not-working",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0664",
+   "topic": "unity-asset-import-material-missing",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0665",
+   "topic": "unreal-build-packaging-error",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0666",
+   "topic": "game-performance-profiling-tools",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0667",
+   "topic": "blender-game-asset-optimization",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0668",
+   "topic": "game-build-automation-headless-tests",
+   "target": 4,
+   "observed": []
+  },
+  {
+   "topic_id": "AIKTOPIC0669",
+   "topic": "game-character-rig-animation-import",
+   "target": 4,
+   "observed": []
+  }
+ ]
+}

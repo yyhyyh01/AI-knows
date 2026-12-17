@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "case_id": "AIKTOPIC0052-TRIAL-01",
+  "topic_id": "AIKTOPIC0052",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "title": "Stream-copy concat silently changes decoded frame resolution / 无重编码拼接后帧分辨率变化",
+  "environment": "FFmpeg/FFprobe 7.1.5-0+deb13u1; synthetic H.264 MP4, 24 fps, no audio",
+  "expected": "48 frames, all 320×180, for a fixed-resolution delivery",
+  "observed": "Concat exit 0; 24 frames at 160×90 and 24 at 320×180. Not a fixed-resolution output.",
+  "remedy": "When a fixed resolution and re-encoding are acceptable, normalize each input and concatenate with the filter; verification found all 48 frames at 320×180.",
+  "limits": "No audio, quality comparison, or target-player test. Scaling/re-encoding changes encoded video; do not use when bit-exact stream copy is required.",
+  "reproduce": {
+    "language": "sh",
+    "code": "ffmpeg -v error -y -f lavfi -i color=red:s=160x90:r=24:d=1 -c:v libx264 -pix_fmt yuv420p a.mp4\nffmpeg -v error -y -f lavfi -i color=blue:s=320x180:r=24:d=1 -c:v libx264 -pix_fmt yuv420p b.mp4\nprintf \"file 'a.mp4'\\nfile 'b.mp4'\\n\" > list.txt\nffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy joined.mp4\nffmpeg -v error -y -i a.mp4 -i b.mp4 -filter_complex '[0:v]scale=320:180,setsar=1[v0];[1:v]scale=320:180,setsar=1[v1];[v0][v1]concat=n=2:v=1:a=0[v]' -map '[v]' -c:v libx264 -pix_fmt yuv420p fixed.mp4\n# For each output: inspect every decoded frame's width and height.\nffprobe -v error -select_streams v -show_entries frame=width,height -of json joined.mp4\nffprobe -v error -select_streams v -show_entries frame=width,height -of json fixed.mp4"
+  }
+}

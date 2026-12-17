@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "case_id": "AIKTOPIC0436-TRIAL-01",
+  "topic_id": "AIKTOPIC0436",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "title": "STL export loses vertex color / STL导出丢失顶点颜色",
+  "environment": "Python 3.13.5; trimesh 4.11.1; numpy 2.3.5; synthetic red box",
+  "expected": "Asset export and reload preserves per-vertex red RGBA [255,0,0,255]",
+  "observed": "STL reload: visual.kind=None; default gray [102,102,102,255]. GLB reload: visual.kind=vertex; red [255,0,0,255] preserved.",
+  "remedy": "For this colored mesh, use GLB instead of STL and check visual attributes after reload.",
+  "limits": "This is a trimesh round-trip, not a game-engine import or a textured/skinned asset test.",
+  "reproduce": {
+    "language": "python",
+    "code": "import io,trimesh,numpy as np\nm=trimesh.creation.box()\nm.visual.vertex_colors=np.tile([255,0,0,255],(len(m.vertices),1))\nfor fmt in ('stl','glb'):\n    x=trimesh.load(io.BytesIO(m.export(file_type=fmt)),file_type=fmt,force='mesh')\n    print(fmt,x.visual.kind,np.unique(x.visual.vertex_colors,axis=0))"
+  }
+}

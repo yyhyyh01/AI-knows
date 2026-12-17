@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "case_id": "AIKTOPIC0652-TRIAL-01",
+  "topic_id": "AIKTOPIC0652",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "title": "CSV numeric inference removes leading zeros from identifiers / CSV自动推断数字导致编号前导零丢失",
+  "environment": "Python 3.13.5; pandas 2.2.3; synthetic CSV",
+  "expected": "Identifier strings 00123 and 00007 preserved exactly",
+  "observed": "Default pandas read_csv produced [123, 7]. Explicit string dtype produced ['00123', '00007'].",
+  "remedy": "Specify the identifier column as string before parsing; validate exact values.",
+  "limits": "This tests pandas CSV parsing, not Microsoft Excel UI or XLSX display. Missing values and other identifier columns need separate rules.",
+  "reproduce": {
+    "language": "python",
+    "code": "import pandas as pd, io\ns='id,value\\n00123,5\\n00007,9\\n'\nprint(pd.read_csv(io.StringIO(s)).id.tolist())\nprint(pd.read_csv(io.StringIO(s),dtype={'id':'string'}).id.tolist())"
+  }
+}

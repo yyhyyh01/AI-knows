@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "case_id": "AIKTOPIC0214-TRIAL-01",
+  "topic_id": "AIKTOPIC0214",
+  "origin": "internal_synthetic_experiment",
+  "status": "failure_observed",
+  "external_feedback": false,
+  "title": "Inserting rows leaves formula references unchanged / 插入行后公式引用未更新",
+  "environment": "Python 3.13.5; openpyxl 3.1.5; synthetic workbook in memory",
+  "expected": "After inserting a row, a total intended to cover both existing values must still reference 10 and 20.",
+  "observed": "After insert_rows(2), A1=10, A2=None, A3=20; B1 remains =SUM(A1:A2). Its range excludes the moved 20.",
+  "remedy": "Explicitly audit and adjust affected formulas and dependencies; for this fixture the intended range is A1:A3. The arithmetic expectation is 30.",
+  "limits": "No Excel/LibreOffice recalculation was performed; the adjusted formula is candidate guidance, not a validated general fix. Other formulas, charts and named ranges need separate tests.",
+  "reproduce": {
+    "language": "python",
+    "code": "import openpyxl\nw=openpyxl.Workbook(); sh=w.active\nsh['A1']=10; sh['A2']=20; sh['B1']='=SUM(A1:A2)'\nsh.insert_rows(2)\nprint(sh['B1'].value,sh['A1'].value,sh['A2'].value,sh['A3'].value)"
+  }
+}
