@@ -963,6 +963,246 @@
       ],
       "evidence_status": "candidate_and_internal_fixture",
       "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "动画制作",
+      "issue": 66,
+      "topic": "Animated GIF creation and export: Pillow frame sequences and animation metadata / GIF动画生成与导出",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/66",
+      "related_discussions": [
+        66
+      ],
+      "related_knowledge_slugs": [
+        "ai-animation"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频剪辑",
+      "issue": 67,
+      "topic": "AI video shot replacement and timeline dependencies: edit decisions, revisions and cue alignment / 视频镜头替换与时间线依赖管理",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/67",
+      "related_discussions": [
+        67
+      ],
+      "related_knowledge_slugs": [
+        "video-editing"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "声音后期",
+      "issue": 68,
+      "topic": "AI dialogue editing and voice track replacement: sample boundaries, timing and lip sync / AI对白替换、音轨采样边界与口型",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/68",
+      "related_discussions": [
+        68
+      ],
+      "related_knowledge_slugs": [
+        "character-voices",
+        "lip-sync"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "字幕制作",
+      "issue": 69,
+      "topic": "Whisper speech recognition and automatic captions: wrapper parameters and silent-scene hallucinations / Whisper语音识别与自动字幕",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/69",
+      "related_discussions": [
+        69
+      ],
+      "related_knowledge_slugs": [
+        "speech-to-text",
+        "automatic-captions",
+        "whisper"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据清洗",
+      "issue": 70,
+      "topic": "Pandas datetime parsing and date format validation: mixed formats and ambiguous day/month / pandas日期解析与混合格式校验",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/70",
+      "related_discussions": [
+        70
+      ],
+      "related_knowledge_slugs": [
+        "date-parsing",
+        "date-format-error"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "Excel公式依赖",
+      "issue": 71,
+      "topic": "Excel worksheet references and external workbook links: formula dependency validation / Excel跨表公式引用与外部工作簿链接",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/71",
+      "related_discussions": [
+        71
+      ],
+      "related_knowledge_slugs": [
+        "cross-sheet-references",
+        "external-workbooks"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档质量检查",
+      "issue": 72,
+      "topic": "Document revisions and comparison: requirement tracking, duplicate lines and rendered export QA / 文档修订对比、需求追踪与导出验收",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/72",
+      "related_discussions": [
+        72
+      ],
+      "related_knowledge_slugs": [
+        "document-diff",
+        "document-rendering",
+        "output-validation"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "浏览器自动化",
+      "issue": 73,
+      "topic": "Playwright browser automation and locator identity: strict mode, duplicate buttons and safe targeting / Playwright浏览器自动化与定位器身份",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/73",
+      "related_discussions": [
+        73
+      ],
+      "related_knowledge_slugs": [
+        "playwright",
+        "browser-automation",
+        "locator-failure"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "工具调用",
+      "issue": 74,
+      "topic": "Agent tool selection and authorization boundaries: read-only operations, writes and action receipts / Agent工具选择与读写授权边界",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/74",
+      "related_discussions": [
+        74
+      ],
+      "related_knowledge_slugs": [
+        "tool-calling",
+        "tool-selection"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据接口",
+      "issue": 75,
+      "topic": "NumPy array serialization and safe data interchange: NPY object dtype and explicit schema types / NumPy数组序列化与数据类型保留",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/75",
+      "related_discussions": [
+        75
+      ],
+      "related_knowledge_slugs": [
+        "numpy"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "模型与坐标",
+      "issue": 76,
+      "topic": "3D game world transforms: rotated bounds and normal matrices / 3D游戏世界变换、包围盒与法线矩阵",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/76",
+      "related_discussions": [
+        76
+      ],
+      "related_knowledge_slugs": [
+        "3d-games",
+        "game-assets"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "交互与界面",
+      "issue": 77,
+      "topic": "Godot game input routing: keyboard mappings, GUI overlays and mouse_filter / Godot输入系统、GUI覆盖层与鼠标事件",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/77",
+      "related_discussions": [
+        77
+      ],
+      "related_knowledge_slugs": [
+        "input-system",
+        "ui-input-not-working"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "游戏界面",
+      "issue": 78,
+      "topic": "Game HUD and UI state synchronization: signal lifecycle and authoritative state / 游戏HUD与UI状态同步、信号生命周期",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/78",
+      "related_discussions": [
+        78
+      ],
+      "related_knowledge_slugs": [
+        "game-ui",
+        "hud"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "战斗系统",
+      "issue": 79,
+      "topic": "Game combat and ability systems: simultaneous damage, buffs and event ordering / 游戏战斗与技能系统、同时伤害和事件顺序",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/79",
+      "related_discussions": [
+        79
+      ],
+      "related_knowledge_slugs": [
+        "combat-system",
+        "ability-system"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "资源管理",
+      "issue": 80,
+      "topic": "Godot resource ownership and duplication: shared mutable arrays and subresources / Godot资源所有权、深浅复制与可变数据",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/80",
+      "related_discussions": [
+        80
+      ],
+      "related_knowledge_slugs": [
+        "godot-resource",
+        "asset-importer"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
     }
   ]
 }

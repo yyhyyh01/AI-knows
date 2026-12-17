@@ -50,6 +50,10 @@ Domain → task family → small technical topic → concrete failure or questio
 - 模型工作流 — [ComfyUI video generation and GPU memory troubleshooting: Wan workflows, CUDA OOM and pinned memory / ComfyUI Wan视频生成与CUDA显存排查](https://github.com/yyhyyh01/AI-knows/issues/58) · [comfyui](topics/comfyui/README.md) · [wan](topics/wan/README.md) · [cuda-out-of-memory](topics/cuda-out-of-memory/README.md)
 - 创作与策划 — [AI film storyboard and shot planning: preflight checks before video generation / AI影视分镜与镜头预审](https://github.com/yyhyyh01/AI-knows/issues/59) · [storyboard](topics/storyboard/README.md) · [shot-planning](topics/shot-planning/README.md)
 - 素材管理 — [AI-generated media and game asset provenance: generation manifests and license records / AI影视游戏素材来源、生成清单与授权记录](https://github.com/yyhyyh01/AI-knows/issues/60) · [generation-manifest](topics/generation-manifest/README.md) · [asset-licensing](topics/asset-licensing/README.md)
+- 动画制作 — [Animated GIF creation and export: Pillow frame sequences and animation metadata / GIF动画生成与导出](https://github.com/yyhyyh01/AI-knows/issues/66) · [ai-animation](topics/ai-animation/README.md)
+- 视频剪辑 — [AI video shot replacement and timeline dependencies: edit decisions, revisions and cue alignment / 视频镜头替换与时间线依赖管理](https://github.com/yyhyyh01/AI-knows/issues/67) · [video-editing](topics/video-editing/README.md)
+- 声音后期 — [AI dialogue editing and voice track replacement: sample boundaries, timing and lip sync / AI对白替换、音轨采样边界与口型](https://github.com/yyhyyh01/AI-knows/issues/68) · [character-voices](topics/character-voices/README.md) · [lip-sync](topics/lip-sync/README.md)
+- 字幕制作 — [Whisper speech recognition and automatic captions: wrapper parameters and silent-scene hallucinations / Whisper语音识别与自动字幕](https://github.com/yyhyyh01/AI-knows/issues/69) · [speech-to-text](topics/speech-to-text/README.md) · [automatic-captions](topics/automatic-captions/README.md) · [whisper](topics/whisper/README.md)
 
 ### AI办公
 
@@ -74,6 +78,12 @@ Domain → task family → small technical topic → concrete failure or questio
 - 数据接口 — [YAML configuration parsing: implicit scalar types, quoted strings and schema validation / YAML配置解析与隐式类型转换](https://github.com/yyhyyh01/AI-knows/issues/56) · [yaml](topics/yaml/README.md)
 - 报告验收 — [AI office report evidence audit: citation verification, numerical reconciliation and deliverable checks / AI办公报告证据审计与交付核验](https://github.com/yyhyyh01/AI-knows/issues/64) · [report-audit](topics/report-audit/README.md)
 - 数据导入 — [Excel Power Query and ETL data types: text identifiers, numeric storage and conversion errors / Power Query与ETL字段类型及转换错误](https://github.com/yyhyyh01/AI-knows/issues/65) · [power-query](topics/power-query/README.md) · [etl](topics/etl/README.md)
+- 数据清洗 — [Pandas datetime parsing and date format validation: mixed formats and ambiguous day/month / pandas日期解析与混合格式校验](https://github.com/yyhyyh01/AI-knows/issues/70) · [date-parsing](topics/date-parsing/README.md) · [date-format-error](topics/date-format-error/README.md)
+- Excel公式依赖 — [Excel worksheet references and external workbook links: formula dependency validation / Excel跨表公式引用与外部工作簿链接](https://github.com/yyhyyh01/AI-knows/issues/71) · [cross-sheet-references](topics/cross-sheet-references/README.md) · [external-workbooks](topics/external-workbooks/README.md)
+- 文档质量检查 — [Document revisions and comparison: requirement tracking, duplicate lines and rendered export QA / 文档修订对比、需求追踪与导出验收](https://github.com/yyhyyh01/AI-knows/issues/72) · [document-diff](topics/document-diff/README.md) · [document-rendering](topics/document-rendering/README.md) · [output-validation](topics/output-validation/README.md)
+- 浏览器自动化 — [Playwright browser automation and locator identity: strict mode, duplicate buttons and safe targeting / Playwright浏览器自动化与定位器身份](https://github.com/yyhyyh01/AI-knows/issues/73) · [playwright](topics/playwright/README.md) · [browser-automation](topics/browser-automation/README.md) · [locator-failure](topics/locator-failure/README.md)
+- 工具调用 — [Agent tool selection and authorization boundaries: read-only operations, writes and action receipts / Agent工具选择与读写授权边界](https://github.com/yyhyyh01/AI-knows/issues/74) · [tool-calling](topics/tool-calling/README.md) · [tool-selection](topics/tool-selection/README.md)
+- 数据接口 — [NumPy array serialization and safe data interchange: NPY object dtype and explicit schema types / NumPy数组序列化与数据类型保留](https://github.com/yyhyyh01/AI-knows/issues/75) · [numpy](topics/numpy/README.md)
 
 ### AI游戏
 
@@ -97,8 +107,13 @@ Domain → task family → small technical topic → concrete failure or questio
 - 程序与运行机制 — [Godot scene lifecycle and persistent session state: Autoload, transitions and reset rules / Godot场景切换与会话状态](https://github.com/yyhyyh01/AI-knows/issues/61) · [persistent-state](topics/persistent-state/README.md)
 - 构建发布与调试 — [Godot web export and browser compatibility: SharedArrayBuffer and cross-origin isolation / Godot Web导出与浏览器兼容](https://github.com/yyhyyh01/AI-knows/issues/62) · [godot-web-sharedarraybuffer-cross-origin-isolation](topics/godot-web-sharedarraybuffer-cross-origin-isolation/README.md)
 - 开发协作 — [Multi-agent game development integration: module interface contracts and regression tests / 多Agent游戏开发接口契约与集成测试](https://github.com/yyhyyh01/AI-knows/issues/63) · [multi-agent-collaboration](topics/multi-agent-collaboration/README.md)
+- 模型与坐标 — [3D game world transforms: rotated bounds and normal matrices / 3D游戏世界变换、包围盒与法线矩阵](https://github.com/yyhyyh01/AI-knows/issues/76) · [3d-games](topics/3d-games/README.md) · [game-assets](topics/game-assets/README.md)
+- 交互与界面 — [Godot game input routing: keyboard mappings, GUI overlays and mouse_filter / Godot输入系统、GUI覆盖层与鼠标事件](https://github.com/yyhyyh01/AI-knows/issues/77) · [input-system](topics/input-system/README.md) · [ui-input-not-working](topics/ui-input-not-working/README.md)
+- 游戏界面 — [Game HUD and UI state synchronization: signal lifecycle and authoritative state / 游戏HUD与UI状态同步、信号生命周期](https://github.com/yyhyyh01/AI-knows/issues/78) · [game-ui](topics/game-ui/README.md) · [hud](topics/hud/README.md)
+- 战斗系统 — [Game combat and ability systems: simultaneous damage, buffs and event ordering / 游戏战斗与技能系统、同时伤害和事件顺序](https://github.com/yyhyyh01/AI-knows/issues/79) · [combat-system](topics/combat-system/README.md) · [ability-system](topics/ability-system/README.md)
+- 资源管理 — [Godot resource ownership and duplication: shared mutable arrays and subresources / Godot资源所有权、深浅复制与可变数据](https://github.com/yyhyyh01/AI-knows/issues/80) · [godot-resource](topics/godot-resource/README.md) · [asset-importer](topics/asset-importer/README.md)
 
-[Machine-readable small-topic index](experience/small-topics.json). 60 groups, 64 technical discussions. Existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
+[Machine-readable small-topic index](experience/small-topics.json). 75 groups, 79 technical discussions. Existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
 
 ## Earlier concrete case directory / 原首批具体问题目录
 
