@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B03",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "PyMuPDF": "1.26.7",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "networkx": "3.6.1",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "sqlite": "3.46.1"
+  },
+  "cases": [
+    {
+      "case_id": "AIK-B03-004",
+      "topic_id": "AIKTOPIC0079",
+      "topic": "audio-video-synchronization",
+      "title": "Using shortest with short audio truncates intended video",
+      "expected": 30,
+      "observed": 10,
+      "corrected": 30,
+      "remedy": "If silence is acceptable, pad short audio and explicitly bound output duration.",
+      "reproduce": "3s 10fps red color source plus 1s sine, H.264/AAC MP4 -shortest versus -af apad -t 3; compare video nb_frames.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes."
+    }
+  ]
+}

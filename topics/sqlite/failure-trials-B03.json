@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B03",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "PyMuPDF": "1.26.7",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "networkx": "3.6.1",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "sqlite": "3.46.1"
+  },
+  "cases": [
+    {
+      "case_id": "AIK-B03-021",
+      "topic_id": "AIKTOPIC0327",
+      "topic": "sqlite",
+      "title": "Per-row commits leave partial batch after duplicate-key error",
+      "expected": 0,
+      "observed": 1,
+      "corrected": 0,
+      "remedy": "Use one atomic transaction for all-or-nothing batch import; define conflict behavior.",
+      "reproduce": "SQLite ledger id primary key; insert (1,10) commit then (1,20) raises IntegrityError; compare both inserts in one with connection transaction.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes."
+    }
+  ]
+}

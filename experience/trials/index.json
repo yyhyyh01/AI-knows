@@ -4,8 +4,8 @@
  "topic_count": 669,
  "target_per_topic": 100,
  "target_total": 66900,
- "observed_this_batch": 51,
- "unexecuted_slots": 66845,
+ "observed_this_batch": 40,
+ "unexecuted_slots": 66805,
  "topics": [
   {
    "topic_id": "AIKTOPIC0001",
@@ -383,8 +383,10 @@
    "topic_id": "AIKTOPIC0053",
    "topic": "video-transcoding",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/video-transcoding/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0054",
@@ -404,15 +406,19 @@
    "topic_id": "AIKTOPIC0056",
    "topic": "subtitle-muxing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/subtitle-muxing/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0057",
    "topic": "soft-subtitles",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/soft-subtitles/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0058",
@@ -453,8 +459,10 @@
    "topic_id": "AIKTOPIC0063",
    "topic": "chroma-key",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/chroma-key/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0064",
@@ -483,8 +491,10 @@
    "topic_id": "AIKTOPIC0067",
    "topic": "masking",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/masking/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0068",
@@ -575,8 +585,10 @@
    "topic_id": "AIKTOPIC0079",
    "topic": "audio-video-synchronization",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/audio-video-synchronization/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0080",
@@ -642,8 +654,10 @@
    "topic_id": "AIKTOPIC0088",
    "topic": "multilingual-subtitles",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/multilingual-subtitles/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0089",
@@ -989,8 +1003,10 @@
    "topic_id": "AIKTOPIC0137",
    "topic": "mp3",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/mp3/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0138",
@@ -1010,15 +1026,19 @@
    "topic_id": "AIKTOPIC0140",
    "topic": "vtt",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/vtt/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0141",
    "topic": "png",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/png/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0142",
@@ -1386,8 +1406,10 @@
    "topic_id": "AIKTOPIC0192",
    "topic": "word-documents",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/word-documents/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0193",
@@ -1439,15 +1461,19 @@
    "topic_id": "AIKTOPIC0199",
    "topic": "table-extraction",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/table-extraction/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0200",
    "topic": "pdf-conversion",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pdf-conversion/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0201",
@@ -1460,15 +1486,19 @@
    "topic_id": "AIKTOPIC0202",
    "topic": "pdf-split",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pdf-split/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0203",
    "topic": "pdf-text-extraction",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pdf-text-extraction/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0204",
@@ -1662,8 +1692,10 @@
    "topic_id": "AIKTOPIC0229",
    "topic": "long-identifiers",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/long-identifiers/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0230",
@@ -1715,22 +1747,28 @@
    "topic_id": "AIKTOPIC0236",
    "topic": "database-query",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/database-query/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0237",
    "topic": "sql",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/sql/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0238",
    "topic": "json-processing",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/json-processing/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0239",
@@ -1906,15 +1944,19 @@
    "topic_id": "AIKTOPIC0263",
    "topic": "checkpoint",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/checkpoint/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0264",
    "topic": "idempotent-retries",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/idempotent-retries/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0265",
@@ -2354,8 +2396,10 @@
    "topic_id": "AIKTOPIC0327",
    "topic": "sqlite",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/sqlite/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0328",
@@ -2375,8 +2419,10 @@
    "topic_id": "AIKTOPIC0330",
    "topic": "xlsx",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/xlsx/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0331",
@@ -2419,8 +2465,10 @@
    "topic_id": "AIKTOPIC0336",
    "topic": "pptx",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pptx/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0337",
@@ -2440,8 +2488,10 @@
    "topic_id": "AIKTOPIC0339",
    "topic": "xml",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/xml/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0340",
@@ -2454,8 +2504,10 @@
    "topic_id": "AIKTOPIC0341",
    "topic": "yaml",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/yaml/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0342",
@@ -2533,8 +2585,10 @@
    "topic_id": "AIKTOPIC0352",
    "topic": "missing-formula-cache",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/missing-formula-cache/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0353",
@@ -2853,8 +2907,10 @@
    "topic_id": "AIKTOPIC0396",
    "topic": "inventory-system",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/inventory-system/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0397",
@@ -2906,8 +2962,10 @@
    "topic_id": "AIKTOPIC0403",
    "topic": "3d-games",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/3d-games/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0404",
@@ -2985,8 +3043,10 @@
    "topic_id": "AIKTOPIC0414",
    "topic": "sprites",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/sprites/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0415",
@@ -3006,8 +3066,10 @@
    "topic_id": "AIKTOPIC0417",
    "topic": "textures",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/textures/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0418",
@@ -3239,8 +3301,10 @@
    "topic_id": "AIKTOPIC0449",
    "topic": "pathfinding",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/pathfinding/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0450",
@@ -3281,8 +3345,10 @@
    "topic_id": "AIKTOPIC0455",
    "topic": "timestep",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/timestep/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0456",
@@ -3302,15 +3368,19 @@
    "topic_id": "AIKTOPIC0458",
    "topic": "object-pooling",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/object-pooling/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0459",
    "topic": "procedural-generation",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/procedural-generation/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0460",
@@ -3346,8 +3416,10 @@
    "topic_id": "AIKTOPIC0464",
    "topic": "network-synchronization",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/network-synchronization/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0465",
@@ -3808,8 +3880,10 @@
    "topic_id": "AIKTOPIC0530",
    "topic": "save-compatibility",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/save-compatibility/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0531",
@@ -3838,8 +3912,10 @@
    "topic_id": "AIKTOPIC0534",
    "topic": "obj",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/obj/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0535",
@@ -3999,8 +4075,10 @@
    "topic_id": "AIKTOPIC0557",
    "topic": "incorrect-world-transform",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/incorrect-world-transform/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0558",
@@ -4034,8 +4112,10 @@
    "topic_id": "AIKTOPIC0562",
    "topic": "physics-tunneling",
    "target": 100,
-   "observed": [],
-   "observed_count": 0
+   "observed": [
+    "topics/physics-tunneling/failure-trials-B03.json"
+   ],
+   "observed_count": 1
   },
   {
    "topic_id": "AIKTOPIC0563",
@@ -4796,7 +4876,7 @@
    "observed_count": 0
   }
  ],
- "observed_total": 55,
+ "observed_total": 95,
  "legacy_cases_outside_coverage": 4,
  "batches": [
   {
@@ -4808,6 +4888,12 @@
    "count": 51,
    "scope": "synthetic integration/regression experiments",
    "topic_count": 50
+  },
+  {
+   "id": "B03",
+   "count": 40,
+   "scope": "synthetic FFmpeg, office, data and game-model regressions",
+   "topic_count": 40
   }
  ]
 }

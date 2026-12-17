@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B03",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "PyMuPDF": "1.26.7",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "networkx": "3.6.1",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "sqlite": "3.46.1"
+  },
+  "cases": [
+    {
+      "case_id": "AIK-B03-014",
+      "topic_id": "AIKTOPIC0192",
+      "topic": "word-documents",
+      "title": "Main-body extraction misses section header text",
+      "expected": true,
+      "observed": false,
+      "corrected": true,
+      "remedy": "Include headers/footers when in extraction scope; avoid duplicated linked sections.",
+      "reproduce": "python-docx body paragraph body, header CONFIDENTIAL; compare document.paragraphs and sections header paragraphs. Synthetic text only.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes."
+    }
+  ]
+}

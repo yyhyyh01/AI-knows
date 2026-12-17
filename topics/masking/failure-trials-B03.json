@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "batch": "B03",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "PyMuPDF": "1.26.7",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "networkx": "3.6.1",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "sqlite": "3.46.1"
+  },
+  "cases": [
+    {
+      "case_id": "AIK-B03-009",
+      "topic_id": "AIKTOPIC0067",
+      "topic": "masking",
+      "title": "Linear resizing introduces non-class values in binary masks",
+      "expected": [
+        0,
+        255
+      ],
+      "observed": [
+        0,
+        25,
+        26,
+        127,
+        128,
+        229,
+        255
+      ],
+      "corrected": [
+        0,
+        255
+      ],
+      "remedy": "Use nearest-neighbor for discrete class labels; continuous alpha masks may need linear interpolation.",
+      "reproduce": "np.uint8 [[0,255],[0,255]], cv2.resize to 5x5 INTER_LINEAR versus INTER_NEAREST, compare np.unique.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes."
+    }
+  ]
+}

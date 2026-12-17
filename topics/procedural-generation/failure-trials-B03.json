@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B03",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "PyMuPDF": "1.26.7",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "networkx": "3.6.1",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "sqlite": "3.46.1"
+  },
+  "cases": [
+    {
+      "case_id": "AIK-B03-037",
+      "topic_id": "AIKTOPIC0459",
+      "topic": "procedural-generation",
+      "title": "Shared RNG makes cosmetic draw alter gameplay generation",
+      "expected": 81,
+      "observed": 3,
+      "corrected": 81,
+      "remedy": "Use separate deterministic random streams for independent gameplay and cosmetic generation.",
+      "reproduce": "random.Random(42).randint(0,100); compare after extra random() draw vs independent RNG stream.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "batch": "B03",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "PyMuPDF": "1.26.7",
+    "openpyxl": "3.1.5",
+    "trimesh": "4.11.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "12.3.0",
+    "python_docx": "1.2.0",
+    "python_pptx": "1.0.2",
+    "networkx": "3.6.1",
+    "opencv": "4.13.0",
+    "ffmpeg": "7.1.5-0+deb13u1",
+    "sqlite": "3.46.1"
+  },
+  "cases": [
+    {
+      "case_id": "AIK-B03-016",
+      "topic_id": "AIKTOPIC0330",
+      "topic": "xlsx",
+      "title": "Date-formatted Excel serial is returned as datetime, breaking numeric-only import",
+      "expected": 45292,
+      "observed": "TypeError",
+      "corrected": 45292,
+      "remedy": "Handle datetime objects explicitly and convert with workbook epoch if serial numbers are required.",
+      "reproduce": "openpyxl A1=45292 with yyyy-mm-dd, save/reload, float(value) raises TypeError; int(openpyxl.utils.datetime.to_excel(value,w.epoch)) gives 45292.",
+      "origin": "internal_synthetic_experiment",
+      "status": "failure_observed",
+      "external_feedback": false,
+      "limits": "Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes."
+    }
+  ]
+}
