@@ -706,7 +706,9 @@
         14
       ],
       "related_knowledge_slugs": [
-        "asset-pipeline"
+        "asset-pipeline",
+        "gltf",
+        "missing-model"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -718,6 +720,22 @@
             14
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-pipeline/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/gltf/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            14
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/gltf/failure-trials-B05.json"
+        },
+        {
+          "path": "topics/missing-model/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            14
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/missing-model/failure-trials-B05.json"
         }
       ]
     },
@@ -1308,7 +1326,8 @@
       "related_knowledge_slugs": [
         "game-compilation",
         "headless-testing",
-        "build-pipeline"
+        "build-pipeline",
+        "script-compilation-error"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -1336,6 +1355,14 @@
             34
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/build-pipeline/failure-trials-B04.json"
+        },
+        {
+          "path": "topics/script-compilation-error/failure-trials-B05.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            34
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/script-compilation-error/failure-trials-B05.json"
         }
       ]
     },
@@ -2699,7 +2726,8 @@
       ],
       "related_knowledge_slugs": [
         "3d-games",
-        "game-assets"
+        "game-assets",
+        "incorrect-world-transform"
       ],
       "evidence_status": "internal_synthetic_evidence",
       "external_verification": "unconfirmed",
@@ -2719,6 +2747,14 @@
             76
           ],
           "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-assets/failure-trials-B02.json"
+        },
+        {
+          "path": "topics/incorrect-world-transform/failure-trials-B03.json",
+          "kind": "internal_experiment_record",
+          "discussion_ids": [
+            76
+          ],
+          "url": "https://github.com/yyhyyh01/AI-knows/blob/main/topics/incorrect-world-transform/failure-trials-B03.json"
         }
       ]
     },
