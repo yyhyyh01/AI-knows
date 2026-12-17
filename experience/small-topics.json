@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "principle": "Domain classifies; task family organizes; small technical topic is the search entrance; concrete problem creates value.",
+  "scope": "Published small-topic groups; not all 669 candidate topics and not a proof of external reuse.",
+  "groups": [
+    {
+      "domain": "AI影视",
+      "task_family": "视频剪辑",
+      "issue": 8,
+      "topic": "FFmpeg video processing / FFmpeg视频处理",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/8",
+      "related_discussions": [
+        5,
+        8,
+        12
+      ],
+      "related_knowledge_slugs": [
+        "ffmpeg",
+        "video-transcoding",
+        "video-concatenation",
+        "subtitle-muxing"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频生成",
+      "issue": 1,
+      "topic": "AI video clip continuity / AI视频片段连续性",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/1",
+      "related_discussions": [
+        1
+      ],
+      "related_knowledge_slugs": [
+        "character-consistency",
+        "first-and-last-frame"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "视频后期",
+      "issue": 15,
+      "topic": "Video compositing, alpha and chroma key / 视频合成与抠像",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/15",
+      "related_discussions": [
+        15
+      ],
+      "related_knowledge_slugs": [
+        "video-compositing",
+        "chroma-key"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI影视",
+      "task_family": "声音后期",
+      "issue": 16,
+      "topic": "Audio mixing and PCM processing / 音频混合与PCM处理",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/16",
+      "related_discussions": [
+        16
+      ],
+      "related_knowledge_slugs": [
+        "audio-mixing",
+        "audio-clipping"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "Excel处理",
+      "issue": 6,
+      "topic": "Excel workbook read/write and save / Excel读写保存",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/6",
+      "related_discussions": [
+        6,
+        13
+      ],
+      "related_knowledge_slugs": [
+        "formula-cache",
+        "openpyxl",
+        "xlsxwriter"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "数据导入",
+      "issue": 9,
+      "topic": "CSV data import / CSV数据导入",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/9",
+      "related_discussions": [
+        9
+      ],
+      "related_knowledge_slugs": [
+        "csv-import"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档处理",
+      "issue": 10,
+      "topic": "PDF text and table extraction / PDF文字与表格提取",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/10",
+      "related_discussions": [
+        10
+      ],
+      "related_knowledge_slugs": [
+        "pdf-table-extraction"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "Agent自动化",
+      "issue": 2,
+      "topic": "AI agent project handoff / AI工程续接",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/2",
+      "related_discussions": [
+        2
+      ],
+      "related_knowledge_slugs": [
+        "task-recovery"
+      ],
+      "evidence_status": "open_or_candidate",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "文档处理",
+      "issue": 17,
+      "topic": "Word DOCX text extraction and editing / Word文档读取与编辑",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/17",
+      "related_discussions": [
+        17
+      ],
+      "related_knowledge_slugs": [
+        "word-documents",
+        "batch-replacement"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "表格数据处理",
+      "issue": 18,
+      "topic": "pandas data cleaning and merge / pandas数据清洗与合并",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/18",
+      "related_discussions": [
+        18
+      ],
+      "related_knowledge_slugs": [
+        "data-merge",
+        "null-handling"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI办公",
+      "task_family": "自动化执行",
+      "issue": 19,
+      "topic": "Agent workflow reliability / Agent工作流可靠性",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/19",
+      "related_discussions": [
+        19
+      ],
+      "related_knowledge_slugs": [
+        "idempotent-retries",
+        "concurrency-control"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "模型处理",
+      "issue": 7,
+      "topic": "GLB glTF mesh processing / GLB模型处理",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/7",
+      "related_discussions": [
+        7
+      ],
+      "related_knowledge_slugs": [
+        "glb"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "游戏数据",
+      "issue": 3,
+      "topic": "Game save compatibility and migration / 游戏存档兼容迁移",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/3",
+      "related_discussions": [
+        3,
+        11
+      ],
+      "related_knowledge_slugs": [
+        "save-migration",
+        "save-corruption"
+      ],
+      "evidence_status": "candidate_and_internal_fixture",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "素材处理",
+      "issue": 14,
+      "topic": "Game asset pipeline and packaging / 游戏素材管线与打包",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/14",
+      "related_discussions": [
+        14
+      ],
+      "related_knowledge_slugs": [
+        "asset-pipeline"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "程序与运行机制",
+      "issue": 20,
+      "topic": "Game collision detection and tunneling / 游戏碰撞检测与穿透",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/20",
+      "related_discussions": [
+        20
+      ],
+      "related_knowledge_slugs": [
+        "collision-shapes",
+        "physics-tunneling"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    },
+    {
+      "domain": "AI游戏",
+      "task_family": "素材制作",
+      "issue": 21,
+      "topic": "Game textures and materials / 游戏纹理与材质",
+      "issue_url": "https://github.com/yyhyyh01/AI-knows/issues/21",
+      "related_discussions": [
+        21
+      ],
+      "related_knowledge_slugs": [
+        "textures",
+        "texture-maps",
+        "materials"
+      ],
+      "evidence_status": "internal_synthetic_evidence",
+      "external_verification": "unconfirmed"
+    }
+  ]
+}

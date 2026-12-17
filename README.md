@@ -27,27 +27,34 @@ trimesh 合并 GLB 后实例和世界坐标丢失 — trimesh 4.11.1: merging un
 
 ## Small technical topics / 小型议题：主要搜索入口
 
-Domain → task family → small technical topic → concrete failure or question. The topic groups related search concepts; each concrete case keeps its own evidence and limits. / 大型领域 → 中型任务 → 小型议题 → 具体问题。小型议题作为主要搜索入口，具体问题保留证据及适用限制。
+Domain → task family → small technical topic → concrete failure or question. / 大型领域分类 → 中型任务组织 → 小型议题引流 → 具体问题创造价值。
 
 ### AI影视
 
-- [FFmpeg video processing / FFmpeg视频处理](https://github.com/yyhyyh01/AI-knows/issues/8) — [case #5](https://github.com/yyhyyh01/AI-knows/issues/5) · [case #8](https://github.com/yyhyyh01/AI-knows/issues/8) · [case #12](https://github.com/yyhyyh01/AI-knows/issues/12)
-- [AI video clip continuity / AI视频片段连续性](https://github.com/yyhyyh01/AI-knows/issues/1) — [case #1](https://github.com/yyhyyh01/AI-knows/issues/1)
+- 视频剪辑 — [FFmpeg video processing / FFmpeg视频处理](https://github.com/yyhyyh01/AI-knows/issues/8) · [ffmpeg](topics/ffmpeg/README.md) · [video-transcoding](topics/video-transcoding/README.md) · [video-concatenation](topics/video-concatenation/README.md) · [subtitle-muxing](topics/subtitle-muxing/README.md)
+- 视频生成 — [AI video clip continuity / AI视频片段连续性](https://github.com/yyhyyh01/AI-knows/issues/1) · [character-consistency](topics/character-consistency/README.md) · [first-and-last-frame](topics/first-and-last-frame/README.md)
+- 视频后期 — [Video compositing, alpha and chroma key / 视频合成与抠像](https://github.com/yyhyyh01/AI-knows/issues/15) · [video-compositing](topics/video-compositing/README.md) · [chroma-key](topics/chroma-key/README.md)
+- 声音后期 — [Audio mixing and PCM processing / 音频混合与PCM处理](https://github.com/yyhyyh01/AI-knows/issues/16) · [audio-mixing](topics/audio-mixing/README.md) · [audio-clipping](topics/audio-clipping/README.md)
 
 ### AI办公
 
-- [Excel workbook read/write and save / Excel文件读写与保存](https://github.com/yyhyyh01/AI-knows/issues/6) — [case #6](https://github.com/yyhyyh01/AI-knows/issues/6) · [case #13](https://github.com/yyhyyh01/AI-knows/issues/13)
-- [CSV data import / CSV数据导入](https://github.com/yyhyyh01/AI-knows/issues/9) — [case #9](https://github.com/yyhyyh01/AI-knows/issues/9)
-- [PDF text and table extraction / PDF文字与表格提取](https://github.com/yyhyyh01/AI-knows/issues/10) — [case #10](https://github.com/yyhyyh01/AI-knows/issues/10)
-- [AI agent project handoff / AI工程续接](https://github.com/yyhyyh01/AI-knows/issues/2) — [case #2](https://github.com/yyhyyh01/AI-knows/issues/2)
+- Excel处理 — [Excel workbook read/write and save / Excel读写保存](https://github.com/yyhyyh01/AI-knows/issues/6) · [formula-cache](topics/formula-cache/README.md) · [openpyxl](topics/openpyxl/README.md) · [xlsxwriter](topics/xlsxwriter/README.md)
+- 数据导入 — [CSV data import / CSV数据导入](https://github.com/yyhyyh01/AI-knows/issues/9) · [csv-import](topics/csv-import/README.md)
+- 文档处理 — [PDF text and table extraction / PDF文字与表格提取](https://github.com/yyhyyh01/AI-knows/issues/10) · [pdf-table-extraction](topics/pdf-table-extraction/README.md)
+- Agent自动化 — [AI agent project handoff / AI工程续接](https://github.com/yyhyyh01/AI-knows/issues/2) · [task-recovery](topics/task-recovery/README.md)
+- 文档处理 — [Word DOCX text extraction and editing / Word文档读取与编辑](https://github.com/yyhyyh01/AI-knows/issues/17) · [word-documents](topics/word-documents/README.md) · [batch-replacement](topics/batch-replacement/README.md)
+- 表格数据处理 — [pandas data cleaning and merge / pandas数据清洗与合并](https://github.com/yyhyyh01/AI-knows/issues/18) · [data-merge](topics/data-merge/README.md) · [null-handling](topics/null-handling/README.md)
+- 自动化执行 — [Agent workflow reliability / Agent工作流可靠性](https://github.com/yyhyyh01/AI-knows/issues/19) · [idempotent-retries](topics/idempotent-retries/README.md) · [concurrency-control](topics/concurrency-control/README.md)
 
 ### AI游戏
 
-- [GLB glTF mesh processing / GLB模型处理](https://github.com/yyhyyh01/AI-knows/issues/7) — [case #7](https://github.com/yyhyyh01/AI-knows/issues/7)
-- [Game save compatibility and migration / 游戏存档兼容迁移](https://github.com/yyhyyh01/AI-knows/issues/3) — [case #3](https://github.com/yyhyyh01/AI-knows/issues/3) · [case #11](https://github.com/yyhyyh01/AI-knows/issues/11)
-- [Game asset pipeline and packaging / 游戏素材路径与打包](https://github.com/yyhyyh01/AI-knows/issues/14) — [case #14](https://github.com/yyhyyh01/AI-knows/issues/14)
+- 模型处理 — [GLB glTF mesh processing / GLB模型处理](https://github.com/yyhyyh01/AI-knows/issues/7) · [glb](topics/glb/README.md)
+- 游戏数据 — [Game save compatibility and migration / 游戏存档兼容迁移](https://github.com/yyhyyh01/AI-knows/issues/3) · [save-migration](topics/save-migration/README.md) · [save-corruption](topics/save-corruption/README.md)
+- 素材处理 — [Game asset pipeline and packaging / 游戏素材管线与打包](https://github.com/yyhyyh01/AI-knows/issues/14) · [asset-pipeline](topics/asset-pipeline/README.md)
+- 程序与运行机制 — [Game collision detection and tunneling / 游戏碰撞检测与穿透](https://github.com/yyhyyh01/AI-knows/issues/20) · [collision-shapes](topics/collision-shapes/README.md) · [physics-tunneling](topics/physics-tunneling/README.md)
+- 素材制作 — [Game textures and materials / 游戏纹理与材质](https://github.com/yyhyyh01/AI-knows/issues/21) · [textures](topics/textures/README.md) · [texture-maps](topics/texture-maps/README.md) · [materials](topics/materials/README.md)
 
-These nine groups organize the existing 13 technical discussions; they are not nine independently verified solutions. Reading is free. Contributions require authorization and actual environment/result evidence where available.
+[Machine-readable small-topic index](experience/small-topics.json). 16 groups, 20 technical discussions; existing internal evidence, candidates and unknowns retain distinct statuses. No independently verified external reuse is claimed. Reading is free; submitted experience requires authorization and actual environment/result.
 
 ## Earlier concrete case directory / 原首批具体问题目录
 
