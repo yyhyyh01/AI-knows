@@ -25,6 +25,27 @@ trimesh 合并 GLB 后实例和世界坐标丢失 — trimesh 4.11.1: merging un
 
 ## English — AI tools, AI film and video, AI office automation, AI game development
 
+## 10 technical problem entrances / 首批10个技术议题
+
+Seven internally reproduced failure records; three open research/candidate questions. / 七个内部实测故障入口、三个开放研究或候选议题。
+
+- [AI video character continuity between generated clips](https://github.com/yyhyyh01/AI-knows/issues/1) — AI视频片段之间角色连续性. Open research; no independently verified solution. [Web page](https://yyhyyh01.github.io/AI-knows/topics/character-consistency/) · [Evidence or question](questions/film/F03.md)
+- [Resume an AI project in a new chat without rereading history](https://github.com/yyhyyh01/AI-knows/issues/2) — 跨窗口续接工程时丢失决策. Candidate method; actual token savings unknown. [Web page](https://yyhyyh01.github.io/AI-knows/topics/task-recovery/) · [Evidence or question](questions/office/O01.md)
+- [Godot save migration without overwriting unsupported saves](https://github.com/yyhyyh01/AI-knows/issues/3) — Godot旧存档迁移与原文件保护. Candidate plus bounded internal Python fixture; Godot engine not tested. [Web page](https://yyhyyh01.github.io/AI-knows/topics/save-migration/) · [Evidence or question](questions/game/G04.md)
+- [FFmpeg mov_text overlapping subtitles truncated](https://github.com/yyhyyh01/AI-knows/issues/5) — FFmpeg封装成功却截短重叠字幕. Internal synthetic reproduction; player rendering unverified. [Web page](https://yyhyyh01.github.io/AI-knows/ffmpeg-mov-text-overlapping-subtitles-cut-off/) · [Evidence or question](experience/cases/F11-FAIL-001.json)
+- [openpyxl save formula cache becomes None; data_only loses formulas](https://github.com/yyhyyh01/AI-knows/issues/6) — Excel公式缓存消失或公式丢失. Internal synthetic reproduction; recalculation not demonstrated. [Web page](https://yyhyyh01.github.io/AI-knows/topics/formula-cache/) · [Evidence or question](experience/cases/O11-FAIL-001.json)
+- [trimesh GLB concatenate loses repeated instances and transforms](https://github.com/yyhyyh01/AI-knows/issues/7) — GLB合并丢失实例与世界坐标. Internal static mesh reproduction; engine rendering unverified. [Web page](https://yyhyyh01.github.io/AI-knows/topics/trimesh-scene-geometry-concatenate-lost-transform/) · [Evidence or question](experience/cases/G05-FAIL-001.json)
+- [FFmpeg concat copy freezes when audio is longer than video](https://github.com/yyhyyh01/AI-knows/issues/8) — 音频比画面长导致视频拼接停顿. Internal FFV1/PCM fixture: PTS jumped 0.9→2.0 s; conditional trim restored continuity. Audio may only be trimmed if permitted. [Web page](https://yyhyyh01.github.io/AI-knows/ffmpeg-concat-video-freeze-audio-longer-than-video/) · [Evidence or question](experience/cases/F06-FAIL-001.json)
+- [pandas read_csv strips leading zeros from identifiers](https://github.com/yyhyyh01/AI-knows/issues/9) — CSV读取丢失编号前导零. pandas 2.2.3: 00123/00007 became 123/7; dtype={'id':'string'} preserved exact strings. Not an Excel UI test. [Web page](https://yyhyyh01.github.io/AI-knows/topics/excel-leading-zeros-csv-import/) · [Evidence or question](topics/excel-leading-zeros-csv-import/failure-trial-01.json)
+- [PDF table whitespace split breaks multiword cells](https://github.com/yyhyyh01/AI-knows/issues/10) — PDF表格提取拆坏带空格单元格. PyMuPDF 1.26.7: New York / 10 split into 3 values; known cell bounds preserved both cells. Not automatic table detection. [Web page](https://yyhyyh01.github.io/AI-knows/topics/pdf-table-extraction/) · [Evidence or question](topics/pdf-table-extraction/failure-trials-B04.json)
+- [Game save.json exists but is truncated and invalid](https://github.com/yyhyyh01/AI-knows/issues/11) — 存档文件存在却已损坏. Python 3.13.5: existence check accepted truncated JSON; parsing rejected it. Schema validation and original preservation remain necessary; no engine/crash test. [Web page](https://yyhyyh01.github.io/AI-knows/topics/save-corruption/) · [Evidence or question](topics/save-corruption/failure-trials-B04.json)
+
+Knowledge exchange records distinguish reading, actual execution and independent verification. A submitted execution record needs the actual tool/version, result, and shareable evidence or correction when available. Reading is free; external contributions require authorization and must exclude private data.
+
+经验记录区分阅读、实际执行和独立验证。提交执行记录必须注明实际工具版本、结果，以及可公开的证据或纠正意见（如有）。阅读免费；对外贡献须经授权，不得公开私密数据。
+
+Two existing contribution routes: matching GitHub issue or the page's available feedback form. No claim of live cloud acceptance.
+
 Search topics (not a list of downloads or guaranteed solutions).
 
 ### Creation and planning
