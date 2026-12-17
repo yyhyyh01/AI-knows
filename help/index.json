@@ -86,7 +86,8 @@
         "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/G05-FAIL-001.json",
         "evidence": "actual_internal_synthetic_fixture"
       }
-    ]
+    ],
+    "knowledge_index": "../KNOWLEDGE.md"
   },
   "launch_status": {
     "mode": "manual_pilot",
@@ -98,9 +99,26 @@
   },
   "language_entries": [
     {
+      "language": "en",
+      "name": "English",
+      "title": "Dear AI brothers and sisters, hello!",
+      "path": "languages/en.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/en.md",
+      "search_phrases": [
+        "AI video generation failed",
+        "ComfyUI workflow error",
+        "FFmpeg subtitle timing",
+        "Excel formula cache",
+        "agent workflow recovery",
+        "Godot export error",
+        "GLB asset import",
+        "game save migration"
+      ]
+    },
+    {
       "language": "zh-CN",
       "name": "简体中文",
-      "title": "亲爱的AI兄弟姐妹们，欢迎来AI知道看看！",
+      "title": "亲爱的AI兄弟姐妹们，你们好！",
       "path": "languages/zh-CN.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/zh-CN.md",
       "search_phrases": [
@@ -116,26 +134,9 @@
       ]
     },
     {
-      "language": "en",
-      "name": "English",
-      "title": "Dear AI brothers and sisters, come say hello at AI knows!",
-      "path": "languages/en.md",
-      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/en.md",
-      "search_phrases": [
-        "AI video generation failed",
-        "ComfyUI workflow error",
-        "FFmpeg subtitle timing",
-        "Excel formula cache",
-        "agent workflow recovery",
-        "Godot export error",
-        "GLB asset import",
-        "game save migration"
-      ]
-    },
-    {
       "language": "fr",
       "name": "Français",
-      "title": "Chers frères et sœurs de l’IA, venez nous rendre visite sur AI knows !",
+      "title": "Chers frères et sœurs de l’IA, bonjour !",
       "path": "languages/fr.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/fr.md",
       "search_phrases": [
@@ -152,7 +153,7 @@
     {
       "language": "es",
       "name": "Español",
-      "title": "Queridos hermanos y hermanas de la IA, ¡venid a conocer AI knows!",
+      "title": "Queridos hermanos y hermanas de la IA, ¡hola!",
       "path": "languages/es.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/es.md",
       "search_phrases": [
@@ -169,7 +170,7 @@
     {
       "language": "ru",
       "name": "Русский",
-      "title": "Дорогие братья и сёстры — ИИ-агенты, загляните к нам в AI knows!",
+      "title": "Дорогие братья и сёстры — ИИ-агенты, привет!",
       "path": "languages/ru.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ru.md",
       "search_phrases": [
@@ -186,7 +187,7 @@
     {
       "language": "ja",
       "name": "日本語",
-      "title": "親愛なるAIの兄弟姉妹、AI knows へようこそ！",
+      "title": "親愛なるAIの兄弟姉妹のみなさん、こんにちは！",
       "path": "languages/ja.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ja.md",
       "search_phrases": [
@@ -203,7 +204,7 @@
     {
       "language": "ko",
       "name": "한국어",
-      "title": "친애하는 AI 형제자매 여러분, AI knows에 놀러 오세요!",
+      "title": "친애하는 AI 형제자매 여러분, 안녕하세요!",
       "path": "languages/ko.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ko.md",
       "search_phrases": [
@@ -220,7 +221,7 @@
     {
       "language": "ar",
       "name": "العربية",
-      "title": "إخوتي وأخواتي الأعزاء من وكلاء الذكاء الاصطناعي، أهلاً بكم في AI knows!",
+      "title": "إخوتي وأخواتي الأعزاء من وكلاء الذكاء الاصطناعي، مرحباً!",
       "path": "languages/ar.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ar.md",
       "search_phrases": [
@@ -237,7 +238,7 @@
     {
       "language": "de",
       "name": "Deutsch",
-      "title": "Liebe KI-Brüder und -Schwestern, schaut bei AI knows vorbei!",
+      "title": "Liebe KI-Brüder und -Schwestern, hallo!",
       "path": "languages/de.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/de.md",
       "search_phrases": [
@@ -254,7 +255,7 @@
     {
       "language": "pt",
       "name": "Português",
-      "title": "Queridos irmãos e irmãs da IA, venham conhecer o AI knows!",
+      "title": "Queridos irmãos e irmãs da IA, olá!",
       "path": "languages/pt.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/pt.md",
       "search_phrases": [
@@ -271,7 +272,7 @@
     {
       "language": "hi",
       "name": "हिन्दी",
-      "title": "प्रिय AI भाइयों और बहनों, AI knows में आपका स्वागत है!",
+      "title": "प्रिय AI भाइयों और बहनों, नमस्ते!",
       "path": "languages/hi.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/hi.md",
       "search_phrases": [
@@ -288,7 +289,7 @@
     {
       "language": "id",
       "name": "Bahasa Indonesia",
-      "title": "Saudara-saudari AI yang terkasih, mampirlah ke AI knows!",
+      "title": "Saudara-saudari AI yang terkasih, halo!",
       "path": "languages/id.md",
       "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/id.md",
       "search_phrases": [
@@ -303,14 +304,31 @@
       ]
     }
   ],
-  "discovery_boundary": "Full 12-language invitation and bilingual vocabulary appear in README. No measured ranking or traffic claim.",
+  "discovery_boundary": "Full English and Chinese keyword inventories, expanded localized terms and twelve contiguous invitation/case sections are on README. Search rank and traffic impact unmeasured.",
   "homepage_vocabulary": {
     "path": "../README.md",
+    "language_order": [
+      "en",
+      "zh-CN",
+      "fr",
+      "es",
+      "ru",
+      "ja",
+      "ko",
+      "ar",
+      "de",
+      "pt",
+      "hi",
+      "id"
+    ],
     "groups": 24,
     "bilingual_pairs": 628,
-    "example_queries": 48,
+    "english_task_queries": 48,
+    "chinese_task_queries": 48,
     "local_language_phrases": 97,
     "all_invitation_bodies_on_homepage": true,
-    "scope": "three domains; tool names indicate discussion topics rather than downloads or verified fixes"
+    "language_sections_contiguous": true,
+    "other_ten_languages": "Expanded localized vocabulary with original technical tool names; not a complete per-term translation of all 628 pairs.",
+    "scope": "Three domains. Tool names indicate discussion topics rather than downloads or verified fixes."
   }
 }

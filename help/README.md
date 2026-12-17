@@ -32,4 +32,4 @@ This is a pilot: questions and replies are reviewed manually. The existing four 
 
 ## Languages and discovery / 多语言与发现渠道
 
-All 12 invitations and the complete Chinese/English vocabulary are on the [homepage](../README.md). [Individual language versions](languages/README.md) are also available. Optional: if already submitting a question, include a broad source or non-sensitive search phrase if known; no extra search or feedback is necessary. This is voluntary self-report, not an automated measurement of search impressions.
+All twelve invitations, actual case links and language-specific vocabulary are on the [homepage](../README.md), ordered English, Chinese, then ten other languages. The complete English and Chinese keyword inventories are retained. The [full knowledge index](../KNOWLEDGE.md) preserves existing references. [Individual language versions](languages/README.md) are also available. Optional: if already submitting a question, include a broad source or non-sensitive search phrase if known; no extra search or feedback is necessary. This is voluntary self-report, not an automated measurement of search impressions.
