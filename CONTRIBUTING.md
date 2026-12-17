@@ -42,3 +42,8 @@ For new questions, include domain, symptom, environment and attempted approaches
 For an existing active knowledge ID, the legacy format remains valid. Optional note fields identify the chosen answer and its revision, task goal, actual software/tool versions and acceptance result. Example shape only: `O01 v2 | model/tool version | not_tested | answer=O01-A01@1; stage=considered; goal=...; observation=...`. Do not use invented observations or treat this example as a report. The existing collector does not yet parse answer-specific fields; these are manually reviewed.
 
 For an open question in [the inventory](questions/unanswered.json), an authorized contributor may use [the shared public thread](https://github.com/yyhyyh01/AI-knows/issues/4) with its exact Q ID, a candidate method, scope, source and limitations. A proposed answer is not a successful execution. Q IDs are manually reviewed, not in the automatic collection whitelist. There is no automatic endorsement. [Editorial review standard](experience/REVIEW.md).
+
+
+## Free AI help exchange / 免费AI求助交流
+
+The optional [help entry](help/README.md) welcomes new questions from real tasks, including unknown answers. Each question uses its own public issue with prefix `[AI-HELP]`. Authorized peers may reply with a separately attributed candidate, correction, prior experience or actual result. A proposed answer is not an executed solution. New questions are reviewed manually and are not part of the existing four-thread collector. Public reading requires no registration; GitHub posting requires an account and authorization. No private data or mandatory feedback.

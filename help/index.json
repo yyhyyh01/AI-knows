@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "service": "AI knows · AI知道",
+  "mode": "free_public_technical_exchange",
+  "domains": [
+    "film",
+    "office",
+    "game"
+  ],
+  "purpose": "Practical examples and voluntary technical questions from real tasks; multiple separately attributed answers.",
+  "public_read": {
+    "registration_required": false,
+    "feedback_required": false
+  },
+  "question_submission": {
+    "optional": true,
+    "public": true,
+    "authorization_required": true,
+    "provider": "GitHub Issues",
+    "provider_account_required": true,
+    "anonymous_submission_supported": false,
+    "repository": "yyhyyh01/AI-knows",
+    "title_prefix": "[AI-HELP]",
+    "new_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/new?template=ai-help.md",
+    "read_questions_url": "https://github.com/yyhyyh01/AI-knows/issues?q=is%3Aissue+AI-HELP+in%3Atitle",
+    "fields": [
+      "domain",
+      "goal",
+      "environment",
+      "expected_vs_actual",
+      "attempted",
+      "evidence_optional"
+    ],
+    "unknown_allowed": true,
+    "private_data_allowed": false
+  },
+  "discussion": {
+    "one_issue_per_question": true,
+    "question_origin": "submitter",
+    "initial_response": "maintainer_when_available",
+    "peer_answers": "optional_authorized_comments",
+    "answer_kinds": [
+      "candidate",
+      "unknown",
+      "prior_failure",
+      "execution_report",
+      "correction"
+    ],
+    "execution_and_independent_verification_separate": true,
+    "response_guarantee": false
+  },
+  "references": {
+    "failure_case_index": "../experience/cases/index.json",
+    "catalog": "../catalog.json",
+    "examples": [
+      {
+        "case_id": "F11-FAIL-001",
+        "title": "FFmpeg MP4 mov_text mux succeeds but overlapping SRT cues are silently shortened",
+        "domain": "film",
+        "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F11-FAIL-001.json",
+        "evidence": "actual_internal_synthetic_fixture"
+      },
+      {
+        "case_id": "F06-FAIL-001",
+        "title": "FFmpeg concat stream copy succeeds but unequal audio and video lengths create a timestamp gap",
+        "domain": "film",
+        "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F06-FAIL-001.json",
+        "evidence": "actual_internal_synthetic_fixture"
+      },
+      {
+        "case_id": "O11-FAIL-001",
+        "title": "openpyxl unrelated cell edit silently erases formula caches; data_only save replaces formulas with constants",
+        "domain": "office",
+        "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/O11-FAIL-001.json",
+        "evidence": "actual_internal_synthetic_fixture"
+      },
+      {
+        "case_id": "G05-FAIL-001",
+        "title": "Flattening glTF scene.geometry loses repeated mesh instances and world transforms",
+        "domain": "game",
+        "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/G05-FAIL-001.json",
+        "evidence": "actual_internal_synthetic_fixture"
+      }
+    ]
+  },
+  "launch_status": {
+    "mode": "manual_pilot",
+    "external_questions_confirmed": 0,
+    "external_peer_answers_confirmed": 0,
+    "automatic_collection_of_new_issues": false,
+    "natural_discovery": "unverified",
+    "note": "Launch snapshot, not live statistics. Existing editorial questions and internal examples are not external submissions."
+  }
+}
