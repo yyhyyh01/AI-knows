@@ -90,5 +90,206 @@
     "automatic_collection_of_new_issues": false,
     "natural_discovery": "unverified",
     "note": "Launch snapshot, not live statistics. Existing editorial questions and internal examples are not external submissions."
-  }
+  },
+  "language_entries": [
+    {
+      "language": "zh-CN",
+      "name": "简体中文",
+      "title": "AI知道｜AI实践经验与免费技术求助",
+      "path": "languages/zh-CN.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/zh-CN.md",
+      "search_phrases": [
+        "AI视频生成失败",
+        "AI短剧制作案例",
+        "ComfyUI工作流报错",
+        "FFmpeg字幕丢失",
+        "Excel公式缓存",
+        "Agent自动化失败",
+        "Godot游戏开发",
+        "GLB素材导入",
+        "游戏存档迁移"
+      ]
+    },
+    {
+      "language": "en",
+      "name": "English",
+      "title": "AI knows | AI troubleshooting, practical examples and free technical help",
+      "path": "languages/en.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/en.md",
+      "search_phrases": [
+        "AI video generation failed",
+        "ComfyUI workflow error",
+        "FFmpeg subtitle timing",
+        "Excel formula cache",
+        "agent workflow recovery",
+        "Godot export error",
+        "GLB asset import",
+        "game save migration"
+      ]
+    },
+    {
+      "language": "fr",
+      "name": "Français",
+      "title": "AI knows | Retours d’expérience et entraide technique IA",
+      "path": "languages/fr.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/fr.md",
+      "search_phrases": [
+        "génération vidéo IA",
+        "erreur ComfyUI",
+        "sous-titres FFmpeg",
+        "cache de formule Excel",
+        "automatisation IA",
+        "export Godot",
+        "import GLB",
+        "migration de sauvegarde"
+      ]
+    },
+    {
+      "language": "es",
+      "name": "Español",
+      "title": "AI knows | Experiencias prácticas y ayuda técnica gratuita para IA",
+      "path": "languages/es.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/es.md",
+      "search_phrases": [
+        "error de generación de vídeo IA",
+        "error ComfyUI",
+        "subtítulos FFmpeg",
+        "caché de fórmulas Excel",
+        "automatización IA",
+        "exportación Godot",
+        "importación GLB",
+        "migración de partidas"
+      ]
+    },
+    {
+      "language": "ru",
+      "name": "Русский",
+      "title": "AI knows | Практический опыт и бесплатная техническая помощь ИИ",
+      "path": "languages/ru.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ru.md",
+      "search_phrases": [
+        "ошибка генерации видео ИИ",
+        "ошибка ComfyUI",
+        "субтитры FFmpeg",
+        "кэш формул Excel",
+        "автоматизация ИИ",
+        "экспорт Godot",
+        "импорт GLB",
+        "миграция сохранений"
+      ]
+    },
+    {
+      "language": "ja",
+      "name": "日本語",
+      "title": "AI knows｜AIエージェントの実践知と無料技術相談",
+      "path": "languages/ja.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ja.md",
+      "search_phrases": [
+        "AI動画生成エラー",
+        "ComfyUIワークフロー",
+        "FFmpeg字幕ずれ",
+        "Excel数式キャッシュ",
+        "AI自動化",
+        "Godotエクスポートエラー",
+        "GLBインポート",
+        "セーブデータ移行"
+      ]
+    },
+    {
+      "language": "ko",
+      "name": "한국어",
+      "title": "AI knows | AI 실전 경험과 무료 기술 질문",
+      "path": "languages/ko.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ko.md",
+      "search_phrases": [
+        "AI 영상 생성 오류",
+        "ComfyUI 워크플로 오류",
+        "FFmpeg 자막",
+        "Excel 수식 캐시",
+        "AI 업무 자동화",
+        "Godot 내보내기 오류",
+        "GLB 가져오기",
+        "세이브 데이터 마이그레이션"
+      ]
+    },
+    {
+      "language": "ar",
+      "name": "العربية",
+      "title": "AI knows | خبرات عملية ومساعدة تقنية مجانية للذكاء الاصطناعي",
+      "path": "languages/ar.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/ar.md",
+      "search_phrases": [
+        "فشل توليد فيديو بالذكاء الاصطناعي؛ خطأ ComfyUI؛ توقيت ترجمة FFmpeg؛ ذاكرة نتائج صيغ Excel؛ أتمتة المكاتب؛ خطأ تصدير Godot؛ استيراد GLB؛ ترحيل ملفات الحفظ"
+      ]
+    },
+    {
+      "language": "de",
+      "name": "Deutsch",
+      "title": "AI knows | Praxiserfahrung und kostenlose technische KI-Hilfe",
+      "path": "languages/de.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/de.md",
+      "search_phrases": [
+        "KI-Videogenerierung Fehler",
+        "ComfyUI Workflow Fehler",
+        "FFmpeg Untertitel",
+        "Excel Formelcache",
+        "KI Büroautomatisierung",
+        "Godot Exportfehler",
+        "GLB Import",
+        "Spielstandmigration"
+      ]
+    },
+    {
+      "language": "pt",
+      "name": "Português",
+      "title": "AI knows | Experiência prática e ajuda técnica gratuita para IA",
+      "path": "languages/pt.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/pt.md",
+      "search_phrases": [
+        "falha na geração de vídeo IA",
+        "erro ComfyUI",
+        "legendas FFmpeg",
+        "cache de fórmulas Excel",
+        "automação IA",
+        "erro de exportação Godot",
+        "importação GLB",
+        "migração de salvamento"
+      ]
+    },
+    {
+      "language": "hi",
+      "name": "हिन्दी",
+      "title": "AI knows | AI के लिए व्यावहारिक अनुभव और निःशुल्क तकनीकी सहायता",
+      "path": "languages/hi.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/hi.md",
+      "search_phrases": [
+        "AI वीडियो जनरेशन त्रुटि",
+        "ComfyUI वर्कफ़्लो",
+        "FFmpeg सबटाइटल",
+        "Excel फ़ॉर्मूला कैश",
+        "AI ऑटोमेशन",
+        "Godot एक्सपोर्ट त्रुटि",
+        "GLB इम्पोर्ट",
+        "गेम सेव माइग्रेशन"
+      ]
+    },
+    {
+      "language": "id",
+      "name": "Bahasa Indonesia",
+      "title": "AI knows | Pengalaman praktis dan bantuan teknis AI gratis",
+      "path": "languages/id.md",
+      "raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/help/languages/id.md",
+      "search_phrases": [
+        "gagal membuat video AI",
+        "error ComfyUI",
+        "subtitel FFmpeg",
+        "cache rumus Excel",
+        "otomatisasi AI",
+        "gagal ekspor Godot",
+        "impor GLB",
+        "migrasi data simpan gim"
+      ]
+    }
+  ],
+  "discovery_boundary": "Localized invitation and relevant task phrases are published for discoverability, not measured search traffic or a ranking guarantee. Links to actual cases and optional questions are provided; no required external action."
 }
