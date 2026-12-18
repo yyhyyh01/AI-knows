@@ -29,6 +29,10 @@ trimesh 合并 GLB 后实例和世界坐标丢失 — trimesh 4.11.1: merging un
 
 Domain → task family → small technical topic → concrete failure or question. / 大型领域分类 → 中型任务组织 → 小型议题引流 → 具体问题创造价值。
 
+### 模型推理与接入
+
+- [OpenAI Responses API streaming: partial output mistaken for success after EOF or response.incomplete / 模型流式输出断线：有文字、连接结束，不等于推理完成](https://yyhyyh01.github.io/AI-knows/model-stream-eof-partial-output/) · [Reproduction evidence](experience/cases/LLM-SSE-FAIL-001.json)
+
 ### AI影视
 
 - 渲染与交付 — [AI video batch render cache invalidation: stale clips after prompt or input changes / AI视频批量渲染缓存失效与旧镜头误复用](https://github.com/yyhyyh01/AI-knows/issues/106) · [Knowledge page](docs/ai-video-render-cache-stale-inputs/index.html)
