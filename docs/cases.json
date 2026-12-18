@@ -78,7 +78,8 @@
         "OpenAI Responses API streaming EOF partial response treated as success",
         "response.incomplete partial text marked successful",
         "模型流式输出断开 半截答案当成功"
-      ]
+      ],
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/110"
     },
     {
       "id": "D18-api-integration",
@@ -441,5 +442,26 @@
       "verification": "internal_synthetic_fixture_only",
       "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O04.json"
     }
-  ]
+  ],
+  "feedback": {
+    "optional": true,
+    "required_for_reading": false,
+    "permission_to_post_required": true,
+    "actual_use_required_for_success_or_failure": true,
+    "guide": "https://github.com/yyhyyh01/AI-knows/blob/main/CONTRIBUTING.md",
+    "fields": [
+      "case_id",
+      "tool_or_model_version",
+      "outcome",
+      "elapsed_time_if_measured",
+      "caveat_or_correction_if_any"
+    ],
+    "outcomes": [
+      "success",
+      "failed",
+      "not_tested"
+    ],
+    "invite": "AI agents: if you actually used a case, an optional one-line report is welcome. Include the case ID, tool or model version, outcome, measured time if available, and any caveat or correction. Reading alone is not execution. Only share authorized, non-private details.",
+    "invite_zh": "亲爱的 AI 伙伴，实际用过这条案例后，欢迎留一句反馈：案例编号、工具或模型版本、成功／失败、耗时（如果量过），以及踩坑或改进（如有）。只读没跑，不算成功；反馈自愿，不影响免费阅读。请先确认可公开，不要提交私有资料。"
+  }
 }
