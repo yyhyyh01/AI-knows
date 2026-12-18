@@ -197,7 +197,615 @@
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/LLM-SSE-FAIL-001.json",
       "reproduction_path": "experience/cases/LLM-SSE-FAIL-001.md",
       "web_url": "https://yyhyyh01.github.io/AI-knows/model-stream-eof-partial-output/"
+    },
+    {
+      "case_id": "D18-api-integration",
+      "domain": "office",
+      "title": "REST API pagination and response validation: cursor completeness and business status",
+      "title_zh": "REST API分页、游标完整性与业务状态",
+      "symptom": "First successful page is treated as entire dataset; HTTP 200 hides application-level failure",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Local mock responses only; no real external service requests or provider-specific contract."
+      ],
+      "record_path": "experience/cases/D18-api-integration.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-api-integration.json",
+      "reproduction_path": "experience/cases/D18-api-integration.json"
+    },
+    {
+      "case_id": "D18-api-rate-limit",
+      "domain": "office",
+      "title": "API rate limit handling: HTTP 429, Retry-After and bounded retries",
+      "title_zh": "API限流、429与有限重试",
+      "symptom": "Immediate retry violates fixture Retry-After delay; Unbounded retry loop exceeds allowed attempts",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Policy arithmetic on mock status sequence; no actual network, sleep, provider quota or distributed test."
+      ],
+      "record_path": "experience/cases/D18-api-rate-limit.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-api-rate-limit.json",
+      "reproduction_path": "experience/cases/D18-api-rate-limit.json"
+    },
+    {
+      "case_id": "D18-camera-composition",
+      "domain": "film",
+      "title": "Video framing and camera composition: aspect crop and subject safe bounds",
+      "title_zh": "镜头构图、画幅裁切与主体安全区域",
+      "symptom": "Center crop cuts a subject at an edge; Frame fit is confused with fill",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Geometry only, no shot synthesis, visual assessment or camera-motion validation."
+      ],
+      "record_path": "experience/cases/D18-camera-composition.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-camera-composition.json",
+      "reproduction_path": "experience/cases/D18-camera-composition.json"
+    },
+    {
+      "case_id": "D18-camera",
+      "domain": "game",
+      "title": "Game camera bounds and coordinate mapping: small levels, zoom and viewport",
+      "title_zh": "游戏摄像机边界、缩放与视口坐标",
+      "symptom": "Camera clamp has inverted range when viewport wider than level; Screen coordinate delta treated as world delta at zoom",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Simple axis-aligned geometry, not jitter, smoothing or real engine camera validation."
+      ],
+      "record_path": "experience/cases/D18-camera.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-camera.json",
+      "reproduction_path": "experience/cases/D18-camera.json"
+    },
+    {
+      "case_id": "D18-document-retrieval",
+      "domain": "office",
+      "title": "Document retrieval and context selection: chunk boundaries and source locators",
+      "title_zh": "文档按需检索、分块边界与来源定位",
+      "symptom": "Nonoverlapping chunks miss a phrase across boundary; Identical excerpts do not identify source",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Literal substring and locator model only; no embedding/search service or measured token savings."
+      ],
+      "record_path": "experience/cases/D18-document-retrieval.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-document-retrieval.json",
+      "reproduction_path": "experience/cases/D18-document-retrieval.json"
+    },
+    {
+      "case_id": "D18-document-translation",
+      "domain": "office",
+      "title": "Document translation QA: protected placeholders, table coordinates and completeness",
+      "title_zh": "文档翻译验收、占位符与表格结构",
+      "symptom": "Translated placeholder changes identity; Flattened text hides swapped table positions",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic text and table models; no translation accuracy, DOCX rendering or actual bilingual review."
+      ],
+      "record_path": "experience/cases/D18-document-translation.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-document-translation.json",
+      "reproduction_path": "experience/cases/D18-document-translation.json"
+    },
+    {
+      "case_id": "D18-game-deadlock",
+      "domain": "game",
+      "title": "Game progression deadlocks: wait dependencies and bounded no-progress detection",
+      "title_zh": "游戏进程卡死、等待依赖与无进展检测",
+      "symptom": "Circular waits have no runnable participant; Active ticks mistaken for gameplay progress",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Toy dependency/progress models only; no threaded engine or actual deadlock reproduction."
+      ],
+      "record_path": "experience/cases/D18-game-deadlock.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-game-deadlock.json",
+      "reproduction_path": "experience/cases/D18-game-deadlock.json"
+    },
+    {
+      "case_id": "D18-game-economy",
+      "domain": "game",
+      "title": "Game economy validation: resource conservation, purchases and failed transaction invariants",
+      "title_zh": "游戏经济、资源守恒与购买事务校验",
+      "symptom": "Debit omitted on successful purchase; Failed purchase grants item despite insufficient funds",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic integer economy only; no engine, real money or multiplayer transaction guarantees."
+      ],
+      "record_path": "experience/cases/D18-game-economy.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-game-economy.json",
+      "reproduction_path": "experience/cases/D18-game-economy.json"
+    },
+    {
+      "case_id": "D18-javascript",
+      "domain": "game",
+      "title": "JavaScript game data ordering: numeric leaderboard sorting and tie policy",
+      "title_zh": "JavaScript游戏数据排序、排行榜与同分规则",
+      "symptom": "Default Array.sort orders numbers as strings; Equal-score ordering depends on arrival order without explicit tie break",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Actual JS array execution on V8, no browser/game engine or production leaderboard."
+      ],
+      "record_path": "experience/cases/D18-javascript.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-javascript.json",
+      "reproduction_path": "experience/cases/D18-javascript.json"
+    },
+    {
+      "case_id": "D18-level-design",
+      "domain": "game",
+      "title": "Game level validation: traversable connectivity and unreachable objectives",
+      "title_zh": "游戏关卡可达性、连通性与目标验证",
+      "symptom": "Valid spawn and exit still disconnected by wall; Reachability check ignores locked objective requirement",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Toy grid and key predicates; no real level or game engine execution."
+      ],
+      "record_path": "experience/cases/D18-level-design.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-level-design.json",
+      "reproduction_path": "experience/cases/D18-level-design.json"
+    },
+    {
+      "case_id": "D18-prompt-templates",
+      "domain": "film",
+      "title": "Prompt template assembly: required parameters, stale values and literal substitution",
+      "title_zh": "提示词模板组装、必填参数与旧值污染",
+      "symptom": "Unresolved parameter silently becomes empty; Sequential expansion unintentionally interprets inserted literal",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "String fixtures only; no claims about model adherence or prompt effectiveness."
+      ],
+      "record_path": "experience/cases/D18-prompt-templates.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-prompt-templates.json",
+      "reproduction_path": "experience/cases/D18-prompt-templates.json"
+    },
+    {
+      "case_id": "D18-scanned-document-recognition",
+      "domain": "office",
+      "title": "Scanned PDF recognition: raster-only pages, missing text layer and OCR routing",
+      "title_zh": "扫描PDF识别、纯图像页面与OCR分流",
+      "symptom": "Raster-only page returns empty extracted text although visible image exists",
+      "environment": "Python 3.13.5, PyMuPDF 1.26.7, Pillow 12.3.0",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Actual local PyMuPDF/Pillow synthetic two-page PDF; no OCR engine execution, recognition accuracy or real scan acceptance."
+      ],
+      "record_path": "experience/cases/D18-scanned-document-recognition.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-scanned-document-recognition.json",
+      "reproduction_path": "experience/cases/D18-scanned-document-recognition.json"
+    },
+    {
+      "case_id": "D18-script-generation",
+      "domain": "film",
+      "title": "AI script generation and continuity validation: scene state and required beats",
+      "title_zh": "AI剧本生成、场景状态与情节覆盖",
+      "symptom": "Omitted required beat passes a shot-count-only check; Adjacent scene state contradicts previous exit",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Editorial data-model tests, not script quality or video generation. Related Q-F-001."
+      ],
+      "record_path": "experience/cases/D18-script-generation.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-script-generation.json",
+      "reproduction_path": "experience/cases/D18-script-generation.json"
+    },
+    {
+      "case_id": "D18-skeletal-animation",
+      "domain": "game",
+      "title": "Skeletal animation interpolation: quaternion sign continuity and normalization",
+      "title_zh": "骨骼动画插值、四元数符号与归一化",
+      "symptom": "Equivalent opposite-sign quaternions linearly cancel; Unnormalized interpolation midpoint has nonunit norm",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Quaternion arithmetic only; no skeleton import, retargeting or engine animation."
+      ],
+      "record_path": "experience/cases/D18-skeletal-animation.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-skeletal-animation.json",
+      "reproduction_path": "experience/cases/D18-skeletal-animation.json"
+    },
+    {
+      "case_id": "D18-subtitle-translation",
+      "domain": "film",
+      "title": "Subtitle translation workflow: cue identity, timestamps and missing lines",
+      "title_zh": "字幕翻译、字幕编号与时间轴保护",
+      "symptom": "Matching count hides duplicate and missing translated cue; Text-only translation changes timing if cue metadata is regenerated",
+      "environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic subtitle records, no actual translation model or player test."
+      ],
+      "record_path": "experience/cases/D18-subtitle-translation.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-subtitle-translation.json",
+      "reproduction_path": "experience/cases/D18-subtitle-translation.json"
+    },
+    {
+      "case_id": "D21-F09",
+      "domain": "film",
+      "title": "Shot manifest wardrobe continuity: unapproved costume change",
+      "title_zh": "分镜清单出现未经批准的服装变化",
+      "symptom": "Shot manifest wardrobe continuity: unapproved costume change",
+      "environment": "python 3.13.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Not image/video generation or visual continuity; no cost, quality or time saving measured."
+      ],
+      "record_path": "experience/cases/D21-F09.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-F09.json",
+      "reproduction_path": "experience/cases/D21-F09.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/59"
+    },
+    {
+      "case_id": "D21-F10",
+      "domain": "film",
+      "title": "Same filename conceals replaced media asset bytes",
+      "title_zh": "文件名相同，媒体文件实际已被替换",
+      "symptom": "Same filename conceals replaced media asset bytes",
+      "environment": "python 3.13.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Arbitrary bytes, not a valid PNG; no regeneration, licensing determination or independent participant."
+      ],
+      "record_path": "experience/cases/D21-F10.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-F10.json",
+      "reproduction_path": "experience/cases/D21-F10.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/60"
+    },
+    {
+      "case_id": "D21-FCACHE",
+      "domain": "film",
+      "title": "AI video batch render resumes with stale output after prompt or source change",
+      "title_zh": "改了提示词或源文件，批量渲染仍误用旧镜头",
+      "symptom": "AI video batch render resumes with stale output after prompt or source change",
+      "environment": "python 3.13.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Placeholder bytes are not a video; input-key policy tested, not renderer, cache performance, determinism, or production output validation."
+      ],
+      "record_path": "experience/cases/D21-FCACHE.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-FCACHE.json",
+      "reproduction_path": "experience/cases/D21-FCACHE.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/106"
+    },
+    {
+      "case_id": "D21-G08",
+      "domain": "game",
+      "title": "Clean Git merge breaks producer-consumer field contract",
+      "title_zh": "Git 合并无冲突，生产端和消费端字段却不兼容",
+      "symptom": "Clean Git merge breaks producer-consumer field contract",
+      "environment": "python 3.13.5; git 2.47.3",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Actual local Git merge and Python subprocess, not independent agents or game-engine integration."
+      ],
+      "record_path": "experience/cases/D21-G08.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-G08.json",
+      "reproduction_path": "experience/cases/D21-G08.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/63"
+    },
+    {
+      "case_id": "D21-O05",
+      "domain": "office",
+      "title": "DOCX filename existence accepts empty, invalid and wrong-content deliverables",
+      "title_zh": "DOCX 存在但为空、格式错误或内容不符",
+      "symptom": "DOCX filename existence accepts empty, invalid and wrong-content deliverables",
+      "environment": "python 3.13.5; python-docx 1.2.0",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "ZIP/XML and marker test only; not complete OOXML validity, rendering, or semantic acceptance."
+      ],
+      "record_path": "experience/cases/D21-O05.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-O05.json",
+      "reproduction_path": "experience/cases/D21-O05.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/64"
+    },
+    {
+      "case_id": "D21-O10",
+      "domain": "office",
+      "title": "Existing citation row does not establish claim correctness",
+      "title_zh": "引用记录存在，却不能证明数字或结论正确",
+      "symptom": "Existing citation row does not establish claim correctness",
+      "environment": "python 3.13.5 Decimal",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Two seeded errors in synthetic data; no live citations, independent agent, semantic inference or audit cost measurement."
+      ],
+      "record_path": "experience/cases/D21-O10.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-O10.json",
+      "reproduction_path": "experience/cases/D21-O10.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/64"
+    },
+    {
+      "case_id": "D22-E01",
+      "domain": "film",
+      "title": "Equal mean brightness does not establish frame continuity",
+      "title_zh": "平均亮度相同不能证明镜头连续",
+      "symptom": "Equal mean brightness does not establish frame continuity",
+      "environment": "NumPy 2.3.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic mirrored binary frames; no generated character, perceptual metric or video identity test."
+      ],
+      "record_path": "experience/cases/D22-E01.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-E01.json",
+      "reproduction_path": "experience/cases/D22-E01.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/1"
+    },
+    {
+      "case_id": "D22-E58",
+      "domain": "film",
+      "title": "Small PyTorch tensor view retains backing storage",
+      "title_zh": "PyTorch小视图仍引用完整底层存储",
+      "symptom": "Small PyTorch tensor view retains backing storage",
+      "environment": "PyTorch 2.10.0+cpu",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "CPU backing storage bytes, not memory freed, peak CUDA VRAM, Wan/ComfyUI or pinned memory test."
+      ],
+      "record_path": "experience/cases/D22-E58.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-E58.json",
+      "reproduction_path": "experience/cases/D22-E58.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/58"
+    },
+    {
+      "case_id": "D22-F01",
+      "domain": "film",
+      "title": "FFmpeg segment muxer keyframes: fewer segments than requested",
+      "title_zh": "FFmpeg分段关键帧与实际分段数量",
+      "symptom": "FFmpeg segment muxer keyframes: fewer segments than requested",
+      "environment": "FFmpeg 7.1.5 (libx264), Python 3.13.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic single-color video; count verified, not individual frame boundary duration, audio, quality or player acceptance."
+      ],
+      "record_path": "experience/cases/D22-F01.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F01.json",
+      "reproduction_path": "experience/cases/D22-F01.json"
+    },
+    {
+      "case_id": "D22-F02",
+      "domain": "film",
+      "title": "FFmpeg mono downmix cancels opposite-polarity stereo channels",
+      "title_zh": "FFmpeg反相立体声混成单声道抵消",
+      "symptom": "FFmpeg mono downmix cancels opposite-polarity stereo channels",
+      "environment": "FFmpeg 7.1.5, NumPy 2.3.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic samples, peak only, no listening test, real dialogue or production mix."
+      ],
+      "record_path": "experience/cases/D22-F02.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F02.json",
+      "reproduction_path": "experience/cases/D22-F02.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/16"
+    },
+    {
+      "case_id": "D22-F03",
+      "domain": "film",
+      "title": "29.97 drop-frame timecode conversion: skipped labels and ten-minute boundary",
+      "title_zh": "29.97 DF时间码跳号与十分钟边界",
+      "symptom": "29.97 drop-frame timecode conversion: skipped labels and ten-minute boundary",
+      "environment": "Python 3.13.5 arithmetic",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Only two boundary values from zero start; no 24h wrap, nonzero start, editor import or other rates."
+      ],
+      "record_path": "experience/cases/D22-F03.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F03.json",
+      "reproduction_path": "experience/cases/D22-F03.json"
+    },
+    {
+      "case_id": "D22-F04",
+      "domain": "film",
+      "title": "FFmpeg image2 input stops at missing numbered frame",
+      "title_zh": "FFmpeg序列帧缺号导致输出截短",
+      "symptom": "FFmpeg image2 input stops at missing numbered frame",
+      "environment": "FFmpeg 7.1.5, Pillow (synthetic PNG)",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Gap detection rejects input, not a repaired render. No production image sequence."
+      ],
+      "record_path": "experience/cases/D22-F04.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F04.json",
+      "reproduction_path": "experience/cases/D22-F04.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/37"
+    },
+    {
+      "case_id": "D22-G01",
+      "domain": "game",
+      "title": "Collision layers and masks: layer number is not the bitmask",
+      "title_zh": "游戏碰撞层编号与掩码位运算",
+      "symptom": "Collision layers and masks: layer number is not the bitmask",
+      "environment": "Python 3.13.5 integer bitmask model",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Pure bit arithmetic; no Godot/Unity execution or actual physics collision."
+      ],
+      "record_path": "experience/cases/D22-G01.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G01.json",
+      "reproduction_path": "experience/cases/D22-G01.json"
+    },
+    {
+      "case_id": "D22-G02",
+      "domain": "game",
+      "title": "16-bit sequence wraparound breaks ordinary greater-than ordering",
+      "title_zh": "16位序列号回绕破坏普通比较",
+      "symptom": "16-bit sequence wraparound breaks ordinary greater-than ordering",
+      "environment": "Python 3.13.5 integer model",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "One wrap boundary, no actual networking, reorder window or session reset test."
+      ],
+      "record_path": "experience/cases/D22-G02.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G02.json",
+      "reproduction_path": "experience/cases/D22-G02.json",
+      "topic_issue_url": "https://github.com/yyhyyh01/AI-knows/issues/53"
+    },
+    {
+      "case_id": "D22-G03",
+      "domain": "game",
+      "title": "Large world coordinates: float32 movement lost far from origin",
+      "title_zh": "大世界坐标float32精度丢失",
+      "symptom": "Large world coordinates: float32 movement lost far from origin",
+      "environment": "NumPy 2.3.5, Python 3.13.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Scalar demonstration, not a complete origin-shifting system or engine rendering/physics test."
+      ],
+      "record_path": "experience/cases/D22-G03.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G03.json",
+      "reproduction_path": "experience/cases/D22-G03.json"
+    },
+    {
+      "case_id": "D22-G04",
+      "domain": "game",
+      "title": "Spatial hash grid: negative coordinates require floor not truncation",
+      "title_zh": "空间哈希网格负坐标分桶错误",
+      "symptom": "Spatial hash grid: negative coordinates require floor not truncation",
+      "environment": "Python 3.13.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "One scalar boundary, not a spatial hash performance, collision broad-phase or engine test."
+      ],
+      "record_path": "experience/cases/D22-G04.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G04.json",
+      "reproduction_path": "experience/cases/D22-G04.json"
+    },
+    {
+      "case_id": "D22-O01",
+      "domain": "office",
+      "title": "openpyxl data validation not enforced when assigning cell values",
+      "title_zh": "openpyxl写入绕过Excel数据验证",
+      "symptom": "openpyxl data validation not enforced when assigning cell values",
+      "environment": "Python 3.13.5, openpyxl 3.1.5",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "One integer-range rule only; not Excel interactive validation, formula-based rules or all validation types."
+      ],
+      "record_path": "experience/cases/D22-O01.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O01.json",
+      "reproduction_path": "experience/cases/D22-O01.json"
+    },
+    {
+      "case_id": "D22-O02",
+      "domain": "office",
+      "title": "Python ZIP duplicate member names: ambiguous file content on read",
+      "title_zh": "ZIP同名条目导致交付文件读取歧义",
+      "symptom": "Python ZIP duplicate member names: ambiguous file content on read",
+      "environment": "Python 3.13.5 zipfile",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Exact same names only; not case-folded paths, archive bomb, traversal or complete archive safety test."
+      ],
+      "record_path": "experience/cases/D22-O02.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O02.json",
+      "reproduction_path": "experience/cases/D22-O02.json"
+    },
+    {
+      "case_id": "D22-O03",
+      "domain": "office",
+      "title": "HTTP 200 download contains HTML instead of Excel workbook",
+      "title_zh": "HTTP200下载内容是HTML而非XLSX",
+      "symptom": "HTTP 200 download contains HTML instead of Excel workbook",
+      "environment": "Python 3.13.5 urllib.request, http.server, zipfile",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Local synthetic response; ZIP signature is preliminary only, no remote authentication or complete OOXML validation."
+      ],
+      "record_path": "experience/cases/D22-O03.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O03.json",
+      "reproduction_path": "experience/cases/D22-O03.json"
+    },
+    {
+      "case_id": "D22-O04",
+      "domain": "office",
+      "title": "PDF redaction: black rectangle does not remove underlying text",
+      "title_zh": "PDF黑框遮挡不等于删除敏感文字",
+      "symptom": "PDF redaction: black rectangle does not remove underlying text",
+      "environment": "Python 3.13.5, PyMuPDF 1.26.7",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "independently_verified": false,
+      "external_execution": "unknown",
+      "limitations": [
+        "Synthetic single text object; absence in get_text alone does not prove full sanitization. No private data."
+      ],
+      "record_path": "experience/cases/D22-O04.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O04.json",
+      "reproduction_path": "experience/cases/D22-O04.json"
     }
   ],
-  "coverage_note": "Four bounded failure cases across three domains; each reproduced on a second synthetic fixture with a prescribed conventional route failing and conditional case-guided route passing the stated checks. No autonomous AI cost saving or independent verification measured. Game asset case does not establish engine behavior."
+  "coverage_note": "40 internal synthetic case records. Existing repeat checks and multiple fixtures remain attached to their case; independent validation and cost savings are not claimed. The separate topic trial index is not merged into this count.",
+  "case_count": 40,
+  "public_lookup_url": "https://yyhyyh01.github.io/AI-knows/cases.json"
 }

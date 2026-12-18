@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "purpose": "Search case titles and symptoms, check the tested environment, then fetch only the matching evidence JSON. Tested environment is not a guarantee across versions. Multiple observations inside a case are not separate catalog entries.",
+  "case_count": 40,
+  "cases": [
+    {
+      "id": "F11-FAIL-001",
+      "domain": "film",
+      "title": "FFmpeg MP4 mov_text mux succeeds but overlapping SRT cues are silently shortened",
+      "title_zh": "FFmpeg封装成功却缩短重叠字幕",
+      "symptom": "Mux succeeds (exit 0), but overlapping SRT cues lose their original display duration when roundtripped from MP4 mov_text.",
+      "tested_environment": "ffmpeg: 7.1.5-0+deb13u1; video: H.264 160x90 24fps 6s; audio: AAC 48000 Hz; subtitle: UTF-8 plain SRT",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F11-FAIL-001.json",
+      "aliases": [
+        "ffmpeg mov_text overlapping subtitles cut off",
+        "SRT overlapping cues shortened after MP4 mux",
+        "ffmpeg subtitle duration lost even with stream copy",
+        "FFmpeg 封装MP4后重叠字幕时间缩短"
+      ]
+    },
+    {
+      "id": "F06-FAIL-001",
+      "domain": "film",
+      "title": "FFmpeg concat stream copy succeeds but unequal audio and video lengths create a timestamp gap",
+      "title_zh": "FFmpeg无损拼接成功却因音视频长度不一致产生时间戳空隙",
+      "symptom": "Two compatible clips, each with 1 s of picture, concatenate successfully, but video PTS jumps from 0.9 to 2.0 s because the first clip has 2 s of audio.",
+      "tested_environment": "ffmpeg: 7.1.5-0+deb13u1; container: Matroska; video: FFV1 160x90 10fps; audio: PCM s16le mono 48000Hz, 480 samples/packet",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/F06-FAIL-001.json",
+      "aliases": [
+        "ffmpeg concat demuxer video freezes audio longer than video",
+        "ffmpeg concat copy timestamp gap unequal stream duration",
+        "FFmpeg 拼接视频中间停顿 音频更长"
+      ]
+    },
+    {
+      "id": "O11-FAIL-001",
+      "domain": "office",
+      "title": "openpyxl unrelated cell edit silently erases formula caches; data_only save replaces formulas with constants",
+      "title_zh": "openpyxl修改无关单元格后公式缓存消失，data_only另存还会丢公式",
+      "symptom": "Editing Inputs!D1 and saving succeeds, but Report's three previously populated caches become None. Loading in data_only mode and saving instead replaces three formula expressions with constants.",
+      "tested_environment": "python: 3.13.5; openpyxl: 3.1.5; xlsxwriter: 3.2.9; format: XLSX synthetic explicit formula caches",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/O11-FAIL-001.json",
+      "aliases": [
+        "openpyxl formula cached values disappear after unrelated cell edit",
+        "openpyxl data_only save loses formulas",
+        "openpyxl save workbook cache None even unchanged formula",
+        "openpyxl 保存后公式缓存全部消失"
+      ]
+    },
+    {
+      "id": "G05-FAIL-001",
+      "domain": "game",
+      "title": "Flattening glTF scene.geometry loses repeated mesh instances and world transforms",
+      "title_zh": "游戏GLB静态网格合并时直接遍历geometry导致实例丢失",
+      "symptom": "Preprocessing a GLB via trimesh.util.concatenate(list(scene.geometry.values())) succeeds but keeps only one of two mesh instances and loses the second instance's translation.",
+      "tested_environment": "python: 3.13.5; trimesh: 4.11.1; asset: GLB, two static box instances sharing one mesh definition",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/G05-FAIL-001.json",
+      "aliases": [
+        "trimesh gltf scene geometry concatenate missing instances",
+        "trimesh scene mesh world transform lost glb merge",
+        "GLB 合并网格后模型实例丢失"
+      ]
+    },
+    {
+      "id": "LLM-SSE-FAIL-001",
+      "domain": "llm-integration",
+      "title": "OpenAI Responses API streaming: partial output mistaken for success after EOF or response.incomplete",
+      "title_zh": "模型流式输出断线：有文字、连接结束，不等于推理完成",
+      "symptom": "程序收到文本片段后在连接结束时标成功，哪怕没有完成事件、已明确失败或输出不完整。",
+      "tested_environment": "runtime: JavaScript V8; fixture: Internal synthetic SSE transcripts; no live API, SDK, proxy or model test",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/LLM-SSE-FAIL-001.json",
+      "aliases": [
+        "OpenAI Responses API streaming EOF partial response treated as success",
+        "response.incomplete partial text marked successful",
+        "模型流式输出断开 半截答案当成功"
+      ]
+    },
+    {
+      "id": "D18-api-integration",
+      "domain": "office",
+      "title": "REST API pagination and response validation: cursor completeness and business status",
+      "title_zh": "REST API分页、游标完整性与业务状态",
+      "symptom": "First successful page is treated as entire dataset; HTTP 200 hides application-level failure",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-api-integration.json"
+    },
+    {
+      "id": "D18-api-rate-limit",
+      "domain": "office",
+      "title": "API rate limit handling: HTTP 429, Retry-After and bounded retries",
+      "title_zh": "API限流、429与有限重试",
+      "symptom": "Immediate retry violates fixture Retry-After delay; Unbounded retry loop exceeds allowed attempts",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-api-rate-limit.json"
+    },
+    {
+      "id": "D18-camera-composition",
+      "domain": "film",
+      "title": "Video framing and camera composition: aspect crop and subject safe bounds",
+      "title_zh": "镜头构图、画幅裁切与主体安全区域",
+      "symptom": "Center crop cuts a subject at an edge; Frame fit is confused with fill",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-camera-composition.json"
+    },
+    {
+      "id": "D18-camera",
+      "domain": "game",
+      "title": "Game camera bounds and coordinate mapping: small levels, zoom and viewport",
+      "title_zh": "游戏摄像机边界、缩放与视口坐标",
+      "symptom": "Camera clamp has inverted range when viewport wider than level; Screen coordinate delta treated as world delta at zoom",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-camera.json"
+    },
+    {
+      "id": "D18-document-retrieval",
+      "domain": "office",
+      "title": "Document retrieval and context selection: chunk boundaries and source locators",
+      "title_zh": "文档按需检索、分块边界与来源定位",
+      "symptom": "Nonoverlapping chunks miss a phrase across boundary; Identical excerpts do not identify source",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-document-retrieval.json"
+    },
+    {
+      "id": "D18-document-translation",
+      "domain": "office",
+      "title": "Document translation QA: protected placeholders, table coordinates and completeness",
+      "title_zh": "文档翻译验收、占位符与表格结构",
+      "symptom": "Translated placeholder changes identity; Flattened text hides swapped table positions",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-document-translation.json"
+    },
+    {
+      "id": "D18-game-deadlock",
+      "domain": "game",
+      "title": "Game progression deadlocks: wait dependencies and bounded no-progress detection",
+      "title_zh": "游戏进程卡死、等待依赖与无进展检测",
+      "symptom": "Circular waits have no runnable participant; Active ticks mistaken for gameplay progress",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-game-deadlock.json"
+    },
+    {
+      "id": "D18-game-economy",
+      "domain": "game",
+      "title": "Game economy validation: resource conservation, purchases and failed transaction invariants",
+      "title_zh": "游戏经济、资源守恒与购买事务校验",
+      "symptom": "Debit omitted on successful purchase; Failed purchase grants item despite insufficient funds",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-game-economy.json"
+    },
+    {
+      "id": "D18-javascript",
+      "domain": "game",
+      "title": "JavaScript game data ordering: numeric leaderboard sorting and tie policy",
+      "title_zh": "JavaScript游戏数据排序、排行榜与同分规则",
+      "symptom": "Default Array.sort orders numbers as strings; Equal-score ordering depends on arrival order without explicit tie break",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-javascript.json"
+    },
+    {
+      "id": "D18-level-design",
+      "domain": "game",
+      "title": "Game level validation: traversable connectivity and unreachable objectives",
+      "title_zh": "游戏关卡可达性、连通性与目标验证",
+      "symptom": "Valid spawn and exit still disconnected by wall; Reachability check ignores locked objective requirement",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-level-design.json"
+    },
+    {
+      "id": "D18-prompt-templates",
+      "domain": "film",
+      "title": "Prompt template assembly: required parameters, stale values and literal substitution",
+      "title_zh": "提示词模板组装、必填参数与旧值污染",
+      "symptom": "Unresolved parameter silently becomes empty; Sequential expansion unintentionally interprets inserted literal",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-prompt-templates.json"
+    },
+    {
+      "id": "D18-scanned-document-recognition",
+      "domain": "office",
+      "title": "Scanned PDF recognition: raster-only pages, missing text layer and OCR routing",
+      "title_zh": "扫描PDF识别、纯图像页面与OCR分流",
+      "symptom": "Raster-only page returns empty extracted text although visible image exists",
+      "tested_environment": "Python 3.13.5, PyMuPDF 1.26.7, Pillow 12.3.0",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-scanned-document-recognition.json"
+    },
+    {
+      "id": "D18-script-generation",
+      "domain": "film",
+      "title": "AI script generation and continuity validation: scene state and required beats",
+      "title_zh": "AI剧本生成、场景状态与情节覆盖",
+      "symptom": "Omitted required beat passes a shot-count-only check; Adjacent scene state contradicts previous exit",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-script-generation.json"
+    },
+    {
+      "id": "D18-skeletal-animation",
+      "domain": "game",
+      "title": "Skeletal animation interpolation: quaternion sign continuity and normalization",
+      "title_zh": "骨骼动画插值、四元数符号与归一化",
+      "symptom": "Equivalent opposite-sign quaternions linearly cancel; Unnormalized interpolation midpoint has nonunit norm",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-skeletal-animation.json"
+    },
+    {
+      "id": "D18-subtitle-translation",
+      "domain": "film",
+      "title": "Subtitle translation workflow: cue identity, timestamps and missing lines",
+      "title_zh": "字幕翻译、字幕编号与时间轴保护",
+      "symptom": "Matching count hides duplicate and missing translated cue; Text-only translation changes timing if cue metadata is regenerated",
+      "tested_environment": "JavaScript V8 execution isolate; exact engine version unavailable",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D18-subtitle-translation.json"
+    },
+    {
+      "id": "D21-F09",
+      "domain": "film",
+      "title": "Shot manifest wardrobe continuity: unapproved costume change",
+      "title_zh": "分镜清单出现未经批准的服装变化",
+      "symptom": "Shot manifest wardrobe continuity: unapproved costume change",
+      "tested_environment": "python 3.13.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-F09.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/59"
+    },
+    {
+      "id": "D21-F10",
+      "domain": "film",
+      "title": "Same filename conceals replaced media asset bytes",
+      "title_zh": "文件名相同，媒体文件实际已被替换",
+      "symptom": "Same filename conceals replaced media asset bytes",
+      "tested_environment": "python 3.13.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-F10.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/60"
+    },
+    {
+      "id": "D21-FCACHE",
+      "domain": "film",
+      "title": "AI video batch render resumes with stale output after prompt or source change",
+      "title_zh": "改了提示词或源文件，批量渲染仍误用旧镜头",
+      "symptom": "AI video batch render resumes with stale output after prompt or source change",
+      "tested_environment": "python 3.13.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-FCACHE.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/106"
+    },
+    {
+      "id": "D21-G08",
+      "domain": "game",
+      "title": "Clean Git merge breaks producer-consumer field contract",
+      "title_zh": "Git 合并无冲突，生产端和消费端字段却不兼容",
+      "symptom": "Clean Git merge breaks producer-consumer field contract",
+      "tested_environment": "python 3.13.5; git 2.47.3",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-G08.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/63"
+    },
+    {
+      "id": "D21-O05",
+      "domain": "office",
+      "title": "DOCX filename existence accepts empty, invalid and wrong-content deliverables",
+      "title_zh": "DOCX 存在但为空、格式错误或内容不符",
+      "symptom": "DOCX filename existence accepts empty, invalid and wrong-content deliverables",
+      "tested_environment": "python 3.13.5; python-docx 1.2.0",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-O05.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/64"
+    },
+    {
+      "id": "D21-O10",
+      "domain": "office",
+      "title": "Existing citation row does not establish claim correctness",
+      "title_zh": "引用记录存在，却不能证明数字或结论正确",
+      "symptom": "Existing citation row does not establish claim correctness",
+      "tested_environment": "python 3.13.5 Decimal",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D21-O10.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/64"
+    },
+    {
+      "id": "D22-E01",
+      "domain": "film",
+      "title": "Equal mean brightness does not establish frame continuity",
+      "title_zh": "平均亮度相同不能证明镜头连续",
+      "symptom": "Equal mean brightness does not establish frame continuity",
+      "tested_environment": "NumPy 2.3.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-E01.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/1"
+    },
+    {
+      "id": "D22-E58",
+      "domain": "film",
+      "title": "Small PyTorch tensor view retains backing storage",
+      "title_zh": "PyTorch小视图仍引用完整底层存储",
+      "symptom": "Small PyTorch tensor view retains backing storage",
+      "tested_environment": "PyTorch 2.10.0+cpu",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-E58.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/58"
+    },
+    {
+      "id": "D22-F01",
+      "domain": "film",
+      "title": "FFmpeg segment muxer keyframes: fewer segments than requested",
+      "title_zh": "FFmpeg分段关键帧与实际分段数量",
+      "symptom": "FFmpeg segment muxer keyframes: fewer segments than requested",
+      "tested_environment": "FFmpeg 7.1.5 (libx264), Python 3.13.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F01.json"
+    },
+    {
+      "id": "D22-F02",
+      "domain": "film",
+      "title": "FFmpeg mono downmix cancels opposite-polarity stereo channels",
+      "title_zh": "FFmpeg反相立体声混成单声道抵消",
+      "symptom": "FFmpeg mono downmix cancels opposite-polarity stereo channels",
+      "tested_environment": "FFmpeg 7.1.5, NumPy 2.3.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F02.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/16"
+    },
+    {
+      "id": "D22-F03",
+      "domain": "film",
+      "title": "29.97 drop-frame timecode conversion: skipped labels and ten-minute boundary",
+      "title_zh": "29.97 DF时间码跳号与十分钟边界",
+      "symptom": "29.97 drop-frame timecode conversion: skipped labels and ten-minute boundary",
+      "tested_environment": "Python 3.13.5 arithmetic",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F03.json"
+    },
+    {
+      "id": "D22-F04",
+      "domain": "film",
+      "title": "FFmpeg image2 input stops at missing numbered frame",
+      "title_zh": "FFmpeg序列帧缺号导致输出截短",
+      "symptom": "FFmpeg image2 input stops at missing numbered frame",
+      "tested_environment": "FFmpeg 7.1.5, Pillow (synthetic PNG)",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-F04.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/37"
+    },
+    {
+      "id": "D22-G01",
+      "domain": "game",
+      "title": "Collision layers and masks: layer number is not the bitmask",
+      "title_zh": "游戏碰撞层编号与掩码位运算",
+      "symptom": "Collision layers and masks: layer number is not the bitmask",
+      "tested_environment": "Python 3.13.5 integer bitmask model",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G01.json"
+    },
+    {
+      "id": "D22-G02",
+      "domain": "game",
+      "title": "16-bit sequence wraparound breaks ordinary greater-than ordering",
+      "title_zh": "16位序列号回绕破坏普通比较",
+      "symptom": "16-bit sequence wraparound breaks ordinary greater-than ordering",
+      "tested_environment": "Python 3.13.5 integer model",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G02.json",
+      "issue": "https://github.com/yyhyyh01/AI-knows/issues/53"
+    },
+    {
+      "id": "D22-G03",
+      "domain": "game",
+      "title": "Large world coordinates: float32 movement lost far from origin",
+      "title_zh": "大世界坐标float32精度丢失",
+      "symptom": "Large world coordinates: float32 movement lost far from origin",
+      "tested_environment": "NumPy 2.3.5, Python 3.13.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G03.json"
+    },
+    {
+      "id": "D22-G04",
+      "domain": "game",
+      "title": "Spatial hash grid: negative coordinates require floor not truncation",
+      "title_zh": "空间哈希网格负坐标分桶错误",
+      "symptom": "Spatial hash grid: negative coordinates require floor not truncation",
+      "tested_environment": "Python 3.13.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-G04.json"
+    },
+    {
+      "id": "D22-O01",
+      "domain": "office",
+      "title": "openpyxl data validation not enforced when assigning cell values",
+      "title_zh": "openpyxl写入绕过Excel数据验证",
+      "symptom": "openpyxl data validation not enforced when assigning cell values",
+      "tested_environment": "Python 3.13.5, openpyxl 3.1.5",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O01.json"
+    },
+    {
+      "id": "D22-O02",
+      "domain": "office",
+      "title": "Python ZIP duplicate member names: ambiguous file content on read",
+      "title_zh": "ZIP同名条目导致交付文件读取歧义",
+      "symptom": "Python ZIP duplicate member names: ambiguous file content on read",
+      "tested_environment": "Python 3.13.5 zipfile",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O02.json"
+    },
+    {
+      "id": "D22-O03",
+      "domain": "office",
+      "title": "HTTP 200 download contains HTML instead of Excel workbook",
+      "title_zh": "HTTP200下载内容是HTML而非XLSX",
+      "symptom": "HTTP 200 download contains HTML instead of Excel workbook",
+      "tested_environment": "Python 3.13.5 urllib.request, http.server, zipfile",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O03.json"
+    },
+    {
+      "id": "D22-O04",
+      "domain": "office",
+      "title": "PDF redaction: black rectangle does not remove underlying text",
+      "title_zh": "PDF黑框遮挡不等于删除敏感文字",
+      "symptom": "PDF redaction: black rectangle does not remove underlying text",
+      "tested_environment": "Python 3.13.5, PyMuPDF 1.26.7",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O04.json"
+    }
+  ]
+}

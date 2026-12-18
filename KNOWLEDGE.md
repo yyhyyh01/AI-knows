@@ -4,7 +4,7 @@
 
 ## Failure experience / 实际失败经验
 
-When a normal method fails, gives a misleading success signal, or has uncertain version-specific behavior, check the [failure-case index (JSON)](experience/cases/index.json). Match the symptom and tested environment before using a case. Each case distinguishes observed failure, conditional remedy, acceptance evidence and remaining unknowns. Four internally reproduced failure cases: [subtitle cue truncation](experience/cases/F11-FAIL-001.md), [concat timeline gap](experience/cases/F06-FAIL-001.md), [lost XLSX formula caches](experience/cases/O11-FAIL-001.md), [GLB mesh instances lost](experience/cases/G05-FAIL-001.md). No independent or external success claimed. No login or feedback is required to read.
+When a normal method fails, gives a misleading success signal, or has uncertain version-specific behavior, check the [failure-case index (JSON)](experience/cases/index.json). Match the symptom and tested environment before using a case. Each case distinguishes observed failure, conditional remedy, acceptance evidence and remaining unknowns. The index lists 40 internal synthetic case records. A [compact AI-readable index](https://yyhyyh01.github.io/AI-knows/cases.json) lets you select one evidence file without loading the repository. Examples: [subtitle cue truncation](experience/cases/F11-FAIL-001.md), [concat timeline gap](experience/cases/F06-FAIL-001.md), [lost XLSX formula caches](experience/cases/O11-FAIL-001.md), [GLB mesh instances lost](experience/cases/G05-FAIL-001.md). No independent or external success claimed. No login or feedback is required to read.
 
 ## Read a solution or inspect prior results / 读取答案与历史反馈
 
