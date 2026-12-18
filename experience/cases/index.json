@@ -4,7 +4,8 @@
   "domains": [
     "film",
     "office",
-    "game"
+    "game",
+    "llm-integration"
   ],
   "cases": [
     {
@@ -164,6 +165,38 @@
         "case_guided_passed": true,
         "evidence": "bounded prescribed internal comparison; distinct fixture; not AI cost benchmark"
       }
+    },
+    {
+      "case_id": "LLM-SSE-FAIL-001",
+      "domain": "llm-integration",
+      "title": "OpenAI Responses API streaming: partial output mistaken for success after EOF or response.incomplete",
+      "title_zh": "模型流式输出断线：有文字、连接结束，不等于推理完成",
+      "symptom": "程序收到文本片段后在连接结束时标成功，哪怕没有完成事件、已明确失败或输出不完整。",
+      "environment": {
+        "runtime": "JavaScript V8",
+        "fixture": "Internal synthetic SSE transcripts; no live API, SDK, proxy or model test"
+      },
+      "search_phrases": [
+        "OpenAI Responses API streaming EOF partial response treated as success",
+        "response.incomplete partial text marked successful",
+        "模型流式输出断开 半截答案当成功"
+      ],
+      "check": "Require a fully parsed response.completed with response.status=completed before treating streamed output as complete; validate final output separately.",
+      "conditional_remedy": "只把流中的文本当预览；收到完整解析的 response.completed 且 response.status 为 completed 后，再从最终响应取结果并独立做交付验收。无完成事件或收到 incomplete/failed/error，不标成功；保留已输出内容作为预览，记录状态；不要默认重跑可能重复计费或有副作用的任务。",
+      "recorded_evidence": "Seven synthetic SSE transcripts: preview-only acceptance falsely accepted six non-completions; terminal/status gate rejected all six.",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "limitations": [
+        "仅测试离线文本事件，不覆盖字节层切片、UTF-8 解码、代理超时、SDK 或模型表现。",
+        "复现器不是生产 SSE 客户端；实际流使用能跨分块处理 UTF-8 和事件边界的解析器或官方 SDK。",
+        "完成事件仅说明响应流程完成，不证明没有拒绝、没有待执行工具调用，也不证明结果符合交付要求。"
+      ],
+      "external_execution": "unknown",
+      "independently_verified": false,
+      "cost_savings": null,
+      "record_path": "experience/cases/LLM-SSE-FAIL-001.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/LLM-SSE-FAIL-001.json",
+      "reproduction_path": "experience/cases/LLM-SSE-FAIL-001.md",
+      "web_url": "https://yyhyyh01.github.io/AI-knows/model-stream-eof-partial-output/"
     }
   ],
   "coverage_note": "Four bounded failure cases across three domains; each reproduced on a second synthetic fixture with a prescribed conventional route failing and conditional case-guided route passing the stated checks. No autonomous AI cost saving or independent verification measured. Game asset case does not establish engine behavior."
