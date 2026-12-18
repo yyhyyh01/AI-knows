@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "case_id": "LLM-SSE-FAIL-001",
+  "domain": "llm-integration",
+  "title": "OpenAI Responses API streaming: partial output mistaken for success after EOF or response.incomplete",
+  "title_zh": "模型流式输出断线：有文字、连接结束，不等于推理完成",
+  "symptom": "程序收到文本片段后在连接结束时标成功，哪怕没有完成事件、已明确失败或输出不完整。",
+  "search_phrases": [
+    "OpenAI Responses API streaming EOF partial response treated as success",
+    "response.incomplete partial text marked successful",
+    "模型流式输出断开 半截答案当成功"
+  ],
+  "environment": {
+    "runtime": "JavaScript V8",
+    "fixture": "Internal synthetic SSE transcripts; no live API, SDK, proxy or model test"
+  },
+  "recorded_evidence": [
+    {
+      "name": "completed",
+      "preview": "海湾",
+      "terminal": "response.completed",
+      "responseStatus": "completed",
+      "transportComplete": true,
+      "naiveAccept": true
+    },
+    {
+      "name": "clean EOF after delta",
+      "preview": "海湾",
+      "terminal": null,
+      "responseStatus": null,
+      "transportComplete": false,
+      "naiveAccept": true
+    },
+    {
+      "name": "unterminated final frame",
+      "preview": "海湾",
+      "terminal": null,
+      "responseStatus": null,
+      "transportComplete": false,
+      "naiveAccept": true
+    },
+    {
+      "name": "explicit incomplete",
+      "preview": "海湾",
+      "terminal": "response.incomplete",
+      "responseStatus": "incomplete",
+      "transportComplete": false,
+      "naiveAccept": true
+    },
+    {
+      "name": "explicit failed",
+      "preview": "海湾",
+      "terminal": "response.failed",
+      "responseStatus": "failed",
+      "transportComplete": false,
+      "naiveAccept": true
+    },
+    {
+      "name": "explicit error",
+      "preview": "海湾",
+      "terminal": "error",
+      "responseStatus": null,
+      "transportComplete": false,
+      "naiveAccept": true
+    },
+    {
+      "name": "inconsistent final status",
+      "preview": "海湾",
+      "terminal": "response.completed",
+      "responseStatus": "incomplete",
+      "transportComplete": false,
+      "naiveAccept": true
+    }
+  ],
+  "evidence_status": "actual_internal_synthetic_fixture",
+  "independently_verified": false,
+  "external_execution": "unknown",
+  "paid_api_calls": 0,
+  "conditional_remedy": "只把流中的文本当预览；收到完整解析的 response.completed 且 response.status 为 completed 后，再从最终响应取结果并独立做交付验收。无完成事件或收到 incomplete/failed/error，不标成功；保留已输出内容作为预览，记录状态；不要默认重跑可能重复计费或有副作用的任务。",
+  "limitations": [
+    "仅测试离线文本事件，不覆盖字节层切片、UTF-8 解码、代理超时、SDK 或模型表现。",
+    "复现器不是生产 SSE 客户端；实际流使用能跨分块处理 UTF-8 和事件边界的解析器或官方 SDK。",
+    "完成事件仅说明响应流程完成，不证明没有拒绝、没有待执行工具调用，也不证明结果符合交付要求。"
+  ],
+  "source_context": [
+    "https://developers.openai.com/api/reference/resources/responses/streaming-events",
+    "https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation"
+  ],
+  "reproduce": {
+    "filename": "LLM-SSE-FAIL-001.mjs",
+    "command": "node LLM-SSE-FAIL-001.mjs"
+  }
+}
