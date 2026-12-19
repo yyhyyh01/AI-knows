@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "purpose": "Search case titles and symptoms, check the tested environment, then fetch only the matching evidence JSON. Tested environment is not a guarantee across versions. Multiple observations inside a case are not separate catalog entries.",
-  "case_count": 40,
+  "case_count": 41,
   "cases": [
     {
       "id": "F11-FAIL-001",
@@ -441,6 +441,22 @@
       "tested_environment": "Python 3.13.5, PyMuPDF 1.26.7",
       "verification": "internal_synthetic_fixture_only",
       "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O04.json"
+    },
+    {
+      "id": "GAME-UI-FAIL-001",
+      "domain": "game",
+      "title": "An enabled game UI button drops a click after an unrelated refresh",
+      "title_zh": "游戏按钮明明可点，界面刷新却吞掉点击",
+      "symptom": "An enabled action arrives after a display-only refresh and is rejected solely because its view revision changed.",
+      "tested_environment": "JavaScript V8; five offline synthetic UI state sequences, no game engine",
+      "verification": "internal_synthetic_fixture_only",
+      "evidence": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/GAME-UI-FAIL-001.json",
+      "aliases": [
+        "game UI click discarded after rerender stale action",
+        "enabled button appears clickable but refresh invalidates click",
+        "游戏按钮能点却没反应 界面刷新 吞点击"
+      ],
+      "page": "https://yyhyyh01.github.io/AI-knows/game-ui-repaint-drops-click/"
     }
   ],
   "feedback": {

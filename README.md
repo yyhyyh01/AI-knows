@@ -108,6 +108,8 @@ Domain → task family → small technical topic → concrete failure or questio
 
 ### AI游戏
 
+- [游戏按钮刷新后吞点击 / Game UI refresh drops a still-valid click](https://yyhyyh01.github.io/AI-knows/game-ui-repaint-drops-click/) · [复现证据](experience/cases/GAME-UI-FAIL-001.json)
+
 - 模型处理 — [GLB glTF mesh processing / GLB模型处理](https://github.com/yyhyyh01/AI-knows/issues/7) · [glb](topics/glb/README.md) · [mesh-merging](topics/mesh-merging/README.md) · [mesh-instancing](topics/mesh-instancing/README.md)
 - 游戏数据 — [Game save compatibility and migration / 游戏存档兼容迁移](https://github.com/yyhyyh01/AI-knows/issues/3) · [save-migration](topics/save-migration/README.md) · [save-corruption](topics/save-corruption/README.md) · [save-compatibility](topics/save-compatibility/README.md)
 - 素材处理 — [Game asset pipeline and packaging / 游戏素材管线与打包](https://github.com/yyhyyh01/AI-knows/issues/14) · [asset-pipeline](topics/asset-pipeline/README.md)

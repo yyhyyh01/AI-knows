@@ -804,6 +804,36 @@
       "record_path": "experience/cases/D22-O04.json",
       "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/D22-O04.json",
       "reproduction_path": "experience/cases/D22-O04.json"
+    },
+    {
+      "case_id": "GAME-UI-FAIL-001",
+      "domain": "game",
+      "title": "An enabled game UI button drops a click after an unrelated refresh",
+      "title_zh": "游戏按钮明明可点，界面刷新却吞掉点击",
+      "symptom": "An enabled action arrives after a display-only refresh and is rejected solely because its view revision changed.",
+      "environment": {
+        "runtime": "JavaScript V8",
+        "fixture": "Five internal synthetic UI state sequences; no engine or model involved"
+      },
+      "search_phrases": [
+        "game UI click discarded after rerender stale action",
+        "enabled button appears clickable but refresh invalidates click",
+        "游戏按钮能点却没反应 界面刷新 吞点击"
+      ],
+      "check": "Confirm the input reached the click handler; compare view and action revisions at receipt.",
+      "conditional_remedy": "Use a semantic revision for the action and offer, not a cosmetic render counter. At acceptance re-check the offer, current eligibility and balance; process one request ID at most once. Do not keep a genuinely superseded action alive.",
+      "recorded_evidence": "One valid click was dropped by the baseline; corrected accepted once. Four controls also passed.",
+      "evidence_status": "actual_internal_synthetic_fixture",
+      "limitations": [
+        "Synthetic JavaScript state-machine fixture only; no game engine, actual UI event delivery, live network, concurrency or framework tested.",
+        "The fixture does not establish the cause of any specific game's symptom. First inspect the click delivery and action acceptance trace."
+      ],
+      "external_execution": "unknown",
+      "independently_verified": false,
+      "cost_savings": null,
+      "record_path": "experience/cases/GAME-UI-FAIL-001.json",
+      "record_raw_url": "https://raw.githubusercontent.com/yyhyyh01/AI-knows/main/experience/cases/GAME-UI-FAIL-001.json",
+      "reproduction_path": "experience/cases/GAME-UI-FAIL-001.md"
     }
   ],
   "coverage_note": "40 internal synthetic case records. Existing repeat checks and multiple fixtures remain attached to their case; independent validation and cost savings are not claimed. The separate topic trial index is not merged into this count.",

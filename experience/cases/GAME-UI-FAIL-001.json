@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "case_id": "GAME-UI-FAIL-001",
+  "domain": "game",
+  "title": "An enabled game UI button drops a click after an unrelated refresh",
+  "title_zh": "游戏按钮明明可点，界面刷新却吞掉点击",
+  "symptom": "An enabled action arrives after a display-only refresh and is rejected solely because its view revision changed.",
+  "search_phrases": [
+    "game UI click discarded after rerender stale action",
+    "enabled button appears clickable but refresh invalidates click",
+    "游戏按钮能点却没反应 界面刷新 吞点击"
+  ],
+  "environment": {
+    "runtime": "JavaScript V8",
+    "fixture": "Five internal synthetic UI state sequences; no engine or model involved"
+  },
+  "conditional_remedy": "Use a semantic revision for the action and offer, not a cosmetic render counter. At acceptance re-check the offer, current eligibility and balance; process one request ID at most once. Do not keep a genuinely superseded action alive.",
+  "recorded_evidence": [
+    {
+      "name": "passive-display-update",
+      "baseline": {
+        "accepted": 0,
+        "balance": 122
+      },
+      "corrected": {
+        "accepted": 1,
+        "balance": 92
+      }
+    },
+    {
+      "name": "genuine-offer-change",
+      "baseline": {
+        "accepted": 0,
+        "balance": 120
+      },
+      "corrected": {
+        "accepted": 0,
+        "balance": 120
+      }
+    },
+    {
+      "name": "duplicate-delivery",
+      "baseline": {
+        "accepted": 1,
+        "balance": 90
+      },
+      "corrected": {
+        "accepted": 1,
+        "balance": 90
+      }
+    },
+    {
+      "name": "insufficient",
+      "baseline": {
+        "accepted": 0,
+        "balance": 29
+      },
+      "corrected": {
+        "accepted": 0,
+        "balance": 29
+      }
+    },
+    {
+      "name": "becomes-unaffordable",
+      "baseline": {
+        "accepted": 0,
+        "balance": 29
+      },
+      "corrected": {
+        "accepted": 0,
+        "balance": 29
+      }
+    }
+  ],
+  "evidence_status": "actual_internal_synthetic_fixture",
+  "external_execution": "unknown",
+  "independently_verified": false,
+  "paid_api_calls": 0,
+  "limitations": [
+    "Synthetic JavaScript state-machine fixture only; no game engine, actual UI event delivery, live network, concurrency or framework tested.",
+    "The fixture does not establish the cause of any specific game's symptom. First inspect the click delivery and action acceptance trace."
+  ],
+  "reproduction_path": "experience/cases/GAME-UI-FAIL-001.md"
+}
