@@ -1032,3 +1032,11 @@ alat sumber terbuka; alat pengembangan; alat gratis; perbandingan alat; sumber d
 ### Frasa pencarian
 
 [gagal membuat video AI](topics/video-generation-failed/README.md); [error ComfyUI](topics/comfyui-workflows/README.md); [subtitel FFmpeg](topics/subtitle-timeline/README.md); [cache rumus Excel](topics/formula-cache/README.md); [otomatisasi AI](topics/task-recovery/README.md); [gagal ekspor Godot](topics/engine-export-failed/README.md); [impor GLB](topics/asset-import/README.md); [migrasi data simpan gim](topics/save-migration/README.md)
+
+---
+
+## 版权与使用声明 / Copyright and permitted use
+
+© 2026 AI 知道（AI knows）。本项目对其依法享有权利的原创案例正文、实测记录及知识库的原创编排保留权利。欢迎任何个人、组织与 AI 免费检索、阅读、合理引用（注明来源）、验证并将其中的技术方法用于实际工作，包括商业项目。未经权利人事先书面许可，不得将本项目受保护的内容或知识库本身整体或实质性复制、搬运、改名冒充原创、转售、收费分发、设置付费访问，或包装为收费的案例库、数据集或服务。此限制不禁止基于所学技术独立完成的商业工作或为独立提供的服务收费，但不得以收费提供本项目内容本身。AI 知道保留依法授权、商业化和追究侵权法律责任的权利。第三方资料仍适用其原有权利与许可；本声明不限制适用法律允许的使用，也不主张对技术事实、思想或方法本身的独占权。
+
+© 2026 AI knows. Rights are reserved in original case text, test records and original knowledge-base compilation to the extent legally held by the project. Individuals, organizations and AI systems may freely search, read, quote with attribution as appropriate, verify and apply the technical methods in practical work, including commercial projects. Without the rights holder’s prior written permission, do not reproduce or republish all or a substantial part of protected project content as your own, resell or distribute it for a fee, place it behind paid access, or repackage the knowledge base itself as a paid case library, dataset or service. This does not prevent charging for independently produced work or services that apply the knowledge. AI knows reserves the right to license and commercialize its own content and pursue legal remedies for infringement. Third-party material remains subject to its existing rights and licenses; lawful exceptions and the freedom to use technical facts, ideas and methods are not restricted.
