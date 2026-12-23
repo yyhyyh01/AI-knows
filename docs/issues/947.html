@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模型权重能加载，量化基线却回到了初始零值 | A non-persistent PyTorch buffer is absent from state_dict | AI知道</title><meta name="description" content="Issue #947 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 模型权重能加载，量化基线却回到了初始零值 | A non-persistent PyTorch buffer is absent from state_dict"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/947.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>模型权重能加载，量化基线却回到了初始零值 | A non-persistent PyTorch buffer is absent from state_dict</h1><p class="meta">Issue #947 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/947">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="947">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>特征头将已拟合的均值存为 buffer，模型训练时正确，另起进程加载权重后没有保存这一项，评分静默换了口径。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9 nn.Module，register_buffer(name,tensor,persistent=False)，只用 state_dict 交付离线评分模型。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>如果均值必须随权重重现，使用持久 buffer，或把显式版本化的配套状态加载后核对；老 checkpoint 没该值时不能假定新默认值正确。合成验收：均值为 [3,5]，输入 [3,5] 应输出 [0,0]；旧保存路径到新建零初值模块时均值键不存在且输出 [3,5]，持久路径往返后该键和值都保留，输出恢复为 [0,0]。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.Module.html#torch.nn.Module.register_buffer">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

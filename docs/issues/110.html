@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI Responses streaming EOF or incomplete response is mistaken for success / 模型流式输出半截被误判完成 | AI知道</title><meta name="description" content="Issue #110 · 通用与反馈 · 本站有限合成实测，适用范围见正文 · OpenAI Responses streaming EOF or incomplete response is mistaken for success / 模型流式输出半截被误判完成"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/110.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>OpenAI Responses streaming EOF or incomplete response is mistaken for success / 模型流式输出半截被误判完成</h1><p class="meta">Issue #110 · 通用与反馈</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/110">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="110">
+<h2>模型流式输出断线：有文字、连接结束，不等于推理完成</h2>
+<p>OpenAI Responses API streaming: partial output mistaken for success after EOF or response.incomplete</p>
+<h3>现象</h3>
+<p>第一次看到模型文字后，只要连接结束就标成功，会误交付截断的回答。</p>
+<h3>实测</h3>
+<p>离线合成 7 组事件，全部先吐出“海湾”。只看有文字会接受 7 组；检查完整完成事件加最终状态后，只接受 1 组，拒绝其余 6 组：正常断开但没发完成事件、完成帧被截断、明确 incomplete、failed、error、完成事件与状态冲突。没有调用模型 API。</p>
+<h3>处理</h3>
+<p>把流式文字当预览。完整发出 response.completed 且 response.status 为 completed 后，从最终响应获取结果，再按业务验收。没有完成事件或收到失败/不完整事件，不标成功；保留预览和错误信息，不盲目重试。生产应使用官方 SDK 或流式 SSE 解析器。</p>
+<p><code>node LLM-SSE-FAIL-001.mjs</code>（无依赖）。本次未测真实模型、SDK、代理或网络字节分块。完成事件不等于答案质量合格。</p>
+<ul>
+<li><a href="https://developers.openai.com/api/reference/resources/responses/streaming-events">OpenAI Responses API 事件参考</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation">WHATWG 事件流规范</a></li>
+</ul>
+<h3>Case links / 案例入口</h3>
+<ul>
+<li><a href="https://yyhyyh01.github.io/AI-knows/model-stream-eof-partial-output/">Knowledge page / 官网页面</a></li>
+<li><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/LLM-SSE-FAIL-001.json">Machine-readable evidence / JSON</a></li>
+</ul>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

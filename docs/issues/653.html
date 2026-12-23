@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 粘贴关键帧到短素材，末尾关键帧似乎丢了 | Pin To Clip hides copied keyframes beyond the destination Out point | AI知道</title><meta name="description" content="Issue #653 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Premiere 粘贴关键帧到短素材，末尾关键帧似乎丢了 | Pin To Clip hides copied keyframes beyond the destination Out point"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/653.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 粘贴关键帧到短素材，末尾关键帧似乎丢了 | Pin To Clip hides copied keyframes beyond the destination Out point</h1><p class="meta">Issue #653 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/653">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="653">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>短片段里只能看到前两枚，末尾渐变没落在成片的有效范围内。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 桌面 Effect Controls，复制单个属性关键帧到另一片段相同属性，目标更短且开 Pin To Clip。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>第一枚落在播放头，其余保持相对间距；超出目标 Out 的帧仍可粘贴，只是默认看不到。禁用 Pin To Clip 查看，并把需要的末枚移进有效可见帧；别为了显示误改序列长度。以 0/12/24 帧相对间距，粘到目标本地第 5 帧且目标只有 20 帧：检查原粘贴位置 5/17/29，移末帧进范围后复查最后有效帧的属性值。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/add-video-effects/control-effects-and-transitions-using-keyframes/copy-and-paste-keyframes.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

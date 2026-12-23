@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化评分的解释多出一列，不是多了一个因子 | LightGBM pred_contrib includes an expected-value column | AI知道</title><meta name="description" content="Issue #929 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 量化评分的解释多出一列，不是多了一个因子 | LightGBM pred_contrib includes an expected-value column"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/929.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化评分的解释多出一列，不是多了一个因子 | LightGBM pred_contrib includes an expected-value column</h1><p class="meta">Issue #929 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/929">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="929">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>评分审计要求贡献列数量与模型特征数一致，接口多返回一列，旧程序把最后一列错配给了一个输入因子。</p>
+<h3>适用环境 / Environment</h3>
+<p>LightGBM 4.6.0 native Booster.predict(pred_contrib=True)，密集输入，单输出回归树模型。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>最后一列是模型基线，不属输入。固定模型原有的特征顺序，把前 F 列和 expected_value 分开保存；不要丢基线后再声称解释已重构预测。合成验收：两特征时接口形状应为 (N,3)，桩输出 [0.2,-0.1,0.4] 只给两个特征贡献，基线为 0.4，重构为 0.5；实际复核应在相同迭代范围对比行和与 raw_score=True（预定浮点容差）。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://lightgbm.readthedocs.io/en/v4.6.0/pythonapi/lightgbm.Booster.html#lightgbm.Booster.predict">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

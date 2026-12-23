@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 查代码 A.1 却也找出 AX1 | str.contains treats the pattern as regex by default | AI知道</title><meta name="description" content="Issue #658 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · pandas 查代码 A.1 却也找出 AX1 | str.contains treats the pattern as regex by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/658.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 查代码 A.1 却也找出 AX1 | str.contains treats the pattern as regex by default</h1><p class="meta">Issue #658 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/658">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="658">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>筛选产品代码文本时查 A.1，带 X 的另一批记录也进入结果。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 3.1 Series.str.contains，有缺失值的字符串列，目标是字面子串而不是正则或全字段相等。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 regex=True，点号匹配任意非换行字符；用 .str.contains(&#39;A.1&#39;, regex=False, na=False) 明确字面与缺失策略。用 A.1-part、AX1-part、B.1 和空值作对照，修正后掩码应只保留首条；若需求是精确代码，不要把子串查询当整字段相等。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/version/3.1/reference/api/pandas.Series.str.contains.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

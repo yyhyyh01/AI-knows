@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word DOCX processing with python-docx: text extraction, headers and batch replacement | AI知道</title><meta name="description" content="Issue #17 · AI办公 · 文档处理 · 本站有限合成实测，适用范围见正文 · Word DOCX processing with python-docx: text extraction, headers and batch replacement"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/17.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Word DOCX processing with python-docx: text extraction, headers and batch replacement</h1><p class="meta">Issue #17 · AI办公 · 文档处理</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/17">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="17">
+<h3>Small technical topic / 小型议题：Word文档处理、文字提取、页眉与批量替换</h3>
+<p>AI办公 → 文档处理 → DOCX内容读取与修改. Covers extraction scope, section headers/footers and simultaneous replacement semantics.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>python-docx 1.2.0: document.paragraphs missed synthetic section-header text; reading section header paragraphs found it. Include relevant headers/footers and account for linked sections. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/word-documents/failure-trials-B03.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/word-documents/">Knowledge page</a></li>
+<li>Python 3.13.5 string fixture: sequential A→B then B→C incorrectly turned A into C when simultaneous mapping was intended; one-pass substitution returned B. This is string logic, not a DOCX run-preservation test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/batch-replacement/failure-trials-B04.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/batch-replacement/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> No Word UI, complete layout, cross-run replacement or production acceptance. All cited records are existing internal synthetic reproductions, not new runs or independent external validation.</p>
+<p><strong>Exchange record:</strong> A submitted execution report needs actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Traversing only paragraph.runs omitted synthetic hyperlink text; paragraph.text included it in the recorded version. Test hyperlink text and destinations separately. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/structured-document-extraction/failure-trials-B04.json">Original experiment</a>.</li>
+<li>A merged DOCX cell appeared twice in row.cells; deduplicating by underlying XML cell produced one physical cell. Preserve span information when reconstructing the visual grid. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/table-extraction/failure-trials-B03.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Additional archived technical cases / 补充原知识库具体案例</h3>
+<ul>
+<li><strong>Top-level Word paragraph extraction omits table content</strong> — Observed: &quot;False&quot;. Comparison: &quot;True&quot;. Conditional guidance: Traverse table cells in addition to top-level paragraphs. Limits: Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/document-processing/failure-trials-B02.json">Original record</a>.</li>
+</ul>
+<p>These are prior internal records, not new execution or external confirmation.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

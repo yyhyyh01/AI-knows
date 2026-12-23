@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>历史行情最后一个交易日没拉到：yfinance 的 end 不含当日 | Final daily bar omitted because yfinance history end is exclusive | AI知道</title><meta name="description" content="Issue #790 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 历史行情最后一个交易日没拉到：yfinance 的 end 不含当日 | Final daily bar omitted because yfinance history end is exclusive"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/790.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>历史行情最后一个交易日没拉到：yfinance 的 end 不含当日 | Final daily bar omitted because yfinance history end is exclusive</h1><p class="meta">Issue #790 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/790">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="790">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>界面日期标成含结束日，但最后一天缺失。</p>
+<h3>适用环境 / Environment</h3>
+<p>yfinance Ticker.history(interval=&#39;1d&#39;)，静态文件或模拟适配器，不请求 Yahoo。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>打印请求 start/end、返回日期及交易所时区；把用户含末日转成次个日历日作为 end，再用交易日历对账；不直接补假日或缺线。夹具 3/20、3/21 两条，start=2025-03-20,end=2025-03-21 仅返回 20；end=2025-03-22 含 20、21；双方统一时区并报告差集。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SARIMAX 多步预测缺外生变量或矩阵列顺序串了 | SARIMAX get_forecast requires aligned future exog for the horizon | AI知道</title><meta name="description" content="Issue #774 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · SARIMAX 多步预测缺外生变量或矩阵列顺序串了 | SARIMAX get_forecast requires aligned future exog for the horizon"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/774.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>SARIMAX 多步预测缺外生变量或矩阵列顺序串了 | SARIMAX get_forecast requires aligned future exog for the horizon</h1><p class="meta">Issue #774 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/774">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="774">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>样本外预测缺 exog 报错，或者输入列顺序变化后预测值不可靠。</p>
+<h3>适用环境 / Environment</h3>
+<p>statsmodels statespace SARIMAX，有2列日历或情景外生变量。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>固定训练列名顺序；预测 H 步只传未来对应 H×k 已知日历或在决策时可定义的情景，不传后来观测值；仓库在调用前验证索引、列名顺序及来源。验收：用两列合成可知日期特征或情景拟合，3步缺 exog、2×2 输入必须报错或提前拒绝；输入表交换两列后应按训练列名重排；3×2 合法矩阵返回3个有正确预测期标识的有限结果。这是条件预测验证而非准确率保证。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.statsmodels.org/stable/_modules/statsmodels/tsa/statespace/mlemodel.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

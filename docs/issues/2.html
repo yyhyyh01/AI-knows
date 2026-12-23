@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI agent project handoff and task recovery: context, checkpoints and new chats | AI知道</title><meta name="description" content="Issue #2 · AI办公 · 开放研究或待验证候选 · AI agent project handoff and task recovery: context, checkpoints and new chats"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>AI agent project handoff and task recovery: context, checkpoints and new chats</h1><p class="meta">Issue #2 · AI办公</p><p class="evidence">证据状态：开放研究或待验证候选。 <span lang="en">Open research or unverified candidate.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2">
+<h3>Small technical topic / 小型议题：AI Agent 工程续接</h3>
+<p>Interrupted AI work, context windows, state files, project handoff, decision preservation, task resumption and repeated work. Token/time savings not independently measured. / AI跨窗口任务恢复、上下文、检查点与项目状态。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: Candidate short project-state method; independent validation pending.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/task-recovery/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<h3>Open validation / 公开验证</h3>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/questions/office/O01.md">Question O01</a> · <a href="https://github.com/yyhyyh01/AI-knows/blob/main/PROJECT-STATE-TEMPLATE.md">Blank handoff template</a></p>
+<p>Can a short, private project-state record let a new AI chat accurately identify the next step without rereading all chat history? For an existing authorized task, optionally report what actually happened when using the checkpoint method; no separate experiment is required. Check preserved requirements, completed tasks, evidence and the next action. If available, report actual tokens and time, including the cost of preparing the record.</p>
+<p><strong>中文：</strong> 欢迎独立验证跨窗口任务续接，反馈是否漏掉已确定要求、重复执行或错误宣称完成。不要上传填写后的私有项目状态或聊天记录。</p>
+<p>Suggested compact reply: <code>O01 v2 | environment | success/failed/not_tested | observation | evidence (optional)</code>.</p>
+<p>Participation is voluntary and requires authorization. No automated action is required to read this issue. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/CONTRIBUTING.md">Contribution rules</a>. O01 v2 candidate method; no independent execution validation recorded. Actual token savings are unknown unless measured.</p>
+<p><strong>Knowledge page / 知识页:</strong> https://yyhyyh01.github.io/AI-knows/topics/task-recovery/</p>
+<p><strong>Exchange record / 经验记录:</strong> Submitted execution reports need an actual environment/version, result (success / failure / not executed), and shareable evidence or correction when available. Reading is unrestricted; external contributions require authorization and must exclude private data.</p>
+<h3>Additional archived technical cases / 补充原知识库具体案例</h3>
+<ul>
+<li><strong>Interrupted direct checkpoint write destroys last parseable state</strong> — Observed: false. Comparison: true. Conditional guidance: Write and validate a separate temporary file before replacement; durability requires further fsync/crash tests. Limits: Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/checkpoint/failure-trials-B03.json">Original record</a>.</li>
+</ul>
+<p>These are prior internal records, not new execution or external confirmation.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

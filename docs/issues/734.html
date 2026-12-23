@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zipline 同根分钟棒两笔模拟单，后单成交量被前单占了 | VolumeShareSlippage caps aggregate fills for that asset within the bar | AI知道</title><meta name="description" content="Issue #734 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · Zipline 同根分钟棒两笔模拟单，后单成交量被前单占了 | VolumeShareSlippage caps aggregate fills for that asset within the bar"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/734.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Zipline 同根分钟棒两笔模拟单，后单成交量被前单占了 | VolumeShareSlippage caps aggregate fills for that asset within the bar</h1><p class="meta">Issue #734 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/734">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="734">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>每笔申请量单看都低于设置上限，但第二笔只部分成交，汇总却按两笔完整成交报了。</p>
+<h3>适用环境 / Environment</h3>
+<p>Zipline Reloaded 3.x，股票分钟棒、同资产两笔有效模拟市场单，VolumeShareSlippage(volume_limit=0.25,price_impact=0)，成交价及余额条件通过。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>volume_limit 约束当前资产当前棒的模拟总量，不是每单独享；逐笔记录已成交和未结清，不从下单量推仓位。合成棒 volume=100，两笔按已知顺序各剩 20：本棒最多 25，预期先 20 后 5，第二笔剩 15 等待后续模拟事件；不解读为真实市场承诺。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://zipline.ml4trading.io/_modules/zipline/finance/slippage.html#VolumeShareSlippage">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

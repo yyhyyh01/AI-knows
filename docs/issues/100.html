@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game level validation: traversable connectivity and unreachable objectives | AI知道</title><meta name="description" content="Issue #100 · AI游戏 · 关卡设计 · 本站有限合成实测，适用范围见正文 · Game level validation: traversable connectivity and unreachable objectives"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/100.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Game level validation: traversable connectivity and unreachable objectives</h1><p class="meta">Issue #100 · AI游戏 · 关卡设计</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/100">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="100">
+<h3>Small technical topic / 小型议题：游戏关卡可达性、连通性与目标验证</h3>
+<p>AI游戏 → 关卡设计 → 游戏关卡可达性、连通性与目标验证.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Valid spawn and exit still disconnected by wall</h4>
+<ul>
+<li>Observed: <code>true</code></li>
+<li>Comparison: <code>false</code></li>
+<li>Conditional remedy: Test reachable required objectives from spawn using actual traversal rules.</li>
+</ul>
+<h4>2. Reachability check ignores locked objective requirement</h4>
+<ul>
+<li>Observed: <code>true</code></li>
+<li>Comparison: <code>false</code></li>
+<li>Conditional remedy: Validate progression state, inventory prerequisites and soft-locks in addition to geometry.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Toy grid and key predicates; no real level or game engine execution. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-level-design.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/level-design/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

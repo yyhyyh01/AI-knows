@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新增合约编号只长了两位，行情键却变成旧编号 | NumPy fixed-width Unicode arrays can truncate longer contract IDs | AI知道</title><meta name="description" content="Issue #994 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 新增合约编号只长了两位，行情键却变成旧编号 | NumPy fixed-width Unicode arrays can truncate longer contract IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/994.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>新增合约编号只长了两位，行情键却变成旧编号 | NumPy fixed-width Unicode arrays can truncate longer contract IDs</h1><p class="meta">Issue #994 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/994">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="994">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>行情缓冲用短 ID 初始化后，把更长的新合约 ID 写入同一数组；两个不同编号变成同一个键，随后被错误去重。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2，文本 ID 列为固定宽度 Unicode，如 U3，逐项赋值；要求值完全无损。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>新 ID 可变长时在支持的环节显式使用 StringDType 或保留原文本；必须用固定布局时先按 Unicode 字符点验证最大长度再写入。已经截断的 ID 需要原始源，不靠转换已损字段恢复。合成验收：初始 [&quot;ABC&quot;] 形成 U3，再写 &quot;ABC25&quot;，旧会读回 &quot;ABC&quot;；新路径必须完整保留 &quot;ABC25&quot; 或在入库前拒绝，并保证两个编号不相撞。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/user/basics.strings.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

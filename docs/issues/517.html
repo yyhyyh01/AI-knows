@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 导入 Excel 后空组名变成上一行 | read_excel can forward-fill blank index cells | AI知道</title><meta name="description" content="Issue #517 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · pandas 导入 Excel 后空组名变成上一行 | read_excel can forward-fill blank index cells"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/517.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 导入 Excel 后空组名变成上一行 | read_excel can forward-fill blank index cells</h1><p class="meta">Issue #517 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/517">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="517">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>读取工作表时直接指定两列为索引，源表未填写的组名变成前一行组名。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas read_excel(index_col=[0,1]) 复合索引，索引列有空白，业务要求保留未知。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>索引列的缺失值可能因支持合并单元格往返而前向填充。先用普通列读取，核对缺失值，再 set_index；确需展开分组标签时按已确认合并范围处理。用 A 组正常行和下一条空组名独立记录验收，确认第二行仍缺失且总行数不变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/version/2.1/reference/api/pandas.read_excel.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

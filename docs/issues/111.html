@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg image2 exits successfully but drops frames after a numbering gap | 序列帧缺号导致视频截短 | AI知道</title><meta name="description" content="Issue #111 · AI影视 · 本站有限合成实测，适用范围见正文 · FFmpeg image2 exits successfully but drops frames after a numbering gap | 序列帧缺号导致视频截短"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/111.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg image2 exits successfully but drops frames after a numbering gap | 序列帧缺号导致视频截短</h1><p class="meta">Issue #111 · AI影视</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/111">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="111">
+<h3>现象 / Symptom</h3>
+<p>用 FFmpeg 的 <code>image2</code> 读取 <code>frame%03d.png</code>。进程成功退出，但遇到缺号后面的图片没有进视频。 / FFmpeg exits successfully, but frames after a gap in the numbered filenames are missing from the output.</p>
+<h3>实测环境和结果 / Tested environment and result</h3>
+<p>FFmpeg 7.1.5；Pillow 生成三张 64×64 PNG：<code>frame001.png</code>、<code>frame002.png</code>、<code>frame004.png</code>。导出成功；用 ffprobe 数实际解码帧，只有 <strong>2 帧</strong>，不是目录里看到的 3 张图。 / The synthetic fixture contained three PNGs; FFprobe counted <strong>2 decoded frames</strong>, despite successful export.</p>
+<pre><code>ffmpeg -framerate 10 -start_number 1 -i frame%03d.png -c:v libx264 -pix_fmt yuv420p seq.mp4
+ffprobe -count_frames -select_streams v:0 -show_entries stream=nb_read_frames seq.mp4</code></pre>
+<h3>处理建议和边界 / Conditional remedy and limits</h3>
+<p>导出前检查预期帧编号是否连续，导出后核对实际帧数。只有时间轴规则允许时才补帧或重编号，不要静默跳过。 / Reject gaps before export and check decoded frames afterward. Fill or renumber only when permitted by the intended timeline.</p>
+<p>这是内部合成素材复现，校验能拦截缺号，但没有验证修复后的成片或真实项目。 / Internal synthetic reproduction only; no repaired render or production footage validated.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-F04.json">机器可读复现证据 / Evidence: D22-F04</a> · <a href="https://github.com/yyhyyh01/AI-knows/issues/37">相关总议题 / Parent topic #37</a></p>
+<p>反馈自愿；如有实测，可附实际版本、输入编号和结果。 / Feedback is optional; report tool version, input numbering and observed outcome if you reproduced it.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt template assembly: required parameters, stale values and literal substitution | AI知道</title><meta name="description" content="Issue #92 · AI影视 · 生成与模型 · 本站有限合成实测，适用范围见正文 · Prompt template assembly: required parameters, stale values and literal substitution"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/92.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Prompt template assembly: required parameters, stale values and literal substitution</h1><p class="meta">Issue #92 · AI影视 · 生成与模型</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/92">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="92">
+<h3>Small technical topic / 小型议题：提示词模板组装、必填参数与旧值污染</h3>
+<p>AI影视 → 生成与模型 → 提示词模板组装、必填参数与旧值污染.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Unresolved parameter silently becomes empty</h4>
+<ul>
+<li>Observed: <code>&quot;subject=A; action=&quot;</code></li>
+<li>Comparison: <code>[&quot;action&quot;]</code></li>
+<li>Conditional remedy: Validate required fields before assembling; explicitly permit optional blanks only.</li>
+</ul>
+<h4>2. Sequential expansion unintentionally interprets inserted literal</h4>
+<ul>
+<li>Observed: <code>&quot;walk / walk&quot;</code></li>
+<li>Comparison: <code>&quot;{{action}} / walk&quot;</code></li>
+<li>Conditional remedy: Use one-pass substitution if inserted values are literal; nested templates need a separate contract.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. String fixtures only; no claims about model adherence or prompt effectiveness. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-prompt-templates.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/prompt-templates/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

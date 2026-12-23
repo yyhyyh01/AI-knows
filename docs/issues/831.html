@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIX 回报待撤销，模拟账本却先清掉了未成交量 | FIX Pending Cancel is not a terminal cancellation | AI知道</title><meta name="description" content="Issue #831 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · FIX 回报待撤销，模拟账本却先清掉了未成交量 | FIX Pending Cancel is not a terminal cancellation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/831.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FIX 回报待撤销，模拟账本却先清掉了未成交量 | FIX Pending Cancel is not a terminal cancellation</h1><p class="meta">Issue #831 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/831">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="831">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>取消确认迟到时有中途成交，接收器收到 Pending Cancel 就终结订单并丢掉随后成交。</p>
+<h3>适用环境 / Environment</h3>
+<p>离线 FIX ExecutionReport 模拟，依据 FIX Trading Community 订单状态矩阵 EP284；不连账户。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>OrdStatus=Pending Cancel 表示撤销申请处理中，高于 Partially Filled 的状态显示优先级，但成交仍可能到达。分别解析消息用途与当前状态，直到明确 Canceled 或 Filled 等终态再解除；按报告核对累计和剩余量。验收：合成订单 10，先成交 2，进入待撤且累计仍为 2，待撤时再成交 3 应记累计 5/未结 5，随后明确撤余量后未结才归零，已成交 5 不回退。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf#page=13">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

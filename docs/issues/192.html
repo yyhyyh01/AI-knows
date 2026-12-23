@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity NavMeshAgent has no usable path immediately after SetDestination returns true | Unity SetDestination 返回成功，紧接着读路径却没有结果 | AI知道</title><meta name="description" content="Issue #192 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity NavMeshAgent has no usable path immediately after SetDestination returns true | Unity SetDestination 返回成功，紧接着读路径却没有结果"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/192.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity NavMeshAgent has no usable path immediately after SetDestination returns true | Unity SetDestination 返回成功，紧接着读路径却没有结果</h1><p class="meta">Issue #192 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/192">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="192">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>目标设置调用返回成功，但同一帧检查路径或判定是否到达得出错误结论。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6 NavMeshAgent；动态设置目标或重新寻路。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>把设置目标和得到路径分为两步：等待 <code>pathPending</code> 结束，再根据实际路径状态区分完整、部分和无效路径。移动目标频繁改写时，避免拿上一请求的结果验收本次设置；至少用一个可达和一个不可达目的点验证。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/jp/current/ScriptReference/AI.NavMeshAgent.SetDestination.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

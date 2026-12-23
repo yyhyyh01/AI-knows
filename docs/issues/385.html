@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shotcut batch export concatenates clips instead of delivering files per item | Shotcut 需要逐条交付，导出却只得到一个拼接视频 | AI知道</title><meta name="description" content="Issue #385 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Shotcut batch export concatenates clips instead of delivering files per item | Shotcut 需要逐条交付，导出却只得到一个拼接视频"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/385.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Shotcut batch export concatenates clips instead of delivering files per item | Shotcut 需要逐条交付，导出却只得到一个拼接视频</h1><p class="meta">Issue #385 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/385">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="385">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>播放列表有多条独立素材，导出后混成一个文件。 / A playlist becomes one output when the delivery requires separate files.</p>
+<h3>适用环境 / Environment</h3>
+<p>Shotcut 以播放列表作为剪辑来源，需要每条各自输出。 / Delivery is defined per playlist item, not over a composed timeline.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在 Export 的 From 中选择 Each Playlist Item，先用两条带不同画面标记的小样核对文件数量与每条起止。若要求时间线特效一起导出，要另外验证该来源是否包含那些处理。 / Confirm one file per item and validate any timeline processing separately.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://forum.shotcut.org/t/exporting-batch-files/8201">项目维护者或官方资料 / Maintainer or official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 固定帧率后片头重复或首帧被裁：检查 fps 的 start_time | CFR conversion pads or cuts opening frames | AI知道</title><meta name="description" content="Issue #393 · AI影视 · 转码与时间轴 · 有文档依据，本站未实测 · FFmpeg 固定帧率后片头重复或首帧被裁：检查 fps 的 start_time | CFR conversion pads or cuts opening frames"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/393.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 固定帧率后片头重复或首帧被裁：检查 fps 的 start_time | CFR conversion pads or cuts opening frames</h1><p class="meta">Issue #393 · AI影视 · 转码与时间轴</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/393">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="393">
+<p>AI影视 · 转码与时间轴</p>
+<h3>现象 / Symptom</h3>
+<p>固定帧率转换后开头出现同一画面，或者原本在零秒前的视频帧不见了。 / Repeated opening images or missing pre-zero video frames after CFR conversion.</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg <code>fps</code> 视频滤镜，有非零起始显示时间戳；记录本机 <code>ffmpeg -version</code> 和滤镜前后的 PTS。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查是否用了 <code>fps=25:start_time=0</code>。零起点假设可以对晚到的第一帧做前置补帧，也可以裁掉负 PTS 的帧。对照同一输入有无 <code>start_time</code> 的输出，核对头几帧内容和 PTS，并检查音视频相对起点。验收根据交付要求保留原偏移或明确补裁，不要盲目删除参数。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffmpeg-filters.html#fps">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

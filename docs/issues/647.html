@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word 屏幕页码正常，打印出来却是 { PAGE } | Check Word’s print-field-codes option separately from the display toggle | AI知道</title><meta name="description" content="Issue #647 · AI办公 · 文档与PDF · 有文档依据，本站未实测 · Word 屏幕页码正常，打印出来却是 { PAGE } | Check Word’s print-field-codes option separately from the display toggle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/647.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Word 屏幕页码正常，打印出来却是 { PAGE } | Check Word’s print-field-codes option separately from the display toggle</h1><p class="meta">Issue #647 · AI办公 · 文档与PDF</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/647">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="647">
+<p>AI办公 · 文档与PDF</p>
+<h3>现象 / Symptom</h3>
+<p>编辑窗口页码正常，实际打印却把页脚显示为 <code>PAGE</code> 一类域代码；不是页码字段结果过期。</p>
+<h3>适用环境 / Environment</h3>
+<p>Windows 上 Word 桌面版，页脚是实际的 PAGE 域，输出走 Word Print；不用此现象去推断独立的原生 PDF 导出设置。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Alt+F9 控制屏幕显示代码或结果；Word 的打印域代码选项独立。核对 文件 → 选项 → 高级 → 打印 的 “Print field codes instead of their values”（VBA <code>Options.PrintFieldCodes</code> 对应选项）；为打印结果关闭，不用把域改成固定文本。用同一目标打印机输出两页含自动页码的测试副本，要求屏幕和实际输出分别显示 1、2，无 PAGE 代码；若在正文里本来就是普通花括号文本则不适用。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/word/format-field-results">官方文档 / Official documentation</a></li>
+<li><a href="https://learn.microsoft.com/en-us/office/vba/api/word.options.printfieldcodes">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

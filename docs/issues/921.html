@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情事件已收到发布确认，计算表却还没写 | RabbitMQ publisher confirms do not prove consumer processing | AI知道</title><meta name="description" content="Issue #921 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情事件已收到发布确认，计算表却还没写 | RabbitMQ publisher confirms do not prove consumer processing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/921.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情事件已收到发布确认，计算表却还没写 | RabbitMQ publisher confirms do not prove consumer processing</h1><p class="meta">Issue #921 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/921">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="921">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>流转看板看到 broker 回 ACK 就将该行情记为已计算；消费者尚在排队或未落盘，结果出现虚假的已经处理。</p>
+<h3>适用环境 / Environment</h3>
+<p>RabbitMQ 4.x AMQP 0-9-1；离线行情队列，开启 publisher confirms，消费者手动确认，路由验证单独监控。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>区分 broker 发布确认、消费者交付确认与下游实际持久化状态；只有按 event ID 查到持久结果才报已计算，消费者在幂等写成功后确认。合成验收：暂停消费者，发布成功仍只能报告 broker 已确认；恢复后先落盘再 ACK，最终按 ID 恰有一条，不能用确认帧代替结果记录。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.rabbitmq.com/docs/confirms#are-publisher-confirms-related-to-consumer-delivery-acknowledgements">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化评分 Pod CPU 很忙，副本却没按 CPU 指标扩 | Kubernetes HPA CPU utilization requires matching resource requests | AI知道</title><meta name="description" content="Issue #999 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 量化评分 Pod CPU 很忙，副本却没按 CPU 指标扩 | Kubernetes HPA CPU utilization requires matching resource requests"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/999.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化评分 Pod CPU 很忙，副本却没按 CPU 指标扩 | Kubernetes HPA CPU utilization requires matching resource requests</h1><p class="meta">Issue #999 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/999">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="999">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>带日志 sidecar 的评分 Pod 能看到毫核使用量，但以百分比 CPU 做伸缩规则时拿不到有效利用率。</p>
+<h3>适用环境 / Environment</h3>
+<p>Kubernetes autoscaling/v2 HPA，Resource CPU 类型 Utilization，被监控 Pod 没设置 Pod 级 CPU request，普通 sidecar 也未设置 CPU request；离线容量桩。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>利用率的分母是适用的 CPU request，不是 limit，也不能以缺失当 0。为目标容器配置与负载相称的 request，核对最终 Pod 规格和指标读数；若确实要基于绝对用量，需使用明确定义的不同目标。合成验收：评分器+sidecar 读数合计 250m，最初缺 sidecar request 时该百分比指标不能用；两者 request 分别 200m、100m 后应约 83.3%。单一 CPU 指标且采集健康的测试，不保证最终副本数。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#how-does-a-horizontalpodautoscaler-work">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

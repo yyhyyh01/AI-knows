@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 给长片倒放，第一帧迟迟不出、内存一直涨 | reverse buffers the whole clip passed to the filter | AI知道</title><meta name="description" content="Issue #592 · AI影视 · 故障和验收 · 有文档依据，本站未实测 · FFmpeg 给长片倒放，第一帧迟迟不出、内存一直涨 | reverse buffers the whole clip passed to the filter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/592.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 给长片倒放，第一帧迟迟不出、内存一直涨 | reverse buffers the whole clip passed to the filter</h1><p class="meta">Issue #592 · AI影视 · 故障和验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/592">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="592">
+<p>AI影视 · 故障和验收</p>
+<h3>现象 / Symptom</h3>
+<p>只想做几秒倒放，却把整条长素材交给 reverse，开头无输出且内存随输入增加。</p>
+<h3>适用环境 / Environment</h3>
+<p>支持 reverse 的 FFmpeg，视频帧倒序，源片时间轴从零开始；不包含声音倒放。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>剪裁必须在 reverse 之前，例如 <code>-vf &quot;trim=start=2:end=5,setpts=PTS-STARTPTS,reverse&quot; -an</code>（无音轨验收样本）；输出端限时不能代替前置剪裁。整段倒放时先估资源。验收：CFR 合成片逐帧编号，确认目标区间帧数和反序首尾及起始时间；同源对照记录峰值内存，不声称固定节省比例。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#reverse">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

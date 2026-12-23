@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 暂停关卡后再按恢复没反应 | Keep the resume controller active during instance deactivation | AI知道</title><meta name="description" content="Issue #626 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 暂停关卡后再按恢复没反应 | Keep the resume controller active during instance deactivation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/626.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 暂停关卡后再按恢复没反应 | Keep the resume controller active during instance deactivation</h1><p class="meta">Issue #626 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/626">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="626">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>暂停控制器在当前房间调用 <code>instance_deactivate_all(false)</code> 后，关卡冻结，负责处理恢复按键的控制器也不再响应。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker LTS GML，同一房间、同一 collision space 的非物理实例；恢复键由调用者的 Step/Key 事件处理，不是切换房间。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>notme=false</code> 也会停用调用者；被停用实例不处理事件。要保留独立控制器，从该控制器调用 <code>instance_deactivate_all(true)</code>，恢复时再从同一个仍运行的控制器调用 <code>instance_activate_all()</code>（如果原有其他停用对象须保持停用，应只恢复本次暂停的对象）；真正的切换在调用事件结束后，勿在同一事件断言状态已经变化。用测试房间两套计数器对照，暂停后游戏对象 Step 停计数但控制器继续计数；下一次恢复按键只产生一次恢复，游戏对象随后重新计数。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Deactivating_Instances/instance_deactivate_all.htm">官方文档 / Official documentation</a></li>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Deactivating_Instances/instance_activate_all.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

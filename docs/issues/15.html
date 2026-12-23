@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video compositing: alpha channels, masks and chroma key in image and video editing | AI知道</title><meta name="description" content="Issue #15 · AI影视 · 视频后期 · 本站有限合成实测，适用范围见正文 · Video compositing: alpha channels, masks and chroma key in image and video editing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/15.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Video compositing: alpha channels, masks and chroma key in image and video editing</h1><p class="meta">Issue #15 · AI影视 · 视频后期</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/15">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="15">
+<h3>Small technical topic / 小型议题：视频合成、透明通道、遮罩与抠像</h3>
+<p>AI影视 → 视频后期 → 图层合成与抠像. Covers transparent overlays, alpha blending and color-key thresholds.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>Pillow 12.3.0: pasting a fully transparent red pixel without a mask replaced the background blue RGB; alpha_composite preserved blue. Test alpha-aware compositing against expected pixels. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-compositing/failure-trials-B04.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/video-compositing/">Knowledge page</a></li>
+<li>FFmpeg 7.1.5 H.264 decode of a uniform green patch did not yield exact RGB [0,255,0]; a bounded green range matched. Choose key thresholds using decoded representative frames; no foreground/spill test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/chroma-key/failure-trials-B03.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/chroma-key/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> Synthetic pixel and uniform-video tests only; no production shot compositing acceptance. All cited records are existing internal synthetic reproductions, not new runs or independent external validation.</p>
+<p><strong>Exchange record:</strong> A submitted execution report needs actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Linear resize of a binary class mask introduced intermediate labels; nearest-neighbor retained {0,255}. This applies to discrete class masks, not all continuous alpha mattes. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/masking/failure-trials-B03.json">Original experiment</a>.</li>
+<li>RGBA→RGB discarded transparency in the synthetic image; keeping RGBA retained alpha 0. Check actual reopened alpha, not file extension. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/alpha-channel/failure-trials-B02.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

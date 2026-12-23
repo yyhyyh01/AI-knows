@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpaca 模拟盘出现超过一档挂单量的成交 | Paper fills do not enforce NBBO displayed size | AI知道</title><meta name="description" content="Issue #693 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · Alpaca 模拟盘出现超过一档挂单量的成交 | Paper fills do not enforce NBBO displayed size"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/693.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Alpaca 模拟盘出现超过一档挂单量的成交 | Paper fills do not enforce NBBO displayed size</h1><p class="meta">Issue #693 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/693">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="693">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>模拟回报成交量大于行情最佳报价展示数量，检查程序以为一定是行情读错。</p>
+<h3>适用环境 / Environment</h3>
+<p>Alpaca Paper Trading 文档所述模拟器，仅模拟或离线样例，不访问真实账户。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>模拟按当前 NBBO 价格匹配但不核对 NBBO 展示数量，且可能模拟部分成交；不能用这类成交量证明实际市场容量。行情一档、模拟回报与流动性校验结论分开存；合成档量 100、模拟回报 1,000 的样本应标‘显示深度未验证’，既不报告成交不可能，也不把 1,000 算成可实盘成交的能力。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.alpaca.markets/us/v1.4.2/docs/paper-trading">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.alpaca.markets/us/docs/paper-trading">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

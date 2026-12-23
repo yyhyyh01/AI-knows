@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy 求出的风险暴露全非负，漏了允许为负的参数边界 | linprog applies nonnegative bounds unless you specify otherwise | AI知道</title><meta name="description" content="Issue #745 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · SciPy 求出的风险暴露全非负，漏了允许为负的参数边界 | linprog applies nonnegative bounds unless you specify otherwise"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/745.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>SciPy 求出的风险暴露全非负，漏了允许为负的参数边界 | linprog applies nonnegative bounds unless you specify otherwise</h1><p class="meta">Issue #745 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/745">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="745">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>输入写了和为 1 且允许有符号暴露的模型，求解却从未返回负数；约束结果看着仍可行。</p>
+<h3>适用环境 / Environment</h3>
+<p>scipy.optimize.linprog（HiGHS），离线数值测试，决策变量的物理含义及符号由模型需求明确，不是投资分配建议。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 bounds=(0,None)；建立按变量名映射的明确上下界，不盲目把全部设成无界。合成极小化 −u、u+v=1，u≤1.5、v≤1：默认下界输出 (1,0)，明确 u≥0、v≥−0.5 后基准 (1.5,−0.5)。检查求解状态、等式残差、边界容差与变量顺序，不把解向量存在当通过。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

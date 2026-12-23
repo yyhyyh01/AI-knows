@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openpyxl 只读模式只读到 A1，原表明明还有数据 | Reset incorrect worksheet dimensions in read-only mode | AI知道</title><meta name="description" content="Issue #539 · AI办公 · 文件及接口格式 · 有文档依据，本站未实测 · openpyxl 只读模式只读到 A1，原表明明还有数据 | Reset incorrect worksheet dimensions in read-only mode"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/539.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>openpyxl 只读模式只读到 A1，原表明明还有数据 | Reset incorrect worksheet dimensions in read-only mode</h1><p class="meta">Issue #539 · AI办公 · 文件及接口格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/539">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="539">
+<p>AI办公 · 文件及接口格式</p>
+<h3>现象 / Symptom</h3>
+<p>数据源有多行多列，read_only=True 流式迭代却早停，只得到 A1。</p>
+<h3>适用环境 / Environment</h3>
+<p>openpyxl 3.1，来源软件写错 XLSX worksheet dimensions；不是选错表或公式缓存。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>核对 ws.calculate_dimension() 与已知数据范围，确认 A1:A1 等边界错误后，迭代前用 ws.reset_dimensions()，结束显式 wb.close()。勿把每个单格表当损坏。用实际数据 A1:C3、维度元数据 A1:A1 的夹具核对 C3 尾标识及非空数量，另验正常单格表未丢失或增加记录。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://openpyxl.readthedocs.io/en/3.1/optimized.html#worksheet-dimensions">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

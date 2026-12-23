@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每次都预测三步，评估却默默漏掉前两步 | Darts last_points_only drops non-final forecast horizons | AI知道</title><meta name="description" content="Issue #936 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 每次都预测三步，评估却默默漏掉前两步 | Darts last_points_only drops non-final forecast horizons"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/936.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>每次都预测三步，评估却默默漏掉前两步 | Darts last_points_only drops non-final forecast horizons</h1><p class="meta">Issue #936 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/936">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="936">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>相同标的有很多历史预测原点，报表说评估了一到三步，但输出只有每窗最终预测点，前两步没进评分。</p>
+<h3>适用环境 / Environment</h3>
+<p>Darts historical_forecasts，一条有序 TimeSeries，forecast_horizon=3、stride=1，且需要逐预测距离验收。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>last_points_only=True 只收集每窗最远点。设 False，逐窗保留 origin、target、horizon 后联结实绩；目标时点可重叠，不应先按日期去重。合成验收：两原点的预测桩分别 [1,2,3] 与 [11,12,13]；尾点模式只有 [3,13]，完整模式应有 6 条、每个 horizon 各 2 条。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://unit8co.github.io/darts/generated_api/darts.models.forecasting.linear_regression_model.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

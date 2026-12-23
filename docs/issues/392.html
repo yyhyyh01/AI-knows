@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 全局音频暂停后菜单音效也不响 | AudioListener.pause also pauses menu cues by default | AI知道</title><meta name="description" content="Issue #392 · AI游戏 · 音频与交互 · 有文档依据，本站未实测 · Unity 全局音频暂停后菜单音效也不响 | AudioListener.pause also pauses menu cues by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/392.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 全局音频暂停后菜单音效也不响 | AudioListener.pause also pauses menu cues by default</h1><p class="meta">Issue #392 · AI游戏 · 音频与交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/392">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="392">
+<p>AI游戏 · 音频与交互</p>
+<h3>现象 / Symptom</h3>
+<p>暂停游戏后，菜单按钮照常响应，但新触发的菜单提示音听不到。 / Menu clicks still respond, but their new audio cues are paused.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0；项目通过 <code>AudioListener.pause</code> 暂停音频，不是只改 Time.timeScale 或静音。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>确认暂停代码确实设置了 <code>AudioListener.pause</code>。用单独的菜单 AudioSource，通过脚本把 <code>ignoreListenerPause</code> 设为 true，再比较暂停中菜单音效与普通音源。验收：菜单提示可听，普通场景音源仍暂停；取消暂停后检查原音频恢复。 / Exempt only the menu source; do not unpause gameplay audio globally.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audiolistener/pause">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

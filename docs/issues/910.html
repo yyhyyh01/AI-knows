@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>点只隔一分钟，插值却按十分钟的中点算 | pandas linear interpolation ignores irregular timestamp spacing | AI知道</title><meta name="description" content="Issue #910 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 点只隔一分钟，插值却按十分钟的中点算 | pandas linear interpolation ignores irregular timestamp spacing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/910.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>点只隔一分钟，插值却按十分钟的中点算 | pandas linear interpolation ignores irregular timestamp spacing</h1><p class="meta">Issue #910 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/910">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="910">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>事后看历史报价回放有缺点，默认 linear 按行距补值，同样时间位置因入库频率不同而结果偏差。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 2.2，单一有序 DatetimeIndex；只用于归档诊断展示，不用于实时或历史决策特征。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 linear 不看时间索引，若业务是按时间距离线性补值，明确使用 method=&#39;time&#39;，只填允许的内部短间隔，并标注合成点。验收：09:30 值 100、09:31 缺、09:40 值 110；按等行距得 105，按实际时间得 101。两者都利用后点，绝不能当 09:31 当时可见资料。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.DataFrame.interpolate.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

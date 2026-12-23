@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 高度贴图看起有纹理，侧面轮廓还是平的 | Cycles bump shading does not displace the geometry | AI知道</title><meta name="description" content="Issue #629 · AI影视 · 素材与资源 · 有文档依据，本站未实测 · Blender 高度贴图看起有纹理，侧面轮廓还是平的 | Cycles bump shading does not displace the geometry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/629.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 高度贴图看起有纹理，侧面轮廓还是平的 | Cycles bump shading does not displace the geometry</h1><p class="meta">Issue #629 · AI影视 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/629">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="629">
+<p>AI影视 · 素材与资源</p>
+<h3>现象 / Symptom</h3>
+<p>墙面材质在正面能看到砖纹和凹凸，掠射角看剪影却仍是平板，提高凹凸强度也没把轮廓推出去。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.4 Cycles；有高度数据，材质走 Bump Only 或只接 Bump 法线，目标是材质真位移，不是仅平滑已有几何。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Bump 只改变着色法线。若剪影必须跟高度一起变，接 Displacement 节点到 Material Output 的 Displacement，材质位移方法用 Displacement Only 或 Displacement and Bump，并让网格局部细分足以承载高度变化。副本用同一片高低分明的条带、固定掠射机位，对比仅切换位移方法且其余一致的两张图：真位移剪影应出现可见台阶，凹凸版不应出现；同时记录网格密度与显存，避免盲目全局细分。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.4/render/materials/components/displacement.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

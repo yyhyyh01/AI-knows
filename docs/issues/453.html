@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 拆多段文件名时只留下第一段 | TEXTBEFORE with a negative occurrence keeps text before the last delimiter | AI知道</title><meta name="description" content="Issue #453 · AI办公 · 表格计算 · 有文档依据，本站未实测 · Excel 拆多段文件名时只留下第一段 | TEXTBEFORE with a negative occurrence keeps text before the last delimiter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/453.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 拆多段文件名时只留下第一段 | TEXTBEFORE with a negative occurrence keeps text before the last delimiter</h1><p class="meta">Issue #453 · AI办公 · 表格计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/453">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="453">
+<p>AI办公 · 表格计算</p>
+<h3>现象 / Symptom</h3>
+<p>从 <code>review.final.v2.mp4</code> 提取不带扩展名的文件名，结果只剩 <code>review</code>。</p>
+<h3>适用环境 / Environment</h3>
+<p>支持 <code>TEXTBEFORE</code> 的 Excel；输入是文件名而不是带目录的完整路径。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认从左找第一个句点。用 <code>=TEXTBEFORE(A2,&quot;.&quot;,-1,0,0,A2)</code> 改为从右匹配，并在没有句点时保留原名。用 <code>review.final.v2.mp4</code>、<code>clip.mp4</code>、<code>README</code> 验收，应分别得到 <code>review.final.v2</code>、<code>clip</code>、<code>README</code>。如果导入允许 <code>.env</code> 或末尾句点，先定义这种文件名是否应保留，再加对应判断。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-gb/excel/functions/textbefore-function">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

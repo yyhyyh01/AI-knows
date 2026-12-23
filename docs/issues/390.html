@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets 正则提取意外占两列：捕获组各自产生结果 | REGEXEXTRACT returns one column per capture group | AI知道</title><meta name="description" content="Issue #390 · AI办公 · 表格公式 · 有文档依据，本站未实测 · Google Sheets 正则提取意外占两列：捕获组各自产生结果 | REGEXEXTRACT returns one column per capture group"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/390.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google Sheets 正则提取意外占两列：捕获组各自产生结果 | REGEXEXTRACT returns one column per capture group</h1><p class="meta">Issue #390 · AI办公 · 表格公式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/390">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="390">
+<p>AI办公 · 表格公式</p>
+<h3>现象 / Symptom</h3>
+<p>要从文本取一个字段，却得到两列结果，或者右边已有内容时无法展开。 / One expected field expands into two when the expression has two capture groups.</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets 网页版；REGEXEXTRACT，RE2 表达式。不是 Excel 的正则函数。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在空白区用文本 <code>A-12</code> 对比 <code>=REGEXEXTRACT(&quot;A-12&quot;,&quot;([A-Z]+)-([0-9]+)&quot;)</code> 和 <code>=REGEXEXTRACT(&quot;A-12&quot;,&quot;(?:[A-Z]+)-([0-9]+)&quot;)</code>。前者预期输出 A 和 12 两列，后者只保留 12；两者都是文本结果。验收：目标列只占一格并保留正确字段。 / Use a non-capturing group for structure that should not become an output column.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.google.com/docs/answer/3098244">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

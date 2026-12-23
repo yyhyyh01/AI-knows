@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一批量化标签，拆成两小批后平均损失变了 | Aggregate CrossEntropyLoss by valid-label count, not microbatch count | AI知道</title><meta name="description" content="Issue #905 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 同一批量化标签，拆成两小批后平均损失变了 | Aggregate CrossEntropyLoss by valid-label count, not microbatch count"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/905.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>同一批量化标签，拆成两小批后平均损失变了 | Aggregate CrossEntropyLoss by valid-label count, not microbatch count</h1><p class="meta">Issue #905 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/905">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="905">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>时间窗用 ignore_index 忽略填充位置，每小批的有效标签数不同；等权汇总各小批 mean，结果随拆批方式变动。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9 CrossEntropyLoss，整数类别目标，未设类别权重，单进程；希望每个有效位置等权。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用每小批 reduction=&#39;sum&#39; 累计分子、累加非 ignore_index 数作分母；累积梯度也要按同一个有效数归一而非重复平均，无有效项时跳过这次更新/报告。合成验收：两小批有效损失分别为 [0.1] 与 [0.7,0.7,0.7]，正确整体均值 0.55，不是平均小批均值得到 0.4；改变拆批后损失和有效计数仍一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.CrossEntropyLoss.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

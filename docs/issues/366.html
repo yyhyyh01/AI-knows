@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot top-level child stops following its moving parent | Godot 给头顶标记开了顶层显示，角色一走标记却留在原地 | AI知道</title><meta name="description" content="Issue #366 · AI游戏 · 交互与界面 · 有文档依据，本站未实测 · Godot top-level child stops following its moving parent | Godot 给头顶标记开了顶层显示，角色一走标记却留在原地"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/366.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot top-level child stops following its moving parent | Godot 给头顶标记开了顶层显示，角色一走标记却留在原地</h1><p class="meta">Issue #366 · AI游戏 · 交互与界面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/366">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="366">
+<p>AI游戏 · 交互与界面</p>
+<h3>现象 / Symptom</h3>
+<p>标记显示顺序改变后不再跟着角色平移或旋转，虽然节点仍挂在角色下面。 / A top-level marker remains in place as the parent moves.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，子 CanvasItem 启用了 top_level。 / <code>top_level</code> disables parent transform inheritance for this CanvasItem.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>若要自动跟随，关闭 top_level，另行设计绘制层级；若它必须处于独立画布，显式用正确坐标同步。移动并旋转父节点，分别检查偏移和覆盖顺序。 / Verify parent following separately from draw order.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_canvasitem.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

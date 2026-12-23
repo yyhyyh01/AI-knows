@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 横拖表公式后求和列变了，复制粘贴却没变 | Horizontal fill shifts structured-reference column specifiers | AI知道</title><meta name="description" content="Issue #656 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel 横拖表公式后求和列变了，复制粘贴却没变 | Horizontal fill shifts structured-reference column specifiers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/656.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 横拖表公式后求和列变了，复制粘贴却没变 | Horizontal fill shifts structured-reference column specifiers</h1><p class="meta">Issue #656 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/656">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="656">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>表外汇总横向复用公式，向右拖时由销售变成成本，Ctrl+C/V 却仍算销售。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 桌面支持表格的版本，外部 =SUM(Sales[Revenue]) 是完全限定的表结构引用，普通横向填充、不按修饰键。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>复制保持结构引用，横向填充会按表列顺序调整列名。希望始终用同一列时复制粘贴或明确写目标公式；希望逐列汇总时核对填充后的表头映射。测试表依次有 Revenue 值 100、200，Cost 值 25、50；把汇总公式复制到右边应仍指 Revenue、得 300，把原式向右填充一格应指 Cost、得 75；核对公式栏和数值。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/using-structured-references-with-excel-tables">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

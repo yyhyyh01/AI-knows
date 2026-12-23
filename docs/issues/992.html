@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>买卖报价有价差，模拟账本却用了中间价 | LEAN QuoteBar.Close is not the ask, bid or last trade | AI知道</title><meta name="description" content="Issue #992 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 买卖报价有价差，模拟账本却用了中间价 | LEAN QuoteBar.Close is not the ask, bid or last trade"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/992.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>买卖报价有价差，模拟账本却用了中间价 | LEAN QuoteBar.Close is not the ask, bid or last trade</h1><p class="meta">Issue #992 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/992">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="992">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>检查模拟成交的账本用 QuoteBar.Close 充当双边报价，既抹去价差，也把只有一侧的输入显示成完整盘口。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN US Equity QuoteBar；离线合成行情，区分报价统计和实际模拟成交回报。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>买卖两侧各取 Bid.Close/Ask.Close 并检查是否存在；整体 Close 两侧都在时是均值，缺一侧时可回退到另一侧，不是成交记录。合成验收：bid=100、ask=102，整体 Close=101，但侧向字段仍应分别为 100、102；只给 bid=100 时 Close 也可为 100，双侧完整性门禁必须拒绝，不把 100 补作 ask。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/handling-data#03-Quotes">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

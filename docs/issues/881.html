@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多层量化编码器在开训前却有一模一样的矩阵 | TransformerEncoder copies the same initial layer values | AI知道</title><meta name="description" content="Issue #881 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 多层量化编码器在开训前却有一模一样的矩阵 | TransformerEncoder copies the same initial layer values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/881.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>多层量化编码器在开训前却有一模一样的矩阵 | TransformerEncoder copies the same initial layer values</h1><p class="meta">Issue #881 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/881">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="881">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>期望各层独立随机初始化，模型构造后按层比较注意力权重却相等；只换全局种子重建仍是每层一样。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9 torch.nn.TransformerEncoder，把一个 TransformerEncoderLayer 作为模板构造多层；项目明确要求各层独立随机初始化。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>模型按模板复制初值，不是层间刻意共享参数。按固定全局种子、每层顺序抽样选择需要独立的矩阵做已审定的初始化，不在每层循环重置相同种子；保留归一化等设计要求的常量初值。合成验收：两个层的对应注意力输入投影矩阵初值相等但对象独立；应用独立初始化后两个矩阵不全等，同全局种子重建又能逐层复现。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.TransformerEncoder.html">官方文档 / Official documentation</a></li>
+<li><a href="https://github.com/pytorch/pytorch/blob/v2.9.0/torch/nn/modules/transformer.py">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 工时合计 28:15 显示成 4:15 | Use elapsed hours rather than time of day | AI知道</title><meta name="description" content="Issue #525 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel 工时合计 28:15 显示成 4:15 | Use elapsed hours rather than time of day"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/525.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 工时合计 28:15 显示成 4:15 | Use elapsed hours rather than time of day</h1><p class="meta">Issue #525 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/525">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="525">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>两项正工时相加，显示结果像少了一整天。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 桌面版，原值确为时间数值，合计仍使用时钟格式。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>保留原公式和数值，给合计单元格应用 <code>[h]:mm</code>。用 12:45+15:30，应显示 28:15；抽查数值乘 24 为 28.25 小时、分钟总量 1695，后续合计仍为数值。负时间井号另查 #361；网页端不能新建自定义格式。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/add-or-subtract-time-in-excel">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

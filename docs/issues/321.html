@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets rejects a direct cross-tab conditional-format formula | Google 表格条件格式直接引用另一页，规则不生效 | AI知道</title><meta name="description" content="Issue #321 · AI办公 · 表格与数据 · 有文档依据，本站未实测 · Google Sheets rejects a direct cross-tab conditional-format formula | Google 表格条件格式直接引用另一页，规则不生效"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/321.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google Sheets rejects a direct cross-tab conditional-format formula | Google 表格条件格式直接引用另一页，规则不生效</h1><p class="meta">Issue #321 · AI办公 · 表格与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/321">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="321">
+<p>AI办公 · 表格与数据</p>
+<h3>现象 / Symptom</h3>
+<p>公式在普通单元格里可算，但写入条件格式后不能直接以另一工作表的值作条件。 / A direct reference works in a cell but not as a cross-sheet formatting rule.</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets 网页版的自定义条件格式，同一个文件内的另一工作表。 / A custom-format formula refers directly to a different tab in the workbook.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用官方方法 INDIRECT 引入另一页的单个阈值，或先把阈值引用到本页辅助格，再让规则引用该格。用高低各一条核对；改页签名后重查字符串地址。 / Verify both matching and non-matching rows and recheck text-based references after renaming the tab.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.google.com/docs/answer/78413?hl=en">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows. </p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化时间切分正确，StandardScaler 却先见了测试期分布 | Fit preprocessing inside each temporal fold, not on all samples beforehand | AI知道</title><meta name="description" content="Issue #708 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 量化时间切分正确，StandardScaler 却先见了测试期分布 | Fit preprocessing inside each temporal fold, not on all samples beforehand"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/708.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化时间切分正确，StandardScaler 却先见了测试期分布 | Fit preprocessing inside each temporal fold, not on all samples beforehand</h1><p class="meta">Issue #708 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/708">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="708">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>训练模型只吃过去行，但标准化的均值、方差已用未来行情算过；换到真实前推时特征偏移。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.x，StandardScaler + 回归估计器，已按时间切分且未来标签隔离另行处理；不是 TimeSeriesSplit gap 配置。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>不要先在全量表 fit_transform；将 scaler 和模型装入 Pipeline，用每折训练行拟合，验证只 transform。合成训练特征 [1,3]、后来测试 [100,102]：首折 scaler.mean_ 应为 2，不是全量 51.5，改后来数值不应改变先前折的均值；放回实际窗口时同时保存该折特征处理版本。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

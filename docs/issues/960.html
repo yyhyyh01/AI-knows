@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freqtrade 没报告前视，不代表没触发的分支通过 | Freqtrade lookahead-analysis only checks triggered signals | AI知道</title><meta name="description" content="Issue #960 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · Freqtrade 没报告前视，不代表没触发的分支通过 | Freqtrade lookahead-analysis only checks triggered signals"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/960.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Freqtrade 没报告前视，不代表没触发的分支通过 | Freqtrade lookahead-analysis only checks triggered signals</h1><p class="meta">Issue #960 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/960">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="960">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>审计聚合器只看有没有 bias 标记；一次回放因交易数不足被取消，另一次只触发常规分支，两次都被错误记为通过。</p>
+<h3>适用环境 / Environment</h3>
+<p>Freqtrade 2025.3 或具有相同分析规则的版本，离线 lookahead-analysis，本地合成行情；不连接券商。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先区分被取消、完成有偏差和完成但覆盖有限。逐个登记预期分支及实际触发证据，用能触发缺失分支的离线数据补检；未触发的继续标未验证，不以正常分支无差异替代。验收：日志桩含交易数低于门槛的取消结果，门禁必须标未执行；只观察到 A、未观察到预期 B 的成功执行标覆盖不足，不给整策略通过。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.freqtrade.io/en/2025.3/lookahead-analysis/">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

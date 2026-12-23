@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyTorch 行情训练开两个读取进程，样本数突然翻倍 | Shard an IterableDataset explicitly across DataLoader workers | AI知道</title><meta name="description" content="Issue #743 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · PyTorch 行情训练开两个读取进程，样本数突然翻倍 | Shard an IterableDataset explicitly across DataLoader workers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/743.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>PyTorch 行情训练开两个读取进程，样本数突然翻倍 | Shard an IterableDataset explicitly across DataLoader workers</h1><p class="meta">Issue #743 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/743">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="743">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>同一份磁盘回放 num_workers=0 正常，提高 worker 数后每个序列 ID 都出现两遍，统计虚增。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.x IterableDataset，所有 worker 默认从同一个可重放来源头部迭代，未分片；非 map-style Dataset。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在 __iter__ 用 get_worker_info() 或 worker_init_fn 按互斥源分区给每进程切片，分布式运行还要纳入 rank。避免按处理后行位强行去重掩盖读取重叠；时序任务核对每条序列内部时间序。离线 ID 0–5、batch_size=None：2 worker 未分片常见每个 ID 两次；正确分片后各 1 次、计数 6；与 0 worker 对照，不要求多进程到达顺序一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/stable/data.html#torch.utils.data.IterableDataset">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

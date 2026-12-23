@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情流加一个算子，升级后保存点却恢复不了旧状态 | Stable Flink operator UIDs preserve savepoint state mappings | AI知道</title><meta name="description" content="Issue #828 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情流加一个算子，升级后保存点却恢复不了旧状态 | Stable Flink operator UIDs preserve savepoint state mappings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/828.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情流加一个算子，升级后保存点却恢复不了旧状态 | Stable Flink operator UIDs preserve savepoint state mappings</h1><p class="meta">Issue #828 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/828">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="828">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>只改了流拓扑，没有变键或状态结构，重启却提示保存点算子状态无法映射。</p>
+<h3>适用环境 / Environment</h3>
+<p>Apache Flink 1.20 DataStream；有状态滚动特征，使用 savepoint 升级。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认算子 ID 依赖拓扑。对长期状态从制作首个基准保存点前开始分配并保留唯一 uid；已有自动 ID 保存点不可随便换 ID 直接恢复，也别用允许未恢复状态掩盖数据丢失。验收：本地 v1 有显式 ID，收 3 条合成事件并做保存点；v2 在上游加无状态节点但保留状态 ID/模式，恢复后同一键下一条计为 4、不是 1。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/ops/state/savepoints/#assigning-operator-ids">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

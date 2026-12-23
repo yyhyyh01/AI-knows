@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>只错一个基点，零收益这根却把百分比误差拉爆 | MAPE on returns can be dominated by near-zero targets | AI知道</title><meta name="description" content="Issue #876 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 只错一个基点，零收益这根却把百分比误差拉爆 | MAPE on returns can be dominated by near-zero targets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/876.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>只错一个基点，零收益这根却把百分比误差拉爆 | MAPE on returns can be dominated by near-zero targets</h1><p class="meta">Issue #876 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/876">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="876">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>验证段有零收益，几笔误差实际很小，但 MAPE 给出巨大有限值，汇总器错误地用这个值代表全天典型偏差。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7 mean_absolute_percentage_error；收益用小数表示，零或近零是合法真值。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>该指标逐点除以真值绝对值（零值用小量保护），不适合把全段近零收益作为相对误差基准。若验收关心绝对预测误差，报告 MAE 和基点单位，另统计近零样本，不悄悄删除。合成验收：y=[0,0.001]、预测 [0.0001,0.0011]，朴素 MAPE 极大但 MAE 约 0.0001 即 1 基点，报表应按预定口径输出。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.metrics.mean_absolute_percentage_error.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot positional ambience cuts out as the listener moves away | Godot 环境声到一定距离就消失，音源却还在播放 | AI知道</title><meta name="description" content="Issue #328 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot positional ambience cuts out as the listener moves away | Godot 环境声到一定距离就消失，音源却还在播放"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/328.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot positional ambience cuts out as the listener moves away | Godot 环境声到一定距离就消失，音源却还在播放</h1><p class="meta">Issue #328 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/328">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="328">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>声音靠近时正常，镜头或监听位置离远后听不见，而不是音频资源无法解码。 / Sound is audible nearby but disappears with listener distance.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 AudioStreamPlayer2D，使用有距离限制的 2D 空间音频。 / Positional playback uses a configured distance limit.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>固定音源，逐步移动实际监听位置，核对 max_distance、衰减以及播放状态。对空间音效保留合理范围；不该随距离变化的 UI 提示音对照普通 AudioStreamPlayer。 / Compare inside and outside the configured range and use nonpositional playback only when appropriate.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_audiostreamplayer2d.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

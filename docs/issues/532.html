@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 长时多声道 WAV 生成了，播放器却读不到片尾 | Classic RIFF cannot represent WAV data beyond 4 GiB | AI知道</title><meta name="description" content="Issue #532 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · FFmpeg 长时多声道 WAV 生成了，播放器却读不到片尾 | Classic RIFF cannot represent WAV data beyond 4 GiB"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/532.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 长时多声道 WAV 生成了，播放器却读不到片尾 | Classic RIFF cannot represent WAV data beyond 4 GiB</h1><p class="meta">Issue #532 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/532">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="532">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>长时 PCM 导出生成了大文件，但重开只见部分时长或不能解码。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg WAV muxer 写到可回写的本地文件，PCM 超出 RIFF 的32位大小字段；不是文件系统大小限制。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>估算 PCM 大小（采样率×声道×每样本字节数×秒数），核对容器头和实际数据。当下游明确支持 RF64 时用 <code>-rf64 auto</code>；若只接收 RIFF，按可重组边界分卷并记录样本范围和段号。用超过阈值且片尾有标记的合成 PCM 验收，核对目标播放器读到最后、总样本数与声道，不只检查文件存在。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-formats.html#wav">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

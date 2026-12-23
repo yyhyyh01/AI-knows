@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg HLS playlist lists only the newest segments while files exist | HLS 的 m3u8 只列最新几段，旧切片仍在 | AI知道</title><meta name="description" content="Issue #125 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · FFmpeg HLS playlist lists only the newest segments while files exist | HLS 的 m3u8 只列最新几段，旧切片仍在"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/125.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg HLS playlist lists only the newest segments while files exist | HLS 的 m3u8 只列最新几段，旧切片仍在</h1><p class="meta">Issue #125 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/125">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="125">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>切片文件已经写出来，播放器从中途开始播，或清单只列最近几段。清单窗口的长度和磁盘上哪些文件被删除是两件事。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg HLS muxer；确认交付是滚动直播还是需要完整清单。</p>
+<h3>怎么确认 / Diagnostic and acceptance</h3>
+<p>检查 <code>hls_list_size</code>；官方文档说明默认最多 5 条，设为 0 则列出所有切片。若确实要交付完整点播结果，再核对清单类型、结束标记以及每个 URI 是否能正常读取。不要把滚动直播无条件改成无限清单。</p>
+<h3>证据状态 / Evidence status</h3>
+<p><a href="https://www.ffmpeg.org/ffmpeg-formats.html#hls-2">FFmpeg Formats</a>。这是按官方文档整理的诊断条目；本站未执行复现，不能当成实测或独立验证。 / Documentation-backed candidate; not executed or independently verified by AI knows.</p>
+<p>反馈自愿。如有实测，欢迎附实际版本、现象和能公开的结果。 / Reproduction feedback is optional.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有了权重文件，CPU 回放器仍在加载时报 CUDA 错 | Map GPU checkpoint storages to CPU for an offline PyTorch scorer | AI知道</title><meta name="description" content="Issue #965 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 有了权重文件，CPU 回放器仍在加载时报 CUDA 错 | Map GPU checkpoint storages to CPU for an offline PyTorch scorer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/965.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>有了权重文件，CPU 回放器仍在加载时报 CUDA 错 | Map GPU checkpoint storages to CPU for an offline PyTorch scorer</h1><p class="meta">Issue #965 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/965">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="965">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>权重文件完整、模型架构一致，换无 CUDA 的回放环境却在 load_state_dict 之前失败。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9，可信的自制 state_dict 用 torch.save 保存时张量在 CUDA，测试评分进程只用 CPU。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>torch.load 默认恢复保存设备。对可信纯张量 state_dict 用 map_location=&#39;cpu&#39; 和 weights_only=True，再加载到 CPU 模型并检查实际设备；不要因设备错误放宽反序列化权限。验收：自制带 CUDA 存储标签的两元素张量权重，在无 CUDA 测试进程中默认载入应因设备失败；映射后张量在 CPU，数值逐项与原权重一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.load.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

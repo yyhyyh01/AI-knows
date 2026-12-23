@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender Cycles 透明贴片少时正常，叠多层却挡住背景 | Check the separate Transparent bounce limit | AI知道</title><meta name="description" content="Issue #606 · AI影视 · 素材与资源 · 有文档依据，本站未实测 · Blender Cycles 透明贴片少时正常，叠多层却挡住背景 | Check the separate Transparent bounce limit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/606.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender Cycles 透明贴片少时正常，叠多层却挡住背景 | Check the separate Transparent bounce limit</h1><p class="meta">Issue #606 · AI影视 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/606">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="606">
+<p>AI影视 · 素材与资源</p>
+<h3>现象 / Symptom</h3>
+<p>含透明开口的多张特效贴片叠在镜头内，单张无碍，多张重合处却不能看到后方。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.5 LTS，Cycles，透明区域确用 Transparent BSDF；不等同 Glass BSDF 的折射路径或 EEVEE 混合设置。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Render Properties → Light Paths → Max Bounces 中 Transparent 有独立限制，不只调 Total。用多张独立纯 Transparent BSDF 平面叠在醒目背景色块前，固定机位、采样、材质及其他设置；比较明显低于与高于穿层数的 Transparent 值。若只提高 Transparent 就恢复重叠区应见的色块，而无遮挡区正常，才支持该诊断；否则检查材质是否真透明及合成。选满足画面的最低合理限制。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/light_paths.html#max-bounces">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

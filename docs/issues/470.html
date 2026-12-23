@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audacity 归一化后左右声道平衡变了 | Independent stereo peak normalization changes channel balance | AI知道</title><meta name="description" content="Issue #470 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Audacity 归一化后左右声道平衡变了 | Independent stereo peak normalization changes channel balance"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/470.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Audacity 归一化后左右声道平衡变了 | Independent stereo peak normalization changes channel balance</h1><p class="meta">Issue #470 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/470">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="470">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>原先偏左的音轨在峰值归一化后左右峰值一样。</p>
+<h3>适用环境 / Environment</h3>
+<p>Audacity 的 Normalize；使用一条立体声轨，而非拆开的单声道。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>关闭 Normalize stereo channels independently 以对左右应用相同增益。以无直流偏移、左右峰值 −6/−12 dBFS 的测试音对照，关闭 DC offset 处理，目标 −1 dBFS：成对处理预期 −1/−7，分别处理预期 −1/−1。检查峰值差，不只试听总音量。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.audacityteam.org/man/normalize.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

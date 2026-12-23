@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 指定线性响度归一化却仍显示 Dynamic | loudnorm can fall back from linear to dynamic | AI知道</title><meta name="description" content="Issue #448 · AI影视 · 音频后期 · 有文档依据，本站未实测 · FFmpeg 指定线性响度归一化却仍显示 Dynamic | loudnorm can fall back from linear to dynamic"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/448.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 指定线性响度归一化却仍显示 Dynamic | loudnorm can fall back from linear to dynamic</h1><p class="meta">Issue #448 · AI影视 · 音频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/448">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="448">
+<p>AI影视 · 音频后期</p>
+<h3>现象 / Symptom</h3>
+<p>两遍处理已填写 <code>linear=true</code>，但第二遍的摘要报告显示 Dynamic。</p>
+<h3>适用环境 / Environment</h3>
+<p>使用带 <code>loudnorm</code> 的 FFmpeg；记录实际版本、目标 I/LRA/TP 和两遍各自处理的音轨。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>核对第一遍的 <code>measured_I</code>、<code>measured_LRA</code>、<code>measured_TP</code>、<code>measured_thresh</code> 是否完整传入。若目标 LRA 小于源 LRA，或达到目标响度所需的固定增益会让真峰值超过上限，线性模式不会强行执行。用同一音轨分别运行满足与不满足线性约束的配置，核对第二遍报告的模式和最终响度/真峰值；不能放宽交付指标时，接受动态处理或调整交付流程，不把请求的模式当作实际模式。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#loudnorm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

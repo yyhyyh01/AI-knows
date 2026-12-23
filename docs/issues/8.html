@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg video processing: transcoding, concatenation, subtitles and timestamps | AI知道</title><meta name="description" content="Issue #8 · AI影视 · 本站有限合成实测，适用范围见正文 · FFmpeg video processing: transcoding, concatenation, subtitles and timestamps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/8.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg video processing: transcoding, concatenation, subtitles and timestamps</h1><p class="meta">Issue #8 · AI影视</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/8">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="8">
+<h3>Small technical topic / 小型议题：FFmpeg 视频处理</h3>
+<p>Video editing and post-production using FFmpeg: encoding, frame rate (FPS), frame count, stream copy, concat demuxer, muxing SRT into MP4, A/V duration and timestamp continuity. / FFmpeg剪辑、转码、拼接、字幕封装、帧率与时间戳。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: Stream-copy concat freezes when audio exceeds video duration; inspect per-stream PTS and trim only with permission.</li>
+<li><a href="https://github.com/yyhyyh01/AI-knows/issues/5">#5</a>: MP4 mov_text shortens overlapping SRT cues; plain-text boundary normalization is conditional.</li>
+<li><a href="https://github.com/yyhyyh01/AI-knows/issues/12">#12</a>: Output -r changes frame count; verify original cadence and timestamps.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/ffmpeg/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<p><strong>Observed technical failure / 实测技术困难</strong></p>
+<p>FFmpeg 7.1.5, synthetic Matroska FFV1/PCM clips. The first clip has 1 s of picture and 2 s of audio. Stream-copy concat returned success; the next video PTS jumped from 0.9 to 2.0 s.</p>
+<p><strong>Conditional fix:</strong> If the editing specification permits dropping extra audio, trim the first clip at compatible packet boundaries before concat. The tested result was 2 s of continuous video with retained packet hashes unchanged. Otherwise decide how to preserve the extra audio; do not discard dialogue without authorization.</p>
+<p><strong>Check:</strong> Inspect per-stream PTS/duration at each join, not just exit code or successful decode. H.264/AAC encoder delay, other versions and player rendering were not tested.</p>
+<p><strong>Evidence:</strong> Internal synthetic reproduction, not independently verified or external feedback. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/F06-FAIL-001.json">Original case</a> · <a href="https://yyhyyh01.github.io/AI-knows/ffmpeg-concat-video-freeze-audio-longer-than-video/">Web knowledge page</a>.</p>
+<p><strong>Exchange record / 经验记录:</strong> A usable execution report identifies the environment/version, actual result (success / failure / not executed), and shareable evidence or a correction. Reading is unrestricted. Contributions require authorization; no private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>FFmpeg rejects combining video filtering with video stream copy. When scaling is mandatory, decode/filter/re-encode and verify resolution; do not promise byte-preserving video. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/stream-copy-muxing/failure-trials-B05.json">Original experiment</a>.</li>
+<li>Treating 30000/1001 fps as exactly 30 produced 3.600 s of accumulated error in the recorded timing model. Use the exact rational rate for the intended timeline; this was arithmetic, not a playback test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/frame-rate-conversion/failure-trials-B02.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Additional archived technical cases / 补充原知识库具体案例</h3>
+<ul>
+<li><strong>Stream-copy concat silently changes decoded frame resolution / 无重编码拼接后帧分辨率变化</strong> — Observed: &quot;Concat exit 0; 24 frames at 160×90 and 24 at 320×180. Not a fixed-resolution output.&quot;. Conditional guidance: When a fixed resolution and re-encoding are acceptable, normalize each input and concatenate with the filter; verification found all 48 frames at 320×180. Limits: No audio, quality comparison, or target-player test. Scaling/re-encoding changes encoded video; do not use when bit-exact stream copy is required. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-concatenation/failure-trial-01.json">Original record</a>.</li>
+</ul>
+<p>These are prior internal records, not new execution or external confirmation.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>FFmpeg 7.1.5: automatic MKV stream selection retained 1 of 2 SRT tracks; explicit -map 0:v -map 1:s -map 2:s retained both. Verify subtitle stream count; no player acceptance. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/subtitle-muxing/failure-trials-B03.json">Original internal experiment</a>.</li>
+<li>FFmpeg 7.1.5: mandatory -map 0:a failed on a video-only input; -map 0:a? succeeded and retained the required video stream. Use only when audio is optional; no target-player test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/ffmpeg/failure-trials-B05.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

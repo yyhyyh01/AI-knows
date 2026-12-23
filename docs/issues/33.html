@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game state machines and event dispatch: animation loops and listener lifecycle | AI知道</title><meta name="description" content="Issue #33 · AI游戏 · 程序与运行机制 · 本站有限合成实测，适用范围见正文 · Game state machines and event dispatch: animation loops and listener lifecycle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/33.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Game state machines and event dispatch: animation loops and listener lifecycle</h1><p class="meta">Issue #33 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/33">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="33">
+<h3>Small technical topic / 小型议题：游戏状态机、动画循环与事件监听</h3>
+<p>AI游戏 → 程序与运行机制 → 游戏状态机、动画循环与事件监听.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>Resetting elapsed 1.25 s to zero for a 1 s loop lost overshoot; modulo retained 0.25 when preserving elapsed time was intended. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/animation-state-machine/failure-trials-B04.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/animation-state-machine/">Knowledge page</a></li>
+<li>Removing a listener during direct iteration skipped the next listener; snapshot dispatch delivered both when current listeners should receive the event. Single-thread model. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/event-system/failure-trials-B04.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/event-system/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> Existing internal synthetic fixtures only, with the exact version, reproduction and limits in the linked records. Not new runs, production acceptance or independently verified external reuse. Apply only when the documented task constraints match.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>Python 3.13.5 state model: accepting open without checking the current locked state incorrectly produced open; an allowed state-event transition table preserved locked. Reject undefined transitions; no game engine execution. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/state-machine/failure-trials-B04.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

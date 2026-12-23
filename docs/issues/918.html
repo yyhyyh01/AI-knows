@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>评估报了全时间窗，其实最后几笔没进模型 | Evaluation DataLoader drop_last can omit the newest rows | AI知道</title><meta name="description" content="Issue #918 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 评估报了全时间窗，其实最后几笔没进模型 | Evaluation DataLoader drop_last can omit the newest rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/918.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>评估报了全时间窗，其实最后几笔没进模型 | Evaluation DataLoader drop_last can omit the newest rows</h1><p class="meta">Issue #918 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/918">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="918">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>量化回放沿用训练装载配置，在验证窗尾部少一小批；评分表却说涵盖了整个时段。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9，map-style Dataset，单进程、顺序采样，batch_size=4，未提供自定义 sampler。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>评估设置 drop_last=False 并让评分器接受短批，汇总用实际逐行数；核对待评 row ID 与输出覆盖范围，不从批次数推断完整。合成验收：ID 0–9，旧路径 drop_last=True 只出 0–7，修后批长 [4,4,2] 并覆盖十个 ID，最后两行参与评估。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/data.html#torch.utils.data.DataLoader">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

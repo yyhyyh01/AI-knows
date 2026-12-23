@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pine 下一根棒撤模拟市场单，为什么照样成交 | Pine can cancel a market order only in the placement execution | AI知道</title><meta name="description" content="Issue #884 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · Pine 下一根棒撤模拟市场单，为什么照样成交 | Pine can cancel a market order only in the placement execution"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/884.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Pine 下一根棒撤模拟市场单，为什么照样成交 | Pine can cancel a market order only in the placement execution</h1><p class="meta">Issue #884 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/884">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="884">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>离线回测在下一根棒才调用 strategy.cancel，账本却把这笔视为已撤，少记了一条模拟成交。</p>
+<h3>适用环境 / Environment</h3>
+<p>Pine Script v6 默认历史回测行为、按棒收盘算脚本、process_orders_on_close=false，无真实交易；普通模拟市场单。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>市场单仅能在提交所在的同次脚本执行被取消，之后可先被模拟器按下一可用 tick 撮合。资格校验放到创建前；账本按实际模拟成交/取消事件，不从随后发的取消请求推断终态。合成验收：第 N 根收盘创建，N+1 根收盘才取消时，应保留 N+1 开盘的模拟成交；同次执行创建后马上取消的对照则不应成交。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.tradingview.com/pine-script-docs/concepts/strategies/#strategycancel-and-strategycancel_all">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

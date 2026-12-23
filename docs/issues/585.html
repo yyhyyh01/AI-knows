@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 提升首行后，日期列名仍是 Column3 或换电脑变了 | Date headers require PromoteAllScalars and a stable culture | AI知道</title><meta name="description" content="Issue #585 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Power Query 提升首行后，日期列名仍是 Column3 或换电脑变了 | Date headers require PromoteAllScalars and a stable culture"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/585.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Power Query 提升首行后，日期列名仍是 Column3 或换电脑变了 | Date headers require PromoteAllScalars and a stable culture</h1><p class="meta">Issue #585 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/585">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="585">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>文字首行变成列名，真正日期值没提升，或不同区域格式导致后续选列失败。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel/Power BI Power Query M，首行字段为 date 类型而非日期样式文本。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>需要日期表头时使用 Table.PromoteHeaders 的 <code>[PromoteAllScalars=true, Culture=&quot;en-US&quot;]</code> 固定格式；长期稳定字段也可独立映射固定字段名。验收：含 CustomerID、Name、#date(1980,1,1) 的首行，显式 en-US 后预期日期表头为 1/1/1980；在不同文档区域设置中列名一致，实际数据记录数不变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-promoteheaders">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

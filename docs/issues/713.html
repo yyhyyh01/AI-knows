@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostgreSQL 盘后归因取 LAST_VALUE，结果却每分钟都不同 | last_value uses the window frame, not automatically the whole session | AI知道</title><meta name="description" content="Issue #713 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · PostgreSQL 盘后归因取 LAST_VALUE，结果却每分钟都不同 | last_value uses the window frame, not automatically the whole session"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/713.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>PostgreSQL 盘后归因取 LAST_VALUE，结果却每分钟都不同 | last_value uses the window frame, not automatically the whole session</h1><p class="meta">Issue #713 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/713">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="713">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>盘后报表要给同日每条行情附同一个正式收盘值，结果却总是当前行价格。</p>
+<h3>适用环境 / Environment</h3>
+<p>PostgreSQL 窗口函数；只处理已结束会话、每只股票和会话分别分区，时间键唯一且终值有效。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>ORDER BY 后默认窗口框到当前行的最后同值行，LAST_VALUE 取框尾。这个盘后任务应设 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING 或先取每分区明确排序的末行再关联。合成同日同标的时序值 100、102、101，默认框依次 100、102、101，整会话框应都是 101；新会话另分组。本方法不能用于构造盘中可用特征。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/functions-window.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

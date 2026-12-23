@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 运行时重算法线后，UV 接缝冒出亮线 | RecalculateNormals does not smooth across split UV-seam vertices | AI知道</title><meta name="description" content="Issue #528 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · Unity 运行时重算法线后，UV 接缝冒出亮线 | RecalculateNormals does not smooth across split UV-seam vertices"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/528.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 运行时重算法线后，UV 接缝冒出亮线 | RecalculateNormals does not smooth across split UV-seam vertices</h1><p class="meta">Issue #528 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/528">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="528">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>平滑柱形网格变形后重算法线，UV 接缝出现明暗线。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0，修改顶点后执行 Mesh.RecalculateNormals，预期平滑接缝两侧为相同坐标但不同索引。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先不使用法线贴图，比较接缝成对顶点法线，区分纹理差异和伪硬边。引擎按照共享顶点计算；按明确的平滑组或源拓扑计算，给同一平滑接缝两侧分配一致法线，保留 UV 和刻意硬边，不按位置一律焊接。重算法线不自动重算切线；若材质需要，另验切线更新。用旋转侧光、成对法线容差和独立硬边对照验收。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Mesh.RecalculateNormals.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>对比一阶和四阶模型，AIC 用的却不是同一批数据 | AutoReg lag candidates need a common hold_back for comparable AIC | AI知道</title><meta name="description" content="Issue #797 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 对比一阶和四阶模型，AIC 用的却不是同一批数据 | AutoReg lag candidates need a common hold_back for comparable AIC"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/797.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>对比一阶和四阶模型，AIC 用的却不是同一批数据 | AutoReg lag candidates need a common hold_back for comparable AIC</h1><p class="meta">Issue #797 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/797">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="797">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>不同滞后阶的模型尾段有同一末日，前段却各自丢行。</p>
+<h3>适用环境 / Environment</h3>
+<p>statsmodels AutoReg，输入无缺失，以默认 hold_back=None 选滞后阶。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>所有候选用同一 hold_back &gt;= 候选最大lag、同一趋势及外生变量定义，核对实际训练索引后再比 AIC。验收：合成 100 行，lags=1、lags=4 默认分别用 99、96 行；两边 hold_back=4 后都用索引 4–99（96 行）。不是直接断言哪个阶更好。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.ar_model.AutoReg.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

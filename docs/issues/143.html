@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal asset move leaves redirectors; deleting the old path can break references | UE 资源搬家后，直接删旧路径会断引用 | AI知道</title><meta name="description" content="Issue #143 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · Unreal asset move leaves redirectors; deleting the old path can break references | UE 资源搬家后，直接删旧路径会断引用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/143.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal asset move leaves redirectors; deleting the old path can break references | UE 资源搬家后，直接删旧路径会断引用</h1><p class="meta">Issue #143 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/143">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="143">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>编辑器内改名或移动后内容似乎正常，清理旧目录时却仍有依赖。重定向器就是为引用旧位置且未重新保存的资源保留过渡。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine 内容浏览器，团队项目和版本控制尤其要检查变更范围。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用内容浏览器查看重定向器，确认允许重新保存受影响包后再 Fix Up。核对依赖包改动和引用完整性；失败时查未签出或未保存包，不把旧文件盲删。</p>
+<h3>证据状态 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/asset-redirectors-in-unreal-engine?lang=en-US">官方文档 / Official documentation</a>。文档支持；本站未执行复现，也没有独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>如实际复现，欢迎自愿留下工具版本、条件和能公开的结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

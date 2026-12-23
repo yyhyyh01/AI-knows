@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LibreOffice Calc 两项都显示 1.23，合计却是 2.47 | Display rounding does not change Calc’s internal precision | AI知道</title><meta name="description" content="Issue #472 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · LibreOffice Calc 两项都显示 1.23，合计却是 2.47 | Display rounding does not change Calc’s internal precision"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/472.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LibreOffice Calc 两项都显示 1.23，合计却是 2.47 | Display rounding does not change Calc’s internal precision</h1><p class="meta">Issue #472 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/472">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="472">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>两行实际输入 1.234，格式化显示 1.23，合计显示 2.47。</p>
+<h3>适用环境 / Environment</h3>
+<p>LibreOffice Calc，Precision as shown 未启用。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>增加显示位数核对源值。仅设置显示格式不等于逐项取舍。若业务要求逐项取到分，用辅助列 <code>ROUND(A2;2)</code> 再求和，保留原值。验收示例：末尾才取舍为 2.47，逐项取舍为 2.46，不为了单表改整个工作簿的精度设置。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://help.libreoffice.org/latest/en-US/text/shared/optionen/01060500.html?DbPAR=C&amp;System=WIN">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

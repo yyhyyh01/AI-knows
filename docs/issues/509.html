@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 脚本模拟按键有状态，_input 却没收到 | Input.action_press updates action state without dispatching _input | AI知道</title><meta name="description" content="Issue #509 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot 脚本模拟按键有状态，_input 却没收到 | Input.action_press updates action state without dispatching _input"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/509.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 脚本模拟按键有状态，_input 却没收到 | Input.action_press updates action state without dispatching _input</h1><p class="meta">Issue #509 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/509">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="509">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>Input.action_press 后轮询显示已按下，但 _input(event) 中的交互没触发。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，interact 定义于 Input Map。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>action_press 不派发 _input；仅测试轮询可以使用，完成后 release。测试事件通路时构造 InputEventAction，填写 action 和 pressed 后用 Input.parse_input_event 送入，释放也单独发送。最小场景记录状态和事件次数，避免重复触发并检查释放后复位。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_input.html#class-input-method-action-press">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

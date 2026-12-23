@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 只挪了工作表位置，跨月合计却变了 | A 3-D SUM follows the worksheet tab range | AI知道</title><meta name="description" content="Issue #608 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel 只挪了工作表位置，跨月合计却变了 | A 3-D SUM follows the worksheet tab range"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/608.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 只挪了工作表位置，跨月合计却变了 | A 3-D SUM follows the worksheet tab range</h1><p class="meta">Issue #608 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/608">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="608">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>单元格数值没改，调换标签页顺序后 <code>=SUM(Jan:Mar!B2)</code> 少算一个月，或者算入临时表。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel Microsoft 365/2024/2021 桌面，引用同一工作簿内多个结构相同工作表中的同一地址。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>三维引用的两个端点之间，工作簿标签页实际排列的工作表都会加入，移出中间表则不再参与。需要固定名单时显式列各工作表引用，不用位置范围代替名单。副本用 Jan/Feb/Mar 的 B2 分别放 10/20/30，固定两端不动，把 Feb 从中间移到 Mar 之后：三维合计预期从 60 到 40，显式 <code>=SUM(Jan!B2,Feb!B2,Mar!B2)</code> 应仍为 60。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/create-a-reference-to-the-same-cell-range-on-multiple-worksheets">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

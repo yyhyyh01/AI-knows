@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 背包数组存成 JSON，文件却只有空对象 | JsonUtility.ToJson does not serialize a top-level array | AI知道</title><meta name="description" content="Issue #540 · AI游戏 · 文件及数据格式 · 有文档依据，本站未实测 · Unity 背包数组存成 JSON，文件却只有空对象 | JsonUtility.ToJson does not serialize a top-level array"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/540.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 背包数组存成 JSON，文件却只有空对象 | JsonUtility.ToJson does not serialize a top-level array</h1><p class="meta">Issue #540 · AI游戏 · 文件及数据格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/540">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="540">
+<p>AI游戏 · 文件及数据格式</p>
+<h3>现象 / Symptom</h3>
+<p>写档成功，JSON 可解析，但两件道具的数组未写入，文件内容是 {}。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0，JsonUtility.ToJson 直接接收根级数组，并非空数组。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>数组直接传入时按对象字段序列化；用可序列化对象包装，如 [Serializable] DTO 的 public string[] items；按约定形状 {&quot;items&quot;:[...]} 写读。外部协议明确要求裸数组时改用支持裸数组的工具，不悄悄变格式。用两个不同道具 ID 和空数组分别往返，校对字段、次序、值，而非仅看文件非空。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/JsonUtility.ToJson.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

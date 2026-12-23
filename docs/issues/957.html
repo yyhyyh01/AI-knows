@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情监控把累计读数逐期相加，一百零五变三百零八 | OTLP cumulative measurements are not independent deltas | AI知道</title><meta name="description" content="Issue #957 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情监控把累计读数逐期相加，一百零五变三百零八 | OTLP cumulative measurements are not independent deltas"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/957.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情监控把累计读数逐期相加，一百零五变三百零八 | OTLP cumulative measurements are not independent deltas</h1><p class="meta">Issue #957 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/957">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="957">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>导出器改用累计 temporality 后，自建日报仍把每个收到的点当独立区间累加，流量被高估。</p>
+<h3>适用环境 / Environment</h3>
+<p>OpenTelemetry OTLP 单写者单调 Sum；无丢包的合成区间，阅读者能区分 CUMULATIVE 和 DELTA 及点的开始与结束时间。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>累计点覆盖同一序列起点到各采样时刻，区间增量用同一连续流相邻点之差；delta 点才在非重叠的时间段上相加。开始时间改变须按重置和可用性处理，不能直接差分。合成验收：连续累计 100→103→105，两点之间增量是 3、2，t1 到 t3 共 5；最新累计总值 105，不是三点和 308。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://opentelemetry.io/docs/specs/otel/metrics/data-model/#temporality">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

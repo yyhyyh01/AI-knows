@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟佣金配置一个数字，换入口后费用差了一百倍 | Backtrader percabs controls fraction versus percent-point commission | AI知道</title><meta name="description" content="Issue #956 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 模拟佣金配置一个数字，换入口后费用差了一百倍 | Backtrader percabs controls fraction versus percent-point commission"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/956.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>模拟佣金配置一个数字，换入口后费用差了一百倍 | Backtrader percabs controls fraction versus percent-point commission</h1><p class="meta">Issue #956 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/956">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="956">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>本地股票模拟把配置搬到另一个佣金类时没有带 percabs，原来的数字被按不同单位解释。</p>
+<h3>适用环境 / Environment</h3>
+<p>Backtrader CommInfoBase 的 COMM_PERC 股票式费用；无固定费，合成金额，不连接实盘。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>显式统一费率单位。percabs=True 时传比例（如 0.001 表示 0.1%），False 时传百分数值（0.1 表示 0.1%）。记录归一后的有效费率；不要从参数名或另一路径默认值推断。合成验收：10 单位×100=1000；True+0.001 和 False+0.1 均应收费 1；把 False 的 0.1 原封不动交给 True 则为 100。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://github.com/mementum/backtrader/blob/master/backtrader/comminfo.py">官方文档 / Official documentation</a></li>
+<li><a href="https://github.com/mementum/backtrader/blob/master/backtrader/broker.py">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

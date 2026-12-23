@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal 排了两个定时任务，先排的没跑 | SetTimer replaces the pending timer when it reuses a handle | AI知道</title><meta name="description" content="Issue #555 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal 排了两个定时任务，先排的没跑 | SetTimer replaces the pending timer when it reuses a handle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/555.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal 排了两个定时任务，先排的没跑 | SetTimer replaces the pending timer when it reuses a handle</h1><p class="meta">Issue #555 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/555">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="555">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>界面提示没有按时收起，但同次安排的灯光关闭正常执行。</p>
+<h3>适用环境 / Environment</h3>
+<p>UE 5.9 C++，同一个 FTimerManager，两次 SetTimer 使用同一个活动 FTimerHandle，回调对象未销毁。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>已有句柄传 SetTimer 会替换原计时器。并行任务使用独立句柄并按对应生命周期取消，只有重置同一倒计时才复用。启动3秒收提示、5秒关灯，记录双方回调各一次及顺序；另取消提示句柄，确认灯仍关且提示回调不发生。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere multicam changes the picture but stays on the original camera audio | Premiere 多机位切了画面，声音还在原机位 | AI知道</title><meta name="description" content="Issue #212 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Premiere multicam changes the picture but stays on the original camera audio | Premiere 多机位切了画面，声音还在原机位"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/212.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere multicam changes the picture but stays on the original camera audio | Premiere 多机位切了画面，声音还在原机位</h1><p class="meta">Issue #212 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/212">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="212">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>在同一个多机位片段切不同角度，声音没有随角度切换。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 多机位源序列；Camera 1、All Cameras、Switch Audio 是不同的音频策略。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先确认是需要固定录音还是需要随角切换。需要切换时检查源序列使用 Switch Audio，且节目监视器启用音频跟随画面；如果原来建立的源序列是 Camera 1，不仅要查监视器开关。用两路可辨识录音检查切点及导出。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://helpx.adobe.com/premiere/desktop/edit-projects/set-up-multi-camera-sequences-for-editing/create-a-multi-camera-source-sequence.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

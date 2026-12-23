@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风险压力数值忽然齐刷刷变零，原来上下限写反了 | numpy.clip silently returns the upper bound for inverted limits | AI知道</title><meta name="description" content="Issue #979 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 风险压力数值忽然齐刷刷变零，原来上下限写反了 | numpy.clip silently returns the upper bound for inverted limits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/979.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>风险压力数值忽然齐刷刷变零，原来上下限写反了 | numpy.clip silently returns the upper bound for inverted limits</h1><p class="meta">Issue #979 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/979">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="979">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>批量组合计算从配置读取裁剪上下限；标签模板倒置后输出全是一个端点，却没有报错。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2 np.clip，浮点合成暴露，明确有限且可广播的上下界，应用要求下限≤上限。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>np.clip 不负责检查界限合法性。先按实际对应资产/时间对齐形状，再逐点断言低≤高且数值有限；遇倒置拒绝并回查配置，不自动对调。验收：数据 [-1,0.5,2]、低=1、高=0 时原调用结果 [0,0,0]；入口必须拒绝。合法 [0,1] 的对照结果 [0,0.5,1]。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.clip.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

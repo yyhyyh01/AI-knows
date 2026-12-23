@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验证窗收益全相同，量化模型却拿到满分 R² | sklearn r2_score masks constant-target folds by default | AI知道</title><meta name="description" content="Issue #839 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 验证窗收益全相同，量化模型却拿到满分 R² | sklearn r2_score masks constant-target folds by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/839.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>验证窗收益全相同，量化模型却拿到满分 R² | sklearn r2_score masks constant-target folds by default</h1><p class="meta">Issue #839 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/839">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="839">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>停牌或静态合成片段的目标完全不变，验证看板仍出现 1.0，把没有区分度的窗口当强证据。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7，r2_score 默认 force_finite=True，逐个时间窗评估。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>常数真值下原始 R² 不有限。先检查真值方差、样本数并记录不适用的窗；诊断时设置 force_finite=False，另报 MAE 但不要把常数窗的 R² 当正常成绩。合成验收：真值 [5,5]，预测 [5,5] 时默认 1.0、关闭替换后 NaN；预测 [4,4] 时默认 0.0、关闭后为负无穷，两个窗均标不适用。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.metrics.r2_score.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

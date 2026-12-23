@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 同时按前和右，人物斜着走反而更快 | Bound the movement input vector before applying speed | AI知道</title><meta name="description" content="Issue #637 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot 同时按前和右，人物斜着走反而更快 | Bound the movement input vector before applying speed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/637.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 同时按前和右，人物斜着走反而更快 | Bound the movement input vector before applying speed</h1><p class="meta">Issue #637 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/637">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="637">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>平地从静止移动，同样持续时间，按两方向组合比只按一个方向走得远；简单 <code>.normalized()</code> 又会让摇杆小幅输入也全速。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，四个 Input Map 动作供 2D 移动，速度直接由输入向量乘最大速度，不混入冲刺、碰撞或加速度。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>把独立轴相加得到 <code>(1,1)</code> 长度是 √2；用 <code>Input.get_vector(&quot;left&quot;, &quot;right&quot;, &quot;up&quot;, &quot;down&quot;)</code> 取得长度最多 1 且有圆形死区的输入，保持摇杆小幅输入的幅度，不二次把所有非零向量归一。空场用同一速度在固定步数分别按右与右上，位移长度应相近、夹角正确；模拟低于死区的输入应为零，超过死区但未推满应小于全速。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_input.html#class-input-method-get-vector">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

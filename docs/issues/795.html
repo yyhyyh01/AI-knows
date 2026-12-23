@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kafka 从头回放也找不回旧 K 线：按证券代码做了日志压缩 | Kafka log compaction keyed by symbol removes earlier bars from replay | AI知道</title><meta name="description" content="Issue #795 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · Kafka 从头回放也找不回旧 K 线：按证券代码做了日志压缩 | Kafka log compaction keyed by symbol removes earlier bars from replay"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/795.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Kafka 从头回放也找不回旧 K 线：按证券代码做了日志压缩 | Kafka log compaction keyed by symbol removes earlier bars from replay</h1><p class="meta">Issue #795 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/795">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="795">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>历史行情消费者从头重读也只得到某些更新。</p>
+<h3>适用环境 / Environment</h3>
+<p>Kafka topic cleanup.policy=compact，消息键只是 symbol。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查配置与真实 key；当前报价可继续压缩，事件级历史另用按保留期配置的 append-only 流或归档；若只需每根 bar 的最终版本可用 (symbol,bar_time)，仍不是修订历史。用模拟已压缩片段 [10:A@09:30,11:A@09:31,12:B@09:30]，压缩后允许只剩 [11,12]，从 earliest 无法恢复 10；独立历史夹具应恢复 10/11/12，且同证券跨两个时间键。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kafka.apache.org/42/design/design/#log_compaction">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 渲染成功却找不到序列帧 | A // render path is relative to the .blend file | AI知道</title><meta name="description" content="Issue #477 · AI影视 · 文件格式与环境 · 有文档依据，本站未实测 · Blender 渲染成功却找不到序列帧 | A // render path is relative to the .blend file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/477.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 渲染成功却找不到序列帧 | A // render path is relative to the .blend file</h1><p class="meta">Issue #477 · AI影视 · 文件格式与环境</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/477">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="477">
+<p>AI影视 · 文件格式与环境</p>
+<h3>现象 / Symptom</h3>
+<p>工程输出为 <code>//renders/shot_</code>，收件脚本在启动命令的目录查不到成片。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.5 LTS，已保存的 .blend，未被其它输出参数覆盖。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>//</code> 从打开的工程文件所在目录解析。核对实际工程路径与写入目录；多作业也可指定每单独立的绝对目录。用两个工作目录运行同一工程各渲一帧，核对实际输出目录和帧号。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.5/editors/preferences/file_paths.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 已导出 RGBA PNG，背景还是不透明 | Enable transparent Film to exclude the World background | AI知道</title><meta name="description" content="Issue #493 · AI影视 · 素材与资源 · 有文档依据，本站未实测 · Blender 已导出 RGBA PNG，背景还是不透明 | Enable transparent Film to exclude the World background"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/493.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 已导出 RGBA PNG，背景还是不透明 | Enable transparent Film to exclude the World background</h1><p class="meta">Issue #493 · AI影视 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/493">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="493">
+<p>AI影视 · 素材与资源</p>
+<h3>现象 / Symptom</h3>
+<p>PNG 有 Alpha 通道，但画面无物体处仍是实底。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.5 LTS EEVEE，PNG RGBA，使用 World 背景，排除背景平面或合成器加底。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先查实际 Alpha 值；RGBA 不会自动透明化世界背景。开启 Film 的 Transparent，用同一相机与场景对照开关，重新读 PNG 检查无物体区域 Alpha 为 0、主体保持遮挡，再叠到另一底图确认。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.5/render/eevee/render_settings/film.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

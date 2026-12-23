@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kdenlive two-pass normalization has no analysis result | Kdenlive 挂了两遍响度归一化，没分析就导出听不出变化 | AI知道</title><meta name="description" content="Issue #356 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Kdenlive two-pass normalization has no analysis result | Kdenlive 挂了两遍响度归一化，没分析就导出听不出变化"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/356.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Kdenlive two-pass normalization has no analysis result | Kdenlive 挂了两遍响度归一化，没分析就导出听不出变化</h1><p class="meta">Issue #356 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/356">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="356">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>效果已出现在轨道列表中，目标响度也填了，但还没有分析结果可供第二遍应用。 / The effect is configured but no first-pass analysis has completed.</p>
+<h3>适用环境 / Environment</h3>
+<p>Kdenlive Normalize (2 Pass)，并非同名的实时 Normalize。 / Kdenlive&#39;s two-pass normalization effect.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>对预期的完整素材或轨道点 Analyse to Apply Effect，核对分析完成再导出。用导出音频测响度与峰值；改了素材或测量范围后重新分析。 / Complete first-pass analysis for the intended range, then check the exported result.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.kdenlive.org/en/effects_and_filters/audio_effects/volume_and_dynamics/normalize_2pass.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>扩展时段已经开启，LEAN 的小时数据仍没有盘前棒 | LEAN hourly and daily US equity bars reflect regular hours only | AI知道</title><meta name="description" content="Issue #968 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 扩展时段已经开启，LEAN 的小时数据仍没有盘前棒 | LEAN hourly and daily US equity bars reflect regular hours only"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/968.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>扩展时段已经开启，LEAN 的小时数据仍没有盘前棒 | LEAN hourly and daily US equity bars reflect regular hours only</h1><p class="meta">Issue #968 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/968">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="968">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>本地离线行情回放配置了扩展时段，但用原生 Hour/Daily 订阅核对盘前成交时发现没有输入。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN 美股数据订阅，隔离回放，已有可用的合成分钟盘前与常规时段数据；不验证任何真实模拟成交。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>扩展时段开关在 Minute/Second/Tick 订阅才提供相应数据；原生小时/日棒仍反映常规交易时段。需要自定义盘前桶时从允许的细粒度输入明确分会话聚合，并验证数据源确实有观测。验收：相同离线文件在纽约时区含 08:01 与 10:01 的可用分钟观测；带扩展时段的分钟输入应两者可见，原生小时对照不能被当作提供盘前数据。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/securities/market-hours#08-Extended-Market-Hours">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

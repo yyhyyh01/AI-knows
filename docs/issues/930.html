@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每根新行情都 append 了，ARIMA 回放却一直拿旧模型 | ARIMA append returns new results and does not refit by default | AI知道</title><meta name="description" content="Issue #930 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 每根新行情都 append 了，ARIMA 回放却一直拿旧模型 | ARIMA append returns new results and does not refit by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/930.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>每根新行情都 append 了，ARIMA 回放却一直拿旧模型 | ARIMA append returns new results and does not refit by default</h1><p class="meta">Issue #930 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/930">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="930">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>回放循环调用 append 却不接返回值，预测原点不往前走；另一处把追加观测记成参数重估。</p>
+<h3>适用环境 / Environment</h3>
+<p>statsmodels 0.14.6 ARIMAResults.append；纯离线、无外生变量，新增观测紧随旧样本并且仅在结果已揭示后输入。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>将返回的新结果赋回回放状态。refit=False 保留参数并用新增数据过滤；需重估时按约定的时点显式 refit=True，并把拟合截止与信息可用时刻写入验收，先对 t 预测再追加 y_t。合成验收：对 n 行的 AR(1) 结果追加一条连续观测，旧结果仍 n 行，新结果 n+1 行，refit=False 时参数向量保持相同；下一预测使用新结果而不是旧对象。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.statsmodels.org/v0.14.6/generated/statsmodels.tsa.arima.model.ARIMAResults.append.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

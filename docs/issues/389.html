@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 续渲染时跳过损坏帧：检查残留空占位文件 | Blender resume skips an empty placeholder frame | AI知道</title><meta name="description" content="Issue #389 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · Blender 续渲染时跳过损坏帧：检查残留空占位文件 | Blender resume skips an empty placeholder frame"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/389.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 续渲染时跳过损坏帧：检查残留空占位文件 | Blender resume skips an empty placeholder frame</h1><p class="meta">Issue #389 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/389">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="389">
+<p>AI影视 · 渲染与交付</p>
+<h3>现象 / Symptom</h3>
+<p>动画中断后，文件名看起来齐全，但对应图片打不开；关闭 Overwrite 时，残留占位文件可能被当成已有帧。 / After an interrupted render, a numbered file may exist without a decodable image.</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.2 LTS，输出为 PNG 等图像序列，启用了 Placeholders 且禁用 Overwrite；不适用于直接输出视频。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>确认没有其他节点仍在写入该帧。按预期帧范围逐一检查可解码性；只把已确认损坏或为空的文件移出输出目录，再重渲对应帧。验收：全部预期编号各对应一个可解码图像，解码后分辨率也一致。 / Stop concurrent writers before quarantining only invalid frames; verify decoding, not just filenames.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.blender.org/manual/en/4.2/render/output/properties/output.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

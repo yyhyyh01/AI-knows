@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给尾部情景加权后 NumPy 分位数直接报错 | NumPy weighted percentile requires method=&#39;inverted_cdf&#39; | AI知道</title><meta name="description" content="Issue #824 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 给尾部情景加权后 NumPy 分位数直接报错 | NumPy weighted percentile requires method=&#39;inverted_cdf&#39;"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/824.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>给尾部情景加权后 NumPy 分位数直接报错 | NumPy weighted percentile requires method=&#39;inverted_cdf&#39;</h1><p class="meta">Issue #824 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/824">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="824">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>模拟风险损失有不等权重，原来用默认线性分位数，加 weights 后不支持；去掉权重又变成另一个统计定义。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2 np.percentile；目标是加权经验分布的分位数，不是加权线性插值。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>显式 method=&#39;inverted_cdf&#39;；核对权重和情景逐条对齐、有限非负且和大于零，文档仅支持此加权 method。验收：损失 [0,100]、权重 [0.99,0.01] 的 95 百分位应为 0；不允许权重未获支持就静默回退到不加权（默认不加权线性结果 95）。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.percentile.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

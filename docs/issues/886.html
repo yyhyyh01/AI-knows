@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报价倒着存，时间匹配找对位置却取错原始行 | NumPy searchsorted with sorter returns a sorted position | AI知道</title><meta name="description" content="Issue #886 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 报价倒着存，时间匹配找对位置却取错原始行 | NumPy searchsorted with sorter returns a sorted position"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/886.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>报价倒着存，时间匹配找对位置却取错原始行 | NumPy searchsorted with sorter returns a sorted position</h1><p class="meta">Issue #886 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/886">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="886">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>盘口文件保留原写入顺序，按索引找某时刻不晚于它的最近报价；程序直接用搜索返回值读取原数组，取到了别的事件。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2 np.searchsorted(...,sorter=order)，单标的、有限且唯一的输入事件时间，按时间回查。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>返回值属于排序后的顺位，而不是原行号。取前一条时先做 side=&#39;right&#39; 后减 1，处理没有可用历史的负边界，再用 order[rank] 回到原行；不能让负索引绕到末尾。合成验收：原时间 [3,1,2]，order=[1,2,0]，查 t=2 得顺位 1、原下标 2、事件时间 2；查 t=0 应无结果而不是取到未来。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.searchsorted.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

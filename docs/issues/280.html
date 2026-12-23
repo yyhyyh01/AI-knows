@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg HDR-to-SDR colors look wrong when tonemap receives non-linear video | FFmpeg HDR 转 SDR 颜色异常：tonemap 前没转线性光 | AI知道</title><meta name="description" content="Issue #280 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · FFmpeg HDR-to-SDR colors look wrong when tonemap receives non-linear video | FFmpeg HDR 转 SDR 颜色异常：tonemap 前没转线性光"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/280.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg HDR-to-SDR colors look wrong when tonemap receives non-linear video | FFmpeg HDR 转 SDR 颜色异常：tonemap 前没转线性光</h1><p class="meta">Issue #280 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/280">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="280">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>导出能播放，但高光和色彩不符合参考；检查发现只是把 HDR 输入直接送入色调映射。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg CPU <code>tonemap</code> 滤镜；源素材保留 HDR 传递特性，尚未转成线性光。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>明确源的传递特性和目标 SDR 规格，在线性浮点数据上执行色调映射，再按目标转换编码。改标签不等于改变像素。用已知高光和灰阶验收，同时检查输出标记与实际转换。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffmpeg-filters.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

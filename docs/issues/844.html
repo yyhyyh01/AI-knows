@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盘口已被撤空，DuckDB 快照还报上一笔价格 | DuckDB arg_max skips rows with a NULL result expression | AI知道</title><meta name="description" content="Issue #844 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 盘口已被撤空，DuckDB 快照还报上一笔价格 | DuckDB arg_max skips rows with a NULL result expression"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/844.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>盘口已被撤空，DuckDB 快照还报上一笔价格 | DuckDB arg_max skips rows with a NULL result expression</h1><p class="meta">Issue #844 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/844">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="844">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>最新报价状态的 bid=NULL 表示无可用买价，仪表板取最新值时却把上一笔买价显示为当前价。</p>
+<h3>适用环境 / Environment</h3>
+<p>DuckDB SQL，按标的聚合全量报价状态，严格递增、非空且唯一的 seq；NULL 表示明确撤空，而非局部省略字段。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>arg_max(bid,seq) 会丢弃 bid 或 seq 为空的行。使用 arg_max_null(bid,seq)，或先按 seq 选最后一行再取 bid；若时间并列，需上游明确的排序键。合成验收：seq=1 bid=100，seq=2 bid=NULL，同一标的；arg_max 返回 100，保留最新行的查询返回 NULL 且最新 seq 为 2。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://duckdb.org/docs/stable/sql/functions/aggregates#arg_max_nullarg-val">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

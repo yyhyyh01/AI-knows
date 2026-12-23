@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets QUERY treats a minority type as null | Google 表格 QUERY 漏掉混在数字列里的文字编号 | AI知道</title><meta name="description" content="Issue #300 · AI办公 · 表格与数据 · 有文档依据，本站未实测 · Google Sheets QUERY treats a minority type as null | Google 表格 QUERY 漏掉混在数字列里的文字编号"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/300.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google Sheets QUERY treats a minority type as null | Google 表格 QUERY 漏掉混在数字列里的文字编号</h1><p class="meta">Issue #300 · AI办公 · 表格与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/300">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="300">
+<p>AI办公 · 表格与数据</p>
+<h3>现象 / Symptom</h3>
+<p>原始表里有文字编号，但查询输出把这些格子当空值，筛选时可能把相应行漏掉。 / An identifier is present in the source but appears null or is filtered out by QUERY.</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets QUERY；同列混有数值和真正的文本。 / A queried column mixes numbers and text.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用含 3 个数值和 1 个文本编号的副本做对照；QUERY 按多数类型处理列。若这一列是编号，在辅助列把全部编号归一成文本，再比对非空行数及原编号；前导零如果在早期导入时已丢失，改类型不能恢复原始值。 / Normalize IDs in a helper column and compare counts and identifiers; coercion cannot recover lost zeros.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.google.com/docs/answer/3093343?hl=en">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

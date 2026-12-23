@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parquet 写完两笔逐笔行情，读回时间戳却变成同一刻 | Detect timestamp precision loss when coercing nanoseconds to microseconds | AI知道</title><meta name="description" content="Issue #760 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · Parquet 写完两笔逐笔行情，读回时间戳却变成同一刻 | Detect timestamp precision loss when coercing nanoseconds to microseconds"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/760.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Parquet 写完两笔逐笔行情，读回时间戳却变成同一刻 | Detect timestamp precision loss when coercing nanoseconds to microseconds</h1><p class="meta">Issue #760 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/760">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="760">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>采集时同一微秒内两笔有不同纳秒时间；导出为旧兼容格式后被用时间去重吞掉一笔。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyArrow Parquet，非 INT96 旧写法，源 timestamp[ns]，目标读取器可能仅支持微秒。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>明确读写端能力。两端支持时用 version=&#39;2.6&#39; 且不强制降精度；要兼容微秒，保留原始纳秒整数或稳定的事件序号，不把截短时间当唯一键。用同一微秒内 +100ns、+900ns 两条：不允许截断的强制 us 写入应拒绝；2.6 纳秒回读两值精确不变；兼容分支只在原身份可无歧义重建时通过。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://arrow.apache.org/docs/python/generated/pyarrow.parquet.write_table.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

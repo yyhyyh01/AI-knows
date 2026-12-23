@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>资产按块拼接后，Keras 的验证集只剩最后一个资产 | Keras validation_split takes the array tail before any shuffle | AI知道</title><meta name="description" content="Issue #864 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 资产按块拼接后，Keras 的验证集只剩最后一个资产 | Keras validation_split takes the array tail before any shuffle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/864.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>资产按块拼接后，Keras 的验证集只剩最后一个资产 | Keras validation_split takes the array tail before any shuffle</h1><p class="meta">Issue #864 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/864">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="864">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>用按标的分块的面板直接训练，默认预期“最后一段日期”验证，实际只取了数组末尾的一个标的。</p>
+<h3>适用环境 / Environment</h3>
+<p>Keras 3 Model.fit；x/y 是 NumPy 数组或张量；资产面板按资产优先排序，需按时间切分。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>validation_split 在打乱前从输入末尾取样，不理解时间戳和资产维度。先按同一可用时间界线拆训练及验证，并传 validation_data；预处理依旧只在训练集拟合。验收：输入 [A1,A2,A3,B1,B2,B3]，设置验证比例使尾两行为 B2、B3；明确 cutoff=t3 后验证为 A3、B3，训练记录的时间均早于 t3。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://keras.io/api/models/model_training_apis/#fit-method">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

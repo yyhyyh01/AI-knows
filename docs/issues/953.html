@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两个极端因子明明不同，ONNX 低精度节点却报同一个值 | ONNX QuantizeLinear saturates values outside the uint8 range | AI知道</title><meta name="description" content="Issue #953 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 两个极端因子明明不同，ONNX 低精度节点却报同一个值 | ONNX QuantizeLinear saturates values outside the uint8 range"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/953.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>两个极端因子明明不同，ONNX 低精度节点却报同一个值 | ONNX QuantizeLinear saturates values outside the uint8 range</h1><p class="meta">Issue #953 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/953">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="953">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>本地训练模型浮点输入仍能分辨尾部特征，压缩部署后很多不同的有限输入被映射到同一整数端点。</p>
+<h3>适用环境 / Environment</h3>
+<p>ONNX QuantizeLinear opset 21，逐张量的正标量 scale 与 uint8 zero point，离线评分算子验证。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>该算子是有界整数映射。记录上下端饱和比例、检查适用数据覆盖；若尾部精度是验收条件，就对超界特征另报不可用或使用经验证的不饱和表示。合成验收：scale=0.1，zero_point=128，输入 [-20,0,20,30] 应量化为 [0,128,255,255]；反量化对应约 [-12.8,0,12.7,12.7]，不能把这归为纯舍入误差。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html#quantizelinear-21">官方文档 / Official documentation</a></li>
+<li><a href="https://onnx.ai/onnx/operators/onnx__DequantizeLinear.html#dequantizelinear-21">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

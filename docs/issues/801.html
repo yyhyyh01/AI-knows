@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>迟到行情补到后，同一根分钟聚合在下游多一行 | A Flink late window firing is an update, not a second independent bar | AI知道</title><meta name="description" content="Issue #801 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 迟到行情补到后，同一根分钟聚合在下游多一行 | A Flink late window firing is an update, not a second independent bar"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/801.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>迟到行情补到后，同一根分钟聚合在下游多一行 | A Flink late window firing is an update, not a second independent bar</h1><p class="meta">Issue #801 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/801">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="801">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>允许迟到时后续 firing 产出同一窗口修订，仅追加的 sink 把它当作新窗口。</p>
+<h3>适用环境 / Environment</h3>
+<p>Flink DataStream event-time 滚动分钟窗口、默认 EventTimeTrigger、allowedLateness(60s)、仅追加 sink。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>改按 (symbol,window_start,window_end) upsert（处理重试或乱序时按需带修订字段），或显式保留各版并区分最终视图。验收：夹具 10:00–10:01 窗口先聚合 count=2，水位越过 10:01 后、清理前到达一条 10:00:40 使更新 count=3；最终表一个窗口键、值3；清理后迟到数据进所配置旁路，不重开窗口。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/#late-elements-considerations">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

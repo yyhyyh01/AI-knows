@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 每组时间已排序，merge_asof 仍提示 keys must be sorted | merge_asof requires global ascending order of the match key | AI知道</title><meta name="description" content="Issue #586 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · pandas 每组时间已排序，merge_asof 仍提示 keys must be sorted | merge_asof requires global ascending order of the match key"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/586.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 每组时间已排序，merge_asof 仍提示 keys must be sorted | merge_asof requires global ascending order of the match key</h1><p class="meta">Issue #586 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/586">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="586">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>按设备编号优先、时间其次排序，每设备内已排序却无法拼接最近历史记录。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 3.x；merge_asof(...,on=&quot;t&quot;,by=&quot;device&quot;,direction=&quot;backward&quot;)，左右两侧时间键非空且类型兼容。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>两表均按匹配时间全局升序；by 限制匹配分组，不必优先按组排序。若须恢复原行序，先保存行号。验收：左 A 10:10、B 10:08；右 A 10:03、A 10:11、B 10:07；预期 A→10:03、B→10:07，不跨设备、不选未来记录，左表仍2行。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/stable/generated/pandas.merge_asof.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

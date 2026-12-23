@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 更新月报后还有上次的行 | ExcelWriter overlay does not clear cells outside the new data | AI知道</title><meta name="description" content="Issue #633 · AI办公 · 文件及接口格式 · 有文档依据，本站未实测 · pandas 更新月报后还有上次的行 | ExcelWriter overlay does not clear cells outside the new data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/633.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 更新月报后还有上次的行 | ExcelWriter overlay does not clear cells outside the new data</h1><p class="meta">Issue #633 · AI办公 · 文件及接口格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/633">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="633">
+<p>AI办公 · 文件及接口格式</p>
+<h3>现象 / Symptom</h3>
+<p>旧月报 5 行，新月报只有 2 行；写入成功，表尾仍残留 3 行上期记录，合计偏大。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas <code>ExcelWriter</code>，本地现有 <code>.xlsx</code>，<code>mode=&#39;a&#39;, engine=&#39;openpyxl&#39;</code>，向同名工作表原位输出。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>if_sheet_exists=&#39;overlay&#39;</code> 只写本次覆盖到的单元格，不预先清表。整张是可重建的专用输出表时在副本选择 <code>if_sheet_exists=&#39;replace&#39;</code>，并检查工作表格式、引用等依赖；模板或同表其他单元不得丢失时，保留 overlay 并清掉精确的旧数据范围，不清整表。小样保留第二个工作表的检查值，先写 5 行再写 2 行，重新打开应只有新 2 条 ID，旧报告范围内无残留，其他工作表检查值不变；有引用则额外验收。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.ExcelWriter.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

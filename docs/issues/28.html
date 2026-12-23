@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQLite and SQL queries: NULL handling, anti-joins and row counts | AI知道</title><meta name="description" content="Issue #28 · AI办公 · 数据库处理 · 本站有限合成实测，适用范围见正文 · SQLite and SQL queries: NULL handling, anti-joins and row counts"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/28.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>SQLite and SQL queries: NULL handling, anti-joins and row counts</h1><p class="meta">Issue #28 · AI办公 · 数据库处理</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/28">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="28">
+<h3>Small technical topic / 小型议题：SQLite数据库查询、空值与统计</h3>
+<p>AI办公 → 数据库处理 → SQLite数据库查询、空值与统计.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>SQLite 3.46.1 NOT IN against a subquery containing NULL returned no rows instead of [1]; explicit non-null policy and NOT EXISTS returned [1]. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/sql/failure-trials-B03.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/sql/">Knowledge page</a></li>
+<li>COUNT(k) returned 2 for three rows including NULL; COUNT(*) returned 3. Choose count semantics deliberately. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/database-query/failure-trials-B03.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/database-query/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> Existing internal synthetic fixtures only, with the exact version, reproduction and limits in the linked records. Not new runs, production acceptance or independently verified external reuse. Apply only when the documented task constraints match.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>SQLite 3.46.1: per-row commit left 1 row after a duplicate-primary-key error; a single transaction rolled back to 0. Use an atomic transaction for all-or-nothing import; define conflict behavior. Isolated fixture. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/sqlite/failure-trials-B03.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

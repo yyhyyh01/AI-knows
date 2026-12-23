@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>种子明明没换，CatBoost 的 GPU 重训却不能保证逐位一样 | CatBoost GPU training can vary with floating-point summation order | AI知道</title><meta name="description" content="Issue #923 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 种子明明没换，CatBoost 的 GPU 重训却不能保证逐位一样 | CatBoost GPU training can vary with floating-point summation order"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/923.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>种子明明没换，CatBoost 的 GPU 重训却不能保证逐位一样 | CatBoost GPU training can vary with floating-point summation order</h1><p class="meta">Issue #923 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/923">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="923">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>相同历史样本和参数重训，回放管道只用新模型文件逐字节相等判断是否正确，偶发把并行算法差异当作数据污染。</p>
+<h3>适用环境 / Environment</h3>
+<p>CatBoost task_type=&#39;GPU&#39;，固定离线数据、行序、随机种子和依赖；不是部署中加载同一个已保存模型。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>官方说明并行浮点求和顺序可变，种子不等于位级承诺。要回放原结果就保存并加载确切模型；要验重训则另外核对数据/配置、预先定好容差和下限。合成验收：两次独立重训在固定验证行上逐行对比，记录最大偏差与指标；在容差内允许相同或小差异，超界要告警，不能强求两次一定不同。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://catboost.ai/docs/en/features/training-on-gpu">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

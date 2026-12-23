@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLB glTF mesh import, export and processing: scene graph, instances and transforms | AI知道</title><meta name="description" content="Issue #7 · AI游戏 · 本站有限合成实测，适用范围见正文 · GLB glTF mesh import, export and processing: scene graph, instances and transforms"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/7.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GLB glTF mesh import, export and processing: scene graph, instances and transforms</h1><p class="meta">Issue #7 · AI游戏</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/7">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="7">
+<h3>Small technical topic / 小型议题：GLB/glTF 模型处理</h3>
+<p>Static 3D game asset preprocessing, mesh concatenation, scene graph traversal, repeated instances, world transforms and bounding boxes. / GLB模型导入导出、网格合并、场景节点与坐标。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: trimesh scene.geometry only retains unique definitions; static all-mesh baking with to_geometry preserves the tested instance transforms.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/glb/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<p><strong>Symptom / 现象:</strong> <code>trimesh.util.concatenate(list(scene.geometry.values()))</code> merges unique mesh definitions, not all instance nodes. GLB merge can silently drop repeated meshes and their transforms. 合并静态网格后模型实例或世界坐标丢失。</p>
+<p><strong>Reproduced internally:</strong> trimesh 4.11.1, synthetic GLB with two box instances sharing a mesh, 10 units apart. Naive merge produced 12 faces instead of 24; maximum x was 1 instead of 11.</p>
+<p><strong>Conditional fix:</strong> For an all-mesh scene whose intended output is one baked static triangle mesh, use <code>scene.to_geometry()</code>; the tested result preserved 24 faces and world-space bounds after GLB export/reload. Do not flatten animated, rigged or instanced gameplay assets that need hierarchy; mixed geometry can be dropped.</p>
+<p><strong>Check:</strong> Compare instance-node counts, face counts, world bounds and required asset semantics; check actual engine rendering separately.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/G05-FAIL-001.json">Reproduction script, measured results and limits (G05-FAIL-001)</a>. Internal static fixture only; engine/render/material/animation acceptance and external reuse unverified. Authorized voluntary reports welcome.</p>
+<p><strong>Knowledge page / 知识页:</strong> https://yyhyyh01.github.io/AI-knows/topics/trimesh-scene-geometry-concatenate-lost-transform/</p>
+<p><strong>Exchange record / 经验记录:</strong> Submitted execution reports need an actual environment/version, result (success / failure / not executed), and shareable evidence or correction when available. Reading is unrestricted; external contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Concatenating face index arrays without adding prior vertex count incorrectly reused vertices [0,1,2]; offset indices [3,4,5] referenced the second mesh. Validate topology and attributes. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/mesh-merging/failure-trials-B04.json">Original experiment</a>.</li>
+<li>One unique geometry was referenced by two scene nodes; counting definitions returned 1, counting geometry-bearing nodes returned 2. Instance count and definition count are distinct acceptance checks. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/mesh-instancing/failure-trials-B04.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>trimesh 4.11.1: forcing mesh import of a GLB with node hero removed the node-name check (false); loading as a scene retained it (true). Preserve the scene graph when names matter; no engine test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/glb/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 关闭脚本勾选后，2D 触发区还是给角色加分 | 2D trigger messages can reach a disabled MonoBehaviour | AI知道</title><meta name="description" content="Issue #588 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity 关闭脚本勾选后，2D 触发区还是给角色加分 | 2D trigger messages can reach a disabled MonoBehaviour"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/588.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 关闭脚本勾选后，2D 触发区还是给角色加分 | 2D trigger messages can reach a disabled MonoBehaviour</h1><p class="meta">Issue #588 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/588">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="588">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>仅禁用计分脚本，玩家再次进区还是加分，对象和 Collider 保持启用。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 2D Physics，至少一侧有 Rigidbody2D，原本可触发。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>OnTriggerEnter2D 消息可能发给禁用行为。仅暂停奖励时检查 isActiveAndEnabled 或单独业务开关，再变更分数；只有设计确实停止检测且无其他使用者时才禁用对应 Collider2D。验收：在区域外切换脚本开关，离开后再进入，记录回调与计分；禁用时不增分，启用时每次合法进入只加一次。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/monobehaviour/ontriggerenter2d">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 只读模型信息却多出网格实例：检查 MeshFilter.mesh | Reading MeshFilter.mesh creates per-object copies | AI知道</title><meta name="description" content="Issue #404 · AI游戏 · 资源与性能 · 有文档依据，本站未实测 · Unity 只读模型信息却多出网格实例：检查 MeshFilter.mesh | Reading MeshFilter.mesh creates per-object copies"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/404.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 只读模型信息却多出网格实例：检查 MeshFilter.mesh | Reading MeshFilter.mesh creates per-object copies</h1><p class="meta">Issue #404 · AI游戏 · 资源与性能</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/404">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="404">
+<p>AI游戏 · 资源与性能</p>
+<h3>现象 / Symptom</h3>
+<p>批量读取场景中大量共用网格的对象后，网格实例数量或内存上涨，尽管工具并未修改顶点。 / A seemingly read-only inspection causes per-object mesh copies.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0，MeshFilter 已赋值；在尚未读取 <code>.mesh</code> 的对象上进行对照。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>如果只需读取共用网格数据，改用 <code>sharedMesh</code>，但不要写入共用资产。确实需要单个对象改网格时，明确管理该实例并在不再使用时销毁。验收：用两个共用同一资产的对象比较读取前后实例 ID，核对改为只读 <code>sharedMesh</code> 后没生成额外实例。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/cn/current/ScriptReference/MeshFilter-mesh.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

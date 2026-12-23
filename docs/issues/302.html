@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity smoke already emitted moves with the vehicle | Unity 车尾冒出的旧烟跟车一起走：查粒子模拟空间 | AI知道</title><meta name="description" content="Issue #302 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity smoke already emitted moves with the vehicle | Unity 车尾冒出的旧烟跟车一起走：查粒子模拟空间"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/302.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity smoke already emitted moves with the vehicle | Unity 车尾冒出的旧烟跟车一起走：查粒子模拟空间</h1><p class="meta">Issue #302 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/302">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="302">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>发烟装置移位时，已经吐出去的烟也跟着整体平移。 / Already emitted smoke translates along with its emitter.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 内置 Particle System；Main 的 Simulation Space 设为 Local。 / Built-in particle system uses Local simulation space.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在镜头内发射后停止新粒子产生，不清除旧粒子，再移动发射器；对照 Local 与 World。若旧烟应留在世界空间，改用 World，并检查新烟仍从当前车尾产生；不适用于刻意跟随角色的光环。 / Move the emitter with existing particles still alive; verify the old smoke does not inherit movement and new particles still originate at the exhaust.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ParticleSystem.MainModule-simulationSpace.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

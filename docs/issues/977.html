@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化模型第一次更新就用了降过的学习率 | PyTorch scheduler.step before optimizer.step skips the initial rate | AI知道</title><meta name="description" content="Issue #977 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 量化模型第一次更新就用了降过的学习率 | PyTorch scheduler.step before optimizer.step skips the initial rate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/977.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化模型第一次更新就用了降过的学习率 | PyTorch scheduler.step before optimizer.step skips the initial rate</h1><p class="meta">Issue #977 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/977">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="977">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>同样模型配了同一初始学习率，重构训练循环后第一步的参数变化只有基线十分之一。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9，单参数 SGD，无动量，StepLR(step_size=1,gamma=0.1)，离线示例每轮一个真实优化步。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>普通这类调度器在对应的优化步之后推进；把每轮一次的调度放在轮内有效优化步之后，日志记录更新时实际使用的 lr。验收：初始 lr=0.1、梯度固定为 1，正确第一步参数变化幅度应约 0.1；错误先 step 调度器时约 0.01，修后第二次更新才用 0.01。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/optim.html#how-to-adjust-learning-rate">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.optim.lr_scheduler.StepLR.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

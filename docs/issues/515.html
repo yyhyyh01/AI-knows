@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 前几百行正常，后来含字母的编号变 Error | Auto type detection can miss later text rows | AI知道</title><meta name="description" content="Issue #515 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Power Query 前几百行正常，后来含字母的编号变 Error | Auto type detection can miss later text rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/515.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Power Query 前几百行正常，后来含字母的编号变 Error | Auto type detection can miss later text rows</h1><p class="meta">Issue #515 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/515">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="515">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>CSV 前段编号全是数字样式，后段合法编号 A-201 转成 Error。</p>
+<h3>适用环境 / Environment</h3>
+<p>Power Query 导入 CSV 等非结构化源，启用类型自动检测，出现 Changed Type 步骤。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>类型推断只看前 200 行，可能遗漏后续形态。对业务编号，在错误转换之前将自动生成的列类型设为 Text，勿用 Remove Errors 丢记录。以数字编号开头、后加带字母及前导零编号的测试 CSV 验收；逐值核对并保留全部源行。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/power-query/data-types#data-type-detection">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

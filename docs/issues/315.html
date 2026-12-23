@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LibreOffice Calc rewrites an absolute address after inserting a column | Calc 锁了 $A$1，插列后公式还是变成 $B$1 | AI知道</title><meta name="description" content="Issue #315 · AI办公 · 表格与数据 · 有文档依据，本站未实测 · LibreOffice Calc rewrites an absolute address after inserting a column | Calc 锁了 $A$1，插列后公式还是变成 $B$1"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/315.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LibreOffice Calc rewrites an absolute address after inserting a column | Calc 锁了 $A$1，插列后公式还是变成 $B$1</h1><p class="meta">Issue #315 · AI办公 · 表格与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/315">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="315">
+<p>AI办公 · 表格与数据</p>
+<h3>现象 / Symptom</h3>
+<p>只复制公式时地址不动，但在原引用左边插列后，写有美元符的引用也被改写。 / An absolute address is rewritten after a structural edit even though copying it keeps the address fixed.</p>
+<h3>适用环境 / Environment</h3>
+<p>LibreOffice Calc；区分复制公式与移动被引用的区域。 / A relative-versus-absolute comparison must distinguish copying from structural edits.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>副本中对同一公式各做一次复制和插列，查看地址与取到的值。美元符的用途是约束公式复制，不是禁止结构变更时跟随被引用单元格；先明确业务要固定的是那笔数据还是网格坐标。 / Check both the address and the value; distinguish tracking the original data from targeting a fixed coordinate.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://help.libreoffice.org/latest/en-GB/text/scalc/guide/relativ_absolut_ref.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>09:30 的分钟棒被当成 09:30 已看见的收盘价 | Databento OHLCV timestamps mark interval starts, not availability | AI知道</title><meta name="description" content="Issue #964 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 09:30 的分钟棒被当成 09:30 已看见的收盘价 | Databento OHLCV timestamps mark interval starts, not availability"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/964.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>09:30 的分钟棒被当成 09:30 已看见的收盘价 | Databento OHLCV timestamps mark interval starts, not availability</h1><p class="meta">Issue #964 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/964">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="964">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>历史特征按 ts_event 做 as-of，已完成的一分钟高低收和量提前一整根进入回放。</p>
+<h3>适用环境 / Environment</h3>
+<p>Databento DBN ohlcv-1m，使用供应商整根 bars，离线单标的合成回放，时间归 UTC。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>OHLCV 的 ts_event 是聚合起点，不是完成或收到的时间。分别保留 bar_start、bar_end、可审计的发布/接收时刻；如无独立可用时间，不把起点当可用，至少在周期关闭前拒收已完成棒。验收：09:30 起的合成棒包含 09:30:59 的成交；09:30:30 的评分不得看到其收盘，若桩明示 09:31:01 才收到，则 09:31:00 也拒绝、09:31:01 才接受。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://databento.com/docs/schemas/ohlcv">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

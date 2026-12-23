@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OBS captures one application&#39;s sound twice | OBS 单独采集应用声音后，录音变成双声或回声 | AI知道</title><meta name="description" content="Issue #325 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · OBS captures one application&#39;s sound twice | OBS 单独采集应用声音后，录音变成双声或回声"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/325.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>OBS captures one application&#39;s sound twice | OBS 单独采集应用声音后，录音变成双声或回声</h1><p class="meta">Issue #325 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/325">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="325">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>添加单应用音频源后，同一应用响动时两个电平同时动，成片的声音可能加重或发虚。 / Application capture adds a second path for sound already in the desktop mix.</p>
+<h3>适用环境 / Environment</h3>
+<p>OBS 在 Windows 使用 Application Audio Capture，同时开启包含该应用的 Desktop Audio。 / Global desktop capture overlaps a per-application source.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用短提示音看两个电平并录一份对照，确认两个来源确实包含同一信号；若采用逐应用录音，禁用全局 Desktop Audio 并为仍需的其他程序单独配置。检查导出轨道仍有预期的所有独立源。 / Isolate one path and confirm all intended sources remain in the deliverable.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://obsproject.com/kb/application-audio-capture-guide">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

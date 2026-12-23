@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 物体看不见却还在投影 | Shadows Only intentionally hides the object but retains shadows | AI知道</title><meta name="description" content="Issue #447 · AI游戏 · 光照与渲染 · 有文档依据，本站未实测 · Unity 物体看不见却还在投影 | Shadows Only intentionally hides the object but retains shadows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/447.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 物体看不见却还在投影 | Shadows Only intentionally hides the object but retains shadows</h1><p class="meta">Issue #447 · AI游戏 · 光照与渲染</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/447">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="447">
+<p>AI游戏 · 光照与渲染</p>
+<h3>现象 / Symptom</h3>
+<p>灯下有清楚的投影，遮挡物实体却不出现在画面里；查了材质仍没发现原因。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 Renderer，灯光和接收面已经能正确显示阴影。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先检查 Renderer 的 Shadow Casting Mode。<code>ShadowsOnly</code> 本来就只投影、不画实体；若实体应可见且继续投影，在同场景对照 On。验收：从预期相机确认实体可见、阴影保留；如果是特意配置的遮光代理，则不要改成可见。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/ja/6000.0/ScriptReference/Rendering.ShadowCastingMode.ShadowsOnly.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

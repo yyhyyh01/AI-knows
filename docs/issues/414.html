@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 旋转提示框后裁切边界算错：取四个角而非固定两角 | A rotated RectTransform needs all four corners for an aligned bound | AI知道</title><meta name="description" content="Issue #414 · AI游戏 · 界面布局 · 有文档依据，本站未实测 · Unity 旋转提示框后裁切边界算错：取四个角而非固定两角 | A rotated RectTransform needs all four corners for an aligned bound"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/414.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 旋转提示框后裁切边界算错：取四个角而非固定两角 | A rotated RectTransform needs all four corners for an aligned bound</h1><p class="meta">Issue #414 · AI游戏 · 界面布局</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/414">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="414">
+<p>AI游戏 · 界面布局</p>
+<h3>现象 / Symptom</h3>
+<p>未旋转时提示框的自动避边正常，旋转后却被屏幕边缘裁到。 / A tooltip fits at zero rotation but clips at the screen edge when rotated.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 RectTransform；需要矩形在屏幕上的轴对齐包围框。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用 GetWorldCorners 读取四个世界坐标；将其投影到目标画布对应的屏幕坐标，再从四点取横纵最小和最大值。返回顺序按本地四角，不代表旋转后固定一对点仍是屏幕轴向极值。验收：在零度和约 45 度时所有投影角都落在计算的包围框内。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/ja/6000.0/ScriptReference/RectTransform.GetWorldCorners.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

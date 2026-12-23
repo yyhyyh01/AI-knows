@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity Animator stops driving the intended nodes after a scripted hierarchy swap | Unity 运行时换了一整棵角色节点，动画控制器还走但新节点不动 | AI知道</title><meta name="description" content="Issue #379 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity Animator stops driving the intended nodes after a scripted hierarchy swap | Unity 运行时换了一整棵角色节点，动画控制器还走但新节点不动"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/379.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity Animator stops driving the intended nodes after a scripted hierarchy swap | Unity 运行时换了一整棵角色节点，动画控制器还走但新节点不动</h1><p class="meta">Issue #379 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/379">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="379">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>状态机仍在前进，新换上的节点没有随动作更新。 / The animation state advances without moving the replacement hierarchy.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 Animator；脚本运行时替换其下方完整的变换层级。 / The animated transform hierarchy is replaced at runtime.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先检查新旧节点路径和动画兼容性，再在层级完成时重绑 Animator。对照记录替换前后的目标节点变换、动作时间和状态，验收不能只看状态机在跑。 / Check compatible bindings and verify actual motion after rebinding.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Animator.Rebind.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

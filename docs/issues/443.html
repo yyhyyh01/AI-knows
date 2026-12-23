@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 镜头设置了边界，震屏时仍看到地图外 | Camera2D offset can exceed camera limits | AI知道</title><meta name="description" content="Issue #443 · AI游戏 · 镜头与场景 · 有文档依据，本站未实测 · Godot 镜头设置了边界，震屏时仍看到地图外 | Camera2D offset can exceed camera limits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/443.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 镜头设置了边界，震屏时仍看到地图外 | Camera2D offset can exceed camera limits</h1><p class="meta">Issue #443 · AI游戏 · 镜头与场景</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/443">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="443">
+<p>AI游戏 · 镜头与场景</p>
+<h3>现象 / Symptom</h3>
+<p>镜头平常不会越界，只有震屏或临时偏移时会露出地图外侧。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 Camera2D；用 <code>offset</code> 制造震屏，并设置了四边 limits。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先用零 offset 和最大预期 offset 对照。若视口不得越界，按实际视野限制靠近边缘时的震屏偏移，或为画面准备足够的边缘覆盖；不要以为 limits 会自动限制 offset。验收：四边和四角在实际缩放及最大震幅下均符合画面要求。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_camera2d.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

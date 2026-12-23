@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 暂停战斗后临时计时器仍触发 | SceneTree.create_timer processes while paused by default | AI知道</title><meta name="description" content="Issue #462 · AI游戏 · 时间与暂停 · 有文档依据，本站未实测 · Godot 暂停战斗后临时计时器仍触发 | SceneTree.create_timer processes while paused by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/462.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 暂停战斗后临时计时器仍触发 | SceneTree.create_timer processes while paused by default</h1><p class="meta">Issue #462 · AI游戏 · 时间与暂停</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/462">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="462">
+<p>AI游戏 · 时间与暂停</p>
+<h3>现象 / Symptom</h3>
+<p>暂停战斗后，使用 <code>create_timer()</code> 延时的刷怪或结束事件仍然触发。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5；暂停由 <code>SceneTree.paused</code> 实现，定时器由 <code>SceneTree.create_timer</code> 创建。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 <code>process_always=true</code>。需要随场景暂停的计时器改为 <code>get_tree().create_timer(2.0, false)</code>；明确应在暂停期间继续的界面计时不必统一改动。启动定时器后先暂停超过两秒，确认未触发；恢复后应在剩余时间走完才触发。若只调整 <code>Engine.time_scale</code>，应另查 <code>ignore_time_scale</code>，两项行为不要混为一谈。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_scenetree.html#class-scenetree-method-create-timer">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

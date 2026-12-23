@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PowerPoint 文字在幻灯片里清楚，另存 PNG 后却发糊 | Slide-image export defaults to 96 dpi on PowerPoint for Windows | AI知道</title><meta name="description" content="Issue #575 · AI办公 · 文档与PDF · 有文档依据，本站未实测 · PowerPoint 文字在幻灯片里清楚，另存 PNG 后却发糊 | Slide-image export defaults to 96 dpi on PowerPoint for Windows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/575.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>PowerPoint 文字在幻灯片里清楚，另存 PNG 后却发糊 | Slide-image export defaults to 96 dpi on PowerPoint for Windows</h1><p class="meta">Issue #575 · AI办公 · 文档与PDF</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/575">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="575">
+<p>AI办公 · 文档与PDF</p>
+<h3>现象 / Symptom</h3>
+<p>宽屏幻灯片在演示模式清楚，整页另存 PNG 放大后小字糊。</p>
+<h3>适用环境 / Environment</h3>
+<p>Windows 桌面 PowerPoint Microsoft 365/2019/2016；另存整张幻灯片为 PNG。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先查实际像素宽高；不要求位图可交付 PDF 并验证阅读器。确需 PNG 时，在获准的 Windows 环境备份注册表，按微软文档调整当前用户的 ExportBitmapResolution，保留原设置以恢复。验收：同一标准宽屏页默认示例1280×720，300 dpi 示例4000×2250；检查输出像素和目标大小下文字清晰度。这不会提高嵌入源图本身的分辨率。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/powerpoint/change-export-slide-resolution">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

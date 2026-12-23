@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新行情增加报价档位字段，月度 Parquet 合并却报找不到列 | DuckDB Parquet schema evolution needs union_by_name for missing fields | AI知道</title><meta name="description" content="Issue #816 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 新行情增加报价档位字段，月度 Parquet 合并却报找不到列 | DuckDB Parquet schema evolution needs union_by_name for missing fields"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/816.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>新行情增加报价档位字段，月度 Parquet 合并却报找不到列 | DuckDB Parquet schema evolution needs union_by_name for missing fields</h1><p class="meta">Issue #816 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/816">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="816">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>旧日档没有 ask_size，新档有它，逐文件可读，跨档读 ask_size 却缺列或因首档结构而失败。</p>
+<h3>适用环境 / Environment</h3>
+<p>DuckDB 1.5，read_parquet 读取一批本地 Parquet 文件；没有 lakehouse 表的统一 schema。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用 union_by_name=true 按字段名统一结构；旧档缺项仍是 NULL，不应被当作零档位数量。应对输出字段类型另作检查，不能当成自动解决语义转换。验收：一张旧档只有 px=100，新档 px=101、ask_size=5；合并后两行都在，旧档 ask_size=NULL，新档=5，换文件顺序按标识排序结果不变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.duckdb.org/docs/1.5/data/parquet/tips#use-union_by_name-when-loading-files-with-different-schemas">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

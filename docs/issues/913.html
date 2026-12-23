@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>组合风险向量堆成矩阵后，原来的 L2 约束变松了 | CVXPY matrix norm(X, 2) is spectral, not an entrywise L2 norm | AI知道</title><meta name="description" content="Issue #913 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 组合风险向量堆成矩阵后，原来的 L2 约束变松了 | CVXPY matrix norm(X, 2) is spectral, not an entrywise L2 norm"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/913.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>组合风险向量堆成矩阵后，原来的 L2 约束变松了 | CVXPY matrix norm(X, 2) is spectral, not an entrywise L2 norm</h1><p class="meta">Issue #913 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/913">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="913">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>多组离线暴露合并建模，预期限制所有元素的平方和开根，但旧 norm(X,2) 产生了不同的上限语义。</p>
+<h3>适用环境 / Environment</h3>
+<p>CVXPY 1.9，二维暴露矩阵表达式；要求的是全元素 L2，大于该阈值就拒绝。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>向量的 norm(·,2) 是欧氏范数，二维矩阵的同一写法为谱范数。需要全元素总量时显式 norm(X,&#39;fro&#39;) 并记录矩阵轴；若契约是逐列，不可套这个总量。合成验收：X=diag(3,4)，谱范数为 4、Frobenius 为 5；上限 4.5 时只允许谱语义通过，全元素风险门禁必须拒绝。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.cvxpy.org/version/1.9/tutorial/functions/index.html#clarifications-for-scalar-functions">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

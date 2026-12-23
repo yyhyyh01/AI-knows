@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情异常分类器的阈值用训练集重选，验证却报高分 | Tune a prefit classifier threshold on separate chronological data | AI知道</title><meta name="description" content="Issue #882 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 行情异常分类器的阈值用训练集重选，验证却报高分 | Tune a prefit classifier threshold on separate chronological data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/882.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情异常分类器的阈值用训练集重选，验证却报高分 | Tune a prefit classifier threshold on separate chronological data</h1><p class="meta">Issue #882 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/882">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="882">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>分类器已用早期样本拟合；把同一批送进阈值调优，再当独立验证结果，导致离线监控分数偏乐观。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7 TunedThresholdClassifierCV，已有模型、cv=&#39;prefit&#39;、refit=False；离线异常告警阈值，不是交易信号。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>prefit 不替你划分训练/调阈值数据。先冻结基础模型，再在随后且不会与训练标签时间重叠的区段调阈值，最后用更晚独立区段评估；记录三个阶段的行 ID 与可用时间。合成验收：拟合 [1,2]、调阈值 [2,3] 必须因 ID 2 重叠拒绝；合规示例 [1,2]、[3,4]、[5,6] 在确认标签也未重叠时接受，最后一段不参与选阈值。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.TunedThresholdClassifierCV.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

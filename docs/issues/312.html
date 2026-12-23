@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot waypoint_reached handler re-enters path calculation | Godot 在到达路点回调里取下一点，导航持续重入 | AI知道</title><meta name="description" content="Issue #312 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot waypoint_reached handler re-enters path calculation | Godot 在到达路点回调里取下一点，导航持续重入"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/312.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot waypoint_reached handler re-enters path calculation | Godot 在到达路点回调里取下一点，导航持续重入</h1><p class="meta">Issue #312 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/312">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="312">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>把取下一路点放在路点信号回调中后，信号递归进入或移动逻辑失去稳定节奏。 / Path evaluation in the waypoint callback can re-enter navigation.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 NavigationAgent3D；waypoint_reached 回调中调用 get_next_path_position()。 / The path method is called from a path signal.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>让信号回调只记录事件，正常移动在物理帧里调用一次取下一点，结束后不要再持续更新；简单直线路径记录嵌套回调次数、路点推进及到达结果。别与地图没同步或群体避障拥堵混为一谈。 / Separate the notification from path updates and check callback depth and successful arrival.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_navigationagent3d.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

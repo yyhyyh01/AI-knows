@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keras 量化序列训练损失很低，标签却是窗口第一条 | Align targets to each window start when the target is after its end | AI知道</title><meta name="description" content="Issue #738 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · Keras 量化序列训练损失很低，标签却是窗口第一条 | Align targets to each window start when the target is after its end"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/738.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Keras 量化序列训练损失很低，标签却是窗口第一条 | Align targets to each window start when the target is after its end</h1><p class="meta">Issue #738 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/738">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="738">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>目标说是预测下一步，直接把原序列传给 targets 后，实际上预测到已经包含在输入中的值。</p>
+<h3>适用环境 / Environment</h3>
+<p>Keras 3 timeseries_dataset_from_array，单序列等间隔、sampling_rate=1、sequence_stride=1，三点窗预测窗后一时刻。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>API 的 targets[i] 对应从 i 起的窗，由工程按时点先构建偏移；把输入可用范围和目标时间一起校验。合成 raw=[0,1,2,3,4,5]，data=raw[:-1]、targets=raw[3:]：应产 [0,1,2]→3、[1,2,3]→4、[2,3,4]→5。保留不跨训练和测试边界泄露目标的独立检查。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://keras.io/api/preprocessing/timeseries/">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

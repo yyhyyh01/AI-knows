@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 平台沿开口路线到终点却跳回起点 | PathFollow2D loop wraps past an open path’s end | AI知道</title><meta name="description" content="Issue #490 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot 平台沿开口路线到终点却跳回起点 | PathFollow2D loop wraps past an open path’s end"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/490.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 平台沿开口路线到终点却跳回起点 | PathFollow2D loop wraps past an open path’s end</h1><p class="meta">Issue #490 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/490">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="490">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>沿路线运动的平台应该在终点停下，却在超过路径长度时绕回。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，PathFollow2D 是 Path2D 子节点，非闭合曲线，脚本更新 progress。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查默认启用的 loop，非循环路线关闭并在到达终点后停止累加。用首尾分开的路线设置 progress 为长度加 10，对比关闭时停在终点、开启时绕回的表现。不要修改需要循环的路线。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_pathfollow2d.html#class-pathfollow2d-property-loop">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

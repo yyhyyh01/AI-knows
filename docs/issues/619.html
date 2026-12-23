@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 共用一套材质，两块布景上的条纹却宽窄不同 | Generated coordinates normalize per mesh, not per scene unit | AI知道</title><meta name="description" content="Issue #619 · AI影视 · 素材与资源 · 有文档依据，本站未实测 · Blender 共用一套材质，两块布景上的条纹却宽窄不同 | Generated coordinates normalize per mesh, not per scene unit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/619.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 共用一套材质，两块布景上的条纹却宽窄不同 | Generated coordinates normalize per mesh, not per scene unit</h1><p class="meta">Issue #619 · AI影视 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/619">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="619">
+<p>AI影视 · 素材与资源</p>
+<h3>现象 / Symptom</h3>
+<p>一米和两米布景板共用程序条纹材质，各自都显示相同条数，宽板纹理被拉长；改两块板共有的 Mapping 比例不能消除相对差异。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.3，两个网格默认自动 Texture Space，同材质由 Texture Coordinate 的 Generated 输出驱动，不是 UV 缩放或贴图分辨率问题。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Generated 将坐标映射到各自未变形网格包围盒的 0–1。若要求条纹按场景距离对齐，改用同一个未缩放的 Empty 作为 Texture Coordinate 的 Object 来源，使两块板使用同一坐标基准。将两板宽度设为 1 和 2 场景单位，长边与 Empty 的 X 轴平行；用 X 坐标每 0.5 单位重复两色条纹。对照 Generated 预期两板条数相同；共享 Object 后应是宽度相同、宽板恰覆盖约两倍条纹周期。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.3/render/shader_nodes/input/texture_coordinate.html#outputs">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

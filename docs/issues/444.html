@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 给轻重道具同一个推力，速度增量却不同 | Impulse and VelocityChange handle mass differently | AI知道</title><meta name="description" content="Issue #444 · AI游戏 · 物理与交互 · 有文档依据，本站未实测 · Unity 给轻重道具同一个推力，速度增量却不同 | Impulse and VelocityChange handle mass differently"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/444.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 给轻重道具同一个推力，速度增量却不同 | Impulse and VelocityChange handle mass differently</h1><p class="meta">Issue #444 · AI游戏 · 物理与交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/444">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="444">
+<p>AI游戏 · 物理与交互</p>
+<h3>现象 / Symptom</h3>
+<p>UI 示范或推箱交互要让两种重量的道具获得同样瞬时速度增量，结果轻道具移动得更快。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 3D Rigidbody；非运动学刚体；比较同一次 AddForce 的不同 ForceMode。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>如果设计要无视质量的速度增量，用 VelocityChange；如果设计要同冲量下重物加速较少，则保留 Impulse。验收：用两个质量不同的道具，关闭影响读数的接触和阻尼，比较一次物理步前后的速度差，不只看最后位移。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/cn/6000.0/ScriptReference/ForceMode.VelocityChange.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

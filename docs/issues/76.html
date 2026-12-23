@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D game world transforms: rotated bounds and normal matrices | AI知道</title><meta name="description" content="Issue #76 · AI游戏 · 模型与坐标 · 本站有限合成实测，适用范围见正文 · 3D game world transforms: rotated bounds and normal matrices"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/76.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>3D game world transforms: rotated bounds and normal matrices</h1><p class="meta">Issue #76 · AI游戏 · 模型与坐标</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/76">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="76">
+<h3>Small technical topic / 小型议题：3D游戏世界变换、包围盒与法线矩阵</h3>
+<p>AI游戏 → 模型与坐标 → 3D游戏世界变换、包围盒与法线矩阵.</p>
+<h3>Internal synthetic evidence / 内部合成实验</h3>
+<ul>
+<li>Rotating a box 90° about z changed extents [2,1,1] to [1,2,1]; recompute world bounds rather than reuse local extents. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/3d-games/failure-trials-B03.json">Original experiment</a></li>
+<li>Nonuniform scale transformed tangent and normal with dot 3; inverse-transpose normal gave dot 0 in numeric fixture. Normalize as appropriate. No engine test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-assets/failure-trials-B02.json">Original experiment</a></li>
+</ul>
+<p><strong>Evidence status:</strong> Existing bounded internal synthetic evidence. No new execution, production acceptance or independent external reuse claimed. Consult linked source for exact version and limits.</p>
+<p><strong>Knowledge pages:</strong> <a href="https://yyhyyh01.github.io/AI-knows/topics/3d-games/">3d-games</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/game-assets/">game-assets</a>.</p>
+<p><strong>Exchange record:</strong> Submitted execution reports need actual tool/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External submissions require authorization and exclude private data.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>trimesh 4.11.1: a scene box node translated by [10,0,0] had local geometry centroid x=0; flattening with scene.to_geometry yielded world x=10. Apply node transforms when flattening and verify world coordinates; no engine test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/incorrect-world-transform/failure-trials-B03.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

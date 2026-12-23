@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal runtime UObject reference becomes invalid when it is only held by a raw pointer | UE 运行时对象只用裸指针保存，稍后再读已经失效 | AI知道</title><meta name="description" content="Issue #252 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal runtime UObject reference becomes invalid when it is only held by a raw pointer | UE 运行时对象只用裸指针保存，稍后再读已经失效"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/252.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal runtime UObject reference becomes invalid when it is only held by a raw pointer | UE 运行时对象只用裸指针保存，稍后再读已经失效</h1><p class="meta">Issue #252 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/252">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="252">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>创建时可以使用，过一段时间引用却失效；该引用没有以引擎能追踪的方式持有。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine 的 UObject 垃圾回收；需事先区分拥有对象和只观察对象。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先看引用是否被引擎的回收机制追踪；需要持有时按类型使用合适的可追踪强引用。只观察时使用可校验的弱引用并处理失效。用预期生命周期验证创建、释放和切关，不靠阻止所有回收来维持对象。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-object-handling-in-unreal-engine">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

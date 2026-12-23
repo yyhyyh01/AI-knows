@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 编辑器能读配置文本，导出包却提示找不到文件 | Raw text missing from the Godot export | AI知道</title><meta name="description" content="Issue #395 · AI游戏 · 打包与资源 · 有文档依据，本站未实测 · Godot 编辑器能读配置文本，导出包却提示找不到文件 | Raw text missing from the Godot export"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/395.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 编辑器能读配置文本，导出包却提示找不到文件 | Raw text missing from the Godot export</h1><p class="meta">Issue #395 · AI游戏 · 打包与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/395">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="395">
+<p>AI游戏 · 打包与资源</p>
+<h3>现象 / Symptom</h3>
+<p>同一个 <code>FileAccess.open</code> 在编辑器可读，导出的游戏无法打开随包发布的 <code>.txt</code> 配置。 / The source file opens in the editor but is absent from the exported build.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，<code>res://</code> 下的原始文本，使用 FileAccess；不是 <code>user://</code> 存档写入。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先确认导出预设与路径，再检查该文件是否作为原始数据被包含。有 Keep File 导入选项时可保留原文件；没有该选项的非资源文本，按需加到导出过滤器，避免把整个开发目录打包。验收：单独运行导出产物，记录打开结果，并比较实际读取的已知文本。 / Validate the exported build, not an editor run.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_fileaccess.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

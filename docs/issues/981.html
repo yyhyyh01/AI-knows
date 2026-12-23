@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Redis 同批写入有一条报错，回放进度却已经前推 | Redis EXEC runtime command errors do not roll back successful siblings | AI知道</title><meta name="description" content="Issue #981 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · Redis 同批写入有一条报错，回放进度却已经前推 | Redis EXEC runtime command errors do not roll back successful siblings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/981.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Redis 同批写入有一条报错，回放进度却已经前推 | Redis EXEC runtime command errors do not roll back successful siblings</h1><p class="meta">Issue #981 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/981">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="981">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>监控看到 EXEC 答复，以为进度和汇总要么都写、要么都不写；其中一条遇旧键类型错误时，另一条仍然执行了。</p>
+<h3>适用环境 / Environment</h3>
+<p>Redis 7.x，本地 MULTI/EXEC 合成特征缓存，命令能够入队，错误是在执行时由类型不符产生。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>逐项检查 EXEC 回复，不把返回数组视为每项成功。关键进度和结果需要全有或全无时用经过验证的单次状态更新或支持回滚的存储事务；已有不一致先按批 ID 对账。验收：原进度 7，计数键是非数字字符串；同批 SET 进度 8 与对计数 INCR，EXEC 可同时返回成功与计数错误，原实现进度为 8。新路径将错误标未提交，不让进度越过无有效结果的批。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://redis.io/docs/latest/develop/using-commands/transactions/#errors-inside-a-transaction">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

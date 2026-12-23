@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets UNIQUE retains apparently identical text rows | Google 表格 UNIQUE 去重后，还剩两条看着一模一样的记录 | AI知道</title><meta name="description" content="Issue #341 · AI办公 · 表格与数据 · 有文档依据，本站未实测 · Google Sheets UNIQUE retains apparently identical text rows | Google 表格 UNIQUE 去重后，还剩两条看着一模一样的记录"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/341.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google Sheets UNIQUE retains apparently identical text rows | Google 表格 UNIQUE 去重后，还剩两条看着一模一样的记录</h1><p class="meta">Issue #341 · AI办公 · 表格与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/341">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="341">
+<p>AI办公 · 表格与数据</p>
+<h3>现象 / Symptom</h3>
+<p>名字显示一样却重复出现，辅助列计算字符串长度发现其中一项末尾多了空格。 / Visually identical labels survive deduplication because one contains a trailing space.</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets UNIQUE，面向人名或标签而非必须保留空格的原始标识。 / Trailing whitespace differs in a label that is meant to be normalized.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>副本用 <code>North</code> 和 <code>North </code> 对照，先核对长度，再按业务规则在辅助列统一普通空格后去重。若仍异常，检查其他不可见字符；不要直接覆盖原始值。 / Compare text lengths and normalize only the whitespace the data contract allows.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.google.com/docs/answer/10522653?hl=en">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

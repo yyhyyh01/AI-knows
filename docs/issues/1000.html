@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化压力模拟开了两路，风险样本却是同一批复制 | One NumPy seed per worker can duplicate Monte Carlo paths | AI知道</title><meta name="description" content="Issue #1000 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 量化压力模拟开了两路，风险样本却是同一批复制 | One NumPy seed per worker can duplicate Monte Carlo paths"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1000.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化压力模拟开了两路，风险样本却是同一批复制 | One NumPy seed per worker can duplicate Monte Carlo paths</h1><p class="meta">Issue #1000 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1000">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1000">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>并行模拟把同一固定 seed 交给每个进程重新初始化，并以合并后的条数计算采样误差，实际随机情景重复。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2，CPU 本地非安全用途的合成风险模拟，固定 PCG64 与运行环境，各分片按约定执行同样的抽样调用。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>按稳定分片 ID 分配子随机流：从一个记录下来的母 SeedSequence 一次 spawn 所需子种子，再用各自子种子初始化 Generator；同一分片重跑保留同一子流，并使落盘按分片幂等。不要据此保证任意抽样值绝不相同或跨版本逐位一致。合成验收：两个旧进程各用相同 seed 时其短序列完全相同；修法应保留两个不同的 spawn_key，并在相同构建和调用顺序下按分片复现各自序列，合并不重复计算重试的分片。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/random/parallel.html#seedsequence-spawning">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

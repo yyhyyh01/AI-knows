@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OBS 耳机听得到，录制却没有该音源 | Monitor Only does not send a source to recording outputs | AI知道</title><meta name="description" content="Issue #513 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · OBS 耳机听得到，录制却没有该音源 | Monitor Only does not send a source to recording outputs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/513.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>OBS 耳机听得到，录制却没有该音源 | Monitor Only does not send a source to recording outputs</h1><p class="meta">Issue #513 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/513">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="513">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>导演耳机能听见提示音，成片没有；混音器有电平，已勾录制音轨。</p>
+<h3>适用环境 / Environment</h3>
+<p>OBS Studio 提供 Monitor Only (mute output) 的版本（如 32.x）；不把监听端点再抓进桌面音频。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>仅监听模式不送输出轨。要同时听到且录入，改为 Monitor and Output，并保留正确音轨分配；不需要监听时关闭监听。用单音源短录制对比，核对是否被桌面采集重复录入。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.obsproject.com/reference-sources#c.obs_source_set_monitoring_type">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

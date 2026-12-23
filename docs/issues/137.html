@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity Apply All updates the outer prefab rather than the nested source asset | Unity 嵌套 Prefab 点 Apply All 后，内层源资源没变 | AI知道</title><meta name="description" content="Issue #137 · AI游戏 · 开发工具与引擎 · 有文档依据，本站未实测 · Unity Apply All updates the outer prefab rather than the nested source asset | Unity 嵌套 Prefab 点 Apply All 后，内层源资源没变"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/137.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity Apply All updates the outer prefab rather than the nested source asset | Unity 嵌套 Prefab 点 Apply All 后，内层源资源没变</h1><p class="meta">Issue #137 · AI游戏 · 开发工具与引擎</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/137">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="137">
+<p>AI游戏 · 开发工具与引擎</p>
+<h3>症状 / Symptom</h3>
+<p>一个预制体放在另一个预制体里面。应用外层实例的全部覆写后，其他直接使用内层资源的地方没有变化；这不一定是保存丢失。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 的嵌套 Prefab 或 Prefab Variant；分清具体操作指向哪个资源。</p>
+<h3>处理与核查 / Diagnosis and acceptance</h3>
+<p>只有确实想让其他实例也继承时，才把相应覆写明确应用到内层源资源。应用前核对目标资产，之后放一个独立内层实例检查。不要拿 Apply All 当作跨层写入。</p>
+<h3>证据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/es/2018.3/Manual/PrefabOverridesMultiLevel.html">官方文档 / Official documentation</a>。基于文档的诊断记录；本站未执行，不代表已在你的版本复现。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>反馈自愿；如已复现，可留实际环境、现象和能公开的结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

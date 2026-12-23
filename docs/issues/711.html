@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IBKR 重连提示成功，行情却一直不再更新 | Restore lost market data on 1101; keep existing subscriptions on 1102 | AI知道</title><meta name="description" content="Issue #711 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · IBKR 重连提示成功，行情却一直不再更新 | Restore lost market data on 1101; keep existing subscriptions on 1102"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/711.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>IBKR 重连提示成功，行情却一直不再更新 | Restore lost market data on 1101; keep existing subscriptions on 1102</h1><p class="meta">Issue #711 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/711">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="711">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>两种恢复消息用了同一逻辑，丢失时没重订、保留时又重复订阅。</p>
+<h3>适用环境 / Environment</h3>
+<p>IBKR TWS API/IB Gateway 市场数据状态管理离线回放；代码针对 TWS 到 IB 服务端的 1100/1101/1102，不把客户端 socket 断开归为同一事件。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>1101 恢复但丢行情请求，重放所需行情订阅且遵守限制；1102 保留，勿重复订。可用性仍需看实际新鲜消息，不只看状态码。合成一次 1100→1101 和独立的 1100→1102，订阅日志前者只恢复缺失集合一次、后者零新增；双方尚无新报文时不得标行情已验证。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.interactivebrokers.com/docs/tws-api/doc/error/codes">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

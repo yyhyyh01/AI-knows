@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal soft reference has a path but Get returns null before asset loading | UE 软引用在面板里有资源，运行时 Get 却返回空 | AI知道</title><meta name="description" content="Issue #371 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal soft reference has a path but Get returns null before asset loading | UE 软引用在面板里有资源，运行时 Get 却返回空"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/371.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal soft reference has a path but Get returns null before asset loading | UE 软引用在面板里有资源，运行时 Get 却返回空</h1><p class="meta">Issue #371 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/371">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="371">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>面板已经填资源，但冷启动第一次读取返回空；预先在编辑器打开资产后问题可能消失。 / A configured soft path does not imply the asset is resident in memory.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine TSoftObjectPtr 已指定路径但资产尚未加载。 / A valid soft path is dereferenced before loading.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查路径后发起加载，在异步完成路径里再读取并处理加载失败；回调前不把资源当已就绪。用全新进程对照路径有效和路径错误的两个场景，并检查打包版行为。 / Validate on a cold start and handle a missing asset independently from a pending load.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/asynchronous-asset-loading-in-unreal-engine?lang=en-US">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

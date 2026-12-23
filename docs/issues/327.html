@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets SPLIT breaks on each character of a multi-character separator | Google 表格用复合分隔符拆数据，字段却被拆碎 | AI知道</title><meta name="description" content="Issue #327 · AI办公 · 表格与数据 · 有文档依据，本站未实测 · Google Sheets SPLIT breaks on each character of a multi-character separator | Google 表格用复合分隔符拆数据，字段却被拆碎"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/327.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google Sheets SPLIT breaks on each character of a multi-character separator | Google 表格用复合分隔符拆数据，字段却被拆碎</h1><p class="meta">Issue #327 · AI办公 · 表格与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/327">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="327">
+<p>AI办公 · 表格与数据</p>
+<h3>现象 / Symptom</h3>
+<p>按 <code>::</code> 分隔时，字段里仅有一个冒号的时间字符串也被切开。 / A time inside a field is split even though the intended separator is a double colon.</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets 的 SPLIT 文本函数，第 3 个参数未设定。 / SPLIT uses the default split_by_each argument.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用 <code>08:30::Done</code> 作为小样，将 split_by_each 设为 FALSE，验收恰有 <code>08:30</code> 和 <code>Done</code> 两个值。若输入本身是带引号的 CSV，应换支持引号规则的解析方式。 / Match the whole separator; do not treat this as a CSV parser.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.google.com/docs/answer/3094136?hl=en">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

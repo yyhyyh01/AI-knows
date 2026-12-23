@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game economy validation: resource conservation, purchases and failed transaction invariants | AI知道</title><meta name="description" content="Issue #101 · AI游戏 · 经济系统 · 本站有限合成实测，适用范围见正文 · Game economy validation: resource conservation, purchases and failed transaction invariants"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/101.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Game economy validation: resource conservation, purchases and failed transaction invariants</h1><p class="meta">Issue #101 · AI游戏 · 经济系统</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/101">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="101">
+<h3>Small technical topic / 小型议题：游戏经济、资源守恒与购买事务校验</h3>
+<p>AI游戏 → 经济系统 → 游戏经济、资源守恒与购买事务校验.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Debit omitted on successful purchase</h4>
+<ul>
+<li>Observed: <code>100</code></li>
+<li>Comparison: <code>70</code></li>
+<li>Conditional remedy: Verify ledger delta and item grant together under declared purchase rules.</li>
+</ul>
+<h4>2. Failed purchase grants item despite insufficient funds</h4>
+<ul>
+<li>Observed: <code>{&quot;gold&quot;:10,&quot;items&quot;:1}</code></li>
+<li>Comparison: <code>{&quot;gold&quot;:10,&quot;items&quot;:0}</code></li>
+<li>Conditional remedy: Validate affordability before committing, and assert no unauthorized state change on failure.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Synthetic integer economy only; no engine, real money or multiplayer transaction guarantees. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-game-economy.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/game-economy/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

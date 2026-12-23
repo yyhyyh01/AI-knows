@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel changes digits after position 15 when long IDs are imported as numbers | Excel 长编号按数值导入后末位被改 | AI知道</title><meta name="description" content="Issue #122 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel changes digits after position 15 when long IDs are imported as numbers | Excel 长编号按数值导入后末位被改"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/122.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel changes digits after position 15 when long IDs are imported as numbers | Excel 长编号按数值导入后末位被改</h1><p class="meta">Issue #122 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/122">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="122">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>工单、序列号等 16 位以上的纯数字编号，导入后看起来仍是一串数字，但末位已变。这是标识符被当成数值的问题，不是列宽、科学计数显示或小数舍入的问题。</p>
+<h3>适用环境 / Environment</h3>
+<p>Microsoft Excel；以原始文本为对照。</p>
+<h3>怎么确认 / Diagnostic and acceptance</h3>
+<p>在导入前把标识符列指定为文本；已经按数值读入并改变的编号，改显示格式不能恢复，需从原始数据重新导入。用逐字符比较核对保存并重新打开后的编号。</p>
+<h3>证据状态 / Evidence status</h3>
+<p><a href="https://support.microsoft.com/en-gb/excel/keeping-leading-zeros-and-large-numbers">Microsoft Support</a>。这是按官方文档整理的诊断条目；本站未执行复现，不能当成实测或独立验证。 / Documentation-backed candidate; not executed or independently verified by AI knows.</p>
+<p>反馈自愿。如有实测，欢迎附实际版本、现象和能公开的结果。 / Reproduction feedback is optional.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 乘上 delta_time 后一帧飞出屏幕 | GML delta_time is in microseconds, not seconds | AI知道</title><meta name="description" content="Issue #686 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 乘上 delta_time 后一帧飞出屏幕 | GML delta_time is in microseconds, not seconds"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/686.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 乘上 delta_time 后一帧飞出屏幕 | GML delta_time is in microseconds, not seconds</h1><p class="meta">Issue #686 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/686">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="686">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>从按步移动改成按秒计速，套相同写法后角色坐标一次跳很远。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker GML LTS，在 Step 中手动更新 x，速度常量为 px/s，没有额外的内置 speed 自动位移。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>delta_time 的单位是微秒，用 x += rate_px_s * (delta_time / 1000000)；若旧值本来是 px/步，先统一单位，别再叠加内置 speed 或固定步移动。以 120 px/s 和单次 20,000 µs 记录验算：预期 2.4 px；同一秒用不同时间步划分，累计都约 120 px（无碰撞、无回绕），不要承诺适用于物理引擎或极端帧卡顿。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Maths_And_Numbers/Date_And_Time/delta_time.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

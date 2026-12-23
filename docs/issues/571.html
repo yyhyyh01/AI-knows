@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 剪短音频时，编辑点总跳到整帧 | Show Audio Time Units for sample-level audio edits | AI知道</title><meta name="description" content="Issue #571 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Premiere 剪短音频时，编辑点总跳到整帧 | Show Audio Time Units for sample-level audio edits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/571.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 剪短音频时，编辑点总跳到整帧 | Show Audio Time Units for sample-level audio edits</h1><p class="meta">Issue #571 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/571">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="571">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>独立对白轨去短噪声时，编辑点只能落在视频帧边界上。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 桌面版，独立音频片段，序列固定帧率。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在 Timeline 面板菜单打开 Show Audio Time Units，音频显示选 Audio Samples，再放大波形修音频；保持视频帧率不变并检查未连带移动视频。验收：25 fps/48 kHz 时每帧对应 1920 个样本，检查独立音频编辑点可落在两个视频帧边界间，画面切点不变；导出 PCM 对照试听确认目标音未被切掉。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/organize-media/apply-labeling/change-timecode-display-format.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

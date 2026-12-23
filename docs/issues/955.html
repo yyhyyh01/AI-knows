@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>求解器报告成功，组合风险上限却被写成下限 | SLSQP legacy inequality constraints require a nonnegative function | AI知道</title><meta name="description" content="Issue #955 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 求解器报告成功，组合风险上限却被写成下限 | SLSQP legacy inequality constraints require a nonnegative function"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/955.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>求解器报告成功，组合风险上限却被写成下限 | SLSQP legacy inequality constraints require a nonnegative function</h1><p class="meta">Issue #955 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/955">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="955">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>配置希望 x≤1，却把表达式 x−1 登记为 ineq，优化成功后结果违反业务真正的上限。</p>
+<h3>适用环境 / Environment</h3>
+<p>SciPy 1.17 minimize(method=&#39;SLSQP&#39;)，字典形式 ineq，纯离线单变量约束测试，不涉及投资决策。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>字典 ineq 要求 fun(x)≥0；上限用 1−x，或使用有明确上下界的约束对象。验收须对原业务值独立检查，不只认 success。合成验收：目标 min (x−2)²、0≤x≤3，本应另加 x≤1；错符号可取约 2，修复应得约 1，并验证原上限残差和求解状态。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.optimize.minimize.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两笔报价离评分时刻一样远，pandas 选了未来那笔 | pandas get_indexer nearest ties prefer the later timestamp | AI知道</title><meta name="description" content="Issue #988 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 两笔报价离评分时刻一样远，pandas 选了未来那笔 | pandas get_indexer nearest ties prefer the later timestamp"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/988.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>两笔报价离评分时刻一样远，pandas 选了未来那笔 | pandas get_indexer nearest ties prefer the later timestamp</h1><p class="meta">Issue #988 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/988">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="988">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>旧回放用 nearest 补非整点的报价，时间差都在允许范围内，却在平局时读到评分时尚未到达的数据。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 2.2.3 DatetimeIndex.get_indexer；唯一递增的报价可用时间，同一标的，因果联结。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>容许时间差只约束距离，不约束方向。对只能读当时及以前的场景用 method=&#39;pad&#39; 并设最大时效，按可用时间而不是源事件标签匹配；-1 必须标无匹配，不能直接拿去取数组最后一行。合成验收：09:30 和 09:32 报价分别为 100、110，查询 09:31、容差 1 分钟，nearest 取 110，pad 取 100；查询早于首条报价时不得有值。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.Index.get_indexer.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

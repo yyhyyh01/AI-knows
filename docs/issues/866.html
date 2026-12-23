@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>触及触发价后，模拟持仓不应该立刻算成交 | Separate a LEAN LimitIfTouched trigger from the subsequent fill | AI知道</title><meta name="description" content="Issue #866 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 触及触发价后，模拟持仓不应该立刻算成交 | Separate a LEAN LimitIfTouched trigger from the subsequent fill"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/866.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>触及触发价后，模拟持仓不应该立刻算成交 | Separate a LEAN LimitIfTouched trigger from the subsequent fill</h1><p class="meta">Issue #866 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/866">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="866">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>本地回测账本在触价时就把模拟单计入持仓，但价格尚未到最终限价，平台订单事件没有成交。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN 默认 EquityFillModel，常规会话、已提交的模拟 LimitIfTouched 单；无真实券商。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>LIT 先触发限价逻辑，之后满足成交条件才变成有成交回报；跟踪触发状态和 Fill 分开，记账只读平台成交增量。合成验收：买入模拟单触发价 101、限价 100，先用不触发对照；下一段低价 100.8 且买报价收盘 100.9，仅触发不记持仓；再给有效报价使买报价收盘低于 100、卖报价 99.9，验证回测只在该后续事件实际成交后更新持仓。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/order-types/limit-if-touched-orders">官方文档 / Official documentation</a></li>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/reality-modeling/trade-fills/supported-models/equity-model#04-Limit-if-Touched-Orders">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

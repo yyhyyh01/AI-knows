@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal mesh using Complex As Simple cannot simulate its own body | UE 网格能挡住别的刚体，自己却不能启用物理模拟 | AI知道</title><meta name="description" content="Issue #347 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal mesh using Complex As Simple cannot simulate its own body | UE 网格能挡住别的刚体，自己却不能启用物理模拟"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/347.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal mesh using Complex As Simple cannot simulate its own body | UE 网格能挡住别的刚体，自己却不能启用物理模拟</h1><p class="meta">Issue #347 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/347">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="347">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>物体作为障碍时碰撞正确，想让该网格自身落下或受力却无法启用模拟。 / The obstacle collides with other bodies but cannot itself be simulated.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine 静态网格资产启用 Use Complex Collision As Simple。 / Mesh collision complexity is set to Use Complex Collision As Simple.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>给需要模拟的物体配置简单碰撞并使用与简单形状兼容的复杂度选项。检查同一资产的自由落体和落地形状；保留静态障碍单独测试，别把这个限制当成 Query Only 导致的全体物理响应关闭。 / Use compatible simple collision for the dynamic asset, and verify drop and contact.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?lang=en-US">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

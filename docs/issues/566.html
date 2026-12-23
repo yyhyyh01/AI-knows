@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 镜头一移动，固定 HUD 按钮的点击位置就偏了 | Draw GUI hit tests need GUI-space pointer coordinates | AI知道</title><meta name="description" content="Issue #566 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 镜头一移动，固定 HUD 按钮的点击位置就偏了 | Draw GUI hit tests need GUI-space pointer coordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/566.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 镜头一移动，固定 HUD 按钮的点击位置就偏了 | Draw GUI hit tests need GUI-space pointer coordinates</h1><p class="meta">Issue #566 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/566">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="566">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>固定角落的 Draw GUI 按钮仍画在原处，但相机偏移或 GUI 缩放后点击位置偏离。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker LTS，普通实例 Draw GUI 绘制矩形，Step 中使用房间 mouse_x/y 对比 GUI 几何；非新版 UI Layer 特例。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>绘制和命中均使用 GUI 坐标，以 <code>device_mouse_x_to_gui(0)</code> 与 <code>device_mouse_y_to_gui(0)</code> 取得指针位置，独立检测按下，不手工叠加镜头偏移。验收：镜头原位和平移后、两档窗口大小分别点击按钮内外，内点命中、外点不误触。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Game_Input/Device_Input/device_mouse_x_to_gui.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回放器持有读事务，写入进度时却报 SQLITE_BUSY_SNAPSHOT | SQLite WAL cannot promote a stale read snapshot to a writer | AI知道</title><meta name="description" content="Issue #825 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 回放器持有读事务，写入进度时却报 SQLITE_BUSY_SNAPSHOT | SQLite WAL cannot promote a stale read snapshot to a writer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/825.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>回放器持有读事务，写入进度时却报 SQLITE_BUSY_SNAPSHOT | SQLite WAL cannot promote a stale read snapshot to a writer</h1><p class="meta">Issue #825 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/825">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="825">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>两个连接共用离线回放数据库；X 先读进度，Y 成功更新后，X 在旧读事务里尝试写时总失败。</p>
+<h3>适用环境 / Environment</h3>
+<p>SQLite WAL；两个独立连接；X 用延迟事务 BEGIN 后实际读取建立快照。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Y 提交后，X 的旧快照不能升级写事务。结束旧事务后重读新状态，重做整个读改写链；对于确实短且一开始就要写的事务，可考虑 BEGIN IMMEDIATE 并处理写锁竞争。验收：X 读 cursor=0，Y 将它改为 1 并提交，X 旧事务写触发扩展错误码；X 回滚、重读 1 后重新计算才可写 2。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://sqlite.org/isolation.html">官方文档 / Official documentation</a></li>
+<li><a href="https://www.sqlite.org/rescode.html#busy_snapshot">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

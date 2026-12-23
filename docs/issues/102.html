@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skeletal animation interpolation: quaternion sign continuity and normalization | AI知道</title><meta name="description" content="Issue #102 · AI游戏 · 角色动画 · 本站有限合成实测，适用范围见正文 · Skeletal animation interpolation: quaternion sign continuity and normalization"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/102.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Skeletal animation interpolation: quaternion sign continuity and normalization</h1><p class="meta">Issue #102 · AI游戏 · 角色动画</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/102">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="102">
+<h3>Small technical topic / 小型议题：骨骼动画插值、四元数符号与归一化</h3>
+<p>AI游戏 → 角色动画 → 骨骼动画插值、四元数符号与归一化.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Equivalent opposite-sign quaternions linearly cancel</h4>
+<ul>
+<li>Observed: <code>0</code></li>
+<li>Comparison: <code>1</code></li>
+<li>Conditional remedy: For shortest-path interpolation when intended, resolve quaternion sign and normalize; handle long-arc requirements separately.</li>
+</ul>
+<h4>2. Unnormalized interpolation midpoint has nonunit norm</h4>
+<ul>
+<li>Observed: <code>0.707107</code></li>
+<li>Comparison: <code>1</code></li>
+<li>Conditional remedy: Normalize nonzero interpolated quaternion or use the appropriate engine interpolation; test rotations visually.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Quaternion arithmetic only; no skeleton import, retargeting or engine animation. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-skeletal-animation.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/skeletal-animation/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

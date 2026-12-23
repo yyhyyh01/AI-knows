@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video resize and crop: aspect ratio, ROI bounds and padding | AI知道</title><meta name="description" content="Issue #23 · AI影视 · 视频后期 · 本站有限合成实测，适用范围见正文 · Video resize and crop: aspect ratio, ROI bounds and padding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/23.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Video resize and crop: aspect ratio, ROI bounds and padding</h1><p class="meta">Issue #23 · AI影视 · 视频后期</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/23">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="23">
+<h3>Small technical topic / 小型议题：视频裁剪、缩放与画幅适配</h3>
+<p>AI影视 → 视频后期 → 视频裁剪、缩放与画幅适配.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>A 5×5 crop starting at (8,8) in a 10×10 array silently yielded 2×2. Explicit padding yielded 5×5; reject instead when padding is not allowed. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-cropping/failure-trials-B02.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/video-cropping/">Knowledge page</a></li>
+<li>Pillow resize to 20×10 distorted a square; contain preserved 10×10 under fit-within semantics. Fit and fill require different policies. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/aspect-ratio-conversion/failure-trials-B02.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/aspect-ratio-conversion/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> Existing internal synthetic fixtures only, with the exact version, reproduction and limits in the linked records. Not new runs, production acceptance or independently verified external reuse. Apply only when the documented task constraints match.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>Python 3.13.5 arithmetic model: adding 0.11 ten times with integer truncation at each step ended at 0, versus 1 when truncating only the sum. Keep fractional coordinate state and quantize at output when accumulated subpixel movement matters; no resampling, encoder or visual-quality test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/quality-loss/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

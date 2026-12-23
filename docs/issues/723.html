@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IBKR 行情回调在更新，监控却把延时报成实时 | Gate freshness by the returned marketDataType per request | AI知道</title><meta name="description" content="Issue #723 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · IBKR 行情回调在更新，监控却把延时报成实时 | Gate freshness by the returned marketDataType per request"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/723.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>IBKR 行情回调在更新，监控却把延时报成实时 | Gate freshness by the returned marketDataType per request</h1><p class="meta">Issue #723 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/723">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="723">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>行情报文持续进来，但源是 delayed 或 frozen，前端因连接正常显示实时。</p>
+<h3>适用环境 / Environment</h3>
+<p>IBKR TWS API 行情回调离线重放，区分请求设置和返回类型 1/2/3/4，不访问真实账户。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>按 reqId 读取 EWrapper.marketDataType 的实际类型，未知状态不宣称实时；即使类型 1 还需通过时间戳和会话新鲜度检查。fixture 回放 reqId A=3、有新到达的旧数据，B=1 且时刻在允许范围，只有 B 可过实时门；之后 A 的类型改 1 但仍只有旧数据时仍不过。别为验证购买数据订阅。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.interactivebrokers.com/docs/tws-api/doc/md/delayed-data">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

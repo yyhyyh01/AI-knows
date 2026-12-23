@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuckDB 特征联结拿到未来一笔报价，早于首条报价的行还消失了 | Use a backward ASOF LEFT JOIN on quote availability time | AI知道</title><meta name="description" content="Issue #756 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · DuckDB 特征联结拿到未来一笔报价，早于首条报价的行还消失了 | Use a backward ASOF LEFT JOIN on quote availability time"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/756.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>DuckDB 特征联结拿到未来一笔报价，早于首条报价的行还消失了 | Use a backward ASOF LEFT JOIN on quote availability time</h1><p class="meta">Issue #756 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/756">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="756">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>回测对照发现报价记录晚于决策记录，且样本前几行悄悄减少。</p>
+<h3>适用环境 / Environment</h3>
+<p>DuckDB 1.4 ASOF JOIN，按同一资产关联，右表 available_at 已是报价可用时点；同资产时刻唯一。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>显式写 ASOF LEFT JOIN，等键 symbol，相对条件 decision_at &gt;= available_at；右侧时间上取最近不晚于决策的一条。若同刻尚不可用须用严格 &gt; 或更细到达序列；另设陈旧上限并保留缺标。合成报价 09:30=100、09:32=110，决策 09:29/09:31/09:33：左表三行保留，预期缺失/100/110；任何右时间晚于左均失败。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://duckdb.org/docs/1.4/sql/query_syntax/from#as-of-joins">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

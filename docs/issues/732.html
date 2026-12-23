@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 居中均线对齐好看，回测却用到了下一根 K 线 | A centered fixed rolling window can see a future bar | AI知道</title><meta name="description" content="Issue #732 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · pandas 居中均线对齐好看，回测却用到了下一根 K 线 | A centered fixed rolling window can see a future bar"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/732.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 居中均线对齐好看，回测却用到了下一根 K 线 | A centered fixed rolling window can see a future bar</h1><p class="meta">Issue #732 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/732">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="732">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>只改下一条价格，上一时点的模型特征也改变，走时序切分仍有漏。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 3.x，时间升序、按品种独立，3 个观测固定窗，生成收盘已可用之后的特征。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>center=True 把窗口结果放在中点，看起来不滞后却包含未来。用右端标记的尾随窗 center=False；若预定在当前收盘前产分，必须按可用时点再推迟，不能直接用当前收盘。合成 [2,4,6,100]，在第三条中心结果是 (4+6+100)/3，尾随为 4；将最后一条改为 1000 时，第三条在线特征仍应为 4。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rolling.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

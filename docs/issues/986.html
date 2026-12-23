@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟收盘单还没到收盘，却已经不允许提交 | LEAN MarketOnClose has a submission buffer before the simulated close | AI知道</title><meta name="description" content="Issue #986 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 模拟收盘单还没到收盘，却已经不允许提交 | LEAN MarketOnClose has a submission buffer before the simulated close"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/986.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>模拟收盘单还没到收盘，却已经不允许提交 | LEAN MarketOnClose has a submission buffer before the simulated close</h1><p class="meta">Issue #986 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/986">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="986">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>离线回放认为任意盘中时点都可以提交收盘模拟动作，剩十分钟时收到失败，但账本还当成已排队。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN 本地模拟，保留默认 MOC submission buffer，合成交易日 16:00 收盘，证券/模型本身支持 MOC。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认门槛是收盘前至少 15 分半，不是到收盘前都行。用该标的会话收盘和实际配置计算模型门禁，检查 OrderResponse；已受理也不等于成交。验收：16:00 关闭时，15:43 的合成意图不因本门槛被拒、15:46 应判过晚；把合成会话关闭挪到 13:00 后，门槛应随会话挪到 12:44:30。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/order-types/market-on-close-orders">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender compositor transparency looks wrong when straight and premultiplied alpha are mixed | Blender 合成透明边缘不对，先查 Alpha 表示 | AI知道</title><meta name="description" content="Issue #139 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Blender compositor transparency looks wrong when straight and premultiplied alpha are mixed | Blender 合成透明边缘不对，先查 Alpha 表示"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/139.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender compositor transparency looks wrong when straight and premultiplied alpha are mixed | Blender 合成透明边缘不对，先查 Alpha 表示</h1><p class="meta">Issue #139 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/139">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="139">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>一张透明素材叠到背景上后，半透明边缘不符合预期。输入图已经预乘却被当作直通，或者反过来，是一个需要单独检查的条件。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender Compositor；混合带透明通道的渲染与外部图像。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>厘清每一路 RGB 与 Alpha 的约定，再用 Alpha Convert 在确实需要的边界转换；输出前核对 Blender 合成输出期望的表示。在深浅两种背景上用同一半透明样条检查，别把转换开关每处都打开。</p>
+<h3>证据状态 / Evidence</h3>
+<p><a href="https://docs.blender.org/manual/en/3.6/compositing/types/converter/alpha_convert.html">官方文档 / Official documentation</a>。文档支持；本站未执行复现，也没有独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>如实际复现，欢迎自愿留下工具版本、条件和能公开的结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

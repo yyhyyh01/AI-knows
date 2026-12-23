@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEAN 标的轮换越跑越慢，旧聚合器还挂着 | Unregister automatic consolidators when a dynamic universe evicts a symbol | AI知道</title><meta name="description" content="Issue #823 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · LEAN 标的轮换越跑越慢，旧聚合器还挂着 | Unregister automatic consolidators when a dynamic universe evicts a symbol"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/823.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LEAN 标的轮换越跑越慢，旧聚合器还挂着 | Unregister automatic consolidators when a dynamic universe evicts a symbol</h1><p class="meta">Issue #823 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/823">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="823">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>维护配置中的标的数量恒定，但长时间离线回测的注册对象数随标的进出持续上涨。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN；动态 universe，按标的创建并向 SubscriptionManager 自动注册聚合器。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>记录每个标的实际注册的聚合器对象，处理移除事件时用 RemoveConsolidator 按相同实例注销并清理自己的引用；有共享所有者时先检查引用关系，不把退出 universe 误当作必须清仓。验收：合成 A→B→A，跟踪同用途注册数每轮稳定为 1，B 离场后旧对象不计入更新，A 返回后不重复订阅。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/consolidating-data/consolidator-types/count-consolidators">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

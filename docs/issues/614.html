@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 自制顶点四边形把别的图标也画出来了 | vertex_texcoord uses whole texture-page UVs | AI知道</title><meta name="description" content="Issue #614 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · GameMaker 自制顶点四边形把别的图标也画出来了 | vertex_texcoord uses whole texture-page UVs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/614.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 自制顶点四边形把别的图标也画出来了 | vertex_texcoord uses whole texture-page UVs</h1><p class="meta">Issue #614 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/614">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="614">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>同一个图标用 <code>draw_sprite</code> 正常，改用自建 vertex buffer 后却出现压缩的整张图集或其他资源的色块。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker GML 顶点缓冲，普通位图 sprite 的某子图，多个资源打包到一张 texture page；不是矢量或骨骼动画 sprite。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>vertex_texcoord</code> 的 0 到 1 是整张 texture page，不是本图矩形；不要照搬 <code>draw_vertex_texture</code> 的相对坐标。用同一子图的 <code>sprite_get_texture</code> 和 <code>sprite_get_uvs</code>，数组前四项取左/上/右/下边界填入四角；若源图透明边裁切并要求原尺寸定位，再按返回的原始边距和保留比例补定位。用两个未裁边且已确认同页、颜色不同的图标，顶点版须与同一子图的普通绘制取样一致，不出现另一图标，再切换子图验证。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Drawing/Primitives/Primitives_And_Vertex_Formats.htm">官方文档 / Official documentation</a></li>
+<li><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Information/sprite_get_uvs.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

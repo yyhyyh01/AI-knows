@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 表格能看到历史 GOOGLEFINANCE，脚本读出来却是 #N/A | Historical GOOGLEFINANCE output is not available through the Sheets API | AI知道</title><meta name="description" content="Issue #634 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Google 表格能看到历史 GOOGLEFINANCE，脚本读出来却是 #N/A | Historical GOOGLEFINANCE output is not available through the Sheets API"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/634.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google 表格能看到历史 GOOGLEFINANCE，脚本读出来却是 #N/A | Historical GOOGLEFINANCE output is not available through the Sheets API</h1><p class="meta">Issue #634 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/634">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="634">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>同一张表在浏览器能显示指定日期的历史数值，Sheets API 或 Apps Script 读取对应格却返回错误而非常规数字。</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets <code>GOOGLEFINANCE</code> 带日期参数的历史结果，不泛指所有 #N/A、市场代码错误或无行情。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>官方明确历史结果不能通过这些接口下载或读取，不能靠重复请求、改读取渲染选项把错误变成数字。若自动化必须接入历史数据，改用允许此用途且可追溯的历史数据来源；用测试表的普通数值格和在界面已显示的历史结果并列，确认普通格读取正常，与受限格区分。替换来源后按已知小样核对时间、时区、单位和数据来源，缺失仍显式标记而不是填零。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.google.com/docs/answer/3093281?hl=en">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

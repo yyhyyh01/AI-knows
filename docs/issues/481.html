@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 加 Draw 事件后只显示血量，角色图没了 | Custom Draw replaces default sprite drawing | AI知道</title><meta name="description" content="Issue #481 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 加 Draw 事件后只显示血量，角色图没了 | Custom Draw replaces default sprite drawing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/481.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 加 Draw 事件后只显示血量，角色图没了 | Custom Draw replaces default sprite drawing</h1><p class="meta">Issue #481 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/481">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="481">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>角色实例还能移动，但加了绘制数字的代码后只显示数字。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker，已分配 sprite 且实例可见，使用常规 Draw，不是 Draw GUI。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>自定义 Draw 不再隐式绘制默认 sprite；需要保留时，在画文字前调用一次 <code>draw_self()</code>。对照不设 Draw、只画文字、同时绘制默认图像三种状态，验证角色与文字都可见且原动画正常。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Draw_Events.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

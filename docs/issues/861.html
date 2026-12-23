@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IBKR 启动日志走了 error 回调，却不是行情连接失败 | TWS farm-ready codes are informational even via the error callback | AI知道</title><meta name="description" content="Issue #861 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · IBKR 启动日志走了 error 回调，却不是行情连接失败 | TWS farm-ready codes are informational even via the error callback"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/861.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>IBKR 启动日志走了 error 回调，却不是行情连接失败 | TWS farm-ready codes are informational even via the error callback</h1><p class="meta">Issue #861 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/861">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="861">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>回放接入管理器收到 2104、2106 或 2158 就判启动失败，实际文本表示数据服务连接正常。</p>
+<h3>适用环境 / Environment</h3>
+<p>IBKR TWS API 客户端回调分类器，按 IBKR 消息代码表；仅用离线模拟事件，不需要登录。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>按代码和含义分类，2104 市场数据、2106 历史数据、2158 合约定义服务正常只记通知；不能用同一个事件替代所有流的就绪检查。验收：注入这三个 code 不转换到 fatal/重连；注入 2105 应记录历史数据服务断开，且不被宽泛的 21xx 忽略规则吞掉。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://interactivebrokers.github.io/tws-api/message_codes.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

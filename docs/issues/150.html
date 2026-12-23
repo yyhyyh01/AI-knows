@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel PivotTable refresh still excludes rows appended outside a fixed source range | Excel 透视表刷新后仍没算新增行 | AI知道</title><meta name="description" content="Issue #150 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel PivotTable refresh still excludes rows appended outside a fixed source range | Excel 透视表刷新后仍没算新增行"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/150.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel PivotTable refresh still excludes rows appended outside a fixed source range | Excel 透视表刷新后仍没算新增行</h1><p class="meta">Issue #150 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/150">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="150">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>新数据加在原范围下方，刷新没有报错，但计数与汇总金额仍没有纳入新增行。刷新只能读到当前定义的来源。</p>
+<h3>环境 / Environment</h3>
+<p>Excel 工作表数据透视表，源数据是固定地址范围而非 Excel Table。</p>
+<h3>处理与验收 / Diagnosis and acceptance</h3>
+<p>核对透视表数据源边界；按需扩大，或把源数据整理成 Excel Table 并正式改接该表。添加一条有辨识度的新行后刷新并核对汇总，不能只凭刷新提示判定。</p>
+<h3>证据状态 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data">官方文档 / Official documentation</a>。文档支持，本站未执行复现，未作独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>反馈自愿；如果做过，可附实际版本、现象及可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

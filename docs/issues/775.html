@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>因子横盘时 rolling.corr 是 NaN，不是零相关 | pandas rolling correlation is undefined for zero-variance windows | AI知道</title><meta name="description" content="Issue #775 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 因子横盘时 rolling.corr 是 NaN，不是零相关 | pandas rolling correlation is undefined for zero-variance windows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/775.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>因子横盘时 rolling.corr 是 NaN，不是零相关 | pandas rolling correlation is undefined for zero-variance windows</h1><p class="meta">Issue #775 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/775">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="775">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>对齐窗口变平时输出 NaN，风险门把空值填零当成已验证的近零相关。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas Rolling.corr，窗口变平（市场休市沿用旧价或输入真恒定）。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>核查有效共同样本数、每列窗口方差及数据新鲜度，留 NaN 和原因码；风险门消费时视为没有估计，不能全局填为0绕过。验收：窗3，[1,1,1] vs [1,2,3] 最后一行必须为未定义，不能通过‘近零相关’门；换成两列同为[1,2,3]应为1（浮点容差），少于3对样本输出未就绪。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.api.typing.Rolling.corr.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

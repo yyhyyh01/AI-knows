@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 在 Inspector 改数值时，预览对象反复生成或报错 | OnValidate is for data validation, not creating scene objects | AI知道</title><meta name="description" content="Issue #576 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unity 在 Inspector 改数值时，预览对象反复生成或报错 | OnValidate is for data validation, not creating scene objects"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/576.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 在 Inspector 改数值时，预览对象反复生成或报错 | OnValidate is for data validation, not creating scene objects</h1><p class="meta">Issue #576 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/576">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="576">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>把创建场景预览写进 OnValidate，加载场景或频繁编辑参数时，可能多出预览或报错。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 Editor，MonoBehaviour.OnValidate。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>OnValidate 调用频繁，也可能在加载线程运行；只进行数据校验，如字段范围约束。创建或删除预览改用明确位于编辑器主线程的自定义 Inspector 按钮等路径，且重建不能堆对象。验收：连续改三次参数并重开场景，字段校验有效、预览不增加；手动重建才出现一份预览，再重建仍只有一份。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/monobehaviour/onvalidate">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

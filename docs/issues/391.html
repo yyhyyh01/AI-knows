@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 调用 play 后同帧读取仍是旧姿势 | AnimationPlayer.play does not apply the first pose immediately | AI知道</title><meta name="description" content="Issue #391 · AI游戏 · 动画 · 有文档依据，本站未实测 · Godot 调用 play 后同帧读取仍是旧姿势 | AnimationPlayer.play does not apply the first pose immediately"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/391.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 调用 play 后同帧读取仍是旧姿势 | AnimationPlayer.play does not apply the first pose immediately</h1><p class="meta">Issue #391 · AI游戏 · 动画</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/391">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="391">
+<p>AI游戏 · 动画</p>
+<h3>现象 / Symptom</h3>
+<p>切换动画后立即读取动画控制的属性，读取结果还是先前状态。 / A property read immediately after play can still see the previous state.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5；直接控制 AnimationPlayer，单轨、无过渡的最小场景。不是 AnimationTree 状态机。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用独立属性轨在时间 0 设一个与旧状态不同的值。对比 play 后立即读取和 play 后先调用 <code>advance(0)</code> 再读取；预期后一种立即读到新轨首值。已有过渡或其它逻辑写同一属性时先隔离变量。 / Compare a same-call property read with and without <code>advance(0)</code> in a no-blend fixture.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_animationplayer.html#class-animationplayer-method-play">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

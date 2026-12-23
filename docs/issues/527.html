@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 读 CSV 选对了列，输出接口的列顺序仍错 | read_csv usecols selects columns without imposing their order | AI知道</title><meta name="description" content="Issue #527 · AI办公 · 文件及接口格式 · 有文档依据，本站未实测 · pandas 读 CSV 选对了列，输出接口的列顺序仍错 | read_csv usecols selects columns without imposing their order"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/527.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 读 CSV 选对了列，输出接口的列顺序仍错 | read_csv usecols selects columns without imposing their order</h1><p class="meta">Issue #527 · AI办公 · 文件及接口格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/527">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="527">
+<p>AI办公 · 文件及接口格式</p>
+<h3>现象 / Symptom</h3>
+<p>usecols=[&#39;id&#39;,&#39;amount&#39;] 读入 amount,id,note 表头，按位置接收的下游列错位。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas read_csv，调用者需要精确列顺序；具备 usecols 列选择接口。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>usecols 仅选择集合；读取后按契约列清单显式选列，例如 <code>df = pd.read_csv(path, usecols=cols)[cols]</code>。缺列应报告 schema 不符，不静默补空。用表头互换的两份同内容输入，断言 list(df.columns)==[&#39;id&#39;,&#39;amount&#39;] 且字段值对应，重读交付文件验证顺序一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/version/2.0/reference/api/pandas.read_csv.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

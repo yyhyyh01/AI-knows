@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>填了 2 个价格单位，Pine 模拟跟踪距离却只有 0.5 | Pine trail_offset is counted in ticks, not price units | AI知道</title><meta name="description" content="Issue #920 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 填了 2 个价格单位，Pine 模拟跟踪距离却只有 0.5 | Pine trail_offset is counted in ticks, not price units"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/920.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>填了 2 个价格单位，Pine 模拟跟踪距离却只有 0.5 | Pine trail_offset is counted in ticks, not price units</h1><p class="meta">Issue #920 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/920">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="920">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>模拟图上跟踪线比参数界面给出的距离近很多，检查发现把价格差直接填进了以 tick 为单位的参数。</p>
+<h3>适用环境 / Environment</h3>
+<p>Pine Script v6 历史离线模拟，单一固定最小跳动 0.25 的合成标的，用 trail_price 设定单一绝对激活价。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>trail_price 是绝对值；trail_offset 和另一种激活方式 trail_points 用 tick 数。先以已知最小跳动转换并验证整数网格，并把跟踪线理论距离和实际模拟成交价分开记录。合成验收：价格距离 2.00 需要 8 tick，直接填 2 只得 0.50；在激活后最高价 104 的长向模拟场景，理论跟踪线应为 102，不对下一次成交价作保证。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.tradingview.com/pine-script-docs/concepts/strategies/#trailing-stops">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

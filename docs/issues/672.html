@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 换角色动画覆盖控制器后没从待机开始 | Swapping a same-base Animator Override Controller keeps the current state | AI知道</title><meta name="description" content="Issue #672 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity 换角色动画覆盖控制器后没从待机开始 | Swapping a same-base Animator Override Controller keeps the current state"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/672.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 换角色动画覆盖控制器后没从待机开始 | Swapping a same-base Animator Override Controller keeps the current state</h1><p class="meta">Issue #672 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/672">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="672">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>更换角色皮肤的动画片段后，界面仍停在先前动作状态；开发者把换控制器误当成进入待机。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 Mecanim，运行时给同一个 Animator 换一个基于同一 AnimatorController 的 AnimatorOverrideController；不是更换节点层级或更换整个状态机。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>同底座的 Override 会换片段而不重进默认状态。要保动作就不用额外复位，若需求是马上待机，则换完后明确 Animator.Play(&quot;Base Layer.Idle&quot;, 0, 0f)，使用工程里的正确层级和状态名，不把它当清除全部参数。在无其他自动转换的测试控制器，两分支各从 Preview 状态切换同底座覆写：下一次 Animator 求值后核对仅赋值仍在 Preview，显式 Play 则进 Idle；不推断所有进度、事件与其他控制器都一样。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Animator-runtimeAnimatorController.html">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Animator.Play.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

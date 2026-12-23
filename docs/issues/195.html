@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel dates are sorted as text after CSV import | Excel 导入的日期按字排序，没按年月日排 | AI知道</title><meta name="description" content="Issue #195 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel dates are sorted as text after CSV import | Excel 导入的日期按字排序，没按年月日排"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/195.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel dates are sorted as text after CSV import | Excel 导入的日期按字排序，没按年月日排</h1><p class="meta">Issue #195 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/195">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="195">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>日期看似正常，但排序结果跟日历顺序不一致；更改单元格显示格式也没修好。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 导入日期字符串，列中可能同时有文本日期和真正的日期值。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在副本先识别文本与数值日期；格式明确的字符串可转为日期值。对含歧义的日月顺序先确认源格式和地区设置，不能默认 DATEVALUE 会按所需格式解释。用跨月样本、原行编号核对转换和排序；保留原始字段。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/convert-dates-stored-as-text-to-dates">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

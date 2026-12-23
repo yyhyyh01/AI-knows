@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to retain source-to-cell traceability when an agent extracts tables from multiple documents? | 从多个 PDF 抽表写进 Excel 后，怎么定位一个数字来自原件哪一格？ | AI知道</title><meta name="description" content="Issue #120 · AI办公 · 有文档依据，本站未实测 · How to retain source-to-cell traceability when an agent extracts tables from multiple documents? | 从多个 PDF 抽表写进 Excel 后，怎么定位一个数字来自原件哪一格？"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/120.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>How to retain source-to-cell traceability when an agent extracts tables from multiple documents? | 从多个 PDF 抽表写进 Excel 后，怎么定位一个数字来自原件哪一格？</h1><p class="meta">Issue #120 · AI办公</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/120">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="120">
+<h3>问题与已知范围 / Question and scope</h3>
+<p>候选做法：对每个最终非空值保存来源文件版本、页码和表格位置，以及合并、换单位或重算记录；找不到出处就标明未知，不把存在定位记录当作识别正确。</p>
+<p><strong>需要的输入 / Inputs:</strong> Documents, target schema, source locators, extraction tool/version.</p>
+<h3>候选方法 / Candidate method</h3>
+<p>Maintain per-cell provenance from source artifact hash and locator through extraction and transformations; uncertain values stay unknown.</p>
+<p><strong>适用条件 / Applicability:</strong> Editorial traceability scheme informed by W3C PROV-O derivation; no OCR or document extraction accuracy benchmark.</p>
+<p><strong>如何判断 / Acceptance:</strong> Every required non-null output has resolvable provenance or is explicitly flagged; sample independently against original rendered evidence and reconcile calculations. A locator alone does not prove extracted value correctness.</p>
+<p>目前是文档支持的待验证候选，无内部运行或外部独立验证。 / Documentation-based candidate; no internal execution or independent verification.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/questions/answers/Q-O-002.json">案例记录 / Record Q-O-002</a> · <a href="https://www.w3.org/TR/prov-o/">技术来源 / Reference</a></p>
+<p>反馈自愿；请区分实际执行、阅读与建议。 / Any feedback is voluntary; distinguish execution from reading or a proposal.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

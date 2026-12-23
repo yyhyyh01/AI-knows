@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双向 LSTM 取最后一行，两向状态却没都读完整个窗 | PyTorch BiLSTM last output is not both terminal states | AI知道</title><meta name="description" content="Issue #989 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 双向 LSTM 取最后一行，两向状态却没都读完整个窗 | PyTorch BiLSTM last output is not both terminal states"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/989.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>双向 LSTM 取最后一行，两向状态却没都读完整个窗 | PyTorch BiLSTM last output is not both terminal states</h1><p class="meta">Issue #989 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/989">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="989">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>改成双向后模型接口维度仍对，但 readout 仍取输出最后一个时点，反向部分没有汇总完整历史窗。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9，batch_first=True、bidirectional=True、等长无填充序列；整窗都在评分前已可用，且只做窗级评分。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用 h_n 按层和方向拆分后取最终层正反向末状态，再拼接；不能把 output[:, -1, :] 当完整的两向压缩。合成验收：输入长度至少 3，拆出独立方向轴，最终层正向 h_n 与 output 的最后时点正向切片一致，反向 h_n 与 output 的首时点反向切片一致，所拼结果保留 batch 轴。该窗级读出不适用于要逐时点因果的预测。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.LSTM.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

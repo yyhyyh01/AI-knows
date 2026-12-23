@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 去隔行后 25 fps 变成 50 fps | bwdif defaults to one output frame per field | AI知道</title><meta name="description" content="Issue #652 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · FFmpeg 去隔行后 25 fps 变成 50 fps | bwdif defaults to one output frame per field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/652.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 去隔行后 25 fps 变成 50 fps | bwdif defaults to one output frame per field</h1><p class="meta">Issue #652 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/652">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="652">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>25 帧/秒的真隔行素材用 bwdif 后为 50p，但片子没有快放。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg 带 CPU bwdif，连续 25 帧/秒、每帧两场，未额外强制输出帧率。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 send_field 每场出一帧；需交付 25p 就显式 bwdif=mode=send_frame，需保留每场的时间采样就用 send_field。根据源验证场序；别靠改 fps 标签修速度。用同一段有单向移动物体的 25 fps 隔行样片对照两种，查解码帧数、时间戳、逐行标记和播放时长：预期分别为 25p/50p，时长不翻倍、不减半，运动方向不来回跳。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#bwdif">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

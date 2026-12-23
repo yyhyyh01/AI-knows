@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 复核大小写敏感编号时误判相同 | Case-sensitive IDs need an explicit Excel text comparison | AI知道</title><meta name="description" content="Issue #394 · AI办公 · 表格核对 · 有文档依据，本站未实测 · Excel 复核大小写敏感编号时误判相同 | Case-sensitive IDs need an explicit Excel text comparison"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/394.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 复核大小写敏感编号时误判相同 | Case-sensitive IDs need an explicit Excel text comparison</h1><p class="meta">Issue #394 · AI办公 · 表格核对</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/394">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="394">
+<p>AI办公 · 表格核对</p>
+<h3>现象 / Symptom</h3>
+<p>供应商代码 <code>ab7</code> 与 <code>AB7</code> 在业务中代表两条记录，文本核对却误判为一样。 / A case-sensitive reconciliation accepts two distinct text IDs as a match.</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel for Microsoft 365 或 Excel 2024；输入单元格保留文本，业务规则明确区分大小写。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在测试区用 <code>=EXACT(A2,B2)</code> 核对。验收：<code>ab7</code> 对 <code>AB7</code> 预期 FALSE，相同文本即使加粗或颜色不同也预期 TRUE；该函数比对内容，不检查格式，也不能还原源表早已丢失的字符。 / Verify both a case-only mismatch and a formatting-only difference.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/functions/exact-function">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

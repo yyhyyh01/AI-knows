@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audacity rejects a noise profile captured at another sample rate | Audacity 已取噪声样本，但换轨降噪提示采样率不匹配 | AI知道</title><meta name="description" content="Issue #331 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Audacity rejects a noise profile captured at another sample rate | Audacity 已取噪声样本，但换轨降噪提示采样率不匹配"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/331.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Audacity rejects a noise profile captured at another sample rate | Audacity 已取噪声样本，但换轨降噪提示采样率不匹配</h1><p class="meta">Issue #331 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/331">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="331">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>在一轨取了环境噪声样本，应用到另一轨时出现 Noise Profile 采样率不匹配错误。 / The effect rejects a profile captured from another-rate track.</p>
+<h3>适用环境 / Environment</h3>
+<p>Audacity Noise Reduction；取噪声轮廓的轨道和要处理的轨道实际采样率不同。 / Noise profile and destination track have different sample rates.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>优先在目标轨找同类且只有噪声的一段重新取样；若必须用外部样本，先在副本重采样到相同实际采样率，不要只改解释标签。样例验收既检查没有错误，也听确认语音没有被过度抹掉。 / Use representative same-rate noise and evaluate speech preservation as well as successful execution.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://manual.audacityteam.org/man/noise_reduction.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

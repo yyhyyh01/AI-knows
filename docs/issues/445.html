@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg RGB 抠像边缘像被剪断：分开调相似度和混合范围 | colorkey blend controls edge transparency | AI知道</title><meta name="description" content="Issue #445 · AI影视 · 抠像与合成 · 有文档依据，本站未实测 · FFmpeg RGB 抠像边缘像被剪断：分开调相似度和混合范围 | colorkey blend controls edge transparency"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/445.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg RGB 抠像边缘像被剪断：分开调相似度和混合范围 | colorkey blend controls edge transparency</h1><p class="meta">Issue #445 · AI影视 · 抠像与合成</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/445">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="445">
+<p>AI影视 · 抠像与合成</p>
+<h3>现象 / Symptom</h3>
+<p>背景颜色已经去掉，但头发或衣物边缘看起来像硬切，进一步提高相似度又损失主体细节。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg <code>colorkey</code>，8 位 RGB 输入，比较保留 alpha 的合成中间结果。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先用实测色块确认应完全透明的背景，再单独比较 blend，为附近颜色提供部分透明过渡；它不替代去溢色。验收：在明暗两种底图检查背景、边缘和前景的透明度，核对最终输出仍符合合成要求。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffmpeg-filters.html#colorkey">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

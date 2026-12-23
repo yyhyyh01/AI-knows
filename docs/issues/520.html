@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 关卡退场后数据对象还活着 | A RefCounted ownership cycle prevents automatic release | AI知道</title><meta name="description" content="Issue #520 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot 关卡退场后数据对象还活着 | A RefCounted ownership cycle prevents automatic release"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/520.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 关卡退场后数据对象还活着 | A RefCounted ownership cycle prevents automatic release</h1><p class="meta">Issue #520 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/520">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="520">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>离开关卡并丢掉缓存后，互相持有的两份关卡数据仍未释放。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 GDScript，继承 RefCounted 的对象而非场景 Node；先排除全局缓存和其他真实持有者。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>双方强引用时，切断已结束的关联，或把非拥有侧改为 weakref()，从 get_ref() 取值并判断空。用额外弱引用观察最小夹具 A、B：放开外部强引用后，双向强引用对照自身仍存活，打断循环的变体预期返回空。验收生命周期，不以单次进程内存读数作为证明。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_refcounted.html">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_weakref.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

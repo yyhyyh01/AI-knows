@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal split-screen HUD covers the entire viewport instead of one local player | UE 分屏时某个玩家的 HUD 覆盖了整块屏幕 | AI知道</title><meta name="description" content="Issue #273 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal split-screen HUD covers the entire viewport instead of one local player | UE 分屏时某个玩家的 HUD 覆盖了整块屏幕"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/273.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal split-screen HUD covers the entire viewport instead of one local player | UE 分屏时某个玩家的 HUD 覆盖了整块屏幕</h1><p class="meta">Issue #273 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/273">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="273">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>单人模式布局正常，两人分屏时个人面板显示到对方那半屏。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine UMG 本地分屏；菜单或 HUD 是否归某个本地玩家决定应该使用哪个添加方式。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>确认个人面板持有正确的 owning player，用 Add to Player Screen 将其放在该玩家的区块；全局暂停提示仍可用全局视口。用两个本地玩家核对左右或上下布局、输入焦点与离开时清理。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/UUserWidget/AddToPlayerScreen?application_version=5.8">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

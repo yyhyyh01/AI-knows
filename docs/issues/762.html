@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XGBoost 只把最终测试期加进监控列表，最佳训练轮数就变了 | Keep the final holdout out of the early-stopping watchlist | AI知道</title><meta name="description" content="Issue #762 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · XGBoost 只把最终测试期加进监控列表，最佳训练轮数就变了 | Keep the final holdout out of the early-stopping watchlist"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/762.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>XGBoost 只把最终测试期加进监控列表，最佳训练轮数就变了 | Keep the final holdout out of the early-stopping watchlist</h1><p class="meta">Issue #762 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/762">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="762">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>训练日志看着只是多记一个指标，实际上最终测试那段参与了挑选模型。</p>
+<h3>适用环境 / Environment</h3>
+<p>XGBoost 3.x 原生 xgboost.train，evals 多项、early_stopping_rounds 已设，时间窗有训练、验证和最终留出三区。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>内置早停用 evals 最后一项，多个评估指标时用最后一个；从训练期间列表完全移除最终留出，把明确的验证集设为最后一项，最终留出只在模型或参数冻结后评分。离线固定训练/验证输入与参数，改变未传入训练的合成最终期标签应不影响 best_iteration 和验证日志；同时验监控名单与时序。不要因轮数偶然相同就认定无泄漏。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.train">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg libvmaf comparison uses the export as reference when inputs are reversed | FFmpeg VMAF 输入接反，把成片当成参考源 | AI知道</title><meta name="description" content="Issue #193 · AI影视 · 故障和验收 · 有文档依据，本站未实测 · FFmpeg libvmaf comparison uses the export as reference when inputs are reversed | FFmpeg VMAF 输入接反，把成片当成参考源"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/193.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg libvmaf comparison uses the export as reference when inputs are reversed | FFmpeg VMAF 输入接反，把成片当成参考源</h1><p class="meta">Issue #193 · AI影视 · 故障和验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/193">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="193">
+<p>AI影视 · 故障和验收</p>
+<h3>现象 / Symptom</h3>
+<p>指标仍给出分数，但计算比较的方向不符合质量验收口径。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg 含 libvmaf，比较压缩成片与原始参考；滤镜有两个输入垫。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>按第一路待测、第二路参考连接滤镜。分别检查对应帧是否同一内容和时刻，不能用补齐长度代替对齐；先用同片对照检查链路，再处理实际导出。单个 VMAF 分数也不代表字幕或音频通过验收。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffprobe-all.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

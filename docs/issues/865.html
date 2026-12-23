@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>整个窗口没有收益数据，累计收益却显示 0% | np.nanprod returns one for an all-NaN window | AI知道</title><meta name="description" content="Issue #865 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 整个窗口没有收益数据，累计收益却显示 0% | np.nanprod returns one for an all-NaN window"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/865.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>整个窗口没有收益数据，累计收益却显示 0% | np.nanprod returns one for an all-NaN window</h1><p class="meta">Issue #865 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/865">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="865">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>风险报告用 nanprod(1+r)-1 汇总，数据没来时看板和真正一个不涨不跌的窗口显示相同。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2，按时间轴累计简单收益，缺数表示未知或覆盖不足；非有限输入先单独处理。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>nanprod 把 NaN 当乘法单位元，全空仍给 1。另计有限有效点，并按预设覆盖门槛输出缺失而非零；只有任务明确定义为可跳过的时间点才忽略。验收：[NaN,NaN] 朴素结果 0，修复后缺失；[0,0] 合法结果 0；[0.1,0] 应约为 0.1。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.nanprod.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

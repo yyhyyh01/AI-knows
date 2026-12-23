@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 九宫格面板边缘花纹被裁半块：区分 Tile 与 Tile Fit | NinePatchRect cuts the last repeated motif | AI知道</title><meta name="description" content="Issue #403 · AI游戏 · 界面美术 · 有文档依据，本站未实测 · Godot 九宫格面板边缘花纹被裁半块：区分 Tile 与 Tile Fit | NinePatchRect cuts the last repeated motif"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/403.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 九宫格面板边缘花纹被裁半块：区分 Tile 与 Tile Fit | NinePatchRect cuts the last repeated motif</h1><p class="meta">Issue #403 · AI游戏 · 界面美术</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/403">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="403">
+<p>AI游戏 · 界面美术</p>
+<h3>现象 / Symptom</h3>
+<p>拉伸面板后，重复边条在靠角落处剩半个花纹。 / A tiled panel border ends with a clipped motif after resizing.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 NinePatchRect；已经设置四边边距；纹理可无缝重复；分别核对横、纵轴设置。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>若要求每块图案完整，在对应轴比较 Tile 与 Tile Fit。Tile Fit 会改变每块图案的尺寸以放入完整块，因此不适合必须保持原始像素尺寸的美术要求；后者可改布局尺寸。验收：测试一个不是原平铺宽度整数倍的尺寸，核对角不变形、末块完整、图案变形可接受。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_ninepatchrect.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

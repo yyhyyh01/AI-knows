@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEAN 历史股价和原始报价对不上，拆股前相差一倍 | Match historical and subscribed equity price normalization | AI知道</title><meta name="description" content="Issue #688 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · LEAN 历史股价和原始报价对不上，拆股前相差一倍 | Match historical and subscribed equity price normalization"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/688.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LEAN 历史股价和原始报价对不上，拆股前相差一倍 | Match historical and subscribed equity price normalization</h1><p class="meta">Issue #688 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/688">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="688">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>同股票同一天，历史图与原始行情价格不同；拆股附近最明显。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN v2 美股历史与订阅数据；无其他公司行动的合成 2 比 1 拆股。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>美股默认 Adjusted，会调整历史价格；Raw 不做价格复权，不能直接拿不同口径校验模型绝对阈值。明确存储 normalization，在特征和历史核对中选同一口径；若还要核对真实报价，单列留 Raw 并分别检查拆股事件。样本拆股前收盘 100、后 50，且无其他因素：Raw 相邻为 100→50，拆股调整后这两根在同一尺度且不显示 50% 的机械跌幅；不把平滑价格当可成交报价。调整口径涉及未来公司行动时，还需核查实际可用时间。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/requesting-data">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

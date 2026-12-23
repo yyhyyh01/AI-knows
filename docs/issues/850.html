@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滚动量化特征一到 Dask 分区开头就断两行 | Dask map_partitions drops the prior window context | AI知道</title><meta name="description" content="Issue #850 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 滚动量化特征一到 Dask 分区开头就断两行 | Dask map_partitions drops the prior window context"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/850.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>滚动量化特征一到 Dask 分区开头就断两行 | Dask map_partitions drops the prior window context</h1><p class="meta">Issue #850 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/850">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="850">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>同一份有序行情，单机得到完整滚动值，分区运行却在每个分区开头重复产生空值。</p>
+<h3>适用环境 / Environment</h3>
+<p>Dask DataFrame，单标的按时间升序，整数行窗，至少两个连续分区且每个上游分区足够大。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>map_partitions 的回调分别处理分区，无法单独拿到前一分区尾部。用 trailing 窗长 k 的 map_overlap(before=k-1, after=0) 或用支持跨分区的原生滚动，并核对全局顺序与输出长度。验收：两个分区值 [1,2,3] 和 [4,5,6]，三点尾随和；4 对应的全局结果是 9，分区内滚动是缺失；带重叠的结果对照单机且无重复输出。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.dask.org/en/stable/generated/dask.dataframe.map_overlap.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

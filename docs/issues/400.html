@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity UI Toolkit 有按下和抬起却没 ClickEvent：核对目标元素 | UI Toolkit down and up events do not guarantee a click | AI知道</title><meta name="description" content="Issue #400 · AI游戏 · 界面交互 · 有文档依据，本站未实测 · Unity UI Toolkit 有按下和抬起却没 ClickEvent：核对目标元素 | UI Toolkit down and up events do not guarantee a click"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/400.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity UI Toolkit 有按下和抬起却没 ClickEvent：核对目标元素 | UI Toolkit down and up events do not guarantee a click</h1><p class="meta">Issue #400 · AI游戏 · 界面交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/400">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="400">
+<p>AI游戏 · 界面交互</p>
+<h3>现象 / Symptom</h3>
+<p>鼠标按下与抬起都有记录，却没有触发预期的 ClickEvent，比如按住一项后拖到另一项才松手。 / Separate down and up events are logged, but a click is missing after releasing over another item.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 UI Toolkit；用简单、同级的 VisualElement 做对照，不混用 uGUI Button 或 Collider 消息。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>记录事件类型、目标与指针位置。先在同一元素按下并抬起，再在 A 按下、移到 B 抬起，比较 A 的 ClickEvent；先排除指针捕获与动态重建的干扰。验收：同元素手势触发预期动作；跨元素释放不能误算为 A 的点击。 / Log event targets instead of treating any mouse-up as a click.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/ja/6000.0/ScriptReference/UIElements.ClickEvent.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

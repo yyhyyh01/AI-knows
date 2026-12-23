@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editing a Blender Alt-D duplicate also changes the source mesh | Blender 用 Alt+D 复制后，改副本网格会连带改原件 | AI知道</title><meta name="description" content="Issue #127 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · Editing a Blender Alt-D duplicate also changes the source mesh | Blender 用 Alt+D 复制后，改副本网格会连带改原件"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/127.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Editing a Blender Alt-D duplicate also changes the source mesh | Blender 用 Alt+D 复制后，改副本网格会连带改原件</h1><p class="meta">Issue #127 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/127">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="127">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>两个关卡物件名称和变换分开，进入编辑模式改一处顶点却同时改了原件。对象不同不等于网格数据独立。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 的 Duplicate Linked（Alt+D）；以编辑网格而不是移动整个对象为判别。</p>
+<h3>怎么确认 / Diagnostic and acceptance</h3>
+<p>先检查两个对象是否共享同一个 Mesh 数据块。确实需要独立造型时，把复制对象的对象数据变成单用户再编辑；故意实例化的重复物件保留共享。</p>
+<h3>证据状态 / Evidence status</h3>
+<p><a href="https://docs.blender.org/manual/en/4.1/scene_layout/object/editing/duplicate_linked.html">Blender Manual</a>。这是按官方文档整理的诊断条目；本站未执行复现，不能当成实测或独立验证。 / Documentation-backed candidate; not executed or independently verified by AI knows.</p>
+<p>反馈自愿。如有实测，欢迎附实际版本、现象和能公开的结果。 / Reproduction feedback is optional.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

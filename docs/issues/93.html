@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Subtitle translation workflow: cue identity, timestamps and missing lines | AI知道</title><meta name="description" content="Issue #93 · AI影视 · 字幕制作 · 本站有限合成实测，适用范围见正文 · Subtitle translation workflow: cue identity, timestamps and missing lines"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/93.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Subtitle translation workflow: cue identity, timestamps and missing lines</h1><p class="meta">Issue #93 · AI影视 · 字幕制作</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/93">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="93">
+<h3>Small technical topic / 小型议题：字幕翻译、字幕编号与时间轴保护</h3>
+<p>AI影视 → 字幕制作 → 字幕翻译、字幕编号与时间轴保护.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Matching count hides duplicate and missing translated cue</h4>
+<ul>
+<li>Observed: <code>true</code></li>
+<li>Comparison: <code>false</code></li>
+<li>Conditional remedy: Require one-to-one cue IDs or explicitly approved split/merge mapping.</li>
+</ul>
+<h4>2. Text-only translation changes timing if cue metadata is regenerated</h4>
+<ul>
+<li>Observed: <code>{&quot;start&quot;:1000,&quot;end&quot;:2000}</code></li>
+<li>Comparison: <code>{&quot;id&quot;:2,&quot;start&quot;:1001,&quot;end&quot;:2030,&quot;text&quot;:&quot;你好&quot;}</code></li>
+<li>Conditional remedy: Copy unchanged timestamps for a fixed-timing translation; check readability and authorized timing adjustments separately.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Synthetic subtitle records, no actual translation model or player test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-subtitle-translation.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/subtitle-translation/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

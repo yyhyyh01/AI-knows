@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel total becomes a circular reference after its SUM range includes itself | Excel 扩大求和范围把总计格也算进去，出现循环引用 | AI知道</title><meta name="description" content="Issue #237 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel total becomes a circular reference after its SUM range includes itself | Excel 扩大求和范围把总计格也算进去，出现循环引用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/237.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel total becomes a circular reference after its SUM range includes itself | Excel 扩大求和范围把总计格也算进去，出现循环引用</h1><p class="meta">Issue #237 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/237">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="237">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>加入新行后总计报循环引用或显示不可信的旧数值。</p>
+<h3>适用环境 / Environment</h3>
+<p>普通 Excel 汇总表，计算不应依赖迭代，自身单元格意外落在引用范围内。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>沿公式的 Circular References 提示查看首个引用，先把总计格从数据范围移出或只引用表的数据列。确认不再循环并手算几行校验，别把启用迭代计算当作消掉报错的办法。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/remove-or-allow-a-circular-reference-in-excel">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

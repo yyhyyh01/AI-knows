@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MP4 plays after full download but does not start progressively over HTTP | MP4 下载完能播，网页渐进播放却迟迟不开始 | AI知道</title><meta name="description" content="Issue #235 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · MP4 plays after full download but does not start progressively over HTTP | MP4 下载完能播，网页渐进播放却迟迟不开始"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/235.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>MP4 plays after full download but does not start progressively over HTTP | MP4 下载完能播，网页渐进播放却迟迟不开始</h1><p class="meta">Issue #235 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/235">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="235">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>完整文件可本地播放，但传到网页后要等下载很多内容才开始播放。</p>
+<h3>适用环境 / Environment</h3>
+<p>普通非分片 MP4，使用完整文件做网页渐进播放；不讨论 HLS、DASH 或流式片段。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先查 moov 索引是否在文件尾，以及服务器是否支持所需请求方式。若是尾部索引，可在输出时生成 faststart 版，将索引前移；保留原件，在同一服务地址对照起播延迟。它不改变编解码兼容性，也不修损坏文件。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffmpeg-formats.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

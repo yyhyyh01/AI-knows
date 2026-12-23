@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 同一物件在主图层有，输出另一视图层却消失 | Check collection exclusion on the specific Blender View Layer | AI知道</title><meta name="description" content="Issue #642 · AI影视 · 素材与资源 · 有文档依据，本站未实测 · Blender 同一物件在主图层有，输出另一视图层却消失 | Check collection exclusion on the specific Blender View Layer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/642.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 同一物件在主图层有，输出另一视图层却消失 | Check collection exclusion on the specific Blender View Layer</h1><p class="meta">Issue #642 · AI影视 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/642">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="642">
+<p>AI影视 · 素材与资源</p>
+<h3>现象 / Symptom</h3>
+<p>同一相机、同一帧，主层有道具，但切到合成用的另一个 View Layer 后丢了；相机边界与全局渲染开关无异常。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.5，同一 Scene 有多个 View Layers，该道具仅在一个 Collection，选择渲染结果时比较对应的层；非 Holdout 或间接可见性。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Collection 可在各 View Layer 独立排除。切到缺物件的层，在 Outliner 核对目标 Collection 和父 Collection 的勾选；按交付需求只改目标层。副本建一个只含醒目道具的集合和两个视图层，固定相机与帧，对照只在 B 层排除该集合；纳入后 B 层输出应恢复道具，A 层仍保持原样。别靠把道具复制一份来盖住层配置问题。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.5/render/layers/introduction.html">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.blender.org/manual/en/4.5/editors/outliner/interface.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

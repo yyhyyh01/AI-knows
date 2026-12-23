@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分区目录的 001 变成 1，行情跟参考表对不上 | DuckDB Hive partition type inference can lose leading zeros | AI知道</title><meta name="description" content="Issue #940 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 分区目录的 001 变成 1，行情跟参考表对不上 | DuckDB Hive partition type inference can lose leading zeros"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/940.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>分区目录的 001 变成 1，行情跟参考表对不上 | DuckDB Hive partition type inference can lose leading zeros</h1><p class="meta">Issue #940 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/940">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="940">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>报价存档把代码放在 Hive 分区目录；表里没显式写该字段，读取时数字外观的代码变成整数，原样字符串键失配。</p>
+<h3>适用环境 / Environment</h3>
+<p>DuckDB 1.4 read_parquet，hive_partitioning=true，代码列仅存在于目录，契约是文本 ID 而非数值。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Hive 类型推断可选择 BIGINT。显式指定该分区 hive_types 为 VARCHAR，或关闭 hive_types_autocast 并校验所需列；已经丢失位数的值不能靠转成 VARCHAR 恢复。合成验收：两目录 symbol=001 与 symbol=010，各一行；读取后应为精确字符串 001、010，两条都能以字符串与相应参考键配对，不能接受整数 1、10。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://duckdb.org/docs/1.4/data/partitioning/hive_partitioning#hive-types">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟竞价单设了到期时间，LEAN 实际却没保留它 | LEAN converts GoodTilDate on MOO/MOC to GoodTilCanceled | AI知道</title><meta name="description" content="Issue #950 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 模拟竞价单设了到期时间，LEAN 实际却没保留它 | LEAN converts GoodTilDate on MOO/MOC to GoodTilCanceled"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/950.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>模拟竞价单设了到期时间，LEAN 实际却没保留它 | LEAN converts GoodTilDate on MOO/MOC to GoodTilCanceled</h1><p class="meta">Issue #950 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/950">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="950">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>离线账本按请求里写的 GTD 倒计时，以为模拟开盘/收盘单会按这个日期过期，但底层订单的有效期已经不是 GTD。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN 本地回测，支持对应 MOO/MOC 的合成券商配置；订单到期语义检查，不连接券商。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>MOO/MOC 不支持 GoodTilDate，LEAN 按文档归一为 GoodTilCanceled。若任务明确要求不能越过所给截止，入口拒绝该组合；区分请求属性和实际 Order 属性，按实际事件记账。合成验收：用满足其它条件的模拟 MOC+GTD，从已创建订单读到实际 TIF 应为 GTC，严格的到期策略入口拒绝它；另用明确支持 GTD 的模拟限价单做保留属性的对照。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/order-properties#02-Time-In-Force">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

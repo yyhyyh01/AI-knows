@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟账本没收到分红，并不是行情或成交读取坏了 | Alpaca Paper does not simulate dividend cash flows | AI知道</title><meta name="description" content="Issue #962 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 模拟账本没收到分红，并不是行情或成交读取坏了 | Alpaca Paper does not simulate dividend cash flows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/962.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>模拟账本没收到分红，并不是行情或成交读取坏了 | Alpaca Paper does not simulate dividend cash flows</h1><p class="meta">Issue #962 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/962">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="962">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>模拟账户净值与包含股息的离线对照始终差一截，排查程序拿填单记录解释不了差额。</p>
+<h3>适用环境 / Environment</h3>
+<p>Alpaca Paper Trading 的公开规则；仅用本地报表桩和虚构股数/现金，不登录账户。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Paper 口径没有股息现金流，单列价格变动与股息；需要检验含息的计算，用独立的合成企业行为和现金账本，不把补算值写回或冒充 Paper 真实记录，避免已含息调整价重复加股息。验收：合成持有 10 份、每份现金 0.25，Paper 仓账桩股息为 0，单独的含息对照有 2.50 的合成现金事件；报表明确区分两种口径。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.alpaca.markets/us/docs/paper-trading#rules-and-assumptions">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

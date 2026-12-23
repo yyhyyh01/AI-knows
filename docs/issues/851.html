@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ONNX 模型声明用 CUDA，评分时却仍跑了 CPU 算子 | A configured CUDA provider does not guarantee every ONNX node runs there | AI知道</title><meta name="description" content="Issue #851 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · ONNX 模型声明用 CUDA，评分时却仍跑了 CPU 算子 | A configured CUDA provider does not guarantee every ONNX node runs there"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/851.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>ONNX 模型声明用 CUDA，评分时却仍跑了 CPU 算子 | A configured CUDA provider does not guarantee every ONNX node runs there</h1><p class="meta">Issue #851 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/851">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="851">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>本地量化模型推理改用 GPU 后，设备看板仍有 CPU 负载，延迟比预期大；仅打印 provider 启用列表看不出归属。</p>
+<h3>适用环境 / Environment</h3>
+<p>ONNX Runtime GPU 运行时，CUDA 与 CPU EP 都启用；同一离线模型、批大小和测试硬件。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>打开 ORT 详细日志检查图各节点实际设备分配，再结合预热后的同条件延迟判断；部分算子不支持 CUDA，部分受调度选择影响。验收：给诊断器注入包含 CUDA 节点和 CPU 节点的混合分配日志，它不得记成全 GPU；真实复核必须读到节点分配并与 CPU 基线核对输出误差和延迟，不仅看会话 provider 列表。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://onnxruntime.ai/docs/performance/tune-performance/troubleshooting.html#why-is-my-model-running-slower-on-gpu-than-on-cpu">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

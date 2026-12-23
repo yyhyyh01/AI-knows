@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 切出再回来，小地图贴图消失 | Recreate volatile custom surfaces after focus loss | AI知道</title><meta name="description" content="Issue #530 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 切出再回来，小地图贴图消失 | Recreate volatile custom surfaces after focus loss"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/530.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 切出再回来，小地图贴图消失 | Recreate volatile custom surfaces after focus loss</h1><p class="meta">Issue #530 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/530">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="530">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>HUD 仍显示，小地图缓存图在最小化或重新获得焦点后为空。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker monthly 自建 surface，非 application_surface；小地图业务状态独立保留。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>不能凭 ID 非负断定显存内容还在。Draw 事件用 surface_exists() 检查，缺失时新建、透明清空，从地图标记或探索网格重绘，再恢复绘制目标；surface 不作为唯一业务数据。验证当前平台实际切出切回，另用测试专用主动释放夹具覆盖重建路径，比较已探索区域和标记数量，核对后续 HUD 未画到错误目标。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/Surfaces.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

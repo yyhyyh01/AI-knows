@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity recolors every object using the material when only one Renderer was targeted | Unity 给一件物体改颜色，所有共用材质的物体一起变色 | AI知道</title><meta name="description" content="Issue #222 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · Unity recolors every object using the material when only one Renderer was targeted | Unity 给一件物体改颜色，所有共用材质的物体一起变色"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/222.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity recolors every object using the material when only one Renderer was targeted | Unity 给一件物体改颜色，所有共用材质的物体一起变色</h1><p class="meta">Issue #222 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/222">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="222">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>变色脚本只找到一个 Renderer，但同材质的其他物体也受影响。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 脚本修改 <code>sharedMaterials</code> 里返回的共享材质实例。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>把是否共享作为第一项排查。只改一个 Renderer 时，用合适的独立材质实例或单 Renderer 属性覆盖；不随意复制所有材质，需留意实例数量与批处理。用两个共享原材质的物体验证修改和退出后的状态。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/jp/current/ScriptReference/Renderer-sharedMaterials.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arrow 行情分块的 symbol 编码都为 0，聚合却串了品种 | Dictionary indices are local to their Arrow chunks | AI知道</title><meta name="description" content="Issue #724 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · Arrow 行情分块的 symbol 编码都为 0，聚合却串了品种 | Dictionary indices are local to their Arrow chunks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/724.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Arrow 行情分块的 symbol 编码都为 0，聚合却串了品种 | Dictionary indices are local to their Arrow chunks</h1><p class="meta">Issue #724 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/724">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="724">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>合并量化行情分块后直接按整数 codes 分组，不同品种的价量偶尔归到一起。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyArrow ChunkedArray，symbol 列为字典编码，各输入块可有自己的字典表。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>聚合键读解码后的字符串或稳定 ID；确需用内部编码时先在同一逻辑数组 unify_dictionaries 并保留其字典，不将新码持久化为跨文件稳定 ID。合成块一字典 [A,B]、块二 [B,A]、索引均 [0,1]，金额分别 [10,20]、[30,40]；按解码键应 A=50/B=50，原按码误成 40/60。统一后核对解码值不变、两块字典一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://arrow.apache.org/docs/python/generated/pyarrow.ChunkedArray.html#pyarrow.ChunkedArray.unify_dictionaries">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

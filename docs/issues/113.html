@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Large world coordinates: float32 movement lost far from origin | 大世界坐标下角色不动：float32 在 1e8 附近吞掉 1 单位位移 | AI知道</title><meta name="description" content="Issue #113 · AI游戏 · 本站有限合成实测，适用范围见正文 · Large world coordinates: float32 movement lost far from origin | 大世界坐标下角色不动：float32 在 1e8 附近吞掉 1 单位位移"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/113.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Large world coordinates: float32 movement lost far from origin | 大世界坐标下角色不动：float32 在 1e8 附近吞掉 1 单位位移</h1><p class="meta">Issue #113 · AI游戏</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/113">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="113">
+<h3>现象与实测 / Symptom and observed result</h3>
+<p>用 NumPy float32 在 100,000,000 上加 1，读回的位移是 0；用局部坐标在 0 上加 1，读回是 1。</p>
+<p><strong>环境 / Environment:</strong> NumPy 2.3.5, Python 3.13.5.</p>
+<h3>如何复现 / Reproduction</h3>
+<p>base=np.float32(1e8); float(np.float32(base+np.float32(1))-base) is 0.0; local float(np.float32(0)+np.float32(1)) is 1.0.</p>
+<h3>怎么处理 / Conditional remedy</h3>
+<p>使用局部坐标，或者评估引擎支持的更高精度。这里没有验证引擎的渲染、物理或完整的坐标重定位。</p>
+<p>Keep small relative coordinates or evaluate engine-supported higher precision; retain world origin/offset separately in a real rebase design.</p>
+<p><strong>证据边界 / Evidence limits:</strong> Scalar demonstration, not a complete origin-shifting system or engine rendering/physics test. Internal synthetic reproduction; no independent external verification.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-G03.json">机器可读复现记录 / Evidence: D22-G03</a></p>
+<p>反馈自愿；如有实际执行，可留下环境、实测现象和结果。 / Feedback is optional; distinguish actual execution from reading.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

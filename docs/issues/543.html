@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal 没改关卡，编辑器试玩却从镜头位置出生 | PIE can override the level’s Player Start with Camera Location | AI知道</title><meta name="description" content="Issue #543 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unreal 没改关卡，编辑器试玩却从镜头位置出生 | PIE can override the level’s Player Start with Camera Location"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/543.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal 没改关卡，编辑器试玩却从镜头位置出生 | PIE can override the level’s Player Start with Camera Location</h1><p class="meta">Issue #543 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/543">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="543">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>编辑器移了镜头后试玩出生点跟着变，关卡中 Player Start 坐标未改。</p>
+<h3>适用环境 / Environment</h3>
+<p>UE 5.9 Play In Editor，默认 GameMode、唯一且未被遮挡的 Player Start，Spawn Player At 提供 Camera Location 和 Default Player Start。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>复测正式出生时从 Play 下拉选 Default Player Start，不用 Play From Here。若仍不符再查自定义 GameMode 选点或预放角色。将编辑器镜头移到离标记点很远的两处分别启动，读受控 Pawn 初始位置/朝向并容许胶囊调整的小容差；另用 Camera Location 作编辑器对照，不把 PIE 当打包验收。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/player-start-actor-in-unreal-engine#ignoring-player-start-in-pie">官方文档 / Official documentation</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/ineditor-testing-play-and-simulate-in-unreal-engine">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

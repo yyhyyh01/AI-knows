@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>月度收益减年度无风险率，夏普符号都能算反 | Mixing monthly returns with an annual risk-free rate can flip Sharpe’s sign | AI知道</title><meta name="description" content="Issue #793 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 月度收益减年度无风险率，夏普符号都能算反 | Mixing monthly returns with an annual risk-free rate can flip Sharpe’s sign"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/793.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>月度收益减年度无风险率，夏普符号都能算反 | Mixing monthly returns with an annual risk-free rate can flip Sharpe’s sign</h1><p class="meta">Issue #793 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/793">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="793">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>输入带周期字段，但给月度输入传年有效率。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyPortfolioOpt portfolio_performance/max_sharpe，合成数值校验。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>预期收益、协方差和无风险率统一成同一周期；若年有效率是 12%，月有效率为 (1.12)^(1/12)-1≈0.009489；不要把周期混用。验收：合成月预期 .02、月 σ .04，等周期 (0.02-0.0094887929)/0.04≈.262780；错用 .12 给 -2.5。用单位断言拦住错配；此例只验算术，不是参数或投资建议。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pyportfolioopt.readthedocs.io/en/latest/MeanVariance.html#pyportfolioopt.efficient_frontier.EfficientFrontier.portfolio_performance">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

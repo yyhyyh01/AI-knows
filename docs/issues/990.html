@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五个回测窗只有四个训练成功，报表还写全通过 | cross_validate can replace one failed fit with NaN | AI知道</title><meta name="description" content="Issue #990 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 五个回测窗只有四个训练成功，报表还写全通过 | cross_validate can replace one failed fit with NaN"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/990.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>五个回测窗只有四个训练成功，报表还写全通过 | cross_validate can replace one failed fit with NaN</h1><p class="meta">Issue #990 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/990">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="990">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>有个时间窗拟合出错，回测包装器忽略警告，汇总时用 nanmean 只吃成功的折，失败窗从报告消失。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7.2 cross_validate，明确传入时间折，至少有一个成功拟合的折；离线合成评分。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>验收流程用 error_score=&#39;raise&#39; 保留实际异常；探索流程若保留数值占位，必须分开统计已计划、已成功、失败及不可评分，不能把过滤后的均值标作完整。合成验收：两个合法时间折，测试估计器在首折已知样本数下故意抛异常，另一折给有限分数；默认路径应见 FitFailedWarning 和一条 NaN，严格路径报出异常并拒绝完整通过。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.cross_validate.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

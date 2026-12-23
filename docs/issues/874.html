@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一个空行情状态，导入后分成空字符串和 NULL 两种 | PostgreSQL COPY CSV distinguishes quoted and unquoted empty fields | AI知道</title><meta name="description" content="Issue #874 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 同一个空行情状态，导入后分成空字符串和 NULL 两种 | PostgreSQL COPY CSV distinguishes quoted and unquoted empty fields"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/874.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>同一个空行情状态，导入后分成空字符串和 NULL 两种 | PostgreSQL COPY CSV distinguishes quoted and unquoted empty fields</h1><p class="meta">Issue #874 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/874">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="874">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>行情提供方导出两种空文本，公司契约都代表状态未提供；数据库只认一半为空，下游把另一半误列为新状态。</p>
+<h3>适用环境 / Environment</h3>
+<p>PostgreSQL 17 COPY FROM CSV；nullable text 状态列，显式契约规定有引号、无引号的空字段均表示缺失。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 CSV 只有未加引号的空字段判为 NULL；目标状态列用 FORCE_NULL，让匹配空标记的有引号值也变 NULL。若其他列的空串有含义，不能全表盲转。合成验收：输入 <code>1,</code>、<code>2,&quot;&quot;</code>、<code>3,H</code>；默认前两行分别 NULL 和空串；指定 FORCE_NULL(status) 后前两行均为 NULL，H 保留。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.postgresql.org/docs/17/sql-copy.html#SQL-COPY-CSV">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

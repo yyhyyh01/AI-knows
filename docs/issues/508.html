@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 在 with 里用了 x，特效却跑到目标自己位置 | with changes the current instance to its target | AI知道</title><meta name="description" content="Issue #508 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 在 with 里用了 x，特效却跑到目标自己位置 | with changes the current instance to its target"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/508.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 在 with 里用了 x，特效却跑到目标自己位置 | with changes the current instance to its target</h1><p class="meta">Issue #508 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/508">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="508">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>发起者要移动现有特效到自己附近，在 with(effect_id) 内执行 x=x+8，却修改的是目标自己的坐标。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker GML，单层实例事件，effect_id 为单个实例。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>块内 self 是选中的实例，此场景 other 表示进入块前的发起者；可用 x=other.x+8 或预存坐标。发起者 x=20、目标 x=100 时验收目标变 28，发起者不变；无关同类实例不动。嵌套 with 等环境需要单独核对作用域。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Language_Features/with.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

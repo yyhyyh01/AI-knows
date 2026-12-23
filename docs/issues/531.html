@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal 关掉打包遮罩的 sRGB，材质反而编译失败 | Update existing sampler types when switching packed masks to linear | AI知道</title><meta name="description" content="Issue #531 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · Unreal 关掉打包遮罩的 sRGB，材质反而编译失败 | Update existing sampler types when switching packed masks to linear"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/531.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal 关掉打包遮罩的 sRGB，材质反而编译失败 | Update existing sampler types when switching packed masks to linear</h1><p class="meta">Issue #531 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/531">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="531">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>为粗糙度、金属度、AO 打包贴图关闭 sRGB 后，旧材质提示纹理采样类型不匹配。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine 5.9，常规 Texture2D sample，独立线性数据图，非 Base Color，原采样节点为 Color。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Texture Editor 关闭遮罩 sRGB 后，已连接节点不会自动更新采样类型；按贴图设置匹配采样器，一般线性示例从 Color 改 Linear Color；采用 Masks 压缩时使用匹配类型。不要改 Base Color。重编译所有引用材质，确认无采样报错，用固定梯度及通道独立输出核对粗糙度等数据和值，确认色彩贴图未变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine#srgb-and-mask-textures">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

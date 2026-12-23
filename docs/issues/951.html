@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按时间找回放起点，Kafka 却把迟到的旧行情划进来了 | Kafka offsetsForTimes uses record timestamps, not market payload times | AI知道</title><meta name="description" content="Issue #951 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 按时间找回放起点，Kafka 却把迟到的旧行情划进来了 | Kafka offsetsForTimes uses record timestamps, not market payload times"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/951.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>按时间找回放起点，Kafka 却把迟到的旧行情划进来了 | Kafka offsetsForTimes uses record timestamps, not market payload times</h1><p class="meta">Issue #951 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/951">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="951">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>复盘按交易时间开始，但 topic 写入时间替换了 Kafka 记录时间戳，旧行情延迟到达后被误编入新窗口。</p>
+<h3>适用环境 / Environment</h3>
+<p>Kafka 4.1 Java consumer 的 offsetsForTimes；本地单分区，topic 配 message.timestamp.type=LogAppendTime，行情 payload 含独立事件时间。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>该查询匹配 Kafka 记录时间戳，不读 payload。源事件时间用于业务半开区间，broker 时间用于摄取审计，记录 offset 负责恢复；查时间做近似起点时要保留迟到边界覆盖，精确回填用已编目的偏移范围并按 payload 复筛。合成验收：两个记录写入时刻 [200,210]、事件时刻 [100,205]；按 broker 时间从 200 开始会两条都读到，事件窗口 [200,220) 只能入账第二条。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kafka.apache.org/41/configuration/topic-configs/">官方文档 / Official documentation</a></li>
+<li><a href="https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

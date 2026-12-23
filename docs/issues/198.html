@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal World Partition actor disappears outside the player streaming range | UE 玩家走远后管理对象不见了：核对是否被空间流送 | AI知道</title><meta name="description" content="Issue #198 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal World Partition actor disappears outside the player streaming range | UE 玩家走远后管理对象不见了：核对是否被空间流送"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/198.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal World Partition actor disappears outside the player streaming range | UE 玩家走远后管理对象不见了：核对是否被空间流送</h1><p class="meta">Issue #198 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/198">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="198">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>局部关卡内工作正常，玩家远离后远程管理对象不再存在。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine World Partition 已启用流送，目标 Actor 受运行时网格与 Streaming Source 约束。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>查 <code>Is Spatially Loaded</code>、运行时网格、Streaming Source 与 Data Layer。确需全局常驻的管理逻辑，应有明确的常驻归属；不要关闭整个关卡流送来保住单个对象。复核离开加载范围和返回时的生命周期。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?lang=es-MX">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

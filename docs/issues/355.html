@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot raising z_index makes a Control visible without changing click routing | Godot 按钮提到最上面能看见，点击还是去了别的控件 | AI知道</title><meta name="description" content="Issue #355 · AI游戏 · 交互与界面 · 有文档依据，本站未实测 · Godot raising z_index makes a Control visible without changing click routing | Godot 按钮提到最上面能看见，点击还是去了别的控件"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/355.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot raising z_index makes a Control visible without changing click routing | Godot 按钮提到最上面能看见，点击还是去了别的控件</h1><p class="meta">Issue #355 · AI游戏 · 交互与界面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/355">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="355">
+<p>AI游戏 · 交互与界面</p>
+<h3>现象 / Symptom</h3>
+<p>提高绘制层级后按钮显示在前面，实际输入仍不按画面顺序分发。 / Visual stacking changes while input routing does not.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 同一画布中重叠的 Control 节点，只改变 z_index。 / Overlapping Controls with only the render Z index modified.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用两个小控件分别记录 _gui_input，从场景层级和遮挡控件的输入设置定位收到事件的对象。调整交互结构而非继续加 z_index，并核对重叠位置只有预期控件处理点击。 / Log the receiving Control independently of the render order.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_canvasitem.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

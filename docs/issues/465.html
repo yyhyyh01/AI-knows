@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 解绑备用动作后重开文件找不到 Action | Keep an unlinked Action with Fake User | AI知道</title><meta name="description" content="Issue #465 · AI影视 · 素材与资源 · 有文档依据，本站未实测 · Blender 解绑备用动作后重开文件找不到 Action | Keep an unlinked Action with Fake User"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/465.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 解绑备用动作后重开文件找不到 Action | Keep an unlinked Action with Fake User</h1><p class="meta">Issue #465 · AI影视 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/465">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="465">
+<p>AI影视 · 素材与资源</p>
+<h3>现象 / Symptom</h3>
+<p>取消当前 Action 后仍能在下拉列表看到，保存重开却找不到。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.5 LTS、本地 Action；确认其他对象和 NLA 轨道未引用它。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>解绑最后一个真实引用前，为仍需保留的动作启用 Fake User；脚本对应 <code>action.use_fake_user = True</code>。两份副本分别开关该设置，再解绑、保存、重开，检查动作是否仍可分配以及关键帧是否还在。启用它不能找回已从文件中消失的动作。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/api/current/bpy.types.ID.html#bpy.types.ID.use_fake_user">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 分数并列后名次跳号 | RANK.EQ assigns competition ranks rather than dense ranks | AI知道</title><meta name="description" content="Issue #461 · AI办公 · 表格计算 · 有文档依据，本站未实测 · Excel 分数并列后名次跳号 | RANK.EQ assigns competition ranks rather than dense ranks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/461.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 分数并列后名次跳号 | RANK.EQ assigns competition ranks rather than dense ranks</h1><p class="meta">Issue #461 · AI办公 · 表格计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/461">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="461">
+<p>AI办公 · 表格计算</p>
+<h3>现象 / Symptom</h3>
+<p>成绩从高到低是 100、90、90、80，表里显示第 1、2、2、4 名；规则却要求 80 分排第 3。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel；先确认业务规则是竞赛排名，还是只对不同分数编号的密集排名。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>RANK.EQ</code> 的跳号是并列规则的一部分，不是缺了一条记录。要密集排名，可先取不同分值再按降序查排名；支持动态数组的 Excel 可用 <code>=XMATCH(A2,SORT(UNIQUE($A$2:$A$5),1,-1),0)</code>。用这组分数核对两种规则得到的结果；实际范围有空值或状态文字时，先只保留合法分数再去重。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/rank-eq-function">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

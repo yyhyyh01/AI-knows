@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot WASD bindings move to different key positions on non-QWERTY layouts | Godot 换键盘布局后，WASD 的物理位置变了 | AI知道</title><meta name="description" content="Issue #145 · AI游戏 · 开发工具与引擎 · 有文档依据，本站未实测 · Godot WASD bindings move to different key positions on non-QWERTY layouts | Godot 换键盘布局后，WASD 的物理位置变了"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/145.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot WASD bindings move to different key positions on non-QWERTY layouts | Godot 换键盘布局后，WASD 的物理位置变了</h1><p class="meta">Issue #145 · AI游戏 · 开发工具与引擎</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/145">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="145">
+<p>AI游戏 · 开发工具与引擎</p>
+<h3>现象 / Symptom</h3>
+<p>同一个动作在不同键盘布局触发的位置不一样。方向键位通常要保持原来的物理位置；输入文本、显示按键字母时却应该理解布局。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.x InputEventKey、Input Map，至少比较两种键盘布局。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>移动动作考虑绑定 physical_keycode，或用配置为物理键的 Input Map；文字处理不要改成物理键。测试两种布局和可重绑流程，提示按键时显示正确的本地标签。</p>
+<h3>证据状态 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.6/classes/class_inputeventkey.html">官方文档 / Official documentation</a>。文档支持；本站未执行复现，也没有独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>如实际复现，欢迎自愿留下工具版本、条件和能公开的结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

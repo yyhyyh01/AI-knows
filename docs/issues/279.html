@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal collider responds to traces but does not participate in physics collisions | UE 射线能打到，物体却不参加物理碰撞：查 Query Only | AI知道</title><meta name="description" content="Issue #279 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unreal collider responds to traces but does not participate in physics collisions | UE 射线能打到，物体却不参加物理碰撞：查 Query Only"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/279.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal collider responds to traces but does not participate in physics collisions | UE 射线能打到，物体却不参加物理碰撞：查 Query Only</h1><p class="meta">Issue #279 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/279">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="279">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>调试射线能命中组件，但预期的物理物体相互阻挡没有发生。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal Engine 组件启用了 Query Only；需分开确认查询和物理模拟需求。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先查 Collision Enabled 是否为 Query Only，再核对双方的对象类型和响应。确实需要物理模拟时再选支持模拟的模式；只做感应或射线的组件应保留查询用途。用一次射线和一次物理接触分别验收。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

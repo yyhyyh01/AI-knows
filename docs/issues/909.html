@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>补跑旧行情分区，Airflow 却把今天的数据写进去 | Airflow task wall time is not its scheduled data interval | AI知道</title><meta name="description" content="Issue #909 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 补跑旧行情分区，Airflow 却把今天的数据写进去 | Airflow task wall time is not its scheduled data interval"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/909.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>补跑旧行情分区，Airflow 却把今天的数据写进去 | Airflow task wall time is not its scheduled data interval</h1><p class="meta">Issue #909 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/909">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="909">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>日批延后或重试，仍用 now() 算取数范围与输出路径，结果补的是错误日期。</p>
+<h3>适用环境 / Environment</h3>
+<p>Airflow 2.10.2 每日 UTC 定时、数据区间型 DAG，任务处理已结束的合成行情窗口。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用本次运行的 data_interval_start/end 作为查询和输出口径，约定半开区间并让重试写同一分区；实际起跑时间另作监控，不混入数据键。合成验收：区间 [2025-01-02 00:00Z,01-03 00:00Z) 在 1 月 5 日补跑；起点包含、终点不含；1 月 6 日再试依旧选同一范围和分区。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/2.10.2/core-concepts/dag-run.html#data-interval">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化评分服务每次加载模型到一半就重启 | Separate startup, liveness and readiness for a slow scorer | AI知道</title><meta name="description" content="Issue #879 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 量化评分服务每次加载模型到一半就重启 | Separate startup, liveness and readiness for a slow scorer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/879.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化评分服务每次加载模型到一半就重启 | Separate startup, liveness and readiness for a slow scorer</h1><p class="meta">Issue #879 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/879">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="879">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>离线评分 Pod 在加载模型时暂不服务，请求失败被存活探针误判，反复重启导致永远预热不完。</p>
+<h3>适用环境 / Environment</h3>
+<p>Kubernetes 带 startupProbe 的 Pod；本地合成评分服务模型加载会延迟，不访问交易接口。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>将长启动的等待交给 startupProbe，成功前不执行存活和就绪探针；就绪只决定接流量，存活用来判断恢复不了的卡死，不把短暂下游不可用混进存活。合成验收：桩加载约 10 秒，原 1 秒轮询/3 次失败的 liveness 会提前杀进程；配置覆盖加载时间的 startup，预热前没有服务流量也不重启，加载完才 Ready；启动后真正卡死仍由 liveness 处理。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/#startup-probe">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

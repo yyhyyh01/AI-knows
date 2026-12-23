@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 配对误差平方和算出负数 | SUMX2MY2 subtracts squares; SUMXMY2 squares differences | AI知道</title><meta name="description" content="Issue #457 · AI办公 · 表格计算 · 有文档依据，本站未实测 · Excel 配对误差平方和算出负数 | SUMX2MY2 subtracts squares; SUMXMY2 squares differences"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/457.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 配对误差平方和算出负数 | SUMX2MY2 subtracts squares; SUMXMY2 squares differences</h1><p class="meta">Issue #457 · AI办公 · 表格计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/457">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="457">
+<p>AI办公 · 表格计算</p>
+<h3>现象 / Symptom</h3>
+<p>预测值与实测值逐行比对时，要求的是误差平方和，却算出了负数。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel，两列数值按同一记录对齐。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>比对是否用了 <code>SUMX2MY2</code>。它先各自平方再相减，结果可为负；应使用 <code>SUMXMY2</code> 先求每对的差，再平方并求和。用预测列 1、2 和实测列 3、4 验收：前者算出 -20，误差平方和应为 8。两列有空值、文本或重复编号时，先明确哪些记录可配对再计算，不能用总行数代替匹配检查。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/sumxmy2-function">官方文档 / Official documentation</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/sumx2my2-function">Microsoft SUMX2MY2</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

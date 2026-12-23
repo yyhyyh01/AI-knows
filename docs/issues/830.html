@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>曲线校准把观测误差翻倍，参数协方差却没变 | SciPy curve_fit treats sigma as relative unless absolute_sigma=True | AI知道</title><meta name="description" content="Issue #830 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 曲线校准把观测误差翻倍，参数协方差却没变 | SciPy curve_fit treats sigma as relative unless absolute_sigma=True"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/830.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>曲线校准把观测误差翻倍，参数协方差却没变 | SciPy curve_fit treats sigma as relative unless absolute_sigma=True</h1><p class="meta">Issue #830 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/830">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="830">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>离线压力校准输入不同来源的绝对观测标准差，统一翻倍后参数风险带却没变。</p>
+<h3>适用环境 / Environment</h3>
+<p>SciPy optimize.curve_fit，有界定统计语义的一维 sigma，常规最小二乘，样本数大于参数数。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>absolute_sigma=False 时 sigma 用相对权重，参数协方差按拟合残差重标定。只有当 sigma 确实为绝对标准差且模型假设匹配时才设 True；不是靠它修复模型错设。验收：合成 x=[0,1,2,3]、y=[1,3,2,5] 做带截距线性拟合，全体 sigma 从 1 变 2；拟合系数基本不变，False 的 pcov 基本不变，True 的 pcov 元素按约 4 倍缩放。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.curve_fit.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

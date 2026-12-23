@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>开盘前预测却在 ARDL 设计矩阵带上当天收盘字段 | ARDL integer exogenous order can include lag zero | AI知道</title><meta name="description" content="Issue #912 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 开盘前预测却在 ARDL 设计矩阵带上当天收盘字段 | ARDL integer exogenous order can include lag zero"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/912.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>开盘前预测却在 ARDL 设计矩阵带上当天收盘字段 | ARDL integer exogenous order can include lag zero</h1><p class="meta">Issue #912 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/912">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="912">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>外生因子以交易日期合表，但它在当天决策后才发布；模型的默认滞后展开依旧读取同一行。</p>
+<h3>适用环境 / Environment</h3>
+<p>statsmodels 0.14.6 ARDL，order=1 整数指定外生最高滞后，因子时间严格匹配并且当期决策前只可用往期值。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认整数 order 包含 0 阶外生项。对该设定使用 causal=True 或明确只允许正阶滞后，并以每列的实际发布时刻检查依然可用的项；固定回归变量和多步可用性仍要分别检查。合成验收：X 在 t-1=10、t=20，时点 t 的模型设计应只含 X.L1=10，缺 X.L0；固定参数时改当前不可用的 20 不应使该行预测改变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.statsmodels.org/v0.14.6/generated/statsmodels.tsa.ardl.ARDL.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

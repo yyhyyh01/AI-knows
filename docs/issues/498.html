@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 加载条停 90%，后面的场景卸载也不动 | Holding scene activation stalls the AsyncOperation queue | AI知道</title><meta name="description" content="Issue #498 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unity 加载条停 90%，后面的场景卸载也不动 | Holding scene activation stalls the AsyncOperation queue"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/498.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 加载条停 90%，后面的场景卸载也不动 | Holding scene activation stalls the AsyncOperation queue</h1><p class="meta">Issue #498 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/498">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="498">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>过场等待卸载完成再放行新场景，两个操作都没有结束。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0，LoadSceneAsync 的 allowSceneActivation=false，随后安排 UnloadSceneAsync。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>激活关闭时 progress 可停在 0.9、isDone 仍为 false，后续队列受阻。不要把排在后面的卸载作为放行条件，改用独立确认或重新设计顺序。常驻引导场景的 Additive 测试里记录放行前后状态，核验新场景激活及旧场景实际移除。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/asyncoperation/allowsceneactivation">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

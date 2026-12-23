@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>明明切了回测验证窗，TensorFlow 却仍读到上一窗的行 | tf.data persistent cache can reuse an older fold&#39;s rows | AI知道</title><meta name="description" content="Issue #894 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 明明切了回测验证窗，TensorFlow 却仍读到上一窗的行 | tf.data persistent cache can reuse an older fold&#39;s rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/894.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>明明切了回测验证窗，TensorFlow 却仍读到上一窗的行 | tf.data persistent cache can reuse an older fold&#39;s rows</h1><p class="meta">Issue #894 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/894">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="894">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>两轮的时间过滤写在 .cache 前，各自指向同名的文件缓存。重新创建 Dataset 也不保证新一轮实际读取新的行。</p>
+<h3>适用环境 / Environment</h3>
+<p>TensorFlow tf.data.Dataset.cache(filename)，前一个有限数据集已完整遍历落缓存，第二次换了回测时间窗、缓存名未换。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>文件缓存跨运行存在，改了上游转换不会覆盖已有缓存。按数据快照、预处理版本及折号分离缓存，或用各进程的全新内存 Dataset；对缓存实际返回的 row ID 做窗口检查。合成验收：先完整缓存 ID [1,2]；第二窗应为 [7,8]，旧路径可能仍给 [1,2]，新缓存路径应精确给 [7,8]，不混入训练窗。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.tensorflow.org/api_docs/python/tf/data/Dataset#cache">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

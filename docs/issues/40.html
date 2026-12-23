@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Media output validation: ffprobe frame counts, MoviePy export and OpenCV image writes | AI知道</title><meta name="description" content="Issue #40 · AI影视 · 渲染与交付 · 早期档案，证据范围见正文 · Media output validation: ffprobe frame counts, MoviePy export and OpenCV image writes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/40.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Media output validation: ffprobe frame counts, MoviePy export and OpenCV image writes</h1><p class="meta">Issue #40 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：早期档案，证据范围见正文。 <span lang="en">Legacy entry; see evidence in the original body.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/40">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="40">
+<h3>Small technical topic / 小型议题：媒体交付验收、ffprobe帧数与输出文件</h3>
+<p>AI影视 → 渲染与交付 → 媒体交付验收、ffprobe帧数与输出文件.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>Matroska nb_frames was unavailable; -count_frames and nb_read_frames returned 12. Counting may require decoding. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/ffprobe/failure-trials-B05.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/ffprobe/">Knowledge page</a></li>
+<li>ColorClip with duration but no fps failed export; fps=8 produced 8 frames in a one-second test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/moviepy/failure-trials-B05.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/moviepy/">Knowledge page</a></li>
+<li>imwrite returned false for missing parent; creating intended directory, checking return and reopening verified output. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/opencv/failure-trials-B05.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/opencv/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> These are existing bounded internal synthetic experiments; versions, exact inputs, reproduction and limitations are recorded in the linked files. No new execution, engine/production acceptance or independent external reuse is claimed.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Explicit video-only mapping excluded intended audio (1 instead of 2 streams). Map required streams explicitly and verify type/count plus decode/playback as applicable. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/video-export/failure-trials-B02.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

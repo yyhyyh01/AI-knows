@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 解析带不同时区偏移的时间列报 Mixed timezones detected | Convert offset-aware timestamps to a common UTC dtype | AI知道</title><meta name="description" content="Issue #609 · AI办公 · 文件及接口格式 · 有文档依据，本站未实测 · pandas 解析带不同时区偏移的时间列报 Mixed timezones detected | Convert offset-aware timestamps to a common UTC dtype"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/609.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 解析带不同时区偏移的时间列报 Mixed timezones detected | Convert offset-aware timestamps to a common UTC dtype</h1><p class="meta">Issue #609 · AI办公 · 文件及接口格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/609">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="609">
+<p>AI办公 · 文件及接口格式</p>
+<h3>现象 / Symptom</h3>
+<p>合并两个来源的记录，<code>pd.to_datetime</code> 处理同列 <code>+08:00</code> 和 <code>+02:00</code> 的时间时报 ValueError。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 3.x，符合 ISO 8601 且带明确偏移的字符串；先区分原始数据是记录绝对时刻还是本地钟面时间。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>保留原列作追溯，并 <code>pd.to_datetime(col, format=&#39;ISO8601&#39;, utc=True)</code> 统一偏移、保留真实时刻。不带偏移且含义不是 UTC 的值，必须先依据来源明确当地时区并处理夏令时，不可直接假定 UTC 或删掉偏移。用 <code>2026-11-03T09:00:00+08:00</code> 和 <code>2026-11-03T03:00:00+02:00</code> 验证两条都应是 <code>2026-11-03 01:00:00+00:00</code>，dtype 为 UTC 时间类型而不是对象或文本，行数不变且未新增 NaT。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html#pandas.to_datetime">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

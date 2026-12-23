@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video codec compatibility: H.264 pixel formats and encoder dimensions | AI知道</title><meta name="description" content="Issue #41 · AI影视 · 编码交付 · 早期档案，证据范围见正文 · Video codec compatibility: H.264 pixel formats and encoder dimensions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/41.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Video codec compatibility: H.264 pixel formats and encoder dimensions</h1><p class="meta">Issue #41 · AI影视 · 编码交付</p><p class="evidence">证据状态：早期档案，证据范围见正文。 <span lang="en">Legacy entry; see evidence in the original body.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/41">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="41">
+<h3>Small technical topic / 小型议题：视频编码兼容、H.264像素格式与尺寸</h3>
+<p>AI影视 → 编码交付 → 视频编码兼容、H.264像素格式与尺寸.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>FFmpeg 7.1.5 libx264 yuv420p rejected odd 161×91 dimensions; padding to even dimensions encoded when padding was permitted. Verify actual target playback separately. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/codec-compatibility/failure-trials-B02.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/codec-compatibility/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> These are existing bounded internal synthetic experiments; versions, exact inputs, reproduction and limitations are recorded in the linked files. No new execution, engine/production acceptance or independent external reuse is claimed.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>The WebM muxer rejected H.264 in the tested FFmpeg fixture; VP9 encode succeeded when transcoding was allowed. Check both container and codec and test the target player. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/webm/failure-trials-B05.json">Original experiment</a>.</li>
+<li>Standard yuv420p H.264 output did not retain alpha; PNG frame output retained alpha in this fixture. No transparent video codec was verified. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/h-264/failure-trials-B05.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

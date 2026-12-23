@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拿今天的成分股跑往年，退市样本全没了 | Backtesting on today&#39;s constituents drops historical members | AI知道</title><meta name="description" content="Issue #798 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 拿今天的成分股跑往年，退市样本全没了 | Backtesting on today&#39;s constituents drops historical members"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/798.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>拿今天的成分股跑往年，退市样本全没了 | Backtesting on today&#39;s constituents drops historical members</h1><p class="meta">Issue #798 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/798">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="798">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>用当前成分 CSV 回筛整段历史，而不是按历史时点构建证券集合。</p>
+<h3>适用环境 / Environment</h3>
+<p>LEAN 或通用研究流程，离线合成名单。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>查名单生效时间、可用时间及数据覆盖；以截至测试时点可知的历史成分来回放并保留当时已入选、后来退市的样本；缺历史名单就明确标出样本限制，不由今天推过去。验收：合成 A 2020 在列、2021 退出，B 2021 才加入；2020 只看到 A，2021 既定窗口只看到 B，B 的未来加入不改变 2020 成员；用当前仅 B 对照会漏 A。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/research-guide#07-Survivorship-Bias">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

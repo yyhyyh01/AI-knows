@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 异形按钮透明角也触发：TextureButton 需要点击遮罩 | TextureButton transparent corners need an explicit click mask | AI知道</title><meta name="description" content="Issue #440 · AI游戏 · 界面交互 · 有文档依据，本站未实测 · Godot 异形按钮透明角也触发：TextureButton 需要点击遮罩 | TextureButton transparent corners need an explicit click mask"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/440.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 异形按钮透明角也触发：TextureButton 需要点击遮罩 | TextureButton transparent corners need an explicit click mask</h1><p class="meta">Issue #440 · AI游戏 · 界面交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/440">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="440">
+<p>AI游戏 · 界面交互</p>
+<h3>现象 / Symptom</h3>
+<p>圆形按钮看起来没有四角，但鼠标点在透明角仍触发按钮。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 TextureButton；鼠标命中范围应与异形美术一致。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>设置显式 <code>texture_click_mask</code>，遮罩中有效像素对应允许点击区域；不要把源图透明度本身当成已配置的遮罩。验收：分别点击中心、透明角和边界，并在实际 UI 缩放尺寸下复核。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_texturebutton.html">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpaca 批量请求两股票，第一页却只返回一只 | Stock bars are ordered by symbol before timestamp and require pagination | AI知道</title><meta name="description" content="Issue #706 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · Alpaca 批量请求两股票，第一页却只返回一只 | Stock bars are ordered by symbol before timestamp and require pagination"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/706.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Alpaca 批量请求两股票，第一页却只返回一只 | Stock bars are ordered by symbol before timestamp and require pagination</h1><p class="meta">Issue #706 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/706">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="706">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>请求两个品种的历史分钟棒，第一页满了，但程序把没出现在 bars 里的另一品种判成无数据。</p>
+<h3>适用环境 / Environment</h3>
+<p>Alpaca 历史股票 bars API v2 多标的响应，首品种自己的记录足以撑满页面；用离线 fixture。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>接口先按 symbol 后按时间排序，不按所有标的时间归并；按响应 next_page_token 继续取，保持同一查询，收齐后按 symbol+timestamp 校验完整性、单列仍无记录者，不在第一页判缺。离线 page 1 有 A 的两条及 token，page 2 有 A 第三条、B 第一条且没有后续：汇总 A=3/B=1、两页结束，重复 token 应报错退出而非死循环。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.alpaca.markets/us/reference/stockbars">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

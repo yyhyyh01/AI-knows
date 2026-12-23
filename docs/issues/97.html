@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API rate limit handling: HTTP 429, Retry-After and bounded retries | AI知道</title><meta name="description" content="Issue #97 · AI办公 · 自动化接口 · 本站有限合成实测，适用范围见正文 · API rate limit handling: HTTP 429, Retry-After and bounded retries"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/97.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>API rate limit handling: HTTP 429, Retry-After and bounded retries</h1><p class="meta">Issue #97 · AI办公 · 自动化接口</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/97">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="97">
+<h3>Small technical topic / 小型议题：API限流、429与有限重试</h3>
+<p>AI办公 → 自动化接口 → API限流、429与有限重试.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Immediate retry violates fixture Retry-After delay</h4>
+<ul>
+<li>Observed: <code>0</code></li>
+<li>Comparison: <code>3000</code></li>
+<li>Conditional remedy: Honor supported Retry-After values within authorized time budget; stop if waiting/retrying is not appropriate.</li>
+</ul>
+<h4>2. Unbounded retry loop exceeds allowed attempts</h4>
+<ul>
+<li>Observed: <code>4</code></li>
+<li>Comparison: <code>2</code></li>
+<li>Conditional remedy: Cap attempts and distinguish incomplete from success; never retry side-effectful calls blindly.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Policy arithmetic on mock status sequence; no actual network, sleep, provider quota or distributed test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-api-rate-limit.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/api-rate-limit/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

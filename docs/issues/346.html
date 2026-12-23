@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot platformer briefly loses ground on a downhill slope | Godot 平台角色走下坡时短暂离地，落地动作反复触发 | AI知道</title><meta name="description" content="Issue #346 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot platformer briefly loses ground on a downhill slope | Godot 平台角色走下坡时短暂离地，落地动作反复触发"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/346.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot platformer briefly loses ground on a downhill slope | Godot 平台角色走下坡时短暂离地，落地动作反复触发</h1><p class="meta">Issue #346 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/346">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="346">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>平地移动正常，但从平面走向下降斜坡时，贴地状态间歇丢失。 / Grounded state flickers while walking from flat ground onto a descending ramp.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 CharacterBody2D 使用 move_and_slide，并期望正常行走时贴地。 / Grounded motion with floor snapping available.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在平地接斜坡的小场景记录 is_on_floor() 和速度，检查 floor_snap_length 与 up_direction；适度增加贴地距离后，还要单独验证向上跳不会被吸回地面，勿把强制吸附放到所有帧。 / Compare ramp contact and normal jump takeoff before and after tuning.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_characterbody2d.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

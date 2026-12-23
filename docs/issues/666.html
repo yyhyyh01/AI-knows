@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OBS 四比三画面填满宽屏后人物被拉宽 | Stretch to Screen distorts unlike Fit to Screen | AI知道</title><meta name="description" content="Issue #666 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · OBS 四比三画面填满宽屏后人物被拉宽 | Stretch to Screen distorts unlike Fit to Screen"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/666.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>OBS 四比三画面填满宽屏后人物被拉宽 | Stretch to Screen distorts unlike Fit to Screen</h1><p class="meta">Issue #666 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/666">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="666">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>同一来源本来圆形正常，拉满 16:9 画布后变成椭圆。</p>
+<h3>适用环境 / Environment</h3>
+<p>OBS Studio 场景，4:3 方形像素源，16:9 画布与输出，来源未另设裁切或滤镜。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Stretch to Screen 分别改变宽高。需要完整保形时先清除额外裁切再用 Fit to Screen，把留边给背景；必须铺满则等比放大并明示裁掉上下。固定 640×480 带边框和圆形样例、画布 1920×1080，截图比圆的两轴与四边是否都可见；Fit 预期来源约 1440×1080，居中后左右留边各 240，输出仍是 1920×1080。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://obsproject.com/kb/aspect-ratio-guide">官方文档 / Official documentation</a></li>
+<li><a href="https://obsproject.com/kb/sources-guide">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

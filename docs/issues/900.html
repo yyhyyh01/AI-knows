@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>留白样本标成 -1，本想全排除却进了每个训练窗 | PredefinedSplit -1 means train-only, not excluded | AI知道</title><meta name="description" content="Issue #900 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 留白样本标成 -1，本想全排除却进了每个训练窗 | PredefinedSplit -1 means train-only, not excluded"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/900.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>留白样本标成 -1，本想全排除却进了每个训练窗 | PredefinedSplit -1 means train-only, not excluded</h1><p class="meta">Issue #900 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/900">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="900">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>时间隔离区或最终留测行用 -1 标记并仍交给 splitter，训练清单中却出现本应隔离的数据。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7 PredefinedSplit；固定的单次按时间验证，0 表示验证集，另有禁用的隔离行。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>-1 仅从测试折排除，仍被所有训练折采用。先按可用时间与标签覆盖去掉不允许的行，再构造 splitter；多折向前滚动要逐折显式控制训练范围。合成验收：A、B、C 对应 [-1,0,-1]，若 C 为隔离区，旧划分训练含 A、C；过滤 C 后训练仅 A、验证仅 B，并断言 C 从未出现。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.PredefinedSplit.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

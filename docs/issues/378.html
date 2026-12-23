@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot Polygon2D fills the outside instead of the authored shape | Godot 明明画了实心多边形，结果只填了外面 | AI知道</title><meta name="description" content="Issue #378 · AI游戏 · 交互与界面 · 有文档依据，本站未实测 · Godot Polygon2D fills the outside instead of the authored shape | Godot 明明画了实心多边形，结果只填了外面"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/378.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot Polygon2D fills the outside instead of the authored shape | Godot 明明画了实心多边形，结果只填了外面</h1><p class="meta">Issue #378 · AI游戏 · 交互与界面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/378">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="378">
+<p>AI游戏 · 交互与界面</p>
+<h3>现象 / Symptom</h3>
+<p>顶点没挪，但调遮罩后轮廓内变成空洞，周围一圈有颜色。 / A previously solid polygon becomes a hole with an outer band.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 Polygon2D 开启 invert_enabled。 / Polygon2D inversion is enabled.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>需要正常实心就关闭反转；若故意做洞，核对 invert_border 覆盖的外延范围。固定顶点对照开关，检查内点与外点的实际填充。 / Test interior and exterior pixels with the same vertices.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_polygon2d.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

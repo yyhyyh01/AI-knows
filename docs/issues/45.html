@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pandas data aggregation and alignment: pivot tables, missing groups and indexes | AI知道</title><meta name="description" content="Issue #45 · AI办公 · 数据分析 · 本站有限合成实测，适用范围见正文 · Pandas data aggregation and alignment: pivot tables, missing groups and indexes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/45.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Pandas data aggregation and alignment: pivot tables, missing groups and indexes</h1><p class="meta">Issue #45 · AI办公 · 数据分析</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/45">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="45">
+<h3>Small technical topic / 小型议题：pandas数据聚合、透视表与索引对齐</h3>
+<p>AI办公 → 数据分析 → pandas数据聚合、透视表与索引对齐.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>pandas pivot_table default omitted missing group (1 instead of 2); dropna=False retained both in fixture. Not Excel PivotTable. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/pivot-table/failure-trials-B04.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/pivot-table/">Knowledge page</a></li>
+<li>Series addition aligned mismatched indexes, creating two missing values; reset index eliminated them only when positional correspondence was known. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-integrity/failure-trials-B02.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/data-integrity/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> These are existing bounded internal synthetic experiments; versions, exact inputs, reproduction and limitations are recorded in the linked files. No new execution, engine/production acceptance or independent external reuse is claimed.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Mean over [6, missing] returned 6 rather than the required 3 when missing meant zero under the specified business rule. Fill with zero only under that rule; validate aggregation denominators. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-analysis/failure-trials-B02.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>pandas 2.2.3: GroupBy.first combined x=1 and y=2 from different rows; nth(0) returned [1,null] for the first physical row. Use nth(0) when row identity is required; no production-data acceptance. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/pandas/failure-trials-B05.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>pandas 2.2.3: summing a series containing only NaN returned a non-missing zero; sum(min_count=1) returned missing. Use min_count=1 when all-missing input must remain unknown, not zero. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/incorrect-calculation/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

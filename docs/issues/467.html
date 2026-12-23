@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 合并月报时找不到新工作表 | Combine Files applies the sample workbook’s navigation key | AI知道</title><meta name="description" content="Issue #467 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Power Query 合并月报时找不到新工作表 | Combine Files applies the sample workbook’s navigation key"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/467.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Power Query 合并月报时找不到新工作表 | Combine Files applies the sample workbook’s navigation key</h1><p class="meta">Issue #467 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/467">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="467">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>新月报列名不变但工作表换了名字，刷新出现 <code>The key didn&#39;t match any rows in the table</code>。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 或 Power Query 从文件夹合并；样例文件转换选过固定名称的工作表。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查 <code>Transform Sample File</code> 的导航步骤是否固定了名称和类型；查询会对每个文件应用同一转换。统一约定 Excel 表名，或按允许的命名模式明确选唯一目标；报告不存在或重名的文件，别用跳过错误掩盖漏数。用两份同列但不同工作表名的副本核对逐文件行数与金额。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/power-query/combine-files-overview">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

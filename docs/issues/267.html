@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot AnimatedSprite2D has frames but stays on frame zero until playback is started | Godot 精灵已经导入多帧，运行还只停在第一帧 | AI知道</title><meta name="description" content="Issue #267 · AI游戏 · 素材制作与资产 · 有文档依据，本站未实测 · Godot AnimatedSprite2D has frames but stays on frame zero until playback is started | Godot 精灵已经导入多帧，运行还只停在第一帧"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/267.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot AnimatedSprite2D has frames but stays on frame zero until playback is started | Godot 精灵已经导入多帧，运行还只停在第一帧</h1><p class="meta">Issue #267 · AI游戏 · 素材制作与资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/267">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="267">
+<p>AI游戏 · 素材制作与资产</p>
+<h3>现象 / Symptom</h3>
+<p>编辑器中能切换各帧，进场后只显示当前一帧，没有自动播放。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.4 AnimatedSprite2D 已有 SpriteFrames，但未设置 autoplay 且代码没有调用 play。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>进场即循环的效果可选正确的自动播放动画；需要等角色状态才播放的，用状态切换明确调用 play。验证运行时动画名、帧是否推进，若仍不动再查播放速率或暂停状态。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.4/classes/class_animatedsprite2d.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

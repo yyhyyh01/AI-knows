@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot HUD draws behind the default 2D world when CanvasLayer uses a negative index | Godot HUD 明明开着，却被默认二维场景遮住 | AI知道</title><meta name="description" content="Issue #209 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot HUD draws behind the default 2D world when CanvasLayer uses a negative index | Godot HUD 明明开着，却被默认二维场景遮住"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/209.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot HUD draws behind the default 2D world when CanvasLayer uses a negative index | Godot HUD 明明开着，却被默认二维场景遮住</h1><p class="meta">Issue #209 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/209">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="209">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>HUD 与世界内容同时可见时，世界背景或瓦片盖过本应在最上面的 HUD。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 2D，HUD 使用 CanvasLayer，主场景绘制层为默认 0。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先看 HUD 所在 CanvasLayer 的索引；负值位于默认世界下方。固定界面覆盖普通场景时使用相应正索引，并在同一视口同时测试世界与 HUD。若是同层子节点重叠，再另查同层顺序，不能只改节点 z_index 解决跨 CanvasLayer 顺序。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/stable/classes/class_canvaslayer.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

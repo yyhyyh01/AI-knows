@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas data cleaning and merge: join cardinality, duplicate keys and missing values | AI知道</title><meta name="description" content="Issue #18 · AI办公 · 表格数据处理 · 本站有限合成实测，适用范围见正文 · pandas data cleaning and merge: join cardinality, duplicate keys and missing values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/18.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas data cleaning and merge: join cardinality, duplicate keys and missing values</h1><p class="meta">Issue #18 · AI办公 · 表格数据处理</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/18">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="18">
+<h3>Small technical topic / 小型议题：pandas数据清洗、合并、重复键与缺失值</h3>
+<p>AI办公 → 表格数据处理 → 数据合并与清洗. Covers join cardinality, duplicate records and missing-value predicates; CSV import and identifier types are a separate topic.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<ul>
+<li>pandas 2.2.3: duplicate matching keys multiplied expected 2 rows to 4; deduplicating identical right records and validating many_to_one restored 2. Do not discard conflicting rows without a policy. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-merge/failure-trials-B02.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/data-merge/">Knowledge page</a></li>
+<li>Python float NaN evaluated truthy under bool(); pd.notna returned false for the missing value. Define missing-value handling explicitly. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/null-handling/failure-trials-B04.json">Original experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/null-handling/">Knowledge page</a></li>
+</ul>
+<p><strong>Evidence limits:</strong> Synthetic table and scalar tests only; no general data deduplication or production acceptance. All cited records are existing internal synthetic reproductions, not new runs or independent external validation.</p>
+<p><strong>Exchange record:</strong> A submitted execution report needs actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Case-sensitive deduplication retained two entries under a case-insensitive identity requirement; normalizing the comparison key retained one. Preserve display value and apply only with an explicit identity rule. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/deduplication/failure-trials-B05.json">Original experiment</a>.</li>
+<li>pandas merge matched null keys (1 row); excluding missing keys before the equality join yielded 0 under the stated nulls-must-not-match policy. Do not drop missing rows when the business rule requires them. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-matching/failure-trials-B02.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>Python 3.13.5: strip() did not make precomposed é and e+U+0301 equal; NFC normalization did. Normalize only when canonical equivalence is intended; do not conflate distinct identifiers. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/data-cleaning/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>pandas 2.2.3: drop_duplicates() retained both rows sharing id=1 with different times; sorting by time and deduplicating by id with keep=&#39;last&#39; yielded one. Apply only when the business rule is latest wins; define ties. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/duplicate-data/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

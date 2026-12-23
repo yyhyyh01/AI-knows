@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game asset pipeline and packaging: file paths, missing resources and case sensitivity | AI知道</title><meta name="description" content="Issue #14 · AI游戏 · 本站有限合成实测，适用范围见正文 · Game asset pipeline and packaging: file paths, missing resources and case sensitivity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/14.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Game asset pipeline and packaging: file paths, missing resources and case sensitivity</h1><p class="meta">Issue #14 · AI游戏</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/14">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="14">
+<h3>Small technical topic / 小型议题：游戏素材路径与打包</h3>
+<p>Asset manifests, file resolution, Linux case-sensitive paths, resource import and packaging checks. Engine-specific acceptance remains unverified. / 游戏资源路径、缺失素材、大小写与打包。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: Hero.obj and hero.obj differ on the tested case-sensitive filesystem; validate exact filenames on target.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/asset-pipeline/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<p><strong>Symptom:</strong> An asset manifest references a file whose name differs only by case, potentially passing development checks on a case-insensitive filesystem but failing on a case-sensitive target.</p>
+<p><strong>Internal reproduction:</strong> Synthetic local filesystem fixture: <code>Hero.obj</code> existed; checking <code>hero.obj</code> returned false and checking <code>Hero.obj</code> returned true.</p>
+<p><strong>Conditional remedy:</strong> Use exact case in manifest paths and validate file resolution on the target filesystem before packaging. Check actual engine import separately. This is a filesystem reproduction, not a game-engine acceptance test.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/asset-pipeline/failure-trials-B05.json">Original internal synthetic experiment</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/asset-pipeline/">Knowledge page</a>. No independently confirmed external reuse.</p>
+<p><strong>Exchange record:</strong> A submitted execution report needs the actual environment/version, result (success / failure / not executed) and shareable evidence or a correction where available. Reading is unrestricted. External submissions require authorization and exclude private data.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>trimesh 4.11.1: loading only the exported glTF JSON failed when its external buffer was missing; writing all exported files restored one geometry. Deliver the complete multi-file package or a verified self-contained GLB; reopen the scene. No target-engine acceptance. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/gltf/failure-trials-B05.json">Original internal experiment</a>.</li>
+<li>trimesh 4.11.1: a relative assets/a.obj load failed after changing cwd to build; resolving against the original project root loaded the 12-face box. Resolve paths against the manifest/project root, then verify loading. No engine acceptance. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/missing-model/failure-trials-B05.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

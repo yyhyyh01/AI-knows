@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 两种语言都有字幕轨，单个 SRT 却只交了一种 | Export one SRT sidecar per language | AI知道</title><meta name="description" content="Issue #631 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Premiere 两种语言都有字幕轨，单个 SRT 却只交了一种 | Export one SRT sidecar per language"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/631.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 两种语言都有字幕轨，单个 SRT 却只交了一种 | Export one SRT sidecar per language</h1><p class="meta">Issue #631 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/631">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="631">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>时间线有两条可用语言字幕，导出一个 .srt 后交付端只收到一组字幕，误以为第二组也封在里面。</p>
+<h3>适用环境 / Environment</h3>
+<p>Adobe Premiere 桌面，双语字幕需分别开关，交付 SRT 旁挂文件，非烧录进画面或多轨内封。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>单个 SRT 只承载一个字幕流。用 Captions 导出设置分别导出指定字幕轨；若当前版本选择不明，先在副本只让目标字幕轨参与该次导出。用相同起止范围导出 <code>film.zh.srt</code> 和 <code>film.en.srt</code>，重读每份的首尾 cue、独有试词和时码，接到最终视频检查两份都对齐，且不把多语同一句写进一条 cue 当成可切换的轨道。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 烧录字幕换渲染机后字形变了：核对字体目录 | Burned subtitles use a different font on the render worker | AI知道</title><meta name="description" content="Issue #397 · AI影视 · 字幕与交付 · 有文档依据，本站未实测 · FFmpeg 烧录字幕换渲染机后字形变了：核对字体目录 | Burned subtitles use a different font on the render worker"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/397.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 烧录字幕换渲染机后字形变了：核对字体目录 | Burned subtitles use a different font on the render worker</h1><p class="meta">Issue #397 · AI影视 · 字幕与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/397">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="397">
+<p>AI影视 · 字幕与交付</p>
+<h3>现象 / Symptom</h3>
+<p>同一视频和 ASS 字幕在本机与渲染节点烧录后字宽、换行不同，或某些字形缺失。 / The same ASS subtitle renders with different glyphs or wrapping on a worker.</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg <code>subtitles</code> 滤镜（构建包含 libass），同一 ASS 样式和视频尺寸；记录软件版本及节点实际字体。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先核对 ASS 风格指定的字体家族和节点可用字形。仅使用授权字体，把指定字体所在目录通过 <code>fontsdir</code> 提供给滤镜；它是补充字体来源，并非强制禁止系统字体。验收：取同一时刻的中英文混排帧，比对字形和换行，并核对渲染日志选中的字体。 / Verify the selected face as well as rendered glyphs.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffmpeg-filters.html#subtitles">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

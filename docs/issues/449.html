@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 每月月底账单跑到同一日号 | EDATE follows the day of month; EOMONTH returns month-end | AI知道</title><meta name="description" content="Issue #449 · AI办公 · 表格计算 · 有文档依据，本站未实测 · Excel 每月月底账单跑到同一日号 | EDATE follows the day of month; EOMONTH returns month-end"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/449.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 每月月底账单跑到同一日号 | EDATE follows the day of month; EOMONTH returns month-end</h1><p class="meta">Issue #449 · AI办公 · 表格计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/449">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="449">
+<p>AI办公 · 表格计算</p>
+<h3>现象 / Symptom</h3>
+<p>月结报表本应在每月最后一天到期，却把 2026 年 4 月 15 日作为基准算成了 5 月 15 日。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 日期计算；A2 是真正的日期值。先区分业务要求是同一日号，还是目标月份最后一天。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>保留相同基准日和偏移量 1，比较 <code>=EDATE(A2,1)</code> 和 <code>=EOMONTH(A2,1)</code>。对上述日期，验收预期分别为 2026-05-15 和 2026-05-31。月底结算采用后者；同日号的账期不应改成月底。再选一个目标为二月的样例，比对真实日期值而非单元格的显示格式。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/eomonth-function">官方文档 / Official documentation</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/edate-function">Microsoft EDATE</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REST API pagination and response validation: cursor completeness and business status | AI知道</title><meta name="description" content="Issue #96 · AI办公 · 自动化接口 · 本站有限合成实测，适用范围见正文 · REST API pagination and response validation: cursor completeness and business status"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/96.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>REST API pagination and response validation: cursor completeness and business status</h1><p class="meta">Issue #96 · AI办公 · 自动化接口</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/96">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="96">
+<h3>Small technical topic / 小型议题：REST API分页、游标完整性与业务状态</h3>
+<p>AI办公 → 自动化接口 → REST API分页、游标完整性与业务状态.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. First successful page is treated as entire dataset</h4>
+<ul>
+<li>Observed: <code>[1,2]</code></li>
+<li>Comparison: <code>[1,2,3]</code></li>
+<li>Conditional remedy: Follow documented pagination until terminal cursor; verify expected totals where available.</li>
+</ul>
+<h4>2. HTTP 200 hides application-level failure</h4>
+<ul>
+<li>Observed: <code>true</code></li>
+<li>Comparison: <code>false</code></li>
+<li>Conditional remedy: Validate response schema and documented business success indicator; distinguish transport and application status.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Local mock responses only; no real external service requests or provider-specific contract. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-api-integration.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/api-integration/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

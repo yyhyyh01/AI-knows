@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时间折切对了，最终模型还是拟合过那段验证数据 | GridSearchCV refit fits the winner on all supplied rows | AI知道</title><meta name="description" content="Issue #978 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 时间折切对了，最终模型还是拟合过那段验证数据 | GridSearchCV refit fits the winner on all supplied rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/978.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>时间折切对了，最终模型还是拟合过那段验证数据 | GridSearchCV refit fits the winner on all supplied rows</h1><p class="meta">Issue #978 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/978">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="978">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>调参迭代的训练/验证行没有重叠，最终拿 best_estimator_ 再测同一段验证，仍被当独立测试。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7 GridSearchCV 默认 refit=True，固定的时序调参折，最终需要冻结独立留测集。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>refit 会在传给 fit 的全部开发数据上重拟合所选模型。预先在外部保留更晚留测数据，别传给 search.fit；想仅检查 CV 的候选分数时用 cv_results_，或关掉自动重拟合后明确指定重拟合范围。验收：合成开发 [0,1,2,3]，调参折用 [0,1] 拟合、[2,3] 验证；记录模型的最后一次拟合见四行。真正留测 [4,5] 未见于任何拟合或选参。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GridSearchCV.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

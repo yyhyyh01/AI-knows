@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盘口一段全为空，Arrow 错把整列类型推断成 null | Explicit Arrow schema preserves an all-missing quote column&#39;s type | AI知道</title><meta name="description" content="Issue #832 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 盘口一段全为空，Arrow 错把整列类型推断成 null | Explicit Arrow schema preserves an all-missing quote column&#39;s type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/832.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>盘口一段全为空，Arrow 错把整列类型推断成 null | Explicit Arrow schema preserves an all-missing quote column&#39;s type</h1><p class="meta">Issue #832 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/832">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="832">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>分割的行情当天只有空报价，之后与有数据的批次做结构核对时，ask 列成了 null 类型而非 nullable double。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyArrow Table.from_pandas，pandas 的 ask 列为 object；分批构造预期统一 Arrow schema 的离线文件。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>没有可推断对象时 Arrow 可用 null 类型。传入包括完整字段集合的约定 schema（例 ask=pa.float64()、nullable=true），存储上让值为空而非让字段类型变空；同时检查列名和类型，防止遗漏字段。验收：以 dtype=object 的 ask=[None,None] 和单独 ask=[101.0] 转换，前者无 schema 时为 null，有约定时两张表均为 double；前表空值计数仍为 2。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://arrow.apache.org/docs/python/generated/pyarrow.Table.html#pyarrow.Table.from_pandas">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video framing and camera composition: aspect crop and subject safe bounds | AI知道</title><meta name="description" content="Issue #94 · AI影视 · 分镜与构图 · 本站有限合成实测，适用范围见正文 · Video framing and camera composition: aspect crop and subject safe bounds"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/94.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Video framing and camera composition: aspect crop and subject safe bounds</h1><p class="meta">Issue #94 · AI影视 · 分镜与构图</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/94">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="94">
+<h3>Small technical topic / 小型议题：镜头构图、画幅裁切与主体安全区域</h3>
+<p>AI影视 → 分镜与构图 → 镜头构图、画幅裁切与主体安全区域.</p>
+<h3>Concrete problems and conditional remedies / 具体问题与条件修复</h3>
+<h4>1. Center crop cuts a subject at an edge</h4>
+<ul>
+<li>Observed: <code>true</code></li>
+<li>Comparison: <code>false</code></li>
+<li>Conditional remedy: Check subject bounds against the actual crop; reframe or use fit/padding when the delivery permits.</li>
+</ul>
+<h4>2. Frame fit is confused with fill</h4>
+<ul>
+<li>Observed: <code>[1080,608]</code></li>
+<li>Comparison: <code>[3413,1920]</code></li>
+<li>Conditional remedy: Choose fit vs fill from editorial intent; calculate before rendering.</li>
+</ul>
+<p><strong>Evidence:</strong> JavaScript V8 execution isolate; exact engine version unavailable. 2 bounded internal synthetic checks executed; all declared fixture oracles passed. Geometry only, no shot synthesis, visual assessment or camera-motion validation. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D18-camera-composition.json">Reproduction and observations</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/camera-composition/">Knowledge page</a>.</p>
+<p>No external reuse or production acceptance is confirmed. Submitted execution reports need actual environment/version, result and shareable evidence or correction when available. Reading is free; external submissions require authorization and exclude private data.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

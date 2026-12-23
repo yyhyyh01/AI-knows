@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 上游行情档有两条 01:30，去重会少一个小时 | Resolve ambiguous local timestamps before deduplicating market data | AI知道</title><meta name="description" content="Issue #718 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · pandas 上游行情档有两条 01:30，去重会少一个小时 | Resolve ambiguous local timestamps before deduplicating market data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/718.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 上游行情档有两条 01:30，去重会少一个小时 | Resolve ambiguous local timestamps before deduplicating market data</h1><p class="meta">Issue #718 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/718">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="718">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>夜盘历史档用本地墙上时间，两条记录看似同一刻，tz_localize 报歧义或按时刻去重丢一条。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 3.x，源文件无偏移，市场使用 America/New_York，数据覆盖秋季切钟，能从源端偏移或会话记录确定是哪一次 01:30。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>优先保留源绝对时间或偏移；仅当另有可靠时段标记时，在 tz_localize 的 ambiguous 逐行指定 DST，再转 UTC。证据不足让记录待核而非任猜。合成 2026-11-01 两条 01:30，分别已知为 DST 和标准时，预期 UTC 05:30 和 06:30，两条均保留；只有无偏移字符串时不凭行号决定。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DatetimeIndex.tz_localize.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

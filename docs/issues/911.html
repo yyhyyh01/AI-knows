@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一个标的编号是 0，Embedding 怎么始终学不到它 | A real symbol must not collide with Embedding.padding_idx | AI知道</title><meta name="description" content="Issue #911 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 第一个标的编号是 0，Embedding 怎么始终学不到它 | A real symbol must not collide with Embedding.padding_idx"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/911.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>第一个标的编号是 0，Embedding 怎么始终学不到它 | A real symbol must not collide with Embedding.padding_idx</h1><p class="meta">Issue #911 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/911">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="911">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>模型用 0 补批对齐，同时把第一只真实标的也编码为 0；其嵌入行没有来自该标的样本的梯度。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9 nn.Embedding(padding_idx=0)，可训练单表，无权重共享；固定版本的标的词表。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>为 PAD、未知和真实标的分别保留不同编号；同步更新训练和推理词表、表大小与掩码，旧权重不能按旧编号直接套用。合成验收：模型使用 PAD=0、A=2，输入 [0,2,2]，对输出求和并反传，行 0 的梯度零，行 2 对应各维为 2；旧词表把 A 映到 0 时这条训练信号消失。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/generated/torch.nn.Embedding.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

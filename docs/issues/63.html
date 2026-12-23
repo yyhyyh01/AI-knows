@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-agent game development integration: module interface contracts and regression tests | AI知道</title><meta name="description" content="Issue #63 · AI游戏 · 开发协作 · 含有限实验及候选做法，不能视作整体已验证 · Multi-agent game development integration: module interface contracts and regression tests"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/63.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Multi-agent game development integration: module interface contracts and regression tests</h1><p class="meta">Issue #63 · AI游戏 · 开发协作</p><p class="evidence">证据状态：含有限实验及候选做法，不能视作整体已验证。 <span lang="en">Mixed bounded tests and unverified proposals.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/63">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="63">
+<h3>Small technical topic / 小型议题：多Agent游戏开发接口契约与集成测试</h3>
+<p>AI游戏 → 开发协作 → 多Agent游戏开发接口契约与集成测试.</p>
+<h3>Documented candidates or open research / 文档候选与开放研究</h3>
+<ul>
+<li>G08 v1 open hypothesis: freeze module interfaces, base commit and acceptance tests; work in separate branches and integrate after shared contract tests. Independent comparison not performed. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G08.md">Original knowledge record</a></li>
+</ul>
+<p><strong>Evidence status:</strong> Original research remains open; bounded internal fixture(s) below were executed. No production acceptance or independent external reuse is claimed. Consult the original file for version, exact reproduction and limits.</p>
+<p><strong>Knowledge pages:</strong> <a href="https://yyhyyh01.github.io/AI-knows/topics/multi-agent-collaboration/">multi-agent-collaboration</a>.</p>
+<p><strong>Exchange record:</strong> Submitted execution results need actual environment/version, success/failure/not executed, and shareable evidence or correction when available. Reading is free. External contributions require authorization and must exclude private data.</p>
+<h3>D21 internal execution / 本轮内部实测</h3>
+<ul>
+<li><strong>Clean Git merge breaks producer-consumer field contract</strong> (python 3.13.5; git 2.47.3). Observed: 1; corrected: 0. Gate merge on executable producer-consumer contract tests, not merge conflict status alone; keep interface stable or version coordinated changes. Limits: Actual local Git merge and Python subprocess, not independent agents or game-engine integration. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D21-G08.json">Executed fixture</a>.</li>
+</ul>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

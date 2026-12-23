@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keras 已恢复最佳权重，回测却从没达标 | EarlyStopping can restore weights that never beat its baseline | AI知道</title><meta name="description" content="Issue #972 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · Keras 已恢复最佳权重，回测却从没达标 | EarlyStopping can restore weights that never beat its baseline"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/972.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Keras 已恢复最佳权重，回测却从没达标 | EarlyStopping can restore weights that never beat its baseline</h1><p class="meta">Issue #972 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/972">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="972">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>模型验收把 fit 正常结束并恢复最佳权重，当成验证误差已低于对照；实际三个 epoch 都没超过对照。</p>
+<h3>适用环境 / Environment</h3>
+<p>Keras 3 EarlyStopping，monitor=&#39;val_loss&#39;、mode=&#39;min&#39;、restore_best_weights=True，时间切分的离线合成验证。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>baseline 是早停控制的一部分，不是报告通过的标志。恢复的权重仍可来自从未超过 baseline 的轮次；单独记录回调监视值，按之前冻结的独立留测阈值核验，留测不得参与早停。验收：注入 val_loss [0.40,0.30,0.35]，基准要求≤0.20，即使恢复指标 0.30 的权重，也要标验证未达标，而不是记录通过。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://keras.io/api/callbacks/early_stopping/">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

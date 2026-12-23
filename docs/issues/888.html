@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跑完整回测区间，预测包却每个标的只给最后一个窗 | TimeSeriesDataSet predict mode creates one window per series | AI知道</title><meta name="description" content="Issue #888 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 跑完整回测区间，预测包却每个标的只给最后一个窗 | TimeSeriesDataSet predict mode creates one window per series"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/888.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>跑完整回测区间，预测包却每个标的只给最后一个窗 | TimeSeriesDataSet predict mode creates one window per series</h1><p class="meta">Issue #888 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/888">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="888">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>任务设置固定的滚动评估起点，却用推理方便函数构造样本，验证成绩只有尾部日期贡献。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch Forecasting 1.3 TimeSeriesDataSet.from_dataset；连续 time_idx，固定编解码长度，训练集处理器已经冻结。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>predict=True 用系列最后一段生成一窗，不代表全区间。回测用 predict=False、stop_randomization=True 和明确的 min_prediction_idx，按 group_id/decoder time_idx 对照预定集合；只把当时可知字段送给模型。合成验收：单标的 time_idx 0–5，编码窗 2、预测窗 1、评估索引从 3 起；尾部模式仅目标 5，滚动模式需要恰好 3、4、5 各一窗。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pytorch-forecasting.readthedocs.io/en/v1.3.0/api/pytorch_forecasting.data.timeseries.TimeSeriesDataSet.html">官方文档 / Official documentation</a></li>
+<li><a href="https://pytorch-forecasting.readthedocs.io/en/stable/_modules/pytorch_forecasting/data/timeseries/_timeseries.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

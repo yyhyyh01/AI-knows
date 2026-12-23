@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 混音中短音轨结束后旁白自动变响 | amix renormalizes gain when an input ends | AI知道</title><meta name="description" content="Issue #429 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · FFmpeg 混音中短音轨结束后旁白自动变响 | amix renormalizes gain when an input ends"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/429.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 混音中短音轨结束后旁白自动变响 | amix renormalizes gain when an input ends</h1><p class="meta">Issue #429 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/429">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="429">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>短背景音乐结束时，仍在播放的旁白音量发生变化，但旁白原轨的电平没有变化。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg amix，输入时长不同，归一化开启，输出持续到较长输入结束。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用固定电平的长输入加一个短输入，记录短轨终点前后的长轨电平。<code>dropout_transition</code> 控制重归一化过渡时长，不等于禁用归一化。若需固定混音增益，可对照显式权重及 <code>normalize=0</code>，同时预留余量。验收：长轨增益符合目标，并检查输出峰值未削波。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://ffmpeg.org/ffmpeg-filters.html#amix">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

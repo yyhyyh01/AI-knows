@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多空抵消净权重后，组合归因计算除以零 | numpy.average normalizes by net weights, not by NAV | AI知道</title><meta name="description" content="Issue #871 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 多空抵消净权重后，组合归因计算除以零 | numpy.average normalizes by net weights, not by NAV"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/871.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>多空抵消净权重后，组合归因计算除以零 | numpy.average normalizes by net weights, not by NAV</h1><p class="meta">Issue #871 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/871">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="871">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>敞口贡献本来以同一期初净值为分母，程序却调用加权平均，多空权重和为零时报错，接近零时结果还可能夸大。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2 np.average；离线合成组合，权重已定义为有符号敞口除以期初净值；只算资产收益贡献，不含其它成本或现金项。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>average 额外除以权重和。若要汇总已经按净值归一的各项贡献，只做按标的对齐后的乘积求和；毛额加权平均是另一个口径，不能作为补零分母。合成验收：w=[+1,-1]，r=[0.02,0.01]，归因是 +0.01，不是除以 0；另测权重和非零的 [0.5,0] 得 +0.01，不是 average 的 0.02。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.average.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

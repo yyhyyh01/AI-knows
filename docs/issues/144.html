@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity runtime material uses the pink error shader when a shader variant is missing | Unity 打包后材质变粉，核对缺失的变体 | AI知道</title><meta name="description" content="Issue #144 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unity runtime material uses the pink error shader when a shader variant is missing | Unity 打包后材质变粉，核对缺失的变体"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/144.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity runtime material uses the pink error shader when a shader variant is missing | Unity 打包后材质变粉，核对缺失的变体</h1><p class="meta">Issue #144 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/144">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="144">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>编辑器能显示材质，但打包运行切换某组关键词后画面变粉。缺失变体是一个可验证原因，不是粉色的唯一解释。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 支持 Strict shader variant matching 的版本；以实际平台的播放器和渲染管线为准。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用诊断构建开启严格匹配，查看日志所报 shader 和关键词组合，并比较构建保留的变体。确认裁剪导致后再有针对性保留；也要排除 shader 编译错误和管线不兼容。</p>
+<h3>证据状态 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/cn/2022.3/Manual/shader-how-many-variants.html">官方文档 / Official documentation</a>。文档支持；本站未执行复现，也没有独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>如实际复现，欢迎自愿留下工具版本、条件和能公开的结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

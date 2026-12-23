@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpaca 模拟订单更新已经到了，接收器却把二进制帧全扔了 | Decode paper trade_updates using the configured codec, not frame type alone | AI知道</title><meta name="description" content="Issue #759 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · Alpaca 模拟订单更新已经到了，接收器却把二进制帧全扔了 | Decode paper trade_updates using the configured codec, not frame type alone"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/759.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Alpaca 模拟订单更新已经到了，接收器却把二进制帧全扔了 | Decode paper trade_updates using the configured codec, not frame type alone</h1><p class="meta">Issue #759 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/759">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="759">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>同一个 WebSocket 监听器能处理行情文本，却忽略模拟账户返回的订单状态更新。</p>
+<h3>适用环境 / Environment</h3>
+<p>Alpaca Paper Trading trade_updates，测试使用协议夹具，不连接账号。根据连接配置选择 JSON 或 MessagePack，帧类型不是编码本身。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Paper trade_updates 文档指定 binary frames，不应只接受文本；先校验订阅确认含 trade_updates，再按所设内容编码解码字节并识别 stream 和 schema，未知或损坏格式记错误不当更新成功。离线用同 JSON 拟真回报作文本和 UTF-8 二进制两份夹具，在配置 JSON 的接收器产相同状态；MessagePack 单列自己的夹具，订阅确认为空或损坏帧不标健康。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.alpaca.markets/us/docs/websocket-streaming">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

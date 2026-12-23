@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UE UMG cache churn from a widget repainting every frame | UE HUD 开了失效缓存，逐帧变化的小控件还是拖累重绘 | AI知道</title><meta name="description" content="Issue #329 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · UE UMG cache churn from a widget repainting every frame | UE HUD 开了失效缓存，逐帧变化的小控件还是拖累重绘"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/329.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>UE UMG cache churn from a widget repainting every frame | UE HUD 开了失效缓存，逐帧变化的小控件还是拖累重绘</h1><p class="meta">Issue #329 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/329">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="329">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>大型 HUD 多数只在事件发生时变化，但其中一个持续变化部分反复让已缓存的绘制工作失效。 / A constantly changing child spends more time invalidating paint data than reusing it.</p>
+<h3>适用环境 / Environment</h3>
+<p>UE Slate/UMG 启用失效缓存，持续变化的控件和稳定内容在同一层级。 / Invalidation is enabled for a HUD combining stable and animated content.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在一致场景对照，仅让频繁变化的子控件使用 Is Volatile，并测重绘开销与布局是否一致。不要给整个 HUD 无差别开启；如果是布局尺寸变动而非只改绘制，需另外分析。 / Profile before and after isolating the volatile child; verify layout separately.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/invalidation-in-slate-and-umg-for-unreal-engine">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

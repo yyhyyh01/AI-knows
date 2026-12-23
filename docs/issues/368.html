@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audacity ordinary stereo export does not preserve a required multichannel assignment | Audacity 工程有多轨，导出的 WAV 却没有指定孤立声道 | AI知道</title><meta name="description" content="Issue #368 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Audacity ordinary stereo export does not preserve a required multichannel assignment | Audacity 工程有多轨，导出的 WAV 却没有指定孤立声道"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/368.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Audacity ordinary stereo export does not preserve a required multichannel assignment | Audacity 工程有多轨，导出的 WAV 却没有指定孤立声道</h1><p class="meta">Issue #368 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/368">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="368">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>工程有分别制作的声音，但目标播放器看见的声道不是交付单要求的映射。 / Project tracks do not automatically become separately assigned output channels.</p>
+<h3>适用环境 / Environment</h3>
+<p>Audacity Export Audio，交付方要求单文件内有指定的多声道顺序。 / A single file must carry explicitly mapped channels.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用支持目标声道数的格式并选 Custom mapping，按交付单绑定各轨；每轨放不同短测试标记，导出后逐声道试听。多声道单文件与每轨一个文件是不同交付。 / Verify each mapped channel independently rather than inferring the result from the timeline.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://manual.audacityteam.org/man/file_export_dialog.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

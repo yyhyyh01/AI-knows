@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TradingView 分钟图的历史指标提前看见当天收盘价 | Higher-timeframe lookahead without an offset leaks future values | AI知道</title><meta name="description" content="Issue #707 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · TradingView 分钟图的历史指标提前看见当天收盘价 | Higher-timeframe lookahead without an offset leaks future values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/707.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>TradingView 分钟图的历史指标提前看见当天收盘价 | Higher-timeframe lookahead without an offset leaks future values</h1><p class="meta">Issue #707 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/707">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="707">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>分钟图上上午历史值已经是当天最后收盘，重载后和实时观测对不上。</p>
+<h3>适用环境 / Environment</h3>
+<p>Pine Script v6，request.security 请求严格高于图表周期，例如 5 分钟图取日线；目标是上一根已确认日线，不是未确认盘中日值。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>lookahead_on 若直接读 close 会将高周期终值放进还拿不到它的历史低周期条。需上一期已确认值时在请求表达式用 close[1] 配 barmerge.lookahead_on；偏移在高周期表达式里面，不能在返回的低周期序列外面偏移。离线对照前一日收盘 100、本日收盘 112：本日未收盘的全部 5 分钟记录只应见 100，新日开始方见 112；不据此承诺其他重绘机制消失。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.tradingview.com/pine-script-docs/faq/other-data-and-timeframes/">官方文档 / Official documentation</a></li>
+<li><a href="https://www.tradingview.com/pine-script-docs/concepts/repainting/">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

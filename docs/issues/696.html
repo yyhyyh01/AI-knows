@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XGBoost 离线评估和部署预测不一致，模型文件却没换 | Native Booster prediction can use more rounds than the sklearn wrapper | AI知道</title><meta name="description" content="Issue #696 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · XGBoost 离线评估和部署预测不一致，模型文件却没换 | Native Booster prediction can use more rounds than the sklearn wrapper"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/696.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>XGBoost 离线评估和部署预测不一致，模型文件却没换 | Native Booster prediction can use more rounds than the sklearn wrapper</h1><p class="meta">Issue #696 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/696">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="696">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>训练用早停，离线 sklearn wrapper 指标正常，部署换用 Booster.predict 后同一特征评分变动。</p>
+<h3>适用环境 / Environment</h3>
+<p>XGBoost 3.1.x，树模型、早停后仍保留额外轮数，部署读取同一模型并使用原生预测。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>sklearn 包装默认用 best_iteration，原生 Booster 默认用全模型；要同口径就保留 best_iteration 并传 iteration_range=(0,best_iteration+1)，同时核对特征顺序、预测类型（回归值而非 margin 等）及参数。合成回归对照固定输入，确认保存轮数大于 best_iteration+1，截断 Booster 的结果与 sklearn 预测在绝对/相对容差内一致；全轮默认值只用来排查，不要求每个样本都不同。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://xgboost.readthedocs.io/en/release_3.1.0/prediction.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

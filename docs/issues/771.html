@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostgreSQL 一个行情批带两版同键数据，整批 upsert 报不能更新同一行两次 | Resolve duplicate conflict keys before a multi-row upsert | AI知道</title><meta name="description" content="Issue #771 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · PostgreSQL 一个行情批带两版同键数据，整批 upsert 报不能更新同一行两次 | Resolve duplicate conflict keys before a multi-row upsert"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/771.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>PostgreSQL 一个行情批带两版同键数据，整批 upsert 报不能更新同一行两次 | Resolve duplicate conflict keys before a multi-row upsert</h1><p class="meta">Issue #771 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/771">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="771">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>同一标的和时间点的两个修订混入一条 INSERT…ON CONFLICT DO UPDATE；写单行能过，混合批失败。</p>
+<h3>适用环境 / Environment</h3>
+<p>PostgreSQL 18，离线临时表，唯一约束为 (symbol,bar_time)，仅比较同一提供者有序修订策略。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>单条该语句不能多次影响同一目标行。写入前按真正约束键折叠，选可证的最高修订；相同修订不同内容隔离，不盲目保留批最后；跨批也防止旧修订覆盖新。夹具同键 rev1=100、rev2=101：原批应触发 cardinality_violation，整理后 1 行 101，打乱顺序或重跑保持相同；冲突同修订必须告警。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.postgresql.org/docs/18/sql-insert.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

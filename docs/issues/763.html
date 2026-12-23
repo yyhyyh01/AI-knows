@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>empyrical 回撤算成零，实际净值明明掉了两成 | max_drawdown expects period returns, not positive NAV levels | AI知道</title><meta name="description" content="Issue #763 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · empyrical 回撤算成零，实际净值明明掉了两成 | max_drawdown expects period returns, not positive NAV levels"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/763.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>empyrical 回撤算成零，实际净值明明掉了两成 | max_drawdown expects period returns, not positive NAV levels</h1><p class="meta">Issue #763 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/763">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="763">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>曲线从峰值跌到低谷，告警却一直为零；程序把净值水平整列当成周期收益。</p>
+<h3>适用环境 / Environment</h3>
+<p>quantopian empyrical max_drawdown，完整按时序的无外部出入金合成净值，净值严格正，指标采用带负号的峰谷跌幅。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>函数内部会用简单收益累乘；先按相邻净值换成非累计简单收益、保留开始基准，然后核对输出与直接净值峰谷法一致。基准 1，净值 1.10→0.88→1.10，对应 [0.10,−0.20,0.25]，预期 −0.20。错误直传 [1.10,0.88,1.10] 会被读作全为正的收益，不可当正确零回撤；有出入金需另定规范。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://github.com/quantopian/empyrical/blob/master/empyrical/stats.py">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

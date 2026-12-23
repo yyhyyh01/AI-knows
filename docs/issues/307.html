@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity music stitches develop gaps when the game frame stalls | Unity 分段音乐在掉帧时接不上：用音频时钟预排 | AI知道</title><meta name="description" content="Issue #307 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity music stitches develop gaps when the game frame stalls | Unity 分段音乐在掉帧时接不上：用音频时钟预排"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/307.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity music stitches develop gaps when the game frame stalls | Unity 分段音乐在掉帧时接不上：用音频时钟预排</h1><p class="meta">Issue #307 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/307">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="307">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>分段音乐在帧率稳定时听着正常，一旦游戏主线程卡顿，下一段便启动晚了。 / Starting segments from an Update polling loop introduces late joins when a frame stalls.</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 AudioSource，要求连续段落由不同音源接续。 / Unity 6.0 music assembled from sequential AudioClips.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用 DSP 时钟记录绝对衔接点，提早通过 PlayScheduled 排到后一音源，给流式素材留准备时间。比较轻负载与制造掉帧下的波形接缝；源文件首尾已存在的静音、编解码填充不由调度消除。 / Schedule the next source ahead on the audio clock and compare joins under frame stalls; this cannot remove silence already encoded in the asset.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource.PlayScheduled.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 透视表把金额显示为计数而不是合计 | PivotTable counts rather than sums a mixed-type amount field | AI知道</title><meta name="description" content="Issue #420 · AI办公 · 汇总报表 · 有文档依据，本站未实测 · Excel 透视表把金额显示为计数而不是合计 | PivotTable counts rather than sums a mixed-type amount field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/420.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 透视表把金额显示为计数而不是合计 | PivotTable counts rather than sums a mixed-type amount field</h1><p class="meta">Issue #420 · AI办公 · 汇总报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/420">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="420">
+<p>AI办公 · 汇总报表</p>
+<h3>现象 / Symptom</h3>
+<p>把金额字段拖到值区，透视表出现“计数项”，结果是笔数而非金额。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 普通工作表来源的数据透视表；源金额列有文本、空项或类型混杂。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>核对源值而不是只看显示格式。把经确认的文本金额转成数值，保留缺失值的标记；刷新后在值字段设置选求和。验收：数字 10 加修正后的文本金额 20 应合计 30，且单独核对缺失和无效值。只切换汇总方式不证明原金额已正确读入。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/sum-values-in-a-pivottable">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

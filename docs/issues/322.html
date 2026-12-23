@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Writer exports a PDF with missing navigation bookmarks | Writer 的标题看着没问题，导出 PDF 后书签少了一章 | AI知道</title><meta name="description" content="Issue #322 · AI办公 · 文档与PDF · 有文档依据，本站未实测 · Writer exports a PDF with missing navigation bookmarks | Writer 的标题看着没问题，导出 PDF 后书签少了一章"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/322.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Writer exports a PDF with missing navigation bookmarks | Writer 的标题看着没问题，导出 PDF 后书签少了一章</h1><p class="meta">Issue #322 · AI办公 · 文档与PDF</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/322">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="322">
+<p>AI办公 · 文档与PDF</p>
+<h3>现象 / Symptom</h3>
+<p>标题出现在页面上，PDF 的左侧书签却只有其他章节。 / A visible title is absent from the PDF navigation panel.</p>
+<h3>适用环境 / Environment</h3>
+<p>LibreOffice Writer 导出 PDF，已开启 Export outlines，但该段的大纲级别是 None。 / Outline export is enabled, but the paragraph has no outline level.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>核对段落的大纲级别并赋予正确的 1–10 级，不仅改字体或样式名称。重新导出，打开 PDF 验证父子书签层级和跳转目标。普通封面标题不必强行加入。 / Assign a semantic outline level and verify the resulting bookmark hierarchy and destinations.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_general.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows. </p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

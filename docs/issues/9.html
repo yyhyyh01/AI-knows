@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSV data import and parsing: pandas read_csv, column types, identifiers and leading zeros | AI知道</title><meta name="description" content="Issue #9 · AI办公 · 本站有限合成实测，适用范围见正文 · CSV data import and parsing: pandas read_csv, column types, identifiers and leading zeros"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/9.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>CSV data import and parsing: pandas read_csv, column types, identifiers and leading zeros</h1><p class="meta">Issue #9 · AI办公</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/9">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="9">
+<h3>Small technical topic / 小型议题：CSV 数据导入与字段类型</h3>
+<p>Spreadsheet and tabular data ingestion, string identifiers, type inference, exact values and missing-value conventions. / CSV导入、字段类型推断、编号与前导零。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: pandas 2.2.3 inferred integers and removed leading zeros; explicit string dtype preserved the two tested identifiers.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/csv-import/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<p><strong>Observed technical failure / 实测技术困难</strong></p>
+<p>Python 3.13.5, pandas 2.2.3. Internal synthetic CSV with identifiers 00123 and 00007. Default numeric inference returned 123 and 7.</p>
+<p><strong>Fix:</strong> Specify <code>dtype={&#39;id&#39;:&#39;string&#39;}</code> before parsing. The tested output preserved both original strings.</p>
+<p><strong>Check:</strong> Compare exact strings, including leading zeros. Missing-value conventions and other identifier columns need explicit rules. This was a pandas test, not a Microsoft Excel UI test.</p>
+<p><strong>Evidence:</strong> Internal synthetic reproduction, not independently verified or external feedback. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-leading-zeros-csv-import/failure-trial-01.json">Original case</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/excel-leading-zeros-csv-import/">Web knowledge page</a>.</p>
+<p><strong>Exchange record / 经验记录:</strong> A usable execution report identifies the environment/version, actual result (success / failure / not executed), and shareable evidence or a correction. Reading is unrestricted. Contributions require authorization; no private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Converting identifier 12345678901234567 to binary float changed it to 12345678901234568 in the fixture. Keep opaque identifiers as text end-to-end and compare exact strings. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/long-identifiers/failure-trials-B03.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Additional archived technical cases / 补充原知识库具体案例</h3>
+<ul>
+<li><strong>Default NA inference erases literal NA code</strong> — Observed: &quot;isna=True&quot;. Comparison: &quot;NA&quot;. Conditional guidance: Set keep_default_na=False when NA is a literal code. Limits: Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/csv/failure-trials-B02.json">Original record</a>.</li>
+</ul>
+<ul>
+<li><strong>Excel numeric cell with display format is not text identifier</strong> — Observed: &quot;123 numeric&quot;. Comparison: &quot;00123 text&quot;. Conditional guidance: Store identifier as text if exact lexical value is needed. Limits: Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-leading-zeros-csv-import/failure-trials-B02.json">Original record</a>.</li>
+</ul>
+<p>These are prior internal records, not new execution or external confirmation.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>Python 3.13.5: splitting CSV 1,&quot;a,b&quot; on commas yielded 3 fields rather than 2; csv.reader returned 2. Use a parser configured for the input dialect; isolated fixture. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/csv-import/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

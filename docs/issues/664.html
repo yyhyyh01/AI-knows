@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 从 MP4 取出的 H.264 包交给 Annex B 输入却读不出 | Convert length-prefixed H.264 to Annex B without re-encoding | AI知道</title><meta name="description" content="Issue #664 · AI影视 · 文件格式与环境 · 有文档依据，本站未实测 · FFmpeg 从 MP4 取出的 H.264 包交给 Annex B 输入却读不出 | Convert length-prefixed H.264 to Annex B without re-encoding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/664.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 从 MP4 取出的 H.264 包交给 Annex B 输入却读不出 | Convert length-prefixed H.264 to Annex B without re-encoding</h1><p class="meta">Issue #664 · AI影视 · 文件格式与环境</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/664">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="664">
+<p>AI影视 · 文件格式与环境</p>
+<h3>现象 / Symptom</h3>
+<p>MP4 能播、编码也是 H.264，但直接把容器里的视频包字节交给只收 Annex B 的下游，无法正常识别。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg，输入 MP4 视频为长度前缀的 H.264；目标明确要求 Annex B，不是 HEVC，也不是设备编码档次不兼容。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Annex B 用起始码区分 NAL，不是换文件后缀。可用 <code>ffmpeg -i input.mp4 -map 0:v:0 -c:v copy -bsf:v h264_mp4toannexb -f h264 out.h264</code>；标准 MPEG-TS 与裸 H.264 muxer 常规会自动插入此过滤器。用短素材核对输出 NAL 起始码（00 00 01 或 00 00 00 01）并完整解码，对照输入解码帧数；裸流不承诺保留容器时间戳、音轨或修复目标端档次不兼容。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-bitstream-filters.html#h264_005fmp4toannexb">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

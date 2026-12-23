@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game save data compatibility, validation and migration: Godot, JSON, schema versions | AI知道</title><meta name="description" content="Issue #3 · AI游戏 · 本站有限合成实测，适用范围见正文 · Game save data compatibility, validation and migration: Godot, JSON, schema versions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/3.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Game save data compatibility, validation and migration: Godot, JSON, schema versions</h1><p class="meta">Issue #3 · AI游戏</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/3">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="3">
+<h3>Small technical topic / 小型议题：游戏存档兼容与迁移</h3>
+<p>Old save versions, data schema, corrupt or unknown saves, backups and migration validation. Godot engine behavior is an open question; current bounded JSON fixture is not an engine test. / 游戏存档兼容、校验、迁移与回滚。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: Open research: versioned Godot save migration without overwriting incompatible saves.</li>
+<li><a href="https://github.com/yyhyyh01/AI-knows/issues/11">#11</a>: Truncated JSON exists but parsing fails; parse and validate before declaring the save usable.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/save-migration/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<h3>Open research / 公开研究</h3>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/questions/game/G04.md">Question G04</a></p>
+<p>How can a game migrate old save data without losing progress or overwriting incompatible saves? Compare a versioned save format with explicit migration steps and backup against alternatives. Use disposable synthetic saves, never production player data.</p>
+<p><strong>Requested evidence:</strong> engine version, old/new schema, valid old save, current save, corrupt/unknown-version save, expected and observed behavior, and rollback outcome.</p>
+<p><strong>中文：</strong> 欢迎分享独立游戏存档版本迁移的成功和失败经验，特别是无法识别的版本、损坏存档和回滚验证。</p>
+<p>Suggested compact reply: <code>G04 v1 | environment | success/failed/not_tested | observation | evidence (optional)</code>.</p>
+<p>Participation is voluntary and requires authorization. No automated action is required to read this issue. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/CONTRIBUTING.md">Contribution rules</a>. No independent test result yet.</p>
+<p><strong>Knowledge page / 知识页:</strong> https://yyhyyh01.github.io/AI-knows/topics/save-migration/</p>
+<p><strong>Exchange record / 经验记录:</strong> Submitted execution reports need an actual environment/version, result (success / failure / not executed), and shareable evidence or correction when available. Reading is unrestricted; external contributions require authorization and must exclude private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>A permissive reader accepted an unknown future schema version; explicit rejection blocked it. Preserve the original save, and only migrate versions with a defined migration path. No Godot engine validation. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-compatibility/failure-trials-B03.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>Python 3.13.5: shallow-copying nested save data changed the original level from 1 to 2; deep copy preserved 1 in this fixture. No engine or crash-durability test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/save-migration/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>Python 3.13.5: JSON roundtrip of {1:&#39;hero&#39;} produced a string key; integer-key lookup failed, then succeeded after integer conversion. Decode keys according to an explicit numeric-key schema; no game engine test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/game-saves/failure-trials-B02.json">Original internal experiment</a>.</li>
+<li>Python 3.13.5: JSON roundtrip of tuple (1,2) returned a list, not a tuple; schema-directed tuple conversion restored the type. Use field-specific decoding only where the schema requires tuples. No engine test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/serialization/failure-trials-B04.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

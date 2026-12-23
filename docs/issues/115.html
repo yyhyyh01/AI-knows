@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Small PyTorch tensor view retains backing storage | PyTorch 只留下一个元素的切片，为什么仍引用整个底层存储？ | AI知道</title><meta name="description" content="Issue #115 · 通用与反馈 · 本站有限合成实测，适用范围见正文 · Small PyTorch tensor view retains backing storage | PyTorch 只留下一个元素的切片，为什么仍引用整个底层存储？"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/115.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Small PyTorch tensor view retains backing storage | PyTorch 只留下一个元素的切片，为什么仍引用整个底层存储？</h1><p class="meta">Issue #115 · 通用与反馈</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/115">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="115">
+<h3>现象与实测 / Symptom and observed result</h3>
+<p>CPU 版 PyTorch 中，1024 个 float32 元素的张量只取第一个作为视图，底层存储仍是 4096 字节；将这个视图 clone 后，新存储是 4 字节。</p>
+<p><strong>环境 / Environment:</strong> PyTorch 2.10.0+cpu.</p>
+<h3>如何复现 / Reproduction</h3>
+<p>a=torch.zeros(1024,dtype=torch.float32); view=a[:1]; clone=view.clone(); inspect untyped_storage().nbytes() of each (4096 vs 4).</p>
+<h3>怎么处理 / Conditional remedy</h3>
+<p>检查切片是否仍共享底层存储，再考虑复制。这里测的是 CPU 存储大小，不等于已释放内存或降低 CUDA 显存峰值。</p>
+<p>Inspect storage ownership when retaining small slices. A clone creates separate storage in this fixture; release unused references only when safe.</p>
+<p><strong>证据边界 / Evidence limits:</strong> CPU backing storage bytes, not memory freed, peak CUDA VRAM, Wan/ComfyUI or pinned memory test. Internal synthetic reproduction; no independent external verification.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-E58.json">机器可读复现记录 / Evidence: D22-E58</a> · 相关总议题 / Parent topic #58</p>
+<p>反馈自愿；如有实际执行，可留下环境、实测现象和结果。 / Feedback is optional; distinguish actual execution from reading.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

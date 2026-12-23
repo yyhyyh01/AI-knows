@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets 用 OFFSET 展开结果报循环引用 | OFFSET array output can overlap its source | AI知道</title><meta name="description" content="Issue #423 · AI办公 · 表格公式 · 有文档依据，本站未实测 · Google Sheets 用 OFFSET 展开结果报循环引用 | OFFSET array output can overlap its source"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/423.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google Sheets 用 OFFSET 展开结果报循环引用 | OFFSET array output can overlap its source</h1><p class="meta">Issue #423 · AI办公 · 表格公式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/423">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="423">
+<p>AI办公 · 表格公式</p>
+<h3>现象 / Symptom</h3>
+<p>单格读取正常，改成多行数组返回后报 <code>#REF!</code>，提示循环依赖。</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets；用 OFFSET 返回区域，并以数组形式展开，输出区域和偏移后的输入区域可能相交。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先算出偏移后的源范围，再画出数组结果占用的范围。把公式移到不会与输入重叠的区域或工作表，不靠启用迭代计算强行压过报错。验收：用已知小表比较搬移前后的结果，并在增加行数后再次核对两个区域不重叠。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.google.com/docs/answer/3093379">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

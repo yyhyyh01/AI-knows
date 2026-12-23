@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盘口从 JSON 换成 LIST，还是同一个下标却读到别的档 | DuckDB JSON and LIST use different index bases | AI知道</title><meta name="description" content="Issue #934 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 盘口从 JSON 换成 LIST，还是同一个下标却读到别的档 | DuckDB JSON and LIST use different index bases"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/934.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>盘口从 JSON 换成 LIST，还是同一个下标却读到别的档 | DuckDB JSON and LIST use different index bases</h1><p class="meta">Issue #934 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/934">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="934">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>读取层原取 JSON 第一档，改成强类型 LIST 后沿用同一数字下标，拿到 NULL 或下一档。</p>
+<h3>适用环境 / Environment</h3>
+<p>DuckDB 1.4，JSON 数组提取与 SQL LIST 列；同一份非空合成盘口按档位顺序存放。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>JSON 数组从 0 起算，LIST/ARRAY 从 1 起算。只在类型边界转换索引，接口层统一记录逻辑档号并校验长度。合成验收：两档 [100,99]，JSON 路径 $[0] 与 LIST 的 [1] 都必须取到 100；另检查 JSON 的 $[1] 为 99，不允许两端都写 1。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://duckdb.org/docs/1.4/data/json/overview#indexing">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

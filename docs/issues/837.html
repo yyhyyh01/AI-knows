@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情监控加了逐条 ID，独立读数反倒少了 | OpenTelemetry collapses excess metric attributes into overflow | AI知道</title><meta name="description" content="Issue #837 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情监控加了逐条 ID，独立读数反倒少了 | OpenTelemetry collapses excess metric attributes into overflow"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/837.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情监控加了逐条 ID，独立读数反倒少了 | OpenTelemetry collapses excess metric attributes into overflow</h1><p class="meta">Issue #837 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/837">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="837">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>接入计数器仍收测量，但按维度输出的时间序列缺失，只有 overflow 点，导致分来源报表读不全。</p>
+<h3>适用环境 / Environment</h3>
+<p>符合 OpenTelemetry Metrics SDK 基数上限规范且支持该配置的 SDK；测试用同步 Counter 和内存导出。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>每个记录唯一的 ID 会耗尽组合上限。用 View 过滤这类属性，只保留受控的 feed/venue 等维度，单独监测 otel.metric.overflow；测试按实际 SDK 配置，不把 overflow 当作无业务流量。验收：配置上限 3，以同一 feed 和 10 个合成事件 ID 记 10 次；未过滤时总量仍 10 且出现 overflow，过滤 event_id 后一个 feed 点维持 10，不出现 overflow。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://opentelemetry.io/docs/specs/otel/metrics/sdk/#cardinality-limits">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere source audio channel mapping sends dialogue to the wrong track | Premiere 导入多通道素材后对白进错轨 | AI知道</title><meta name="description" content="Issue #147 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Premiere source audio channel mapping sends dialogue to the wrong track | Premiere 导入多通道素材后对白进错轨"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/147.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere source audio channel mapping sends dialogue to the wrong track | Premiere 导入多通道素材后对白进错轨</h1><p class="meta">Issue #147 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/147">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="147">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>素材的对白与环境声都在文件里，但编辑时间线只看到一条立体声轨，或对白分到错误声道。源剪辑如何解释文件的声道，与最后如何混音是两步。</p>
+<h3>环境 / Environment</h3>
+<p>Adobe Premiere；有明确通道表的立体声或多通道源剪辑。</p>
+<h3>处理与验收 / Diagnosis and acceptance</h3>
+<p>先在源监视器核对源通道内容，再看 Modify Clip / Audio Channels 中的剪辑通道格式与映射，按交付所需分配。拿一段已知左右或各轨内容的短素材验证，别用音量补偿掩盖错误路由。</p>
+<h3>证据状态 / Evidence</h3>
+<p><a href="https://helpx.adobe.com/premiere/desktop/add-audio-effects/advanced-audio-techniques/audio-channel-mapping.html">官方文档 / Official documentation</a>。文档支持，本站未执行复现，未作独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>反馈自愿；如果做过，可附实际版本、现象及可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

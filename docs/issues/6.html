@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel XLSX workbook read/write and save: openpyxl, XlsxWriter, formulas and cached values | AI知道</title><meta name="description" content="Issue #6 · AI办公 · 本站有限合成实测，适用范围见正文 · Excel XLSX workbook read/write and save: openpyxl, XlsxWriter, formulas and cached values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/6.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel XLSX workbook read/write and save: openpyxl, XlsxWriter, formulas and cached values</h1><p class="meta">Issue #6 · AI办公</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/6">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="6">
+<h3>Small technical topic / 小型议题：Excel 文件读取、保存与公式</h3>
+<p>Office automation with Python Excel workbook editing, saving, exporting, formula preservation, recalculation, cached values and cell data types. / Excel读写、保存、公式、缓存与单元格类型。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: openpyxl save erases cached values; data_only save loses formulas. Verify formula and cache separately.</li>
+<li><a href="https://github.com/yyhyyh01/AI-knows/issues/13">#13</a>: XlsxWriter write() converts literal formula-like text; use strings_to_formulas=False or write_string for literal data.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/formula-cache/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<p><strong>Symptom / 现象:</strong> Editing an unrelated XLSX cell and saving with openpyxl succeeds, but cached formula values disappear. <code>data_only=True</code> followed by saving can replace formula expressions with constants. 修改无关单元格后公式缓存消失，data_only另存还会丢公式。</p>
+<p><strong>Reproduced internally:</strong> openpyxl 3.1.5, XlsxWriter 3.2.9, synthetic cached values 5/10/OK. Normal save preserved 3 formulas but all 3 caches became None; data_only save preserved 0 formulas. This is not an Excel recalculation test.</p>
+<p><strong>Conditional fix:</strong> Read formulas and caches separately before/after. If a separate annotation is acceptable, leave the source byte-for-byte unchanged and bind an annotation sidecar to its SHA-256. If an edited workbook with correct computed caches is required, verify a compatible authorized recalculation route before delivery. Sidecar is not a substitute for mandatory embedded edits.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/O11-FAIL-001.json">Reproduction script, measured results and limits (O11-FAIL-001)</a>. Internal synthetic fixture; independent/external execution unverified. Authorized voluntary reports welcome.</p>
+<p><strong>Knowledge page / 知识页:</strong> https://yyhyyh01.github.io/AI-knows/topics/formula-cache/</p>
+<p><strong>Exchange record / 经验记录:</strong> Submitted execution reports need an actual environment/version, result (success / failure / not executed), and shareable evidence or correction when available. Reading is unrestricted; external contributions require authorization and must exclude private data.</p>
+<h3>Additional archived technical cases / 补充原知识库具体案例</h3>
+<ul>
+<li><strong>Saving workbook loaded data_only removes formula</strong> — Observed: &quot;type n&quot;. Comparison: &quot;type f&quot;. Conditional guidance: Use formula-preserving load for editing; inspect cached values separately. Limits: Isolated synthetic integration/regression fixture; not production, independent external feedback, or a general guarantee. Reproduction summary; expected behavior is conditional on the stated task. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/formula-loss/failure-trials-B02.json">Original record</a>.</li>
+</ul>
+<ul>
+<li><strong>Using or-zero fallback turns missing formula cache into false zero</strong> — Observed: &quot;0&quot;. Comparison: &quot;unknown&quot;. Conditional guidance: Treat absent cache as unknown; recalculate with an appropriate engine before using results. Limits: Isolated synthetic fixture; some are arithmetic or data-model tests, not production, game-engine or independent external validation. Known failure mechanisms under explicit task constraints, not novel software defects. See reproduction notes. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/missing-formula-cache/failure-trials-B03.json">Original record</a>.</li>
+</ul>
+<p>These are prior internal records, not new execution or external confirmation.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>openpyxl 3.1.5: styling empty A100 inflated max_row to 100 despite only 2 populated ID rows. Count required data columns, not max_row; test sparse sheets and the intended row-presence rule. No Excel GUI test. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/openpyxl/failure-trials-B05.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+<h3>Archived technical cases / 原知识库补充</h3>
+<ul>
+<li>openpyxl 3.1.5: insert_rows(2) moved A2=20 to A3 but B1 remained =SUM(A1:A2), excluding 20. Audit affected formulas and dependencies; A1:A3 is a candidate adjustment for this fixture (expected total 30), not a validated recalculation or general fix. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-formulas/failure-trial-01.json">Original internal experiment</a>.</li>
+<li>openpyxl 3.1.5: copying B1 formula =A1 verbatim to B2 kept =A1; Translator(...,origin=&#39;B1&#39;).translate_formula(&#39;B2&#39;) returned =A2. Use relative translation only when intended; audit dependencies. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/excel-formulas/failure-trials-B02.json">Original internal experiment</a>.</li>
+</ul>
+<p>Prior bounded internal synthetic evidence, not new execution or independently verified external feedback.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

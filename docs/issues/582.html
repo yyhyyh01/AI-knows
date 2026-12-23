@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 只想改交付帧率，解释素材后片段变短 | Interpret Footage retimes the clip instead of just changing export fps | AI知道</title><meta name="description" content="Issue #582 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Premiere 只想改交付帧率，解释素材后片段变短 | Interpret Footage retimes the clip instead of just changing export fps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/582.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 只想改交付帧率，解释素材后片段变短 | Interpret Footage retimes the clip instead of just changing export fps</h1><p class="meta">Issue #582 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/582">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="582">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>交付需高帧率，却在素材属性改了 Assume this frame rate，源片时长改变且影响音频。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 桌面版，恒定帧率素材。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>还原 Use Frame Rate from File。仅改交付帧率时在序列/导出设定所需规格，按需求选择时间插值，不把插帧当真实拍摄帧。只有想重释项目素材时才用 Interpret Footage；单个时间线片段变速可用 Speed/Duration。验收：10秒24 fps样本解释为48 fps 约5秒；保留原解释并设导出48 fps 仍约10秒，检查音画同步。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/edit-projects/modify-clip-properties/change-the-frame-rate-of-a-clip.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

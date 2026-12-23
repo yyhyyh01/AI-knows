@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 横片转竖片后原有推拉构图跑了 | Nest clips to preserve existing Motion adjustments with Auto Reframe | AI知道</title><meta name="description" content="Issue #677 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Premiere 横片转竖片后原有推拉构图跑了 | Nest clips to preserve existing Motion adjustments with Auto Reframe"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/677.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 横片转竖片后原有推拉构图跑了 | Nest clips to preserve existing Motion adjustments with Auto Reframe</h1><p class="meta">Issue #677 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/677">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="677">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>16:9 剪辑已有缩放、位置关键帧；用整序列 Auto Reframe 转竖屏后，原推拉动作难以原样保留。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 桌面 Auto Reframe Sequence，目标 9:16，原序列有复杂 Motion 或速度调整。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>对有旧运动调整的序列选择 Clip Nesting，把原运动保留在嵌套里，再在外层独立微调自动重构图；原序列留作对照。Adobe 提醒嵌套缺少转场所需手柄素材，不能承诺软转场原样保留，逐一复看。用含开中尾三枚 Position/Scale 关键帧的 6 秒样例，核对新序列宽高比、嵌套内部的关键帧数和值与原稿一致、三处主体进竖屏安全范围；若有溶解，与原剪辑单独对照。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/add-video-effects/commonly-used-effects/add-auto-reframe-effect-to-a-sequence.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

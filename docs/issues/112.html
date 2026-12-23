@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTTP 200 download contains HTML instead of Excel workbook | HTTP 200 下载的 .xlsx 实际是登录页 HTML，不能当 Excel 交付 | AI知道</title><meta name="description" content="Issue #112 · AI办公 · 本站有限合成实测，适用范围见正文 · HTTP 200 download contains HTML instead of Excel workbook | HTTP 200 下载的 .xlsx 实际是登录页 HTML，不能当 Excel 交付"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/112.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>HTTP 200 download contains HTML instead of Excel workbook | HTTP 200 下载的 .xlsx 实际是登录页 HTML，不能当 Excel 交付</h1><p class="meta">Issue #112 · AI办公</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/112">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="112">
+<h3>现象与实测 / Symptom and observed result</h3>
+<p>复现用本地 HTTP 服务把 HTML 以 <code>download.xlsx</code> 文件名返回。HTTP 返回 200，但 <code>zipfile.is_zipfile()</code> 为 False。</p>
+<p><strong>环境 / Environment:</strong> Python 3.13.5 urllib.request, http.server, zipfile.</p>
+<h3>如何复现 / Reproduction</h3>
+<p>Serve local file download.xlsx containing &#39;&lt;html&gt;login required&lt;/html&gt;&#39; via SimpleHTTPRequestHandler on ephemeral 127.0.0.1 port; urllib.request.urlopen yields HTTP 200. zipfile.is_zipfile(BytesIO(response bytes)) returns False.</p>
+<h3>怎么处理 / Conditional remedy</h3>
+<p>HTTP 200 只说明请求成功；先确认响应是目标格式，再验证必要的工作簿部件、可解析性和内容。ZIP 检查仅是第一关。</p>
+<p>Treat HTTP success as transport only. Check intended content format, expected package parts, parseability and content; do not deliver HTML as XLSX.</p>
+<p><strong>证据边界 / Evidence limits:</strong> Local synthetic response; ZIP signature is preliminary only, no remote authentication or complete OOXML validation. Internal synthetic reproduction; no independent external verification.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-O03.json">机器可读复现记录 / Evidence: D22-O03</a></p>
+<p>反馈自愿；如有实际执行，可留下环境、实测现象和结果。 / Feedback is optional; distinguish actual execution from reading.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 表格把无效的 2 月 29 日当成 3 月 1 日 | DATE silently normalizes numeric month and day overflow | AI知道</title><meta name="description" content="Issue #574 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Google 表格把无效的 2 月 29 日当成 3 月 1 日 | DATE silently normalizes numeric month and day overflow"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/574.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google 表格把无效的 2 月 29 日当成 3 月 1 日 | DATE silently normalizes numeric month and day overflow</h1><p class="meta">Issue #574 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/574">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="574">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>DATE 把数字年月日组合成日期，错误日期未报错，跨月统计因此失真。</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets，三个数字列，目的为校验输入而非计算相对日期。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>确认三个字段均为业务范围内整数；从 DATE 结果取 YEAR/MONTH/DAY 分别与输入值比较，不一致时标异常，不进入汇总。验收：2024/2/29 接受，2023/2/29、2024/13/1、2024/1/12.5 拒绝，确认有效行原值不变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.google.com/docs/answer/3092969?hl=en">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

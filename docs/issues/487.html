@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 透视表找不到非重复计数 | Distinct Count requires an Excel Data Model PivotTable | AI知道</title><meta name="description" content="Issue #487 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel 透视表找不到非重复计数 | Distinct Count requires an Excel Data Model PivotTable"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/487.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 透视表找不到非重复计数 | Distinct Count requires an Excel Data Model PivotTable</h1><p class="meta">Issue #487 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/487">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="487">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>统计客户数时只有普通计数，重复下单的客户被多算。</p>
+<h3>适用环境 / Environment</h3>
+<p>支持数据模型的 Windows 桌面 Excel，源表为订单明细。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查透视表数据源，在小样中将数据加入数据模型后建表，在值汇总中选 Distinct Count。用 A、A、B 三条有效 ID 对照普通计数 3，非重复计数 2。再核对筛选结果；空白和异常 ID 先按业务规则清洗。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/sum-values-in-a-pivottable">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

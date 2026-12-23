@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一段历史回放昨天能复现，今天却换了模型 | A mutable MLflow alias can silently change replay inputs | AI知道</title><meta name="description" content="Issue #870 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 同一段历史回放昨天能复现，今天却换了模型 | A mutable MLflow alias can silently change replay inputs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/870.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>同一段历史回放昨天能复现，今天却换了模型 | A mutable MLflow alias can silently change replay inputs</h1><p class="meta">Issue #870 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/870">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="870">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>回测配置和行情都没变，却因 Model Registry 把 champion 指向了新版，历史回放产出新结果；新版可能用过回测期间之后的数据。</p>
+<h3>适用环境 / Environment</h3>
+<p>MLflow Model Registry，使用 models:/名称@champion，离线回放需要原运行的同一模型。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>别名只适合可变的部署指针；首次运行保存明确的 version、可追溯模型产物和训练数据截止时间，历史回放用 models:/名称/版本，不要用今天解析的别名填历史。合成验收：本地注册 v1 桩返回 1、v2 返回 2，champion 从 v1 改 v2 后别名加载结果变 2；冻结的回放仍返回 1 且记录 v1。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://mlflow.org/docs/latest/ml/model-registry/workflow/#fetching-an-mlflow-model-from-the-model-registry">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

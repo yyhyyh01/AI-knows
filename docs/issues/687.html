@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal UMG 底板点透了，底板内的按钮也点不动 | Choose Not Hit-Testable (Self Only) to keep children clickable | AI知道</title><meta name="description" content="Issue #687 · AI游戏 · 界面交互 · 有文档依据，本站未实测 · Unreal UMG 底板点透了，底板内的按钮也点不动 | Choose Not Hit-Testable (Self Only) to keep children clickable"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/687.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal UMG 底板点透了，底板内的按钮也点不动 | Choose Not Hit-Testable (Self Only) to keep children clickable</h1><p class="meta">Issue #687 · AI游戏 · 界面交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/687">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="687">
+<p>AI游戏 · 界面交互</p>
+<h3>现象 / Symptom</h3>
+<p>为了让背景装饰不吞点按，把父容器改成不可命中后，子按钮仍清晰可见但鼠标不触发。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unreal 5.5 UMG，父容器为容纳小按钮的可见装饰板，鼠标 UI 输入和按钮启用均已确认；暂不涉及键盘焦点。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Not Hit-Testable (Self &amp; All Children) 把整棵子树排除命中。父板只是装饰且子控件仍要交互时，改 Not Hit-Testable (Self Only)，保留子 Button 自身可见且可命中，也核对空白处没有另一层装饰拦截。用同一 UI 分别计数板内按钮与后方按钮：两种模式都看得到前层，Self Only 时板内按钮计数加 1，板空白处落在后方按钮时只后方加 1；含子树模式下前者不应收到点击。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/Components/ESlateVisibility?application_version=5.5">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

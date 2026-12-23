@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TradingView 同根 K 线触及两条测试阈值，回测却认定先到上边 | Default OHLC emulator assumes an intrabar price path | AI知道</title><meta name="description" content="Issue #704 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · TradingView 同根 K 线触及两条测试阈值，回测却认定先到上边 | Default OHLC emulator assumes an intrabar price path"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/704.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>TradingView 同根 K 线触及两条测试阈值，回测却认定先到上边 | Default OHLC emulator assumes an intrabar price path</h1><p class="meta">Issue #704 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/704">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="704">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>同根历史棒同时触及两个互斥退出条件，报表显示了唯一先后顺序，但图表只提供 OHLC。</p>
+<h3>适用环境 / Environment</h3>
+<p>TradingView Pine 策略测试器，标准 OHLC 图、默认模拟器、不发实际交易信号；两条测试阈值在该棒之前已生效。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认模拟器按开盘与高低点的距离决定高先或低先；历史 OHLC 本身不能确定先后。记录成交流程依赖此假设，若已有低周期数据可作对照，缺少时保留‘先后不明’而非宣传实盘效果。合成 O=100,H=103,L=95,C=99，预挂互斥退出阈值 102 和 97，默认假设高先，故预计先触及 102；另一条实际路径可先到 97。验收回测记录明确区分这两个结论。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.tradingview.com/pine-script-docs/concepts/strategies/#broker-emulator">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

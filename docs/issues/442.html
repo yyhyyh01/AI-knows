@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 用 SUM 汇总含分组小计的列导致金额重复 | SUBTOTAL excludes nested subtotals | AI知道</title><meta name="description" content="Issue #442 · AI办公 · 汇总报表 · 有文档依据，本站未实测 · Excel 用 SUM 汇总含分组小计的列导致金额重复 | SUBTOTAL excludes nested subtotals"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/442.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 用 SUM 汇总含分组小计的列导致金额重复 | SUBTOTAL excludes nested subtotals</h1><p class="meta">Issue #442 · AI办公 · 汇总报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/442">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="442">
+<p>AI办公 · 汇总报表</p>
+<h3>现象 / Symptom</h3>
+<p>总计把明细和小计又加了一遍，导致数值偏大。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel；同一数值区域中既有明细，又有用 SUBTOTAL 计算的组小计。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>若总计覆盖含明细和小计的整列，可用 SUBTOTAL 汇总；同一引用中的嵌套 SUBTOTAL 会被忽略。已有小计若是手输金额或 SUM，不会因此自动排除。验收：用明细 5、7 及小计 12 检查未筛选状态总计应为 12，不是 24，再验证筛选规则。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/functions/subtotal-function">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

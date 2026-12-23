@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pypdf 合并两份可填表后，只能按名字读到一份字段 | Give each input AcroForm a distinct top-level field name before appending | AI知道</title><meta name="description" content="Issue #587 · AI办公 · 文档与PDF · 有文档依据，本站未实测 · pypdf 合并两份可填表后，只能按名字读到一份字段 | Give each input AcroForm a distinct top-level field name before appending"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/587.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pypdf 合并两份可填表后，只能按名字读到一份字段 | Give each input AcroForm a distinct top-level field name before appending</h1><p class="meta">Issue #587 · AI办公 · 文档与PDF</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/587">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="587">
+<p>AI办公 · 文档与PDF</p>
+<h3>现象 / Symptom</h3>
+<p>两份表外观都在，原来同名字段无法按名字独立读取。</p>
+<h3>适用环境 / Environment</h3>
+<p>pypdf 支持 add_form_topname 的版本（7.4.2 文档示例），普通 AcroForm，非扫描或扁平表单。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>分别用 PdfReader 打开，PdfWriter.append 之前分别执行 reader.add_form_topname(&quot;form1&quot;) 与另一 reader 的 add_form_topname(&quot;form2&quot;)。同步更新下游字段映射，不删除字段来消除冲突。验收：两份合成表均有 field1 且值不同，合并重读 get_fields() 同时可访问 form1.field1 与 form2.field1，值各自保留、页数相加。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html#merging-forms">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

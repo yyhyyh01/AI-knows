@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 拼接后片段之间有一秒静音，原素材里没有 | The concat filter pads shorter audio before the next segment | AI知道</title><meta name="description" content="Issue #628 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · FFmpeg 拼接后片段之间有一秒静音，原素材里没有 | The concat filter pads shorter audio before the next segment"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/628.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 拼接后片段之间有一秒静音，原素材里没有 | The concat filter pads shorter audio before the next segment</h1><p class="meta">Issue #628 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/628">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="628">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>逐段听对白没有中段空白，拼接后第一段对白结束到第二段进入之间多一截静音，但画面仍连续。</p>
+<h3>适用环境 / Environment</h3>
+<p>FFmpeg <code>concat</code> 滤镜同时拼接已从零计时且参数一致的音视频流，非 concat demuxer，也非首 PTS 未归零（#187）。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>除最后一段外，滤镜以段内最长流定段长，较短音频会补静音。核对各段有效帧数与采样数；若视觉时长必须保留，应补齐所需现场声或保留刻意静音；若确需去掉空档且允许缩短画面，先对齐两路编辑边界后再拼。用第一段 4 秒画面/3 秒有声 PCM、第二段 4 秒画面/4 秒有声 PCM 的小样检查：从零计时，预期第一段 3–4 秒静音、第二段在 4 秒进入，整段时长 8 秒。改后分别核对接缝时间、音画和目标片长。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#concat">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

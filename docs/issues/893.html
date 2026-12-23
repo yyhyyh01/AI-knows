@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化树模型只保留一轮，叶索引的列就不见了 | XGBoost pred_leaf can squeeze axes without strict_shape | AI知道</title><meta name="description" content="Issue #893 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 量化树模型只保留一轮，叶索引的列就不见了 | XGBoost pred_leaf can squeeze axes without strict_shape"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/893.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化树模型只保留一轮，叶索引的列就不见了 | XGBoost pred_leaf can squeeze axes without strict_shape</h1><p class="meta">Issue #893 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/893">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="893">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>下游把每棵树的叶编号用作特征，精简轮数后预测返回值维度变化，批处理中把样本轴误当树轴。</p>
+<h3>适用环境 / Environment</h3>
+<p>XGBoost 3.0 native Booster.predict(pred_leaf=True)，DMatrix，单输出回归，每轮一棵树，显式选择迭代范围。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>设置 strict_shape=True 固定为样本×迭代×组×并行树；若特征层需要二维，从包含元数据的四维结果按明确顺序重排，不能靠无参数 squeeze 或猜样本轴。合成验收：两样本、一轮、一组、一树的形状 (2,1,1,1)，转二维为 (2,1)；一并测只有一条样本仍保留样本轴。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://xgboost.readthedocs.io/en/release_3.0.0/prediction.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 挪动对白后，音量淡入还留在旧时间点 | Track volume automation stays on the sequence when a clip moves | AI知道</title><meta name="description" content="Issue #594 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · Premiere 挪动对白后，音量淡入还留在旧时间点 | Track volume automation stays on the sequence when a clip moves"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/594.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 挪动对白后，音量淡入还留在旧时间点 | Track volume automation stays on the sequence when a clip moves</h1><p class="meta">Issue #594 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/594">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="594">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>同轨把带渐变的对白挪后，旧位置的轨道仍有音量变化，新片段位置没跟过来。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 桌面版，Timeline 的 Track Keyframes → Volume 模式。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>如淡入属于片段，用 Clip Keyframes → Volume → Level；确认旧轨道自动化是否仍有业务作用，不要为修一个片段清空全轨关键帧。序列时间上的自动化则保留 track 级。验收：恒定音量片段做相对开始0–1秒渐变，工程副本把片段后移2秒，核对 clip 模式仍跟随片段，track 对照留在原时间；其他片段不误改。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/in_hi/premiere-pro/how-to/adjust-audio-track-volume.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

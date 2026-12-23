@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 设置最短黑场时间后仍报短黑帧 | blackdetect frame tags ignore minimum duration | AI知道</title><meta name="description" content="Issue #456 · AI影视 · 视频质检 · 有文档依据，本站未实测 · FFmpeg 设置最短黑场时间后仍报短黑帧 | blackdetect frame tags ignore minimum duration"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/456.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 设置最短黑场时间后仍报短黑帧 | blackdetect frame tags ignore minimum duration</h1><p class="meta">Issue #456 · AI影视 · 视频质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/456">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="456">
+<p>AI影视 · 视频质检</p>
+<h3>现象 / Symptom</h3>
+<p>质检约定只标记超过一定时长的黑场。设置 <code>blackdetect=d=2</code> 后，读取帧标签的脚本仍把短黑场列入。</p>
+<h3>适用环境 / Environment</h3>
+<p>使用 FFmpeg <code>blackdetect</code>，脚本读的是 <code>lavfi.black_start</code> 与 <code>lavfi.black_end</code> 帧标签，不是滤镜日志。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>最短时长限制适用于滤镜日志的段落报告，不会拿掉短黑场的帧标签。为由标签配对的完整区间计算结束时间减开始时间，再按产品要求筛选。用一段 0.5 秒和一段 3 秒的黑场、跟随正常画面做对照：两段可有标签，设阈值 2 秒时，最终结果只保留 3 秒段。另行定义文件末尾没有结束标签时的处理，不把未配对区间直接当作已知时长。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#blackdetect">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

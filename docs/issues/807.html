@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情消息没发数量，解码器却当成真的零 | Proto3 implicit scalar presence conflates missing quote quantity with an explicit zero | AI知道</title><meta name="description" content="Issue #807 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情消息没发数量，解码器却当成真的零 | Proto3 implicit scalar presence conflates missing quote quantity with an explicit zero"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/807.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情消息没发数量，解码器却当成真的零 | Proto3 implicit scalar presence conflates missing quote quantity with an explicit zero</h1><p class="meta">Issue #807 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/807">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="807">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>跨语言消息 int64 qty，下游 qty==0 却要区分无字段和零。</p>
+<h3>适用环境 / Environment</h3>
+<p>proto3，跨语言行情消息离线兼容回放。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>对业务上需区分的字段用 optional int64 qty，Python 先 HasField(&#39;qty&#39;) 查存在，再读值；用兼容性回归覆盖旧代理反序列化再编码可能抹去显式零。验收：同 schema 下两个合成消息 round-trip，未设置应 HasField=False，显式 qty=0 应 True 且值0；旧 schema 中转若丢存在位应报告兼容问题而非生成假零；不用任何交易 API。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://protobuf.dev/programming-guides/field_presence/#presence-in-proto3-apis">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

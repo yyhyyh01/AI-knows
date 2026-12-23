@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal Live Coding 编译成功，场景里的角色还用旧默认值 | A changed .cpp constructor default does not update existing instances via Live Coding | AI知道</title><meta name="description" content="Issue #591 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unreal Live Coding 编译成功，场景里的角色还用旧默认值 | A changed .cpp constructor default does not update existing instances via Live Coding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/591.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unreal Live Coding 编译成功，场景里的角色还用旧默认值 | A changed .cpp constructor default does not update existing instances via Live Coding</h1><p class="meta">Issue #591 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/591">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="591">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>修改 C++ 构造函数可见参数，Live Coding 成功但现有对象值仍旧。</p>
+<h3>适用环境 / Environment</h3>
+<p>UE 5.9 Editor/PIE Live Coding，.cpp 构造函数设置默认值；不同于蓝图覆盖。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>核对编译日志与实际实例值，退出 PIE 后正常编译并重开编辑器，用无实例/蓝图覆盖的测试对象验证默认值，再单独核对旧实例的已保存覆盖。不要批量清除覆盖。验收：测试类默认参数10→20，记录现有实例 Live Coding 前后值；干净重启后新建无覆盖样本应读20，有意保留的关卡实例覆盖独立记录。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime?lang=en-US#changing-default-values-for-variables-with-live-coding">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

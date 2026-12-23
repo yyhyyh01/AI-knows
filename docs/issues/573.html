@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel SUMIF 明明只选两行金额，却把第三行也加了 | SUMIF extends the sum area from its first cell to match the criteria range | AI知道</title><meta name="description" content="Issue #573 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel SUMIF 明明只选两行金额，却把第三行也加了 | SUMIF extends the sum area from its first cell to match the criteria range"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/573.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel SUMIF 明明只选两行金额，却把第三行也加了 | SUMIF extends the sum area from its first cell to match the criteria range</h1><p class="meta">Issue #573 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/573">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="573">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>条件区比求和区长时不报错，未预期金额被计入。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel Microsoft 365/2024，单条件 SUMIF；不同于 SUMIFS 尺寸错误。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>SUMIF 按条件范围尺寸取求和区数据，从 sum_range 首格开始。明确对齐两个范围，或用同一表的结构化列。验收：A2:A4 为入账、未入账、入账，B2:B4 为10、20、90；<code>SUMIF(A2:A4,&quot;入账&quot;,B2:B3)</code> 预期100。若业务仅取前两行，应同时缩两个范围至第2–3行，预期10。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/sumif-function">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

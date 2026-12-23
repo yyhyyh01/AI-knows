@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>输入的是误差标准差，WLS 风险暴露却用错权重 | statsmodels WLS expects inverse variance, not inverse standard deviation | AI知道</title><meta name="description" content="Issue #937 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 输入的是误差标准差，WLS 风险暴露却用错权重 | statsmodels WLS expects inverse variance, not inverse standard deviation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/937.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>输入的是误差标准差，WLS 风险暴露却用错权重 | statsmodels WLS expects inverse variance, not inverse standard deviation</h1><p class="meta">Issue #937 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/937">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="937">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>因子估计器接收两种噪声级别，代码将标准差的倒数直接交给 WLS，高噪声样本比约定占了更大权重。</p>
+<h3>适用环境 / Environment</h3>
+<p>statsmodels 0.14.6 WLS，测试只拟合截距，独立误差且已知正的标准差；不是对真实市场误差的断言。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>当输入确是误差标准差，用 1/sigma² 作权重；若输入已是方差则直接取倒数，不再平方。验证单位与正值，不随意将 sigma=0 当无限权重。合成验收：观测 [0,10]、sigma=[1,2]；正确权重 [1,0.25] 给截距 2，误用 [1,0.5] 得约 3.333。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.statsmodels.org/v0.14.6/generated/statsmodels.regression.linear_model.WLS.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

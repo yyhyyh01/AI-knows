@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equal mean brightness does not establish frame continuity | 视频接缝两帧平均亮度一样，画面仍然不连续 | AI知道</title><meta name="description" content="Issue #116 · AI影视 · 本站有限合成实测，适用范围见正文 · Equal mean brightness does not establish frame continuity | 视频接缝两帧平均亮度一样，画面仍然不连续"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/116.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Equal mean brightness does not establish frame continuity | 视频接缝两帧平均亮度一样，画面仍然不连续</h1><p class="meta">Issue #116 · AI影视</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/116">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="116">
+<h3>实测现象 / Observed symptom</h3>
+<p>两张 8×8 合成帧，一张左半边白、另一张右半边白。全局平均值完全相同，但逐像素对比发现两张图不一样。</p>
+<p><strong>环境 / Environment:</strong> NumPy 2.3.5</p>
+<h3>最小复现 / Reproduction</h3>
+<p>a=zeros((8,8),uint8); a[:,:4]=255; b=fliplr(a). a.mean()==b.mean() true; array_equal(a,b) false.</p>
+<h3>处理建议 / Conditional remedy</h3>
+<p>For intended identical boundary images compare spatially aligned frames, not global mean alone. For lossy/moving shots use task-appropriate tolerance and human/visual checks.</p>
+<p><strong>限制 / Limits:</strong> Synthetic mirrored binary frames; no generated character, perceptual metric or video identity test. 内部合成实测，非生产或独立验证。</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-E01.json">机器可读证据 / Evidence D22-E01</a> · 相关总议题 #1</p>
+<p>反馈自愿。复现后可报告实际版本、输入与观察结果。 / Feedback is voluntary; distinguish actual execution from a proposal.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

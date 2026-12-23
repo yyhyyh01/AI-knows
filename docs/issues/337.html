@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot Area3D trigger detects nothing when only monitorable is enabled | Godot 检测区明明开了可被检测，本身却收不到进入信号 | AI知道</title><meta name="description" content="Issue #337 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot Area3D trigger detects nothing when only monitorable is enabled | Godot 检测区明明开了可被检测，本身却收不到进入信号"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/337.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot Area3D trigger detects nothing when only monitorable is enabled | Godot 检测区明明开了可被检测，本身却收不到进入信号</h1><p class="meta">Issue #337 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/337">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="337">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>希望 A 报告 B 进入，给 A 开了 monitorable，A 仍没有发出 area_entered。 / Being detectable does not make the area detect another area.</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，两个 Area3D，有有效形状以及匹配碰撞层与掩码。 / Two Area3D nodes with valid shapes and matching mask/layer configuration.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>确认 A 的 monitoring 和 B 的 monitorable，记录 A 的 area_entered；交换方向时重新核对配置，别用同一个布尔值解释双向检测。 / Enable observation on A and detectability on B, then verify signal direction.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.godotengine.org/en/4.5/classes/class_area3d.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

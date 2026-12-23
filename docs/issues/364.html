@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HandBrake cannot burn two selectable subtitle tracks together | HandBrake 勾了两种字幕，输出没有同时烧录两套文字 | AI知道</title><meta name="description" content="Issue #364 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · HandBrake cannot burn two selectable subtitle tracks together | HandBrake 勾了两种字幕，输出没有同时烧录两套文字"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/364.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>HandBrake cannot burn two selectable subtitle tracks together | HandBrake 勾了两种字幕，输出没有同时烧录两套文字</h1><p class="meta">Issue #364 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/364">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="364">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>希望同一帧同时有两种语言，但两条独立字幕轨不能直接一起烧入。 / Selecting two source tracks does not burn both languages into the same image.</p>
+<h3>适用环境 / Environment</h3>
+<p>HandBrake 的字幕烧录路径，一份编码只能烧入一条字幕轨。 / HandBrake supports one burned track per encode.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>需要切换语言时用目标容器支持的软字幕轨；需要固定双语画面时先在有权使用的素材中把两套文字排成一个字幕轨，并对短段核对是否同屏且不重叠。 / Use selectable tracks for switching, or author one bilingual track for permanent simultaneous display.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://handbrake.fr/docs/en/latest/advanced/audio-subtitle-defaults.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

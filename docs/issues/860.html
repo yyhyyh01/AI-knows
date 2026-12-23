@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟数量写 0.25，Backtesting.py 却按可用资金比例算 | Backtesting.py size below one is a liquidity fraction, not fractional units | AI知道</title><meta name="description" content="Issue #860 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 模拟数量写 0.25，Backtesting.py 却按可用资金比例算 | Backtesting.py size below one is a liquidity fraction, not fractional units"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/860.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>模拟数量写 0.25，Backtesting.py 却按可用资金比例算 | Backtesting.py size below one is a liquidity fraction, not fractional units</h1><p class="meta">Issue #860 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/860">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="860">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>实现者把 0.25 当 0.25 个资产单位，模拟持仓却和账户余额一起变化。</p>
+<h3>适用环境 / Environment</h3>
+<p>Backtesting.py standard Backtest；price=100、cash=1000；无佣金、无价差、无旧仓、margin=1 的合成撮合。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>普通 size 在 (0,1) 表示可用流动性比例，不是资产份数。若测试必须以小数资产单位记账，显式用 FractionalBacktest 选择单位步长，按整步数下模拟意图，并核对输出的原单位。验收：普通 size=0.25 分配 250 模拟资金，平价时为 2 整单位；选 fractional_unit=0.01 使用 25 步时，输出应记 0.25 原单位。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kernc.github.io/backtesting.py/doc/backtesting/backtesting.html#backtesting.backtesting.Order.size">官方文档 / Official documentation</a></li>
+<li><a href="https://kernc.github.io/backtesting.py/doc/backtesting/lib.html#backtesting.lib.FractionalBacktest">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

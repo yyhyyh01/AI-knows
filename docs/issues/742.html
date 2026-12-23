@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polars 聚合完两根相邻行差了两分钟，模型还当成 1 分钟 | group_by_dynamic omits empty bins unless you build a time grid | AI知道</title><meta name="description" content="Issue #742 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · Polars 聚合完两根相邻行差了两分钟，模型还当成 1 分钟 | group_by_dynamic omits empty bins unless you build a time grid"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/742.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Polars 聚合完两根相邻行差了两分钟，模型还当成 1 分钟 | group_by_dynamic omits empty bins unless you build a time grid</h1><p class="meta">Issue #742 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/742">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="742">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>行情聚合本身没报错，但缺报分钟根本没行；一行步长被错当固定一分钟。</p>
+<h3>适用环境 / Environment</h3>
+<p>Polars 1.x，按交易标的和时间排序，group_by_dynamic 用 1m 无重叠窗，模型要求常规格点。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Polars 不为无记录窗口自动输出行。按经确认的市场会话生成时间网格再左连聚合结果（合适时也可用 upsample），缺条与零成交显式区分，不用聚合后的相邻行隐式表示完整周期。给 09:30、09:32 事件：聚合两行；连设计网格后含 09:31 的带缺失标记行、其价格未知；休市时段不自动填出假数据。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.group_by_dynamic.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

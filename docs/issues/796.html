@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情缺一根，EWM 衰减却和预期不同 | Missing rows change pandas EWM weights under ignore_na | AI知道</title><meta name="description" content="Issue #796 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 行情缺一根，EWM 衰减却和预期不同 | Missing rows change pandas EWM weights under ignore_na"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/796.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情缺一根，EWM 衰减却和预期不同 | Missing rows change pandas EWM weights under ignore_na</h1><p class="meta">Issue #796 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/796">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="796">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>逐分钟指标中间有缺值，权重计算和预期不同。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas.Series.ewm(alpha=.5,adjust=True)，固定位置窗口。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>区别按计划分钟位置衰减（ignore_na=False，先显式重建所需分钟网格）和只按有效观测衰减（True），别混同用零或前值补行情；无 times 的位置权重不等于真实时钟权重。验收固定 [0,NaN,10]，最后一项默认算 10/(1+.25)=8；改 True 则 10/(1+.5)≈6.666667。生产选定的规则需锁入配置和回归，而不是凭结果择优。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.ewm.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

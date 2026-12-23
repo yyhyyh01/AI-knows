@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 表格用 REGEXMATCH 验证编号，数字单元格报错 | REGEXMATCH needs text even when a number displays as an ID | AI知道</title><meta name="description" content="Issue #610 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Google 表格用 REGEXMATCH 验证编号，数字单元格报错 | REGEXMATCH needs text even when a number displays as an ID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/610.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google 表格用 REGEXMATCH 验证编号，数字单元格报错 | REGEXMATCH needs text even when a number displays as an ID</h1><p class="meta">Issue #610 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/610">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="610">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>同一个五位编号有些行正常、有些行 <code>#VALUE!</code>；报错的单元格是数字，前导零只是格式显示。</p>
+<h3>适用环境 / Environment</h3>
+<p>Google Sheets，REGEXMATCH 首参有文本和数值混用，业务编号明确规定五位且允许前导零。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>函数匹配文本而非数值，原始标识应按纯文本导入。确有五位业务规则且该数字确认是完整整数时，可用 <code>REGEXMATCH(TEXT(A2,&quot;00000&quot;),&quot;^[0-9]{5}$&quot;)</code> 验证已知为数值的行；原文本直接匹配。不要将小数舍入为合法编号，也不能靠猜位宽修复更早已丢失的标识。用数值 12 及文本 <code>00012</code> 作为合规对照，按各自路径都应 TRUE；五位要求下数值 123456 或文本 <code>A0012</code> 应 FALSE。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.google.com/docs/answer/3098292?hl=en">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 旋转换算没问题，加缩放后点击坐标偏了 | Transform2D.inverse assumes an orthonormal basis | AI知道</title><meta name="description" content="Issue #613 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot 旋转换算没问题，加缩放后点击坐标偏了 | Transform2D.inverse assumes an orthonormal basis"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/613.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 旋转换算没问题，加缩放后点击坐标偏了 | Transform2D.inverse assumes an orthonormal basis</h1><p class="meta">Issue #613 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/613">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="613">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>2D 面板用自写矩阵将全局点击点换到局部，旋转时命中准确，加非等比缩放后位置偏移。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，GDScript <code>Transform2D</code> 可逆且包含缩放或斜切，输入点已统一到与该矩阵匹配的全局坐标系。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>inverse()</code> 假设基向量正交且单位长度；对可逆的一般仿射变换用 <code>tr.affine_inverse() * world_pos</code>。基行列式为零则不存在逆；不要用逆矩阵猜测跨 Viewport 坐标。构造基向量 <code>(2,0)</code>、<code>(0,0.5)</code>，原点 <code>(100,20)</code>，局部 <code>(4,8)</code> 正向得到 <code>(108,24)</code>；逆向应在浮点容差内回到 <code>(4,8)</code>，再用带旋转的非等比缩放做同样往返验收。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_transform2d.html#class-transform2d-method-affine-inverse">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 更新字卡时字会往下跳，坐标明明没动 | Anchor changing drawtext labels to a fixed baseline | AI知道</title><meta name="description" content="Issue #640 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · FFmpeg 更新字卡时字会往下跳，坐标明明没动 | Anchor changing drawtext labels to a fixed baseline"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/640.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>FFmpeg 更新字卡时字会往下跳，坐标明明没动 | Anchor changing drawtext labels to a fixed baseline</h1><p class="meta">Issue #640 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/640">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="640">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>同字库、字号、<code>x/y</code> 的文字从 <code>H0</code> 改为 <code>Á0</code>，共同的 <code>0</code> 也跟着上下挪；不是文件更新只读半句。</p>
+<h3>适用环境 / Environment</h3>
+<p>支持 <code>y_align</code> 的 FFmpeg drawtext（先查 <code>ffmpeg -h filter=drawtext</code>），单行左对齐固定字号；字体确有目标字形。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>默认 <code>y_align=text</code> 将该行最高字形的上缘放到 y，不同字样最高点不一；指定 <code>y_align=baseline</code> 后第一行基线放在 y。如布局原来以顶部为基准，重新选一次基线 y，别保留数值却预期字仍落在同处。做固定背景小样，对比 <code>H0</code>/<code>Á0</code> 的共同字形 <code>0</code> 的垂直像素位置；同一 y 的基线版两者应对齐，最高附加符号没有出界。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#drawtext">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

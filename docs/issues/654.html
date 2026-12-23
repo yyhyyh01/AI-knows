@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 合成器 Vector Blur 出现边缘拖色 | A single motion-vector pass has no hidden background pixels | AI知道</title><meta name="description" content="Issue #654 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Blender 合成器 Vector Blur 出现边缘拖色 | A single motion-vector pass has no hidden background pixels"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/654.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 合成器 Vector Blur 出现边缘拖色 | A single motion-vector pass has no hidden background pixels</h1><p class="meta">Issue #654 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/654">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="654">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>移动前景穿过高反差背景，单层 Vector Blur 边缘出现前景串色或露底异常。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 5.1 合成器 Vector Blur，已有正确的深度和速度输入；测试用固定相机和可分层的不透明前景。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>速度是二维通道，不包含前景遮住或画幅外的内容；加 Samples 不能补回缺失像素。可将前景与无此遮挡的背景作为分开的渲染层，分别处理必要的模糊再合成；复杂遮挡或反射仍要对照渲染器原生运动模糊。固定同一帧比较运动边缘：确认背景层覆盖原被遮区，合成后检查跨层拖色是否消除且静止背景仍清晰；不把分层当全场景通用修复。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/5.1/compositing/types/filter/blur/vector_blur.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

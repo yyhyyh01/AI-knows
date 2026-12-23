@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 表格导入命名函数，原有公式的结果也变了 | Importing a same-name function replaces the local definition | AI知道</title><meta name="description" content="Issue #551 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Google 表格导入命名函数，原有公式的结果也变了 | Importing a same-name function replaces the local definition"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/551.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Google 表格导入命名函数，原有公式的结果也变了 | Importing a same-name function replaces the local definition</h1><p class="meta">Issue #551 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/551">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="551">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>导入模板命名函数，旧公式未改却按新算法计算。</p>
+<h3>适用环境 / Environment</h3>
+<p>电脑网页端 Sheets，Data &gt; Named functions 导入，同名定义已存在，非 Apps Script。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>同名导入覆盖文件现有定义；先在副本核对定义及依赖，新定义使用不同名称或明确版本，仅迁移需要更改的调用。以旧 TASK_WEIGHT(x)=x*2、新 TASK_WEIGHT_V2(x)=x*3 对照，输入4时旧公式仍为8，新调用为12；重开检查依赖公式不变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.google.com/docs/answer/12504534?hl=en">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

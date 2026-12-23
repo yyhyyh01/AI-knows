@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>尾部平均损失算成很小，原来少除了尾部概率 | SciPy expect over bounds is not conditional unless requested | AI知道</title><meta name="description" content="Issue #997 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 尾部平均损失算成很小，原来少除了尾部概率 | SciPy expect over bounds is not conditional unless requested"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/997.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>尾部平均损失算成很小，原来少除了尾部概率 | SciPy expect over bounds is not conditional unless requested</h1><p class="meta">Issue #997 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/997">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="997">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>风险计算设置尾部积分范围，误把该区域对总体期望的贡献当作进入该区域后的平均损失。</p>
+<h3>适用环境 / Environment</h3>
+<p>SciPy 1.17 rv_continuous.expect；已明确连续损失方向、区间概率为正，本地合成分布，不面向真实投资。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>明确指标要的是区间贡献还是区间内条件均值；条件均值应使用 conditional=True 或用积分除以独立核对的区间概率。概率接近零或积分不收敛时另做数值验收，不把返回值视为一定可靠。合成验收：均匀 [0,1]，区间 [0.95,1]，不归一是 0.04875，条件平均是 0.975；两个值应分别有自己的口径。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.stats.rv_continuous.expect.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vectorbt 同一时点先花钱后卖出，明明能腾现金模拟买单却失败 | Shared-cash simulation can depend on the column call sequence | AI知道</title><meta name="description" content="Issue #728 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · vectorbt 同一时点先花钱后卖出，明明能腾现金模拟买单却失败 | Shared-cash simulation can depend on the column call sequence"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/728.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>vectorbt 同一时点先花钱后卖出，明明能腾现金模拟买单却失败 | Shared-cash simulation can depend on the column call sequence</h1><p class="meta">Issue #728 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/728">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="728">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>同一行安排卖 A 和买 B，把 B 放第一列时买单未成交，交换列后结果变了。</p>
+<h3>适用环境 / Environment</h3>
+<p>vectorbt Portfolio.from_orders，单组合组内 cash_sharing=True，使用固定股数、无费用或滑点的离线模拟；不讨论真实成交。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>明确回放的处理顺序；若协议约定先卖结算再买，可传按组的 call_seq，或在支持的确定金额模型里对照 Auto，不能默认同一行同时成交。合成初始现金 100、两资产价格都 100，第一行持上 A 一股、第二行 A 卖一股和 B 买一股；买先应无可用现金不成交，卖先模拟两笔都成交、最终只持 B 一股。没有保证交割可即时复用。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://vectorbt.dev/api/portfolio/base/#vectorbt.portfolio.base.Portfolio.from_orders">官方文档 / Official documentation</a></li>
+<li><a href="https://vectorbt.dev/api/portfolio/enums/#vectorbt.portfolio.enums.CallSeqType">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

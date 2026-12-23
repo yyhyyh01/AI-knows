@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叠加 XGBoost 分类器后基模 80% 被变成约 69% | XGBoost binary base_margin expects logits, not probabilities | AI知道</title><meta name="description" content="Issue #809 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 叠加 XGBoost 分类器后基模 80% 被变成约 69% | XGBoost binary base_margin expects logits, not probabilities"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/809.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>叠加 XGBoost 分类器后基模 80% 被变成约 69% | XGBoost binary base_margin expects logits, not probabilities</h1><p class="meta">Issue #809 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/809">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="809">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>量化二分类的第二阶段没有学到明显修正时，输出仍明显偏离基模概率。</p>
+<h3>适用环境 / Environment</h3>
+<p>XGBoost 3.0，binary:logistic；第二阶段以逐样本 base_margin 接收同一时间点基模输出。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>base_margin 是未经过反链接的偏置，有它会覆盖 base_score。训练和推理都传基模原始 margin（output_margin=True），不要直接传 predict_proba；训练用的基模评分也需来自该行当时可用的模型。验收：用合成零修正桩固定 F=0，基模 p=0.8；b=log(0.8/0.2) 时按 sigmoid(F+b) 得 0.8，直接传 b=0.8 则约 0.690；测试省略 base_margin 也应被流水线拒绝。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://xgboost.readthedocs.io/en/release_3.0.0/tutorials/intercept.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

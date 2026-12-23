@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OBS 回放上限设了 60 秒，保存却只有几秒可回看 | Replay Buffer’s configured memory cap can shorten the retained history | AI知道</title><meta name="description" content="Issue #583 · AI影视 · 故障和验收 · 有文档依据，本站未实测 · OBS 回放上限设了 60 秒，保存却只有几秒可回看 | Replay Buffer’s configured memory cap can shorten the retained history"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/583.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>OBS 回放上限设了 60 秒，保存却只有几秒可回看 | Replay Buffer’s configured memory cap can shorten the retained history</h1><p class="meta">Issue #583 · AI影视 · 故障和验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/583">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="583">
+<p>AI影视 · 故障和验收</p>
+<h3>现象 / Symptom</h3>
+<p>缓冲运行超过目标时长，低复杂度场景达到目标，高码率内容保存却更短。</p>
+<h3>适用环境 / Environment</h3>
+<p>OBS 31.0.0 常规 Replay Buffer，非零 Maximum Memory；非录屏分段。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>官方实现根据编码包的缓存字节量和时间清理旧包，边界受关键帧影响。检查缓冲运行时间、实际码率和内存限制，再在资源允许范围小幅增加内存或降低码率。验收：同一高复杂度带时间码源运行超过60秒，两份配置仅改变内存上限，测保存跨度，选满足业务目标且资源可承受的设置；不保证恰好60秒。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://github.com/obsproject/obs-studio/blob/31.0.0/plugins/obs-ffmpeg/obs-ffmpeg-mux.c#L987-L1059">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

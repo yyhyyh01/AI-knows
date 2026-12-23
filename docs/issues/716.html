@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backtesting.py 曲线里有持仓，报告却少算一笔交易 | Open trades are not finalized unless finalize_trades is enabled | AI知道</title><meta name="description" content="Issue #716 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · Backtesting.py 曲线里有持仓，报告却少算一笔交易 | Open trades are not finalized unless finalize_trades is enabled"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/716.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Backtesting.py 曲线里有持仓，报告却少算一笔交易 | Open trades are not finalized unless finalize_trades is enabled</h1><p class="meta">Issue #716 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/716">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="716">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>结束时历史回放仍有打开的仓位，封闭交易统计少了一笔，被误当订单没成交。</p>
+<h3>适用环境 / Environment</h3>
+<p>Backtesting.py 支持 Backtest(finalize_trades=...) 的版本，完全离线合成 OHLC；单个模拟仓位已开、到回放结束前未主动退出。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>闭合交易指标与期末未平仓分别报。如果评测协议明确要强制终止样本，在该对照组设 finalize_trades=True，标‘期末模拟平仓’，不要当原策略的自然退出。用 6 根足够触发开仓的合成棒，固定一次模拟开仓无退出：不强平的 # Trades 应为 0，另有期末未平仓；强平组 # Trades 应为 1 且退出归到最后一棒。其他成交成本及价格比较仍按各自回测配置。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kernc.github.io/backtesting.py/doc/backtesting/backtesting.html#backtesting.backtesting.Backtest">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

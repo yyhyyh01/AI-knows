@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>外层已经按时间切分，行业编码仍吃到未来结果 | TargetEncoder internal cross-fitting can use future labels inside a chronological fold | AI知道</title><meta name="description" content="Issue #792 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 外层已经按时间切分，行业编码仍吃到未来结果 | TargetEncoder internal cross-fitting can use future labels inside a chronological fold"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/792.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>外层已经按时间切分，行业编码仍吃到未来结果 | TargetEncoder internal cross-fitting can use future labels inside a chronological fold</h1><p class="meta">Issue #792 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/792">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="792">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>外层留后但折内时间行仍借到了后到标签。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn TargetEncoder(cv=5).fit_transform()，整数折交叉拟合不保证历史顺序，新版可指定 splitter 但要求每个索引恰好当一次验证样本，不能直接塞标准 TimeSeriesSplit。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>按每行预测时点，只用在该时点已发布的标签维护分组统计；无历史用预先定义先验，外层验证时使用合规的训练期状态（如允许后续成熟标签则按相同规则递推）。验收：先验 0.5，首行 A 开头无已知标签应 0.5；下一行之前仅成熟首标签 0，按无平滑夹具应 0；把尚未成熟的后来标签改成 1，前两行编码不变。不用同批 fit().transform() 当修法。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

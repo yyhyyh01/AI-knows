@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16-bit sequence wraparound breaks ordinary greater-than ordering | 多人游戏的 16 位序列号从 65535 回到 0，普通比较把新状态当旧状态 | AI知道</title><meta name="description" content="Issue #117 · AI游戏 · 本站有限合成实测，适用范围见正文 · 16-bit sequence wraparound breaks ordinary greater-than ordering | 多人游戏的 16 位序列号从 65535 回到 0，普通比较把新状态当旧状态"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/117.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>16-bit sequence wraparound breaks ordinary greater-than ordering | 多人游戏的 16 位序列号从 65535 回到 0，普通比较把新状态当旧状态</h1><p class="meta">Issue #117 · AI游戏</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/117">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="117">
+<h3>实测现象 / Observed symptom</h3>
+<p>固定同一会话，旧序列号是 65535，新值是 0。普通大于比较返回否；在约定的半范围内用模比较，返回是。</p>
+<p><strong>环境 / Environment:</strong> Python 3.13.5 integer model</p>
+<h3>最小复现 / Reproduction</h3>
+<p>old=65535,new=0; new&gt;old false; 0&lt;((new-old)&amp;0xffff)&lt;0x8000 true.</p>
+<h3>处理建议 / Conditional remedy</h3>
+<p>For a wrapping uint16 counter use modular comparison only within an agreed half-range; reject/handle ambiguous half-range and stale sessions.</p>
+<p><strong>限制 / Limits:</strong> One wrap boundary, no actual networking, reorder window or session reset test. 内部合成实测，非生产或独立验证。</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-G02.json">机器可读证据 / Evidence D22-G02</a> · 相关总议题 #53</p>
+<p>反馈自愿。复现后可报告实际版本、输入与观察结果。 / Feedback is voluntary; distinguish actual execution from a proposal.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

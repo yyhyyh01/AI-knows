@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuantLib 同年化利率和到期日，两个贴现因子还不相同 | Carry the curve day-count convention into valuation | AI知道</title><meta name="description" content="Issue #769 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · QuantLib 同年化利率和到期日，两个贴现因子还不相同 | Carry the curve day-count convention into valuation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/769.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>QuantLib 同年化利率和到期日，两个贴现因子还不相同 | Carry the curve day-count convention into valuation</h1><p class="meta">Issue #769 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/769">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="769">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>曲线回归比较同样的起日、终日和名义输入，折现差异来自 Actual/360 与 Actual/365 Fixed 混用。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantLib 1.x FlatForward，连续复利、固定参考日、正的合成利率 0.10，实际经过 180 天；Actual360 默认不额外加一天，Actual365Fixed 标准型。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>把参考日、日计数和复利方式作为曲线身份，按输入约定重建，不因数值最接近而改财务口径。夹具两种 t 分别为 180/360 和 180/365，期望贴现分别 exp(−0.1×180/360)、exp(−0.1×180/365)；输出连同 t 一起核，改成同一约定才应一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://github.com/lballabio/QuantLib/blob/master/ql/termstructures/yield/flatforward.hpp">官方文档 / Official documentation</a></li>
+<li><a href="https://github.com/lballabio/QuantLib/blob/master/ql/time/daycounters/actual360.hpp">官方文档 / Official documentation</a></li>
+<li><a href="https://github.com/lballabio/QuantLib/blob/master/ql/time/daycounters/actual365fixed.hpp">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

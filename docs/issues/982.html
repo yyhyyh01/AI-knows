@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一时刻同个标的读到两版参考值 | PostgreSQL exclusion constraints can reject overlapping effective ranges | AI知道</title><meta name="description" content="Issue #982 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 同一时刻同个标的读到两版参考值 | PostgreSQL exclusion constraints can reject overlapping effective ranges"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/982.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>同一时刻同个标的读到两版参考值 | PostgreSQL exclusion constraints can reject overlapping effective ranges</h1><p class="meta">Issue #982 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/982">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="982">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>报价表按标的和时刻连接参考版本，单版 ID 各自唯一，却有两段生效时间重叠，导致一条行情匹配两行。</p>
+<h3>适用环境 / Environment</h3>
+<p>PostgreSQL 17，单一合成参考表，以同一标的为范围，tstzrange 半开区间，不允许同一视图并存重叠版本。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>唯一键不检查有效期重叠；列先要求非空有效范围，再用 btree_gist 的 EXCLUDE USING gist (symbol WITH =, valid WITH &amp;&amp;) 表达每标的不可重叠的契约，迁移前检查已有冲突。如果源资料要保留多个修订，另分修订维度，不覆写原记录。验收：A 的 [10:00,11:00) 与 [11:00,12:00) 可并存；A 的 [10:30,11:15) 应拒绝，B 的同区间可接受。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.postgresql.org/docs/17/rangetypes.html#RANGETYPES-CONSTRAINT">官方文档 / Official documentation</a></li>
+<li><a href="https://www.postgresql.org/docs/17/btree-gist.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

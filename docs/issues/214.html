@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel conditional formatting colors the row above or below the matching record | Excel 条件格式总是高亮命中行的上一行或下一行 | AI知道</title><meta name="description" content="Issue #214 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel conditional formatting colors the row above or below the matching record | Excel 条件格式总是高亮命中行的上一行或下一行"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/214.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel conditional formatting colors the row above or below the matching record | Excel 条件格式总是高亮命中行的上一行或下一行</h1><p class="meta">Issue #214 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/214">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="214">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>规则公式可正常计算，但大片行整体偏移一行上色。</p>
+<h3>适用环境 / Environment</h3>
+<p>用公式条件格式给数据行着色；依赖列固定而行号随应用范围变化。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>将规则公式锚定到 Applies To 的首行，例如数据从 A2 开始，用 <code>$B2</code> 检查同一行的 B 列。先核对选区和相对行引用，别用一律锁死行号来消除偏移。用相邻两条真假相反的记录检查边界。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

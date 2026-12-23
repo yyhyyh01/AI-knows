@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 调相机对焦距离，清晰处却不动 | Focus Object takes precedence over manual focus distance | AI知道</title><meta name="description" content="Issue #678 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Blender 调相机对焦距离，清晰处却不动 | Focus Object takes precedence over manual focus distance"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/678.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Blender 调相机对焦距离，清晰处却不动 | Focus Object takes precedence over manual focus distance</h1><p class="meta">Issue #678 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/678">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="678">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>景深已开，但调数字距离仍然只清楚前景；原工程相机还指向对焦对象。</p>
+<h3>适用环境 / Environment</h3>
+<p>Blender 4.4 透视相机，启用 Depth of Field、渲染器支持景深；Focus Object 已绑定。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>对焦对象在位时，手工 Focal Distance 不控制焦平面。需要固定距离就清掉 Focus Object 再设距离；要跟随主体就把专用 Empty 放在应清楚的位置并绑定它。两个有细线标记且互不遮挡的测试板沿视轴分别距相机 2 和 5 单位，保持镜头和 F-Stop 不变：先绑定近板处 Empty，改变手工距离不应移到后板；清空绑定设 5 后，后板细线应比近板清楚。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.4/render/cameras.html#depth-of-field">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

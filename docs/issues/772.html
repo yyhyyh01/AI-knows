@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEAN 美股首根小时 K 线只有半小时 | LEAN hourly TradeBarConsolidator aligns to clock hour, not market open | AI知道</title><meta name="description" content="Issue #772 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · LEAN 美股首根小时 K 线只有半小时 | LEAN hourly TradeBarConsolidator aligns to clock hour, not market open"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/772.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LEAN 美股首根小时 K 线只有半小时 | LEAN hourly TradeBarConsolidator aligns to clock hour, not market open</h1><p class="meta">Issue #772 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/772">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="772">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>9:30 开盘但默认小时边界在交易所时区整点，首根 10:00 结束。</p>
+<h3>适用环境 / Environment</h3>
+<p>LEAN TradeBarConsolidator，美股正常交易日 minute TradeBar、常规时段。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>打印每根 Time/EndTime、聚合输入和边界，若规格是 9:30–10:30，按当前 consolidator 版本支持的起始锚定参数或自定义时间段规则将聚合起点设 09:30，并维持交易日过滤，不用改变算法时区假修复。验收：用 9:30–10:31 连续合成分钟条及明确的 Time/EndTime 标签，默认首根 EndTime 10:00、仅计开盘后30根；锚定版首根 EndTime 10:30、恰好60根，10:30–10:31 分钟条不归上一桶，OHLCV 与逐条统计一致。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/consolidating-data/consolidator-types/time-period-consolidators">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

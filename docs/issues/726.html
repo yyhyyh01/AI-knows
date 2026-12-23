@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feast 拉旧回测特征得到空值，设了 TTL 却按今天查原因 | Point-in-time TTL is relative to each entity timestamp | AI知道</title><meta name="description" content="Issue #726 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · Feast 拉旧回测特征得到空值，设了 TTL 却按今天查原因 | Point-in-time TTL is relative to each entity timestamp"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/726.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Feast 拉旧回测特征得到空值，设了 TTL 却按今天查原因 | Point-in-time TTL is relative to each entity timestamp</h1><p class="meta">Issue #726 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/726">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="726">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>同一资产较近和较远的评估点都在同日，历史查询只补齐其中一行，误以为整个历史特征失效了。</p>
+<h3>适用环境 / Environment</h3>
+<p>Feast 离线 get_historical_features，同一实体和已落实可用时间的特征数据，FeatureView TTL 15 分钟。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>每个 entity timestamp 向过去搜索不超过 TTL，不是相对实际发查询的时钟。查实体键、时区和评估时点，按设计处理过旧缺项，不把 TTL 加长到混进陈旧值。合成源 09:25=7、10:00=9，实体时点 09:35、09:55：预期 7、空，未来 10:00 两行均不应拿到；改查询日不变。真实迟到数据仍需独立按可用时间截断。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.feast.dev/getting-started/concepts/point-in-time-joins">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

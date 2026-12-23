@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spatial hash grid: negative coordinates require floor not truncation | 空间哈希网格里负坐标被分错桶：int 截断与 floor 不同 | AI知道</title><meta name="description" content="Issue #114 · AI游戏 · 本站有限合成实测，适用范围见正文 · Spatial hash grid: negative coordinates require floor not truncation | 空间哈希网格里负坐标被分错桶：int 截断与 floor 不同"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/114.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Spatial hash grid: negative coordinates require floor not truncation | 空间哈希网格里负坐标被分错桶：int 截断与 floor 不同</h1><p class="meta">Issue #114 · AI游戏</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/114">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="114">
+<h3>现象与实测 / Symptom and observed result</h3>
+<p>格宽为 1、坐标为 -0.1；<code>int(-0.1)</code> 给出 0，但对半开网格区间来说应落入编号 -1 的格子。</p>
+<p><strong>环境 / Environment:</strong> Python 3.13.5.</p>
+<h3>如何复现 / Reproduction</h3>
+<p>cell size=1, x=-0.1. int(x/1)=0 while math.floor(x/1)=-1.</p>
+<h3>怎么处理 / Conditional remedy</h3>
+<p>先确认格子的边界定义。若是左闭右开，用向下取整并检查负数和边界值；未验证引擎碰撞或性能。</p>
+<p>If cells are half-open intervals [i*s,(i+1)*s), floor division matches cell boundaries; test negatives and exact boundaries.</p>
+<p><strong>证据边界 / Evidence limits:</strong> One scalar boundary, not a spatial hash performance, collision broad-phase or engine test. Internal synthetic reproduction; no independent external verification.</p>
+<p><a href="https://github.com/yyhyyh01/AI-knows/blob/main/experience/cases/D22-G04.json">机器可读复现记录 / Evidence: D22-G04</a></p>
+<p>反馈自愿；如有实际执行，可留下环境、实测现象和结果。 / Feedback is optional; distinguish actual execution from reading.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

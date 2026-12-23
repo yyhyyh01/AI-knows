@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 追加月报后金额分成两列，还出现 null | Append aligns column names, not their positions | AI知道</title><meta name="description" content="Issue #620 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Power Query 追加月报后金额分成两列，还出现 null | Append aligns column names, not their positions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/620.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Power Query 追加月报后金额分成两列，还出现 null | Append aligns column names, not their positions</h1><p class="meta">Issue #620 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/620">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="620">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>两个月文件显示都是第二列金额，追加后却出现 <code>Amount</code> 和 <code>Amt</code> 两列，部分行在金额列是 null。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel/Power BI 的 Power Query，先提升表头再追加行；不是 Merge 联接。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>Append 按列名对齐，来自某表且该表缺少的列填 null。在各输入查询先把业务含义相同的表头改成规范名、核对单位和类型，再追加。测试两张表：第一张列 <code>ID,Amount</code>、值 <code>A,10</code>；第二张列 <code>Amt,ID</code>、值 <code>20,B</code>。对齐后应仍两行，只有 <code>ID,Amount</code> 两列，金额按 ID 对应 10 和 20，总额 30；如果缺的是实际字段而非别名，要保留缺失标识，不用零掩盖。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/power-query/append-queries">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

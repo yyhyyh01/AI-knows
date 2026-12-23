@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两个行情订阅进程拿同一入口，第二个收到 406 | Alpaca market-data WebSocket 406 means the connection limit is in use | AI知道</title><meta name="description" content="Issue #848 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 两个行情订阅进程拿同一入口，第二个收到 406 | Alpaca market-data WebSocket 406 means the connection limit is in use"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/848.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>两个行情订阅进程拿同一入口，第二个收到 406 | Alpaca market-data WebSocket 406 means the connection limit is in use</h1><p class="meta">Issue #848 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/848">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="848">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>行情解析器尚未收到首条数据便断线；重复启动会一直收到 connection limit exceeded，而非正常行情包。</p>
+<h3>适用环境 / Environment</h3>
+<p>Alpaca 市场数据 WebSocket 错误处理器；按账户实际允许的并发连接数配置；只用离线消息桩验收。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>识别数据流错误对象的 406，归到连接槽已占用；检查有没有旧进程还占连接，单一采集器把数据分发给多消费方。仅在确认旧连接关闭并经过受限退避后才重新尝试；不要因错误忙重试或切换未授权凭据。验收：模拟首连接保留、第二客户端返回 406；错误码归类正确，第二实例不循环拨号，旧实例关闭后才允许一次重试。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.alpaca.markets/us/docs/streaming-market-data">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 取消一次性动作时姿势突然跳回 | AnimationNodeOneShot Abort versus Fade Out | AI知道</title><meta name="description" content="Issue #454 · AI游戏 · 动画状态 · 有文档依据，本站未实测 · Godot 取消一次性动作时姿势突然跳回 | AnimationNodeOneShot Abort versus Fade Out"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/454.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 取消一次性动作时姿势突然跳回 | AnimationNodeOneShot Abort versus Fade Out</h1><p class="meta">Issue #454 · AI游戏 · 动画状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/454">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="454">
+<p>AI游戏 · 动画状态</p>
+<h3>现象 / Symptom</h3>
+<p>取消叠加动作后，角色立即跳回底层姿势，预设的淡出时间看起来没生效。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，<code>AnimationTree</code> 使用 <code>AnimationNodeOneShot</code>，设置了非零淡出时间。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查取消写入的是 <code>ONE_SHOT_REQUEST_ABORT</code> 还是 <code>ONE_SHOT_REQUEST_FADE_OUT</code>。需要渐退时使用后者，并保留所需的淡出时间；需要立即清除时保留 Abort。在同一动画进度发出两种请求，观察后续几帧的混合姿势，分别验收渐退和立即取消。节点名字不是 <code>OneShot</code> 时按实际参数路径填写。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_animationnodeoneshot.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

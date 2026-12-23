@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 透视表筛选后公式报 #REF! | GETPIVOTDATA cannot return a filtered-out item | AI知道</title><meta name="description" content="Issue #466 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Excel 透视表筛选后公式报 #REF! | GETPIVOTDATA cannot return a filtered-out item"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/466.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 透视表筛选后公式报 #REF! | GETPIVOTDATA cannot return a filtered-out item</h1><p class="meta">Issue #466 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/466">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="466">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>源表还有华东销售记录，筛除华东后 <code>GETPIVOTDATA</code> 却报 <code>#REF!</code>。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel 普通透视表，引用单元格、值字段与汇总方式未更改。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先确认引用仍落在透视表内，再看所求项是否可见。随筛选变化的报表应区分当前不可用和零金额；必须跨筛选取固定区域时，可用另一张透视表或直接按来源汇总。用同一组源记录分别显示和筛除华东，对照实际值、报错与修改后的结果。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/getpivotdata-function">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

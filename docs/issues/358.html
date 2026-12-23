@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Writer imported lines still belong to one paragraph | Writer 导入的每行都有换行，套段落样式却整块一起变 | AI知道</title><meta name="description" content="Issue #358 · AI办公 · 文档与PDF · 有文档依据，本站未实测 · Writer imported lines still belong to one paragraph | Writer 导入的每行都有换行，套段落样式却整块一起变"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/358.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Writer imported lines still belong to one paragraph | Writer 导入的每行都有换行，套段落样式却整块一起变</h1><p class="meta">Issue #358 · AI办公 · 文档与PDF</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/358">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="358">
+<p>AI办公 · 文档与PDF</p>
+<h3>现象 / Symptom</h3>
+<p>视觉上已换行，但样式按整个段落应用，不能按行独立设置。 / Displayed line breaks are not paragraph boundaries.</p>
+<h3>适用环境 / Environment</h3>
+<p>LibreOffice Writer；文字使用 Shift+Enter 手动换行，不是自动折行。 / The imported block contains soft line breaks.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先打开格式标记并选定要转换的片段。按官方说明在正则查找和替换两栏都填 <code>\n</code>，先逐个验证，确认换成段落后每行可分别套样式。保留有意的诗行、地址等软换行。 / Verify formatting marks and convert only the intended soft breaks.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://help.libreoffice.org/latest/en-US/text/shared/01/02100001.html?DbPAR=WRITER&amp;System=LIN">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

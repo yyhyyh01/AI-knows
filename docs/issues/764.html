@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEAN 模拟卖出成交了，已结算现金却没有马上增加 | Distinguish settled cash from unsettled proceeds in a delayed settlement simulation | AI知道</title><meta name="description" content="Issue #764 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · LEAN 模拟卖出成交了，已结算现金却没有马上增加 | Distinguish settled cash from unsettled proceeds in a delayed settlement simulation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/764.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LEAN 模拟卖出成交了，已结算现金却没有马上增加 | Distinguish settled cash from unsettled proceeds in a delayed settlement simulation</h1><p class="meta">Issue #764 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/764">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="764">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>纸面成交回报已收到，账上把卖出所得全加到可用已结算余额，和模拟账本差一笔。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN v2 DelayedSettlementModel，离线单币种、已明确模拟结算延迟和查询时点，不推断现实结算规则或保证购买力。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>该模型先把卖出所得记未结算账，结算完成才移到已结算账。报表分别显示成交及两种余额，时间用引擎模型的应结算时点，不拿总资产推可用现金。无费夹具卖前已结算 20/未结算 0、卖出所得 100：成交后应 20/100；过模型约定结算时点并完成处理后 120/0；对照 ImmediateSettlementModel 才即时入账。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/reality-modeling/settlement/supported-models">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

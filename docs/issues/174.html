@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity Addressables packs the same implicit dependency into multiple bundles | Unity Addressables 多个包重复带上同一份隐式依赖 | AI知道</title><meta name="description" content="Issue #174 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unity Addressables packs the same implicit dependency into multiple bundles | Unity Addressables 多个包重复带上同一份隐式依赖"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/174.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity Addressables packs the same implicit dependency into multiple bundles | Unity Addressables 多个包重复带上同一份隐式依赖</h1><p class="meta">Issue #174 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/174">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="174">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>不同资源组都引用同一个非 Addressable 资源，构建里出现多个副本，体积比预期大。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity Addressables；共享资源可能是材质或纹理，引用它的主资源分在不同 AssetBundle。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用 Analyze 的 Check Duplicate Bundle Dependencies 按资源核对。若确属多个包都应加载的共享依赖，可评估将它显式列为 Addressable 并放到共享组；重建后对照依赖关系和包大小，同时确认单组下载没有引入不成比例的额外依赖。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://docs.unity3d.com/ja/Packages/com.unity.addressables%401.20/api/UnityEditor.AddressableAssets.Build.AnalyzeRules.CheckBundleDupeDependencies.html">官方文档 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p>欢迎自愿报告具体版本、现象与可公开结果。</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

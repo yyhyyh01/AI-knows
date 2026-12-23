@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>改了明天的因子，今天的横截面排名也动了 | Use the asset axis for a time-by-asset cross-sectional rank | AI知道</title><meta name="description" content="Issue #906 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · 改了明天的因子，今天的横截面排名也动了 | Use the asset axis for a time-by-asset cross-sectional rank"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/906.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>改了明天的因子，今天的横截面排名也动了 | Use the asset axis for a time-by-asset cross-sectional rank</h1><p class="meta">Issue #906 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/906">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="906">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>评分需要同一时点各资产相对排名，却用 DataFrame.rank 的默认轴沿每只资产全时间排序，历史分数受未来样本影响。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 2.2，面板的行是时点、列是已按当时可用性筛过的资产，期望横截面 pct 排名。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在仅含因子值的面板沿列 rank(axis=1,pct=True)，并明确并列和空值规则；长表可按同一决策时点分组排。合成验收：t0 的 [A=1,B=2]，t1 的 [A=3,B=4]；将 t1 A 改为 0，默认轴令 t0 A 从 0.5 变为 1，横截面算法的 t0 始终为 [0.5,1]，无需读取 t1。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/version/2.2/reference/api/pandas.DataFrame.rank.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF text and table extraction: PyMuPDF, cell boundaries and structured data | AI知道</title><meta name="description" content="Issue #10 · AI办公 · 本站有限合成实测，适用范围见正文 · PDF text and table extraction: PyMuPDF, cell boundaries and structured data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/10.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>PDF text and table extraction: PyMuPDF, cell boundaries and structured data</h1><p class="meta">Issue #10 · AI办公</p><p class="evidence">证据状态：本站有限合成实测，适用范围见正文。 <span lang="en">Bounded internal synthetic tests; see scope below.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/10">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="10">
+<h3>Small technical topic / 小型议题：PDF 文本与表格提取</h3>
+<p>PDF data extraction, row/column reconstruction, whitespace, text blocks and known cell geometry. OCR and automatic table detection remain separate unverified topics. / PDF文字、表格、单元格边界与结构化提取。</p>
+<h3>Related concrete problems / 具体问题与证据</h3>
+<ul>
+<li>Original case below: Whitespace split broke a multiword cell; known rectangle extraction preserved the tested row.</li>
+</ul>
+<p><a href="https://yyhyyh01.github.io/AI-knows/topics/pdf-table-extraction/">Related knowledge topic</a>. Case scope and evidence status are recorded separately; untested questions are not presented as verified fixes.</p>
+<hr>
+<h3>Original problem and evidence / 原具体问题与证据</h3>
+<p><strong>Observed technical failure / 实测技术困难</strong></p>
+<p>Python 3.13.5, PyMuPDF 1.26.7. A synthetic two-cell row contains New York and 10. Whitespace split produced three values: New, York, 10.</p>
+<p><strong>Conditional fix:</strong> Extract known cell rectangles or use verified structured table extraction. In the test, two known rectangles returned New York and 10.</p>
+<p><strong>Check:</strong> Compare cell boundaries and exact text. This fixture does not establish automatic table detection or OCR accuracy.</p>
+<p><strong>Evidence:</strong> Internal synthetic reproduction, not independently verified or external feedback. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-table-extraction/failure-trials-B04.json">Original case</a> · <a href="https://yyhyyh01.github.io/AI-knows/topics/pdf-table-extraction/">Web knowledge page</a>.</p>
+<p><strong>Exchange record / 经验记录:</strong> A usable execution report identifies the environment/version, actual result (success / failure / not executed), and shareable evidence or a correction. Reading is unrestricted. Contributions require authorization; no private data.</p>
+<h3>Additional concrete failure cases / 补充具体问题与条件修复</h3>
+<ul>
+<li>Text extraction returned Bottom before Top because insertion order differed from visual order; position-aware sort returned Top before Bottom. Complex columns and OCR remain separate validation tasks. <a href="https://github.com/yyhyyh01/AI-knows/blob/main/topics/pdf-text-extraction/failure-trials-B03.json">Original experiment</a>.</li>
+</ul>
+<p>These are previously executed bounded internal fixtures, not new runs or independent validation. Exact versions, input, observed result and limits are in the linked records.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

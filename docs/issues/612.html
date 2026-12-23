@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 用固定比例 Slerp 转向，帧率变了转速也变 | Use RotateTowards for a degrees-per-second turn rate | AI知道</title><meta name="description" content="Issue #612 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Unity 用固定比例 Slerp 转向，帧率变了转速也变 | Use RotateTowards for a degrees-per-second turn rate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/612.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 用固定比例 Slerp 转向，帧率变了转速也变 | Use RotateTowards for a degrees-per-second turn rate</h1><p class="meta">Issue #612 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/612">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="612">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>菜单中的角色要在固定秒数内转到预览方向，<code>Slerp(current,target,0.1f)</code> 每帧调用后，高帧率提前转到附近，最后几度又慢。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0，非物理物体、Update 驱动的固定目标旋转；不是控制 Rigidbody 的建议。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p><code>Slerp</code> 的 <code>t</code> 是插值比例而非角度；每帧按剩余角度取相同比例，不等于每秒转固定角度。需要固定转速，用 <code>Quaternion.RotateTowards(transform.rotation, targetRotation, degreesPerSecond * Time.deltaTime)</code>，速率为正，保持目标坐标系一致。固定目标相差 90 度、速度 60 度/秒，在实际 30/60 fps 各记录到达时间，预期均约 1.5 秒（一个更新帧及角度容差），最终不越过目标。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Quaternion.RotateTowards.html">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Quaternion.Slerp.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

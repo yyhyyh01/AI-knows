@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一批行情标签只有 0，增量分类器启动失败 | First SGDClassifier.partial_fit needs the full known class schema | AI知道</title><meta name="description" content="Issue #857 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 第一批行情标签只有 0，增量分类器启动失败 | First SGDClassifier.partial_fit needs the full known class schema"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/857.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>第一批行情标签只有 0，增量分类器启动失败 | First SGDClassifier.partial_fit needs the full known class schema</h1><p class="meta">Issue #857 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/857">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="857">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>开头几个时间窗没有正类，增量训练器把这批所见类别当作模型的全部类别或未传 classes。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7 SGDClassifier.partial_fit；业务已定义二元标签 [0,1]，首批可以只出现一类。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>首次调用传任务预先定义的完整 classes，而不是从第一批或未来测试数据动态推断；随后校验类别定义未变。合成验收：首批 X=[[0],[1]]、y=[0,0]，传 classes=[0,1] 后可启动，下一批 y=[1] 能更新并维持同一 classes_；首次不传 classes 的负例应被诊断为启动参数缺失。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.linear_model.SGDClassifier.html#sklearn.linear_model.SGDClassifier.partial_fit">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量化模型改用混合精度后就学不动 | Clip AMP gradients after one unscale per effective batch | AI知道</title><meta name="description" content="Issue #815 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 量化模型改用混合精度后就学不动 | Clip AMP gradients after one unscale per effective batch"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/815.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>量化模型改用混合精度后就学不动 | Clip AMP gradients after one unscale per effective batch</h1><p class="meta">Issue #815 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/815">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="815">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>相同合成训练数据上，添加梯度裁剪后，FP16 训练的参数步长比 FP32 参考小几个数量级。</p>
+<h3>适用环境 / Environment</h3>
+<p>PyTorch 2.9 AMP GradScaler，FP16；梯度累积后调用 clip_grad_norm_。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>裁剪阈值针对未缩放梯度；在最后一个微批反传后，对该优化器只调用一次 scaler.unscale_，随后裁剪、scaler.step、scaler.update。不要在微批中途反缩放或改变因子。验收：固定缩放因子 1024、单标量未缩放梯度 2、阈值 1、无动量 SGD 学习率 1；先裁放大的梯度再还原约只更新 1/1024，修后更新幅度约为 1，容许裁剪数值误差。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.pytorch.org/docs/2.9/notes/amp_examples.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

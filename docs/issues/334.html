@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HandBrake encodes a different clip from a multi-title source | HandBrake 转码顺利完成，成片却是同一来源里的另一段 | AI知道</title><meta name="description" content="Issue #334 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · HandBrake encodes a different clip from a multi-title source | HandBrake 转码顺利完成，成片却是同一来源里的另一段"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/334.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>HandBrake encodes a different clip from a multi-title source | HandBrake 转码顺利完成，成片却是同一来源里的另一段</h1><p class="meta">Issue #334 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/334">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="334">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>输出文件可以播放，但画面是另一个片段；重复选择编码预设并没改变内容。 / A valid output contains the wrong clip from a multi-title source.</p>
+<h3>适用环境 / Environment</h3>
+<p>HandBrake 打开的来源包含多段可选 Title，当前选中的不是目标。 / HandBrake has opened a source with multiple titles.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>在加进队列前按时长、头尾画面或已知章节核对 Title，再拿含独有画面的短段试编码。不要把选错 Title 与已选对 Title 但 Range 截短混为一谈。 / Identify the target by unique content and verify a short sample before full encoding.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://handbrake.fr/docs/en/latest/workflow/open-video-source.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

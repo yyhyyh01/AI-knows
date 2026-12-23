@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两个极端量化因子在评分器里变成同一个数 | QuantileTransformer saturates outside fitted support | AI知道</title><meta name="description" content="Issue #821 · AI金融 · 特征与模型训练 · 有文档依据，本站未实测 · 两个极端量化因子在评分器里变成同一个数 | QuantileTransformer saturates outside fitted support"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/821.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>两个极端量化因子在评分器里变成同一个数 | QuantileTransformer saturates outside fitted support</h1><p class="meta">Issue #821 · AI金融 · 特征与模型训练</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/821">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="821">
+<p>AI金融 · 特征与模型训练</p>
+<h3>现象 / Symptom</h3>
+<p>压力场景值相差数十倍，评分器收到的对应列却相同，输入漂移在变换后看不出来。</p>
+<h3>适用环境 / Environment</h3>
+<p>scikit-learn 1.7 QuantileTransformer，output_distribution=&#39;uniform&#39;，训练后冻结。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>超出拟合范围的值被映射到同一侧输出边界。保留原始值的超域计数并告警；若特征契约要求区分尾部幅度，按时间验证另一变换或加入有明确定义的尾部特征，不能在线重拟合来掩盖。验收：以 [[0],[1],[2]] 拟合 n_quantiles=3，输入 [[3],[30]] 变换均约为 1，原始超域计数为 2，并仍能区分两原值。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://scikit-learn.org/1.7/modules/generated/sklearn.preprocessing.QuantileTransformer.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

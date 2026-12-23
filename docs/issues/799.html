@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风险区间变成 NaN：全相同样本让 BCa bootstrap 退化 | Degenerate bootstrap samples can make a BCa risk interval NaN | AI知道</title><meta name="description" content="Issue #799 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 风险区间变成 NaN：全相同样本让 BCa bootstrap 退化 | Degenerate bootstrap samples can make a BCa risk interval NaN"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/799.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>风险区间变成 NaN：全相同样本让 BCa bootstrap 退化 | Degenerate bootstrap samples can make a BCa risk interval NaN</h1><p class="meta">Issue #799 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/799">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="799">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>净值或收益序列被重复填值或本来无变化，区间端点为 NaN。</p>
+<h3>适用环境 / Environment</h3>
+<p>SciPy stats.bootstrap，默认 method=&#39;BCa&#39;，离线合成夹具。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>检查非空数量、不同值数、数据上游填充值与 DegenerateDataWarning；报表将无效区间标明不可用，不替换成零风险。若经方法评审采用另一个区间算法则准确注明，不能把退化点区间当可靠估计。验收：np.mean 对 [.01,.01,.01,.01] 的夹具记录告警或不有限端点，报告状态为 degenerate 或 unavailable，不输出 [0,0]；对不同样本另断言正常区间端点有限、顺序正确。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot duplicate 复制出的节点看得到，原脚本方法却不见了 | Give duplicable node scripts a no-argument initialization path | AI知道</title><meta name="description" content="Issue #649 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot duplicate 复制出的节点看得到，原脚本方法却不见了 | Give duplicable node scripts a no-argument initialization path"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/649.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot duplicate 复制出的节点看得到，原脚本方法却不见了 | Give duplicable node scripts a no-argument initialization path</h1><p class="meta">Issue #649 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/649">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="649">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>原节点脚本方法正常；复制返回节点，运行相同方法却报不存在，节点类型和画面仍像原来的。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5 GDScript，调用 <code>Node.duplicate()</code> 且没有排除脚本复制，绑定脚本的 <code>_init()</code> 有必填参数；不是资源浅拷贝或重复共享子资源。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>文档注明该情况的副本不带脚本。需要使用 duplicate 时让 <code>_init()</code> 可零实参调用，再明确传入该实例 ID 等业务数据；必须用必填构造时请由工厂 <code>.new(参数)</code> 创建并配置必要状态，而非假定 clone 会传参。用相同类型小样对照必填 <code>_init(id)</code> 和有默认值的版本，复制后验证 <code>get_script()</code> 非空且目标方法可调用；两个副本配置不同 ID，核对设置一个不改变另一个。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_node.html#class-node-method-duplicate">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

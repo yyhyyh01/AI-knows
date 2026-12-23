@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>目标仓位非零但 LEAN 什么也没下，也没报错 | LEAN SetHoldings can silently skip a target below its minimum order margin threshold | AI知道</title><meta name="description" content="Issue #806 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 目标仓位非零但 LEAN 什么也没下，也没报错 | LEAN SetHoldings can silently skip a target below its minimum order margin threshold"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/806.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>目标仓位非零但 LEAN 什么也没下，也没报错 | LEAN SetHoldings can silently skip a target below its minimum order margin threshold</h1><p class="meta">Issue #806 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/806">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="806">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>模拟目标变化微小，换算数量为0或所需保证金未超过 MinimumOrderMarginPortfolioPercentage。</p>
+<h3>适用环境 / Environment</h3>
+<p>LEAN 离线回测，SetHoldings，仅模拟。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>记录合约最小单位、价格和费用模型、模拟候选数量和门限，在订单入口给低于门限或未达到1单位的跳过原因；不为看见订单擅调真实风控。验收：固定合成资产值10000、单价10、费0、1×模型、门限 .01；从空仓分开跑理论约5单位（50、低于100）和15单位（150、高于100），前者无 simulated order 且自带诊断命中，后者有模拟提交；如 buying power model 不同则按其实际保证金重置夹具。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/trading-and-orders/position-sizing">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

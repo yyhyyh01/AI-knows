@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freqtrade 追加一根 K 线，早期历史特征被整列改写 | Avoid using the whole DataFrame’s last row in populate_* | AI知道</title><meta name="description" content="Issue #744 · AI金融 · 回测与防数据泄漏 · 有文档依据，本站未实测 · Freqtrade 追加一根 K 线，早期历史特征被整列改写 | Avoid using the whole DataFrame’s last row in populate_*"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/744.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Freqtrade 追加一根 K 线，早期历史特征被整列改写 | Avoid using the whole DataFrame’s last row in populate_*</h1><p class="meta">Issue #744 · AI金融 · 回测与防数据泄漏</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/744">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="744">
+<p>AI金融 · 回测与防数据泄漏</p>
+<h3>现象 / Symptom</h3>
+<p>populate_indicators 用 iloc[-1] 拿‘当前价’赋给历史列；前半段结果跟回放截止日改变，不是模型随机。</p>
+<h3>适用环境 / Environment</h3>
+<p>Freqtrade 本地回测，populate_* 的 dataframe 一开始包含完整时段；使用公开或合成 OHLC，不启动真实或 dry-run 交易。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>用逐行向量化当行值及仅向后的计算，别以整个表尾部代替各行评估时点。对已有代码做前缀不变性检查；必要时在离线回测用官方 lookahead-analysis 作补充，未触发信号者不能算验证。合成 close [10,20,30] 追加 [999]：早期三行当期 close 特征仍 [10,20,30]，旧全表末行做法会整体变 999。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.freqtrade.io/en/stable/lookahead-analysis/#examples-of-lookahead-bias">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

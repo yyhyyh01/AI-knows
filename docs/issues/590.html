@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 换关后音效播两次，常驻管理器重复了 | A persistent instance travels with you; do not place another in the next room | AI知道</title><meta name="description" content="Issue #590 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · GameMaker 换关后音效播两次，常驻管理器重复了 | A persistent instance travels with you; do not place another in the next room"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/590.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>GameMaker 换关后音效播两次，常驻管理器重复了 | A persistent instance travels with you; do not place another in the next room</h1><p class="meta">Issue #590 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/590">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="590">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>两个房间都预放 obj_audio_manager，启动房间的 persistent 实例带入后，同一事件触发两份逻辑。</p>
+<h3>适用环境 / Environment</h3>
+<p>GameMaker LTS，实例 persistent，非房间持久化。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>只在不重复进入的启动房间创建一次，目标房间不放第二份。如允许直接从目标关卡调试，通过共用入口保证最多一份，不让多个房间同时拥有生命周期。验收：启动→A→B→A，记录 instance_number(obj_audio_manager) 恒为1、实例ID不变，同一提示只播一次。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/Instance_Variables/persistent.htm">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

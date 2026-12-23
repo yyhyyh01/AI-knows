@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 纵向拼表行数正确，用 loc[0] 却取出两行 | concat preserves duplicate row labels unless you reset or validate them | AI知道</title><meta name="description" content="Issue #683 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · pandas 纵向拼表行数正确，用 loc[0] 却取出两行 | concat preserves duplicate row labels unless you reset or validate them"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/683.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>pandas 纵向拼表行数正确，用 loc[0] 却取出两行 | concat preserves duplicate row labels unless you reset or validate them</h1><p class="meta">Issue #683 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/683">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="683">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>两份各自从 0 编号的表合并后总行数正常，按单个索引读写却多命中。</p>
+<h3>适用环境 / Environment</h3>
+<p>pandas 3.1，pd.concat(..., axis=0)，两个 DataFrame 的 RangeIndex 重合；行索引不是实际业务 ID。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>concat 默认保留拼接轴索引，也默认不检重。如果原行号只用于表内定位，用 ignore_index=True 连续重编号；需要来源，改用 keys 组成层级索引；原标签要求全局唯一则让 verify_integrity=True 报出重复，再确定修正策略，不要丢掉整行。用两个索引 0、1 的两行表：默认合并长度 4、loc[0] 命中两行、is_unique 为假；重标后 0–3 且 loc[0] 只命中一行，业务 ID 列和原数据不变。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.concat.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

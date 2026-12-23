@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情消费者加了一份，并发积压上限也翻倍了 | RabbitMQ non-global prefetch applies per consumer | AI知道</title><meta name="description" content="Issue #933 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情消费者加了一份，并发积压上限也翻倍了 | RabbitMQ non-global prefetch applies per consumer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/933.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情消费者加了一份，并发积压上限也翻倍了 | RabbitMQ non-global prefetch applies per consumer</h1><p class="meta">Issue #933 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/933">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="933">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>同一通道加了第二个消费者，设了预取 8 却同时看到 16 条未确认，内存预算按 8 估小了。</p>
+<h3>适用环境 / Environment</h3>
+<p>RabbitMQ 3.13，AMQP 0-9-1、basic.qos global=false、两个消费者和手动确认；不接真实行情账户。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>RabbitMQ 的非 global 限制按消费者而非通道计。按多个消费者的总体预算分配上限，并独立监测未确认总量；有扩容时重新核预算，不假定通道配置对所有订阅自动共享。合成验收：充足待消费消息且暂不 ACK 时，两个消费者的上限各为 8，合计可达 16；如果应用要求总上限 8，固定两个消费者时各设 4 并检查总量不超过 8。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.rabbitmq.com/docs/3.13/consumer-prefetch">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuckDB 同一批历史行情，同一天的过滤换电脑后多了一行 | A DATE bound is promoted to midnight in the active time zone | AI知道</title><meta name="description" content="Issue #736 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · DuckDB 同一批历史行情，同一天的过滤换电脑后多了一行 | A DATE bound is promoted to midnight in the active time zone"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/736.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>DuckDB 同一批历史行情，同一天的过滤换电脑后多了一行 | A DATE bound is promoted to midnight in the active time zone</h1><p class="meta">Issue #736 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/736">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="736">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>SQL 和数据没变，读取 TIMESTAMPTZ 列的结果随连接的 TimeZone 变化，回放数量无法复核。</p>
+<h3>适用环境 / Environment</h3>
+<p>DuckDB TIMESTAMPTZ，界限写成 DATE，排查时明确窗口本来要用 UTC 绝对时刻。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>DATE 与列比较时会提升为当前会话时区的午夜。明确市场窗口先用日历计算开闭 UTC 时刻，再绑定含偏移的 TIMESTAMPTZ 半开区间；不要只改显示时区。用 2026-01-01 23:30Z、01-02 03:00Z、01-02 06:00Z，条件 &lt; DATE &#39;2026-01-02&#39; 在 UTC 预计 1 行、在 America/New_York 预计 2；UTC 固定边界应两连接均 1。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://duckdb.org/docs/current/guides/sql_features/timestamps">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

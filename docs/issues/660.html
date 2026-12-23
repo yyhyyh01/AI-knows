@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 截图协程等不到帧结束，切回 Game 才继续 | WaitForEndOfFrame pauses in Scene view and does not run in Editor batch mode | AI知道</title><meta name="description" content="Issue #660 · AI游戏 · 构建发布与调试 · 有文档依据，本站未实测 · Unity 截图协程等不到帧结束，切回 Game 才继续 | WaitForEndOfFrame pauses in Scene view and does not run in Editor batch mode"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/660.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Unity 截图协程等不到帧结束，切回 Game 才继续 | WaitForEndOfFrame pauses in Scene view and does not run in Editor batch mode</h1><p class="meta">Issue #660 · AI游戏 · 构建发布与调试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/660">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="660">
+<p>AI游戏 · 构建发布与调试</p>
+<h3>现象 / Symptom</h3>
+<p>交互编辑器截屏切到 Scene 就卡在 yield，回到 Game 又继续；CI 的 Editor -batchmode 一直等不到。</p>
+<h3>适用环境 / Environment</h3>
+<p>Unity 6.0 Editor，协程 yield return new WaitForEndOfFrame() 从最终 Game 帧缓冲采图；不把 Editor batch mode 的行为外推到 Player。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>交互截图留在 Game 视图；Editor 批处理不要用该 yield 作完成条件，逻辑测试与截图拆开，截图在已验证可渲染的独立路径运行，能力不足明确跳过或失败且给超时。记 yield 前后两个标记，交互 Game→Scene→Game 核对暂停和恢复；CI 核对退出状态与图片检查分别有结果，不无限挂起或空图报成功。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WaitForEndOfFrame.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

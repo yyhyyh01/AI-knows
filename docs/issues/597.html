@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 透视列后报枚举元素过多 | Don&#39;t aggregate expects one value for each row and column pair | AI知道</title><meta name="description" content="Issue #597 · AI办公 · Excel与数据处理 · 有文档依据，本站未实测 · Power Query 透视列后报枚举元素过多 | Don&#39;t aggregate expects one value for each row and column pair"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/597.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Power Query 透视列后报枚举元素过多 | Don&#39;t aggregate expects one value for each row and column pair</h1><p class="meta">Issue #597 · AI办公 · Excel与数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/597">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="597">
+<p>AI办公 · Excel与数据处理</p>
+<h3>现象 / Symptom</h3>
+<p>长表转宽表时单元格报 There were too many elements in the enumeration to complete the operation。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel/Power BI Power Query，Pivot Column 高级选项 Don&#39;t aggregate，一组业务键×透视属性有多行。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>按保留的行键和透视属性统计记录数，列出所有冲突组合。明确是可累计流水才用 List.Sum；如需单条观测则增加真实区分键或明确解决冲突。不随意取最大值。验收：A/一月/10、A/一月/12，汇总任务应为22且总计相符；保留明细时两个原值均保留。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/power-query/pivot-columns#errors-when-using-the-dont-aggregate-option">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

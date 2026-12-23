@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEAN 分钟条连续，模型却把补值当新行情 | Use IsFillForward to distinguish copied bars from fresh observations | AI知道</title><meta name="description" content="Issue #700 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · LEAN 分钟条连续，模型却把补值当新行情 | Use IsFillForward to distinguish copied bars from fresh observations"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/700.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>LEAN 分钟条连续，模型却把补值当新行情 | Use IsFillForward to distinguish copied bars from fresh observations</h1><p class="meta">Issue #700 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/700">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="700">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>无新报价的分钟还收到 bar；行情新鲜度监控误以为最新真实行情刚到。</p>
+<h3>适用环境 / Environment</h3>
+<p>QuantConnect LEAN v2 的 bar 订阅开 fill-forward；目标是检测真实数据更新，不是改变模拟成交。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>没有新点时 LEAN 可能延用前一个点。读取 BaseData.IsFillForward，保留合成条供确实需要规则栅格的用途，但新鲜度时钟只在实际新观测到达时前移；不要单凭价格相同或成交量为零去猜。离线构造第一分钟真条、第二分钟补条、第三分钟真条：应得到时间栅格 3 行、实际观测 2 条、第二分钟不更新最新真实时间。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.quantconnect.com/docs/v2/writing-algorithms/securities/requesting-data">官方文档 / Official documentation</a></li>
+<li><a href="https://www.lean.io/docs/v2/lean-engine/class-reference/classQuantConnect_1_1Data_1_1BaseData.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>更正行情已入库，ClickHouse 汇总却把新旧量都加了 | ReplacingMergeTree does not deduplicate at insert time | AI知道</title><meta name="description" content="Issue #820 · AI金融 · 量化数据与时间序列 · 有文档依据，本站未实测 · 更正行情已入库，ClickHouse 汇总却把新旧量都加了 | ReplacingMergeTree does not deduplicate at insert time"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/820.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>更正行情已入库，ClickHouse 汇总却把新旧量都加了 | ReplacingMergeTree does not deduplicate at insert time</h1><p class="meta">Issue #820 · AI金融 · 量化数据与时间序列</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/820">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="820">
+<p>AI金融 · 量化数据与时间序列</p>
+<h3>现象 / Symptom</h3>
+<p>同一根分钟棒的 v1 与 v2 均已写入，直接聚合某些时候会将两份数据都计入。</p>
+<h3>适用环境 / Environment</h3>
+<p>ClickHouse ReplacingMergeTree(version)，排序键含稳定的标的及分钟 ID，版本不放入排序键；同分区合成输入。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>后台合并不是查询前完成的保证。需要立即以当前最新版本为准的读路径用 FINAL 或验证等价去重后再聚合；注意这是最新视图，不可直接用于过去时点可见性回测。验收：本地试验表分两次插相同键的 v1=100、v2=120，用 SELECT ... FINAL 逻辑验收仅一行量 120；普通查询在合并前可见两行，不能作为正确性基准。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replacingmergetree#query-time-de-duplication--final">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel 跨地区解析金额错一千倍：显式给 NUMBERVALUE 小数与分组符 | Parse imported amounts with explicit separators | AI知道</title><meta name="description" content="Issue #416 · AI办公 · 数据导入 · 有文档依据，本站未实测 · Excel 跨地区解析金额错一千倍：显式给 NUMBERVALUE 小数与分组符 | Parse imported amounts with explicit separators"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/416.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Excel 跨地区解析金额错一千倍：显式给 NUMBERVALUE 小数与分组符 | Parse imported amounts with explicit separators</h1><p class="meta">Issue #416 · AI办公 · 数据导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/416">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="416">
+<p>AI办公 · 数据导入</p>
+<h3>现象 / Symptom</h3>
+<p>收到文本金额 <code>1.234,56</code>，不同地区设置下转换结果不同，或直接报错。</p>
+<h3>适用环境 / Environment</h3>
+<p>Excel；源字段保留文本，且该列确定统一采用逗号小数点和点号分组。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先确认上游格式，再用 <code>=NUMBERVALUE(A2,&quot;,&quot;,&quot;.&quot;)</code> 解析该来源；公式参数分隔符按 Excel 界面区域调整。验收：用 <code>1.234,56</code> 对照数值 1234.56，并单列异常或混合格式，不要静默猜测来源。</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://support.microsoft.com/en-us/excel/functions/numbervalue-function">官方文档 / Official documentation</a></p>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

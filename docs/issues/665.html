@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 把嵌套源剪短了，主时间线末尾却变黑 | Shortening a nested source does not shorten its parent clip | AI知道</title><meta name="description" content="Issue #665 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Premiere 把嵌套源剪短了，主时间线末尾却变黑 | Shortening a nested source does not shorten its parent clip"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/665.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Premiere 把嵌套源剪短了，主时间线末尾却变黑 | Shortening a nested source does not shorten its parent clip</h1><p class="meta">Issue #665 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/665">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="665">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>进嵌套源删掉最后一段后，主序列里的嵌套片段仍占旧长度，导出尾段出现黑画面或静音。</p>
+<h3>适用环境 / Environment</h3>
+<p>Premiere 桌面，主序列用嵌套片段引用另一序列；尾段没有可见的更低视频层或其他音轨填补。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>源内容更新会反映到嵌套实例，但原实例时长不会因此自动缩短；在主序列修剪该实例的 Out，若需要消除空隙，再单独处理相邻片段，并复核其他引用。用 8 秒无尾部空隙的有声源嵌套，删除源末两秒：对照主序列原剪辑长度与最后可见帧，修剪后确认只播放剩下约 6 秒且下一剪辑按交付要求衔接。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/edit-projects/edit-nested-sequences/about-nested-sequences.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CVXPY 本轮组合约束无解，报表仍显示旧权重为新结果 | Check the solve status before emitting cached weights | AI知道</title><meta name="description" content="Issue #709 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · CVXPY 本轮组合约束无解，报表仍显示旧权重为新结果 | Check the solve status before emitting cached weights"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/709.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>CVXPY 本轮组合约束无解，报表仍显示旧权重为新结果 | Check the solve status before emitting cached weights</h1><p class="meta">Issue #709 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/709">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="709">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>增添所需的权重上限后本轮无解，服务仍把上轮缓存写成当前成功。</p>
+<h3>适用环境 / Environment</h3>
+<p>CVXPY 1.x 参数化组合计算，仅验证约束及求解，不执行任何交易；应用有 last_good 缓存。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>将求解状态与本轮输入版本以及结果一起判定；INFEASIBLE、UNBOUNDED 等不输出为新解，数值不精确的状态按预定残差阈值另审。若展示缓存，显式标上轮和当前失败原因。合成约束两维非负权重、总和为 1，各自上限由 0.6 改 0.4：第一次可有 [0.5,0.5]（最小化平方和），第二次上限之和 0.8，预期无新权重；结果端不把第一轮缓存当第二轮成功。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.cvxpy.org/tutorial/intro/index.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

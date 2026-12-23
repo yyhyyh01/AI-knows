@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>协方差反算有数，近零方向却被伪逆悄悄清掉 | NumPy pinv truncates singular directions at rcond × largest singular value | AI知道</title><meta name="description" content="Issue #901 · AI金融 · 组合计算与风险指标 · 有文档依据，本站未实测 · 协方差反算有数，近零方向却被伪逆悄悄清掉 | NumPy pinv truncates singular directions at rcond × largest singular value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/901.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>协方差反算有数，近零方向却被伪逆悄悄清掉 | NumPy pinv truncates singular directions at rcond × largest singular value</h1><p class="meta">Issue #901 · AI金融 · 组合计算与风险指标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/901">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="901">
+<p>AI金融 · 组合计算与风险指标</p>
+<h3>现象 / Symptom</h3>
+<p>风险求解从逆矩阵换成伪逆后不再报错，但因子分解忽然少一个有效方向；报表没有记录阈值与有效秩。</p>
+<h3>适用环境 / Environment</h3>
+<p>NumPy 2.2 np.linalg.pinv；实数 float64 近低秩协方差，仅离线因子计算。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先检查谱、阈值与有效秩，记录被截断的方向并对求解残差按用途验收，不把伪逆当确切逆；不要盲目调低 rcond 来恢复不稳定方向。合成验收：矩阵 diag(1,1e-8)，rcond=1e-6 时第二个伪逆对角量为 0，rcond=1e-10 时约 1e8；监控必须报告两个有效秩分别为 1、2。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.linalg.pinv.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

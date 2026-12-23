@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HandBrake Constant Quality outputs exceed a strict file-size limit | HandBrake 同时长同质量档，成片大小却差很多 | AI知道</title><meta name="description" content="Issue #343 · AI影视 · 声音与交付 · 有文档依据，本站未实测 · HandBrake Constant Quality outputs exceed a strict file-size limit | HandBrake 同时长同质量档，成片大小却差很多"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/343.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>HandBrake Constant Quality outputs exceed a strict file-size limit | HandBrake 同时长同质量档，成片大小却差很多</h1><p class="meta">Issue #343 · AI影视 · 声音与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/343">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="343">
+<p>AI影视 · 声音与交付</p>
+<h3>现象 / Symptom</h3>
+<p>两段时长相同，使用同一质量参数，较复杂的片段输出更大，超过交付上限。 / Equal runtime and RF do not guarantee equal output size.</p>
+<h3>适用环境 / Environment</h3>
+<p>HandBrake 视频编码使用 Constant Quality，而交付按文件大小验收。 / Constant Quality is selected under a strict delivery size limit.</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>先确认限制是文件大小还是画质。严格控大小时，根据时长从总预算扣掉音频和容器余量，再选平均视频码率；最终核对实际字节数，不把预估当保证。 / Use a conservative average-bitrate budget when size matters, and verify the actual output.</p>
+<h3>依据 / Evidence</h3>
+<p><a href="https://handbrake.fr/docs/en/latest/technical/video-cq-vs-abr.html">官方资料 / Official documentation</a>。文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

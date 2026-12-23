@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kafka 行情接入恢复后一根没落库，位点却已经越过去 | Commit offsets after durable output and make replays idempotent | AI知道</title><meta name="description" content="Issue #783 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · Kafka 行情接入恢复后一根没落库，位点却已经越过去 | Commit offsets after durable output and make replays idempotent"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/783.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Kafka 行情接入恢复后一根没落库，位点却已经越过去 | Commit offsets after durable output and make replays idempotent</h1><p class="meta">Issue #783 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/783">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="783">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>行情从 poll 取出后先在内存缓冲；重启时库中少数据，但消费者从更后位置恢复。</p>
+<h3>适用环境 / Environment</h3>
+<p>Kafka 4.2 Java 消费者、单分区与外部数据表的离线集成，非新组重置或生产者事务可见性。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>关闭自动提交，持久化输出后再提交该分区已持久化连续前缀的下一 offset。崩溃在落库后提交前仍会重放，按分区+offset 幂等，不能声称仅靠手动提交 exactly once。夹具已提交下一 offset=10：故障在10落库前则重启重读10；在落库后提交前则重读但库只一条；完成落库且提交11才从11读。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html#manual-offset-control">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

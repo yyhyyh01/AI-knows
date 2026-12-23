@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行情特征服务没回包，评分队列一直等 | gRPC feature clients need an explicit deadline | AI知道</title><meta name="description" content="Issue #873 · AI金融 · 交易接口与工程监控 · 有文档依据，本站未实测 · 行情特征服务没回包，评分队列一直等 | gRPC feature clients need an explicit deadline"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/873.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>行情特征服务没回包，评分队列一直等 | gRPC feature clients need an explicit deadline</h1><p class="meta">Issue #873 · AI金融 · 交易接口与工程监控</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/873">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="873">
+<p>AI金融 · 交易接口与工程监控</p>
+<h3>现象 / Symptom</h3>
+<p>只读特征 RPC 永不响应时，调用方未设期限，积压阻断下一段量化回放。</p>
+<h3>适用环境 / Environment</h3>
+<p>本地 gRPC unary 只读特征服务，两端是合成测试数据，无真实行情账户和订单；关注端到端延迟。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>为读取请求设有上限的 deadline，把 DEADLINE_EXCEEDED 标为本次特征不可用而非零值；服务检查取消并收尾，下游调用共用剩余时间，不为每跳重开完整预算。合成验收：本地桩接到请求后持续阻塞且不回复，设 200 ms 的客户端应在有界容差内返回 DEADLINE_EXCEEDED，队列可处理下一条，前一条不记录有效特征。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://grpc.io/docs/guides/deadlines/">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

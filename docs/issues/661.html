@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 看得到实例里的按钮，父场景用 %Name 却找不到 | Scene-unique node names do not cross ownership boundaries | AI知道</title><meta name="description" content="Issue #661 · AI游戏 · 程序与运行机制 · 有文档依据，本站未实测 · Godot 看得到实例里的按钮，父场景用 %Name 却找不到 | Scene-unique node names do not cross ownership boundaries"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/661.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Godot 看得到实例里的按钮，父场景用 %Name 却找不到 | Scene-unique node names do not cross ownership boundaries</h1><p class="meta">Issue #661 · AI游戏 · 程序与运行机制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/661">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="661">
+<p>AI游戏 · 程序与运行机制</p>
+<h3>现象 / Symptom</h3>
+<p>两个子场景实例各有徽章，本体脚本用 %Badge 能取到，宿主场景对同名路径却得到空。</p>
+<h3>适用环境 / Environment</h3>
+<p>Godot 4.5，单独保存后实例化的 Panel.tscn，Badge 已标场景唯一且由子场景拥有，宿主没有自有同名节点。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>% 不是全树搜索。先明确拿到对应子场景实例，从实例用 get_node(&quot;%Badge&quot;)，或让它自己的公开方法访问场景内路径，避免全树模糊找第一个。放两个实例，查宿主 get_node_or_null(&quot;%Badge&quot;) 为空，各实例能取到自己的节点，修改其中一处标签不影响另一处。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.5/tutorials/scripting/scene_unique_nodes.html">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.godotengine.org/en/4.5/classes/class_node.html#class-node-property-unique-name-in-owner">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

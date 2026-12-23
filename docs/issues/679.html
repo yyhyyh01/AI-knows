@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kdenlive 跟踪框已经移动，叠加标记还是停在原地 | Transfer Motion Tracker keyframes to the overlay&#39;s Transform | AI知道</title><meta name="description" content="Issue #679 · AI影视 · 剪辑与画质 · 有文档依据，本站未实测 · Kdenlive 跟踪框已经移动，叠加标记还是停在原地 | Transfer Motion Tracker keyframes to the overlay&#39;s Transform"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/679.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>Kdenlive 跟踪框已经移动，叠加标记还是停在原地 | Transfer Motion Tracker keyframes to the overlay&#39;s Transform</h1><p class="meta">Issue #679 · AI影视 · 剪辑与画质</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/679">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="679">
+<p>AI影视 · 剪辑与画质</p>
+<h3>现象 / Symptom</h3>
+<p>Analyze 完成且原片追踪框沿主体移动，另一视频轨的标记没有跟着动。</p>
+<h3>适用环境 / Environment</h3>
+<p>Kdenlive 26.x，源片 Motion Tracker，独立叠加片段用 Transform，源和标记在同一序列、可先对齐起止和坐标。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>跟踪结果仍是该效果的关键帧，不会自动驱动别的片段。用跟踪效果菜单 Copy all keyframes to clipboard，在目标 Transform 的关键帧菜单 Import keyframes from clipboard，检查位置映射、锚点和时间偏移；只转位置时不要接受会改标记尺寸的映射。用平面上单向移动方块与小标记，逐帧核对首/中/末的目标位置、标记跟随方向和约定偏移，再看导出是否保留标记尺寸；不是承诺自动追踪能过遮挡。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/motion_tracker.html">官方文档 / Official documentation</a></li>
+<li><a href="https://docs.kdenlive.org/en/compositing/masking_and_tracking/tracking.html">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

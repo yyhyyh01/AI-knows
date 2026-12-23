@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>期货价差对了，Backtrader 的模拟损益少了一个乘数 | Set the Backtrader futures contract multiplier separately from margin | AI知道</title><meta name="description" content="Issue #926 · AI金融 · 行情与模拟成交 · 有文档依据，本站未实测 · 期货价差对了，Backtrader 的模拟损益少了一个乘数 | Set the Backtrader futures contract multiplier separately from margin"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/926.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="finance.html">AI金融 / AI Finance</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>期货价差对了，Backtrader 的模拟损益少了一个乘数 | Set the Backtrader futures contract multiplier separately from margin</h1><p class="meta">Issue #926 · AI金融 · 行情与模拟成交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/926">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="926">
+<p>AI金融 · 行情与模拟成交</p>
+<h3>现象 / Symptom</h3>
+<p>模拟账本把价格变动单位直接当结算货币，持仓数量和前后价格都正确但损益规模不对。</p>
+<h3>适用环境 / Environment</h3>
+<p>Backtrader futures-like 模拟 CommissionInfo/CommInfoBase，明确配置保证金、固定费、contract mult；没有真实合约或券商。</p>
+<h3>排查与验收 / Diagnosis and acceptance</h3>
+<p>保证金控制资金占用，不替代损益乘数。核对数据对应的 CommInfo 配置，分别记价差、合约数、乘数和费用。合成验收：一份做多模拟合约，价格 100 到 102、mult=50、佣金为 0，毛损益 100；错用 mult=1 时仅 2。调整 margin 不应被拿来补这个损益差。</p>
+<h3>依据 / Evidence</h3>
+<ul>
+<li><a href="https://www.backtrader.com/docu/commission-schemes/commission-schemes/">官方文档 / Official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>
