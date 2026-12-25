@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>netCDF4 的样本 ID 从二维字节阵列读成一维，再解码反而报错 | Do not run chartostring twice on a netCDF4 variable with _Encoding | AI知道</title><meta name="description" content="Issue #1493 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · netCDF4 的样本 ID 从二维字节阵列读成一维，再解码反而报错 | Do not run chartostring twice on a netCDF4 variable with _Encoding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1493.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>netCDF4 的样本 ID 从二维字节阵列读成一维，再解码反而报错 | Do not run chartostring twice on a netCDF4 variable with _Encoding</h1><p class="meta">Issue #1493 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1493">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1493">
+<!-- AIK-DOC:MED-NETCDF4-S1-CHARTOSTRING-SHAPE -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>固定宽度标识的磁盘变量宣告 <code>(&#39;sample&#39;,&#39;nchars&#39;)</code>，在 Python 里全读却只剩一轴；老转换器仍按二维 S1 数组再次转码。 / A reader assumes Python&#39;s decoded array has the on-disk character rank.</p>
+<h2>适用环境 / Environment</h2>
+<p>netCDF4-python 对固定宽度 <code>S1</code> 字符变量的自动转换；用两条虚构样本标签。 / A local NetCDF fixture with a declared character encoding.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>变量有 <code>_Encoding</code> 且自动转换启用时，完整字符串宽度切片会沿末轴组合字符；下游使用已解码值。需要逐字节检查时在这个变量调用 <code>set_auto_chartostring(False)</code> 再取，随后仅解码一次。不要改存储形状来补回展示用维度。 / Pick either the automatic string path or a raw-byte path.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造两行、每行三字节的标签 <code>AA1</code>、<code>BB2</code>，设 <code>_Encoding=&#39;ascii&#39;</code>。比较全读预期 shape <code>(2,)</code> 与关闭自动转换后的 <code>(2,3)</code>；两条正确解码路径应给相同两枚原始 ID。 / Check both dimensionality and labels, including one decoding step.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://unidata.github.io/netcdf4-python/#dealing-with-strings">Unidata netCDF4-python: strings and character arrays</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

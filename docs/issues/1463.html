@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两个 NetCDF-4 实验组都有 temperature，导出 CSV 时丢一组 | Key NetCDF-4 variables by full group path | AI知道</title><meta name="description" content="Issue #1463 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · 两个 NetCDF-4 实验组都有 temperature，导出 CSV 时丢一组 | Key NetCDF-4 variables by full group path"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1463.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>两个 NetCDF-4 实验组都有 temperature，导出 CSV 时丢一组 | Key NetCDF-4 variables by full group path</h1><p class="meta">Issue #1463 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1463">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1463">
+<!-- AIK-DOC:MED-NETCDF4-GROUP-QUALIFIED-VARIABLES -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>扫描器递归枚举各组后只用变量名做映射，后访问的 <code>temperature</code> 覆盖了另一组同名变量。 / Flattening group-local variable names overwrites another group’s array.</p>
+<h2>适用环境 / Environment</h2>
+<p>增强型 NetCDF-4 数据模型，Python netCDF4 <code>groups</code> 与 <code>variables</code>；自造仪器数据。 / Offline netCDF4 groups with two synthetic same-named variables.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>遍历组时带上路径，组内再访问 <code>variables</code> 映射；输出键用组全路径与变量名的组合。导表不能保留层次时单列保存组路径，同时保留各自单位、维度等元数据。 / Keep the group path in both lookup and export, rather than turning a local variable name into dataset-wide identity.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 <code>/runA</code> 与 <code>/runB</code> 分别建 <code>temperature</code>，单值 10、20。预期索引中有两条不同路径，分别读到 10、20；反转遍历顺序结果不变。 / Require two qualified names and correctly associated values on either traversal order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unidata.ucar.edu/netcdf-c/current/group__groups.html">Unidata NetCDF C Groups</a></li>
+<li><a href="https://unidata.github.io/netcdf4-python/">Unidata netCDF4-Python API and groups</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

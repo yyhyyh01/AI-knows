@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASE 读二维晶格时 get_volume 报错，不能用 0 当体积做归一化 | Use in-plane area when ASE has only two lattice vectors | AI知道</title><meta name="description" content="Issue #1579 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · ASE 读二维晶格时 get_volume 报错，不能用 0 当体积做归一化 | Use in-plane area when ASE has only two lattice vectors"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1579.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ASE 读二维晶格时 get_volume 报错，不能用 0 当体积做归一化 | Use in-plane area when ASE has only two lattice vectors</h1><p class="meta">Issue #1579 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1579">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1579">
+<!-- AIK-DOC:MED-ASE-RANK-TWO-AREA-NOT-VOLUME -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>二维几何检查里 <code>get_volume()</code> 提示体积未定义；下游把异常吞掉填零，再做单位体积统计。 / A missing 3-D volume is silently replaced with zero for a 2-D cell.</p>
+<h2>适用环境 / Environment</h2>
+<p>ASE <code>Atoms</code>/<code>Cell</code>；只处理无化学参数的合成平面坐标，不运行材料实验或仿真。 / Synthetic two-vector geometry metadata.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先查 <code>atoms.cell.rank</code> 和实际在平面内使用的两个独立向量。二维指标用两向量叉积的模，保留面积单位；不存在的三维体积保持未定义。如果输入带了人为补的真空方向，可描述计算盒体积，但别当作薄层自身厚度或体积。 / Separate in-plane area, undefined intrinsic volume and a chosen simulation-box volume.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>平面向量取 <code>(4,0,0)</code> 和 <code>(0,5,0)</code> Å，第三向量为零。预期面积 20 Å²，<code>get_volume()</code> 不作为有效三维量。仅给对照副本加第三向量 <code>(0,0,10)</code> 时，盒体积 200 Å³，原二维面积不变。 / Verify explicit units and leave the original fixture unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ase-lib.org/_modules/ase/atoms.html#Atoms.get_volume">ASE Atoms.get_volume implementation</a></li>
+<li><a href="https://docs.ase-lib.org/_modules/ase/cell.html">ASE Cell rank and volume</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

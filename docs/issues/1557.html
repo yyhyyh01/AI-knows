@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>显微预览给 equalize_hist 加了 mask，背景还一起变亮 | scikit-image equalize_hist uses the mask for estimation, not application | AI知道</title><meta name="description" content="Issue #1557 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · 显微预览给 equalize_hist 加了 mask，背景还一起变亮 | scikit-image equalize_hist uses the mask for estimation, not application"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1557.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>显微预览给 equalize_hist 加了 mask，背景还一起变亮 | scikit-image equalize_hist uses the mask for estimation, not application</h1><p class="meta">Issue #1557 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1557">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1557">
+<!-- AIK-DOC:MED-SKIMAGE-EQUALIZE-HIST-MASK-ESTIMATION-ONLY -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>想只增强合成显微图的标尺窗口，却发现窗口外的背景像素也变了。 / A histogram-equalization mask does not keep pixels outside a synthetic ROI unchanged.</p>
+<h2>适用环境 / Environment</h2>
+<p>scikit-image 0.26，二维灰度合成栅格；仅用于显示处理，不改变原测量值。 / scikit-image 0.26, synthetic grayscale visualization only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>mask</code> 决定哪些像素参与估计变换，变换随后施加给整张图。若要求区域外保持原值，先在统一 [0,1] 显示值域计算，再用 <code>np.where(mask, equalized, original_in_same_scale)</code> 输出区域内修改；原始栅格留档，明确这是预览。空 mask 先返回明确的跳过状态。 / Estimate the mapping from the selected region, then composite explicitly if the outside pixels must stay unchanged. Compare in the same numeric range and keep raw values separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 2×3 浮点图，前两列为 0.2/0.4/0.6/0.8，末列为 0.1、0.9，只 mask 前两列。比较变换原输出与显式合成：后者末列应逐元素等于原值，前两列等于等化结果。 / Check exact equality outside the mask after composition and the requested mapping inside it.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://scikit-image.org/docs/0.26.x/api/skimage.exposure.html#skimage.exposure.equalize_hist">scikit-image equalize_hist</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

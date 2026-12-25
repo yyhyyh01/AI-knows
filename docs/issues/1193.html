@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ParaView 重采样后还显示旧网格点数：属性场和目标网格接反了 | Separate attribute input from sampling mesh in ParaView | AI知道</title><meta name="description" content="Issue #1193 · AI软件与工程 · 机械与工业仿真 · 有文档依据，本站未实测 · ParaView 重采样后还显示旧网格点数：属性场和目标网格接反了 | Separate attribute input from sampling mesh in ParaView"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1193.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>ParaView 重采样后还显示旧网格点数：属性场和目标网格接反了 | Separate attribute input from sampling mesh in ParaView</h1><p class="meta">Issue #1193 · AI软件与工程 · 机械与工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1193">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1193">
+<!-- AIK-DOC:ENG-PARAVIEW-RESAMPLE-SWAPPED-DATA-AND-MESH -->
+<p>AI软件与工程 · 机械与工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>把连续标定场重采样到一组测点后，输出几何仍像标定场的旧网格，采样点数和预期不符。 / A successful filter produces the wrong mesh because its two inputs were reversed.</p>
+<h2>适用环境 / Environment</h2>
+<p>ParaView 6.2 手册中的 <code>Resample With Dataset</code>；两个输入在同一坐标系，待取值点在数据域内。 / The documented ParaView 6.2 filter, with overlapping source and target geometry.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查两个端口的角色，别凭 Input/Source 的词面猜。承载需插值数组的是提供属性的输入；用于输出几何的是提供采样位置的另一个输入。用输出点的位置、点数和其中一项预知值验收，而不是只看着色图。 / Wire the dataset with values to the attribute port and the sampling locations to the mesh port; verify geometry and a known value.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线建一个 2×2×2 点的单位立方体网格，在点数据写 <code>f=x+2*y</code>；目标为两点 <code>(0.25,0.25,0.5)</code> 与 <code>(0.75,0.5,0.5)</code>。输出应保持目标两点坐标，在数值容差内得到 <code>0.75</code> 与 <code>1.75</code>。 / Assert both target coordinates and their linearly interpolated values in a non-production fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.paraview.org/en/latest/UsersGuide/filteringData.html#resample-with-dataset">ParaView User&#39;s Guide: Resample With Dataset</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

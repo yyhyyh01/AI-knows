@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zarr 子数组属性明明更新了，重开组还读到旧值 | Consolidated Zarr metadata is a snapshot of child metadata | AI知道</title><meta name="description" content="Issue #1364 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · Zarr 子数组属性明明更新了，重开组还读到旧值 | Consolidated Zarr metadata is a snapshot of child metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1364.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Zarr 子数组属性明明更新了，重开组还读到旧值 | Consolidated Zarr metadata is a snapshot of child metadata</h1><p class="meta">Issue #1364 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1364">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1364">
+<!-- AIK-DOC:MED-ZARR-CONSOLIDATED-CHILD-METADATA-SNAPSHOT -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>导出工具修改了一个子数组的通用标尺属性，但另一个默认打开根组的进程还读到旧标尺。 / A reader opens the group through a consolidated snapshot and sees a previous child-attribute value.</p>
+<h2>适用环境 / Environment</h2>
+<p>zarr-python 3.x <code>open_group</code> 支持 <code>use_consolidated</code> 的版本；本地 Zarr format 2 合成树，避免依赖实验性的 format 3 consolidation。 / Local Zarr v2-format fixtures using the zarr-python 3.x APIs.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查询此刻的子节点元数据时重新 <code>open_group(..., use_consolidated=False)</code>；如果以稳定快照交付，则等所有子项写完后重新 consolidation 并验收。查新值前也要丢掉已打开的旧对象，不靠同一对象自行刷新。 / Reopen without consolidated metadata for the changing tree, or reconsolidate after the writer is done for a published snapshot.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地创建子数组 <code>a</code>，属性 <code>fixture_gain=1</code>，用 <code>zarr.consolidate_metadata</code> 生成汇总。用不读汇总的写入路径改值到 2，不重新汇总。分别重开，记录新路径读 2、旧汇总路径读 1；重新汇总后两路径都读 2。 / Compare fresh direct reads with the previous snapshot and require agreement after reconsolidation.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://zarr.readthedocs.io/en/stable/user-guide/consolidated_metadata/">zarr-python consolidated metadata, per-node reads and synchronization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

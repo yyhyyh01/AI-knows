@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ansible 导入初始化任务，第一步设变量成功，第二步却被跳过 | import_tasks reapplies when to each imported task | AI知道</title><meta name="description" content="Issue #1254 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · Ansible 导入初始化任务，第一步设变量成功，第二步却被跳过 | import_tasks reapplies when to each imported task"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1254.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Ansible 导入初始化任务，第一步设变量成功，第二步却被跳过 | import_tasks reapplies when to each imported task</h1><p class="meta">Issue #1254 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1254">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1254">
+<!-- AIK-DOC:ENG-ANSIBLE-IMPORT-WHEN-REEVALUATED-AFTER-SETFACT -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>首次执行初始化，导入文件先 <code>set_fact</code>，随后生成摘要的任务标成 skipped，尽管进入时 <code>when</code> 明明满足。 / An initialization file sets a fact, but its following reporting task is skipped although the guard was true upon entry.</p>
+<h2>适用环境 / Environment</h2>
+<p>ansible-core 2.x，静态 <code>ansible.builtin.import_tasks</code> 上带 <code>when: fixture_mode is not defined</code>。 / ansible-core 2.x with a static task import guarded by <code>when: fixture_mode is not defined</code>.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>跟踪每个任务实际拿到的条件。静态导入把条件附给每项，第一项设定变量后第二项重算就不再符合。要审批的是“进不进整份任务文件”时，用条件放在 <code>include_tasks</code> 入口；真正需要按任务过滤时保留 import，拆成明确的单任务条件。 / Static imports attach the guard to each task and re-evaluate it. Setting the fact makes the second condition false. Use a guarded dynamic <code>include_tasks</code> when the decision concerns entering the file once, or keep explicit task-level conditions when per-task gating is intended.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>localhost</code>、local 连接，文件内只设示例变量和 debug。首次未定义时，import 对照应一项成功一项 skipped；include 版两项都运行。预先传入变量再执行，include 版不进文件也不改原值。 / On localhost with a local connection, use only a fact and debug message. With the fact absent, verify the imported control runs one task and skips the other, while the include runs both. With a pre-existing fact, the guarded include must preserve it and not enter the file.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_conditionals.html#conditionals-with-imports">Ansible：Conditionals with imports/includes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

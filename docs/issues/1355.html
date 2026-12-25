@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SimpleITK Compose 把两张切片做成双分量图，没有长出 Z 轴 | JoinSeries adds an axis; Compose adds pixel components | AI知道</title><meta name="description" content="Issue #1355 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · SimpleITK Compose 把两张切片做成双分量图，没有长出 Z 轴 | JoinSeries adds an axis; Compose adds pixel components"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1355.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SimpleITK Compose 把两张切片做成双分量图，没有长出 Z 轴 | JoinSeries adds an axis; Compose adds pixel components</h1><p class="meta">Issue #1355 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1355">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1355">
+<!-- AIK-DOC:MED-SIMPLEITK-JOINSERIES-COMPOSE-COMPONENTS -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>两张 2D 栅格导入后能读到两个数，却做不出要求两个 Z 层的标量栈。 / The result has two values per pixel but no third spatial dimension.</p>
+<h2>适用环境 / Environment</h2>
+<p>SimpleITK 2.x，两个位置和采样一致的二维标量合成图像。 / SimpleITK 2.x with compatible scalar fixtures on the same 2D grid.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>要新增一个采样维度时用 <code>JoinSeries</code>，按需要给新增轴提供明确的原点和间距。若两图是真正的同位置分量，则保留 <code>Compose</code>，它不会把分量变成新维度。验收分开检查 <code>GetDimension()</code> 与每像素分量数。 / Choose stacking for an added dimension and composition for vector pixels; test both dimensions and component counts.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两张尺寸 <code>3×2</code> 的图分别填 7、9。堆叠应为 <code>3×2×2</code> 标量图，两个 Z 层值各为 7、9；对照 Compose 应仍是 <code>3×2</code> 且每像素两分量 <code>(7,9)</code>。 / Require a 3D scalar stack from JoinSeries versus a two-component 2D image from Compose.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://simpleitk.org/doxygen/latest/html/classitk_1_1simple_1_1JoinSeriesImageFilter.html">SimpleITK JoinSeriesImageFilter</a></li>
+<li><a href="https://simpleitk.org/doxygen/latest/html/classitk_1_1simple_1_1ComposeImageFilter.html">SimpleITK ComposeImageFilter</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicalTrials.gov 结果还没公开，目录却记成已发布 | Distinguish first submission from the posted-date field | AI知道</title><meta name="description" content="Issue #1445 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · ClinicalTrials.gov 结果还没公开，目录却记成已发布 | Distinguish first submission from the posted-date field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1445.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ClinicalTrials.gov 结果还没公开，目录却记成已发布 | Distinguish first submission from the posted-date field</h1><p class="meta">Issue #1445 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1445">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1445">
+<!-- AIK-DOC:MED-CLINICALTRIALS-V2-RESULTS-SUBMITTED-NOT-POSTED -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>登记元数据抽取看到 <code>resultsFirstSubmitDate</code> 就填进“结果首次发布”，导致摘要的公布时间提前。 / A registry importer maps a results submission date into the publication field.</p>
+<h2>适用环境 / Environment</h2>
+<p>ClinicalTrials.gov API v2 <code>protocolSection.statusModule</code>；只有虚构登记日期，不读取受试者、结果正文或治疗信息。 / Synthetic registry metadata only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分别保留 <code>resultsFirstSubmitDate</code> 和 <code>resultsFirstPostDateStruct.date</code>，用后者填与其同名的“结果首次发布”字段。只有提交日期时，显示“提交日期已知，首次发布日期未记录”。带质控意见的较早公开日期如果需要，单独按对应字段解析，不拿提交日期找替代。 / Map each milestone to its own field; do not infer posting from submission or overwrite any separate QC-comments posting date.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 A 的提交日是 2030-01-01、发布日是 2030-01-10，报表应分别展示。B 只有提交日，发布日期为空；这两条均不产生任何对试验结果内容的结论。 / Assert separate dates, a blank posted field, and no fabricated outcomes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure#ResultsFirstSubmitDate">ClinicalTrials.gov Study Data Structure: Results First Submitted Date</a></li>
+<li><a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure#ResultsFirstPostDate">ClinicalTrials.gov Study Data Structure: Results First Posted Date</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM C-FIND 收到 FF01 就停，档案目录少了后续匹配 | DICOM C-FIND FF01 is pending with a warning, not a final result | AI知道</title><meta name="description" content="Issue #1551 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · DICOM C-FIND 收到 FF01 就停，档案目录少了后续匹配 | DICOM C-FIND FF01 is pending with a warning, not a final result"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1551.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM C-FIND 收到 FF01 就停，档案目录少了后续匹配 | DICOM C-FIND FF01 is pending with a warning, not a final result</h1><p class="meta">Issue #1551 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1551">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1551">
+<!-- AIK-DOC:MED-DICOM-CFIND-FF01-PENDING-NOT-FINAL -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>离线档案目录解析器看到 <code>FF01</code> 就报查询失败或提前结束，回放的后续匹配没有入表。 / A replayed search stops after FF01 even though additional identifiers follow.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.4 C.4；只回放合成的 Query/Retrieve 返回序列，不访问真实服务。 / DICOM PS3.4 C.4; replay of synthetic Query/Retrieve responses only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>FF00</code> 和 <code>FF01</code> 都属 Pending，有当前匹配；后者还提示某些可选键的支持情况。保留匹配并记录警告，继续读到终态。<code>0000</code> 表示匹配完毕，不携带最终匹配项；错误、取消或提前断开不能标为完整成功。 / Handle each pending identifier, retain FF01 as a warning, and wait for a terminal result. Do not count final success as another match or treat a truncated sequence as complete.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>输入 <code>(FF01, A)、(FF00, B)、(0000, 无 Identifier)</code>，验收为两个匹配、一个警告、一个完成状态；在 B 后截断的回放仍可显示两条暂存匹配，但不能标为完整。 / Verify two results and one warning on normal completion, then check that an interrupted replay stays incomplete.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part04/sect_C.4.html">DICOM PS3.4 C.4 C-FIND response status</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

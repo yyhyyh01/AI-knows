@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheets API 要日期序列号却还拿到地区格式字符串 | Sheets dateTimeRenderOption is ignored under FORMATTED_VALUE | AI知道</title><meta name="description" content="Issue #1683 · AI办公 · 表格接口 · 有文档依据，本站未实测 · Sheets API 要日期序列号却还拿到地区格式字符串 | Sheets dateTimeRenderOption is ignored under FORMATTED_VALUE"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1683.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Sheets API 要日期序列号却还拿到地区格式字符串 | Sheets dateTimeRenderOption is ignored under FORMATTED_VALUE</h1><p class="meta">Issue #1683 · AI办公 · 表格接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1683">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1683">
+<!-- AIK-DOC:OFFICE-SHEETS-VALUES-DATETIME-RENDER-IGNORED -->
+<p>AI办公 · 表格接口</p>
+<h2>现象 / Symptom</h2>
+<p>读取数据时给了请求参数 <code>dateTimeRenderOption=SERIAL_NUMBER</code>，导出仍得到日期文本，批处理按数字解析失败。</p>
+<p>The date-time render option asks for serial numbers, yet the values response still supplies display strings.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Sheets API v4，<code>spreadsheets.values.get</code>；日期单元格本身是真日期数值而非输入的同形文本。</p>
+<p>Google Sheets API v4 <code>spreadsheets.values.get</code>, with a true date/time cell rather than date-shaped input text.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 <code>valueRenderOption</code> 是 <code>FORMATTED_VALUE</code>，此时不采用 <code>dateTimeRenderOption</code>。如需数值，显式配 <code>UNFORMATTED_VALUE</code> 和 <code>SERIAL_NUMBER</code>。解释序列号前使用列的类型约定和文档纪元，不盲目把整张表的数字当日期，也不擅自赋时区。</p>
+<p>Request both <code>UNFORMATTED_VALUE</code> and <code>SERIAL_NUMBER</code> for numeric extraction. Decode the result using the documented epoch and the destination schema; do not label every numeric cell as a date or assign an unstated timezone.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用无网络响应样本模拟同一格 <code>2024-01-01 12:00</code>。格式化配置可返回显示字符串，明确数值配置的样本须为数字 <code>45292.5</code>（以 1899-12-30 为基日）。断言生成请求含两个字段、解析器不误转旁边的普通金额。</p>
+<p>Mock one cell dated 2024-01-01 at noon in both string and serial variants. The numeric fixture is <code>45292.5</code> with the 1899-12-30 epoch. Assert both request options and that a neighboring amount is not interpreted as a date.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/get">Google: spreadsheets.values.get render options and precedence</a></li>
+<li><a href="https://developers.google.com/workspace/sheets/api/reference/rest/v4/DateTimeRenderOption">Google: DateTimeRenderOption serial-number epoch</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

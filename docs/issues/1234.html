@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQLite CHECK(qty&gt;0) 没挡住空值导入 | CHECK does not reject a NULL evaluation in SQLite | AI知道</title><meta name="description" content="Issue #1234 · AI软件与工程 · 数据库与数据工程 · 有文档依据，本站未实测 · SQLite CHECK(qty&gt;0) 没挡住空值导入 | CHECK does not reject a NULL evaluation in SQLite"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1234.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SQLite CHECK(qty&gt;0) 没挡住空值导入 | CHECK does not reject a NULL evaluation in SQLite</h1><p class="meta">Issue #1234 · AI软件与工程 · 数据库与数据工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1234">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1234">
+<!-- AIK-DOC:ENG-SQLITE-CHECK-POSITIVE-PERMITS-NULL -->
+<p>AI软件与工程 · 数据库与数据工程</p>
+<h2>现象 / Symptom</h2>
+<p>计数列限制必须大于零，但导入器没填数量时，约束并未报错。 / A positive-quantity constraint alone allows an absent quantity represented as SQL NULL.</p>
+<h2>适用环境 / Environment</h2>
+<p>SQLite 3.x 的应用表，数量已约定为整数或 NULL，本例不把类型亲和性当整数域验证。 / SQLite with integer-or-NULL inputs, not a comprehensive type-checking design.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>qty 为 NULL 时比较也为 NULL，SQLite 只有 CHECK 表达式为 0 才判违反。数量必填时同时声明 qty INTEGER NOT NULL CHECK(qty&gt;0)，迁移前先盘点已有缺失数据；若未知库存本来可保留，不要把空值自动改成零。 / Combine NOT NULL with the range constraint only when the value is required.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建两个临时表，对照只有 CHECK，修复表再加 NOT NULL。分别尝试 NULL、0、2，预期对照接受 NULL 与 2，修复表只接受 2；读回数量和行数，不拿未报错代替数据检查。 / Check inserts and retained rows for all three inputs.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://sqlite.org/lang_createtable.html">SQLite CREATE TABLE：CHECK 与 NOT NULL 约束</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

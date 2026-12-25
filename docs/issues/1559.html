@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mzML 谱图上有 referenceableParamGroupRef，导出却说参数缺失 | Resolve mzML referenceableParamGroupRef before reading spectrum metadata | AI知道</title><meta name="description" content="Issue #1559 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · mzML 谱图上有 referenceableParamGroupRef，导出却说参数缺失 | Resolve mzML referenceableParamGroupRef before reading spectrum metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1559.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>mzML 谱图上有 referenceableParamGroupRef，导出却说参数缺失 | Resolve mzML referenceableParamGroupRef before reading spectrum metadata</h1><p class="meta">Issue #1559 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1559">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1559">
+<!-- AIK-DOC:MED-MZML-REF-PARAM-GROUP-METADATA -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>两段合成谱图的元数据一致：一段直接写属性，另一段用 ref 共享。只遍历节点直接子元素的导出器把第二段写成缺失。 / The same metadata is found inline but lost when represented by a shared group reference.</p>
+<h2>适用环境 / Environment</h2>
+<p>HUPO-PSI mzML 1.1.0；本地合成 XML 元数据。 / HUPO-PSI mzML 1.1.0; local synthetic XML metadata.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按 mzML 文档内的 group <code>id</code> 建索引，遇 <code>referenceableParamGroupRef @ref</code> 将其 cvParam、userParam 纳入当前节点语义，同时保留直接属性和出处。解析失败需区分无该参数、找不到组、参数冲突，不能把未知当成默认值。 / Resolve referenceable parameter groups within the same document, retaining both declared values and provenance. Report an unresolved or conflicting reference independently of a genuinely absent parameter.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 <code>deviceMode=demo</code> 的直接和 group 引用两种合成记录，验收导入值都为 demo；再把其中的 ref 换成不存在的 id，验收明确报悬空引用。 / Check parity between an inline user parameter and its referenced form, plus an explicit unresolved-reference error.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/HUPO-PSI/mzML/blob/master/schema/schema_1.1/mzML1.1.0.xsd">HUPO-PSI mzML 1.1.0 schema for parameter groups and references</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

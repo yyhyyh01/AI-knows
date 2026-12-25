@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openpyxl 公式巡检把数组公式覆盖区误报为缺公式 | openpyxl array formulas are anchored only at the top-left cell | AI知道</title><meta name="description" content="Issue #1747 · AI办公 · Excel处理 · 有文档依据，本站未实测 · openpyxl 公式巡检把数组公式覆盖区误报为缺公式 | openpyxl array formulas are anchored only at the top-left cell"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1747.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>openpyxl 公式巡检把数组公式覆盖区误报为缺公式 | openpyxl array formulas are anchored only at the top-left cell</h1><p class="meta">Issue #1747 · AI办公 · Excel处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1747">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1747">
+<!-- AIK-DOC:OFFICE-OPENPYXL-ARRAY-FORMULA-ANCHOR-INVENTORY -->
+<p>AI办公 · Excel处理</p>
+<h2>现象 / Symptom</h2>
+<p>逐格检查公式时，D2 有数组公式，但 D3、D4 没有独立的公式对象，校验器把两行误报为漏填。</p>
+<p>A cell-by-cell formula audit finds an array formula in D2 and reports D3 and D4 as missing formulas, even though the same formula covers those rows.</p>
+<h2>适用环境 / Environment</h2>
+<p>openpyxl 3.1.x，以公式模式打开的 XLSX；此处是传统 Excel 数组公式，不是动态溢出或缓存值验收。</p>
+<p>openpyxl 3.1.x reading formulas from an XLSX. Scope: classic Excel array formulas, not spill metadata or cached-value validation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先读工作表的 ws.array_formulae，按左上角锚点和对应区域建立覆盖表；将覆盖区格子标为由锚点计算，而不是补写普通公式。确实新增数组公式时，应写到区域左上角。只检查结构不能证明 Excel 已重算。</p>
+<p>Build an anchor-to-covered-range map from ws.array_formulae. Classify covered cells separately rather than inserting replacement formulas. When creating an array formula, assign it to the range’s top-left cell. Formula structure alone does not prove recalculation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造一个 D2:D4 的数组公式和一格不相关的空 D5。保存测试副本并以公式模式读回，D2 为唯一锚点，D2:D4 全部记为覆盖，D5 仍报空；不以缓存结果作为通过条件。</p>
+<p>Save a fixture with one array formula covering D2:D4 and unrelated blank D5. On reopening in formula mode, require one anchor at D2, all three covered cells recognized, and D5 still flagged as blank. Do not assert cached values.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openpyxl.readthedocs.io/en/stable/simple_formulae.html#array-formulae">openpyxl：Array Formulae</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

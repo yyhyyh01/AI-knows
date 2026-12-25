@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmsh Transfinite Curve 配成 5，直边却只有 4 个一阶线单元 | Gmsh transfinite curve count is a node count, not a segment count | AI知道</title><meta name="description" content="Issue #1142 · AI软件与工程 · 机械与工业仿真 · 有文档依据，本站未实测 · Gmsh Transfinite Curve 配成 5，直边却只有 4 个一阶线单元 | Gmsh transfinite curve count is a node count, not a segment count"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1142.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gmsh Transfinite Curve 配成 5，直边却只有 4 个一阶线单元 | Gmsh transfinite curve count is a node count, not a segment count</h1><p class="meta">Issue #1142 · AI软件与工程 · 机械与工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1142">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1142">
+<!-- AIK-DOC:ENG-GMSH-TRANSFINITE-CURVE-NODES-NOT-ELEMENTS -->
+<p>AI软件与工程 · 机械与工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>Gmsh Transfinite Curve 配成 5，直边却只有 4 个一阶线单元。 / Gmsh transfinite curve count is a node count, not a segment count.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gmsh 4.x，独立直线物理边界，几何 API <code>gmsh.model.geo.mesh.setTransfiniteCurve</code> 与一阶网格。 / Gmsh 4.x built-in geometry API, one straight curve, first-order elements.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>给 transfinite 曲线的数量参数包含端点的网格节点。若一条开曲线要 m 个一阶线单元，需要 m+1 个节点；更新约束后重新同步几何、生成网格，再按几何 edge tag 数 1D 单元。不要把节点输出是否带边界端点的选项当成单元数量。 / Request six nodes for five elements on an open straight curve and count line elements on the actual entity.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建一个合成直线段。先请求 5 个节点对照 4 个一阶单元，再请求 6 个节点重生成，<code>getElements(1, edge_tag)</code> 返回的单元数应为 5；首尾端点在相同位置且总长度不变。 / Assert the element count while keeping both geometry endpoints fixed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gmsh.info/doc/texinfo/gmsh.html#gmsh_002fmodel_002fgeo_002fmesh_002fsetTransfiniteCurve">Gmsh GEO Mesh API setTransfiniteCurve</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

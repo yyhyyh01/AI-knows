@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openpyxl 改一格再另存，XLSM 的 VBA 部件却丢了 | openpyxl drops VBA parts on XLSM round-trip unless keep_vba is set at load | AI知道</title><meta name="description" content="Issue #1722 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · openpyxl 改一格再另存，XLSM 的 VBA 部件却丢了 | openpyxl drops VBA parts on XLSM round-trip unless keep_vba is set at load"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1722.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>openpyxl 改一格再另存，XLSM 的 VBA 部件却丢了 | openpyxl drops VBA parts on XLSM round-trip unless keep_vba is set at load</h1><p class="meta">Issue #1722 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1722">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1722">
+<!-- AIK-DOC:OFFICE-OPENPYXL-KEEP-VBA-XLSM-PACKAGE -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>仅更新汇总页的备注，输出还是 .xlsm，但原有 VBA 项目不见，或 Excel 拒绝打开输出。</p>
+<p>Editing one note and saving with an .xlsm suffix still loses the VBA project or leaves Excel unable to open the output.</p>
+<h2>适用环境 / Environment</h2>
+<p>openpyxl 3.1.x；用户有权编辑的非模板 .xlsm，常规可写加载。诊断只检查文件，不运行任何宏。</p>
+<p>openpyxl 3.1.x, authorized non-template .xlsm opened for ordinary editing. All diagnostics are file inspections with macros disabled.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>回读前看输入和输出 ZIP 中是否有 xl/vbaProject.bin。加载原件副本时明确用 load_workbook(path, keep_vba=True)，再保存到不同的 .xlsm 路径。扩展名不负责保留部件；keep_vba 也不是 VBA 编辑器，不保证其他对象无损。</p>
+<p>Compare the input and output ZIP packages for xl/vbaProject.bin. Set keep_vba=True when loading a working copy, then save to a different .xlsm path. Renaming the file does not preserve parts, and this option does not edit VBA or guarantee fidelity for unrelated features.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用自制、不自动运行宏的合成 .xlsm，输入含 VBA 部件、B2 为 old。只改 B2 为 new，重开验证 B2 与原 VBA 部件的字节；未开启保留选项的对照组只检查包，不启用宏。</p>
+<p>Use an owned synthetic .xlsm with a non-autostart VBA part and B2=old. Change B2 to new, reopen and compare B2 and the original VBA part bytes. Inspect the no-keep control as a package without enabling macros.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openpyxl.readthedocs.io/en/3.1/tutorial.html#loading-from-a-file">openpyxl 3.1: loading options and file-extension examples</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

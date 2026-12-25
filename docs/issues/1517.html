@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIF 多行说明读成新字段，行首分号被 trim 破坏了 | Parse CIF 1.1 semicolon text fields before tokenizing or trimming lines | AI知道</title><meta name="description" content="Issue #1517 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · CIF 多行说明读成新字段，行首分号被 trim 破坏了 | Parse CIF 1.1 semicolon text fields before tokenizing or trimming lines"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1517.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>CIF 多行说明读成新字段，行首分号被 trim 破坏了 | Parse CIF 1.1 semicolon text fields before tokenizing or trimming lines</h1><p class="meta">Issue #1517 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1517">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1517">
+<!-- AIK-DOC:MED-CIF11-SEMICOLON-TEXT-FIELD-LEXING -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>逐行按空格拆 CIF 时，说明中的 <code>#</code>、分号或续行被当作外部文法。 / A line-based parser drops characters and shifts the following CIF data item.</p>
+<h2>适用环境 / Environment</h2>
+<p>IUCr CIF 1.1 文件语法；只导入合成晶格文件的说明文字和数值元数据。 / A synthetic crystallography metadata file, no experimental procedure.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用支持 CIF 1.1 的 lexer 识别第一列分号形成的文本块，切分时保留块内前导空白；块中不是第一列的分号及 <code>#</code> 照文本处理。文本块关闭后才恢复标签解析，不要先对每行 <code>.trim()</code> 或去注释。 / Recognize the lexical field boundary before field-level parsing or whitespace normalization.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 <code>_audit_creation_method</code> 的分号说明，正文一行以两个空格开头、含中间分号，下一行以 <code>#</code> 开头；关块后接 <code>_cell_length_a 5.0</code>。预期前两行仍是文本，后一个数值单独读为 5.0。 / Assert that meaningful leading spaces and in-field punctuation survive.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.iucr.org/what-we-do/digital-standards/cif/cif1/file-syntax">IUCr File Syntax CIF 1.1: semicolon-delimited text fields and comments</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPT 中 X 轴标成 0、1、10，三点却等间隔：分类折线不是 XY 散点 | python-pptx category line charts do not use numeric spacing between text labels | AI知道</title><meta name="description" content="Issue #1712 · AI办公 · 演示文稿 · 有文档依据，本站未实测 · PPT 中 X 轴标成 0、1、10，三点却等间隔：分类折线不是 XY 散点 | python-pptx category line charts do not use numeric spacing between text labels"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1712.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>PPT 中 X 轴标成 0、1、10，三点却等间隔：分类折线不是 XY 散点 | python-pptx category line charts do not use numeric spacing between text labels</h1><p class="meta">Issue #1712 · AI办公 · 演示文稿</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1712">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1712">
+<!-- AIK-DOC:OFFICE-PYTHON-PPTX-XY-NUMERIC-X-NOT-CATEGORY -->
+<p>AI办公 · 演示文稿</p>
+<h2>现象 / Symptom</h2>
+<p>把不等间隔的采样时间当作分类标签，幻灯片上的 0→1 与 1→10 显得一样宽，误导对变化速度的阅读。</p>
+<p>Unevenly spaced samples are exported as category labels, making 0→1 look as wide as 1→10 on a slide.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-pptx 1.0.0，使用普通文本分类轴的折线图；横轴需要真实数值距离。</p>
+<p>python-pptx 1.0.0 building a line chart with a text category axis when the chart must show numeric X spacing.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>将图型改为适合展示真实 X 值的 XY 散点系列；用 <code>XyChartData</code> 为每个系列逐点填入 <code>(x,y)</code>，单位统一后再显示刻度。若原意是按流程阶段等距排列，就继续用分类轴，不把它标成数值时间轴。</p>
+<p>Use an XY chart and <code>XyChartData</code> with numeric <code>(x,y)</code> pairs for each series when horizontal distance carries meaning. Keep category labels only when equal spacing is intended.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成三个点 <code>(0,0)</code>、<code>(1,2)</code>、<code>(10,3)</code>。将对照的字符串分类折线与修正版分别导出；检查修正版图表里的 X 值为 0、1、10，在支持渲染的本地查看时两段横距应是 1 比 9。</p>
+<p>Export category and XY fixtures for <code>(0,0)</code>, <code>(1,2)</code>, <code>(10,3)</code>. Inspect the XY series for stored X values 0, 1 and 10; in a local renderer using a linear value axis the horizontal gaps should be in a 1:9 ratio.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-pptx.readthedocs.io/en/latest/api/chart-data.html">python-pptx: ChartData and XyChartData</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

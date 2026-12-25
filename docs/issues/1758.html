@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal 存档对象没勾 SaveGame 的临时字段仍写进槽位 | UE GameplayStatics slot saving serializes non-transient SaveGame fields | AI知道</title><meta name="description" content="Issue #1758 · AI游戏 · 存档与数据 · 有文档依据，本站未实测 · Unreal 存档对象没勾 SaveGame 的临时字段仍写进槽位 | UE GameplayStatics slot saving serializes non-transient SaveGame fields"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1758.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unreal 存档对象没勾 SaveGame 的临时字段仍写进槽位 | UE GameplayStatics slot saving serializes non-transient SaveGame fields</h1><p class="meta">Issue #1758 · AI游戏 · 存档与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1758">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1758">
+<!-- AIK-DOC:GAME-UE-SAVEGAME-SLOT-NONTRANSIENT-FIELDS -->
+<p>AI游戏 · 存档与数据</p>
+<h2>现象 / Symptom</h2>
+<p>存档对象中有一个用于调试的临时整数，未标 SaveGame，但重新读取槽位时该整数仍被恢复。</p>
+<p>A debug counter in a SaveGame object is not flagged SaveGame, yet it comes back from a slot round trip.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unreal Engine 5.6 的 GameplayStatics 默认槽位保存接口，常规 SaveGame 对象，不是自定义归档器。</p>
+<p>Unreal Engine 5.6 standard GameplayStatics slot saving for a SaveGame object, not a custom archive.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>该保存接口并不靠 SaveGame 标志过滤普通非 transient 属性。把不应保存的运行时数据留在独立对象；仅需留在存档类里的临时字段可设 Transient，并按项目归档路径检查实际效果。对照检查调用是否真的是这个槽位接口。</p>
+<p>This slot API does not use the SaveGame flag to filter ordinary non-transient properties. Keep session-only state out of the save object or mark an unavoidable runtime-only property Transient. Verify which save path is actually called before applying the conclusion to another archive.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用临时命名的测试槽位写入进度 7 和调试值 91。重新加载新对象，要求进度为 7；将调试值移出持久对象或标 Transient 后再次往返，要求不恢复 91。核对保存成功返回值，不碰玩家槽位。</p>
+<p>In a temporary test slot, write progress 7 and debug counter 91. Load a fresh object and require progress 7. After excluding the debug field or marking it Transient, require that 91 does not round-trip. Check the save return value and use no player slots.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/GameplayStatics?application_version=5.6#unreal.GameplayStatics.save_game_to_slot">Epic Unreal 5.6：GameplayStatics.save_game_to_slot 属性说明</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

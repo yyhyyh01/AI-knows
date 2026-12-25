@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TypeScript 已报类型错误，打包却因为 dist 有 JS 判成功 | Emitted output alone does not mean a TypeScript build passed | AI知道</title><meta name="description" content="Issue #1204 · AI软件与工程 · 构建与测试 · 有文档依据，本站未实测 · TypeScript 已报类型错误，打包却因为 dist 有 JS 判成功 | Emitted output alone does not mean a TypeScript build passed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1204.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>TypeScript 已报类型错误，打包却因为 dist 有 JS 判成功 | Emitted output alone does not mean a TypeScript build passed</h1><p class="meta">Issue #1204 · AI软件与工程 · 构建与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1204">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1204">
+<!-- AIK-DOC:ENG-TYPESCRIPT-NOEMITONERROR-DIST-NOT-BUILD-FRESHNESS -->
+<p>AI软件与工程 · 构建与测试</p>
+<h2>现象 / Symptom</h2>
+<p>发布脚本只检测 <code>dist/index.js</code> 存在；编译器实际报错，仍然进入打包步骤。 / An artifact existence check can accept a failing TypeScript compile or stale output.</p>
+<h2>适用环境 / Environment</h2>
+<p>TypeScript 5.x CLI <code>tsc</code>，未设置 <code>noEmit</code>，由 <code>tsc</code> 产生 JS；排查不包含另一个打包器的产物。 / A TypeScript 5.x CLI JavaScript-emitting build.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>noEmitOnError</code> 默认 <code>false</code>，有错误不一定挡住新文件；设为 <code>true</code> 并直接检查 <code>tsc</code> 退出状态。构建写到隔离的本次输出目录，不依赖旧文件；失败不能继续打包，就算之前成功的目录仍存在。 / Gate packaging on a successful compiler exit and a fresh output directory, not an old file.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在新临时输出目录编译 <code>export const count: number = &#39;bad&#39;</code>。显式开 <code>noEmitOnError</code> 后，必须得到非零退出且无新 <code>index.js</code>；改为 <code>1</code> 后，同样参数须退出0并产生文件。把旧输出留在另一目录，确认它不会让失败路线通过。 / Require both failure without fresh output and success with corrected input.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.typescriptlang.org/tsconfig/noEmitOnError.html">TypeScript TSConfig：noEmitOnError</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FITS 有两条 HISTORY，转成 {关键字:值} 后只剩最后一步 | Preserve repeated Astropy FITS HISTORY cards instead of collapsing them into a dict | AI知道</title><meta name="description" content="Issue #1561 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · FITS 有两条 HISTORY，转成 {关键字:值} 后只剩最后一步 | Preserve repeated Astropy FITS HISTORY cards instead of collapsing them into a dict"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1561.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FITS 有两条 HISTORY，转成 {关键字:值} 后只剩最后一步 | Preserve repeated Astropy FITS HISTORY cards instead of collapsing them into a dict</h1><p class="meta">Issue #1561 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1561">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1561">
+<!-- AIK-DOC:MED-ASTROPY-FITS-HISTORY-REPEATED-CARDS -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>合成图像有两个处理记录。把每张 header card 用键值对覆盖进普通字典，重新写回以后只剩其中一条。 / Using header keywords as unique map keys drops earlier HISTORY entries.</p>
+<h2>适用环境 / Environment</h2>
+<p>Astropy <code>astropy.io.fits</code>，FITS Header；离线实验日志编解码。 / Astropy FITS Header; offline scientific metadata round-trip.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对于可重复的 commentary card，直接保存有序 <code>header.cards</code>，或单独把 <code>list(header[&#39;HISTORY&#39;])</code> 保留为有序列表，不做单一键值。重建用 <code>add_history()</code> 按序追加；如要求整体头部无损，连同其它卡及顺序一起保存。 / Keep an ordered card stream or an explicit ordered history list. A mapping with one value per keyword is not a lossless representation of repeated cards.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造两条不同 HISTORY 和一个普通标记，写回再打开；验收两条 HISTORY 顺序完全相同、普通标记仍在。用单值字典作负对照，应发现少了一条。 / Round-trip two distinct history lines in order and prove that a one-value-per-key export fails that check.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.astropy.org/en/stable/io/fits/usage/headers.html">Astropy FITS header and commentary cards</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

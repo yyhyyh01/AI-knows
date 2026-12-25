@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 背包卡片缩放一开场就还原 | Container layout resets a direct Control child&#39;s scale | AI知道</title><meta name="description" content="Issue #1797 · AI游戏 · 界面与状态 · 有文档依据，本站未实测 · Godot 背包卡片缩放一开场就还原 | Container layout resets a direct Control child&#39;s scale"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1797.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Godot 背包卡片缩放一开场就还原 | Container layout resets a direct Control child&#39;s scale</h1><p class="meta">Issue #1797 · AI游戏 · 界面与状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1797">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1797">
+<!-- AIK-DOC:GAME-GODOT-CONTAINER-LAYOUT-RESETS-CHILD-SCALE -->
+<p>AI游戏 · 界面与状态</p>
+<h2>现象 / Symptom</h2>
+<p>背包的 VBoxContainer 里直接放卡片 Control，检查器里把卡片 scale 设成 1.25，但场景一运行就回到 1；运行时再放大，窗口改变尺寸后又可能回到 1。</p>
+<p>An inventory card sits directly under a VBoxContainer. A scale of 1.25 set in the Inspector is lost when the scene starts, and scaling the card again can be undone by a later resize.</p>
+<h2>适用环境 / Environment</h2>
+<p>Godot 4.4，普通 Control 直接作为 VBoxContainer/HBoxContainer 子项；问题针对容器负责的排版，不是 Canvas 全局缩放。</p>
+<p>Godot 4.4 with a normal Control as a direct VBoxContainer/HBoxContainer child. This concerns container layout, not global canvas scaling.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>确认卡片确实是容器直接子项。BoxContainer 排版时调用 fit_child_in_rect，为直接子项设置矩形并重置 scale。若只需初始化后临时改变一次缩放，可按文档等 <code>await get_tree().process_frame</code> 再设，但后续重新排版仍会覆盖。需要长期保留缩放或播放选中动画时，用普通 Control 作容器的直接槽位，把动画卡片放在槽位里面；让槽位的最小尺寸和 Size Flags 管布局，只改里面卡片的 scale，给放大后的内容留够位置。</p>
+<p>Confirm direct parentage first. BoxContainer calls fit_child_in_rect during layout, which sets the direct child&#39;s rectangle and resets its scale. Waiting for <code>await get_tree().process_frame</code> can set it after initialization, but a later layout pass can still overwrite it. For a persistent scale or selection animation, let a plain Control serve as the direct layout slot. Use the slot&#39;s minimum size and size flags for layout, scale only the card inside it, and leave clearance for its enlarged contents.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建两份同尺寸的合成界面：对照让 40×24 色块直接作为 VBoxContainer 子项，修复组用 最小尺寸为 64×36 的普通槽位包住该色块，色块在槽位内从左上角开始。把两组色块的 scale 都设为 (1.25, 1.25)，待排版完成后读其属性，再改变容器宽度触发重新排版。修复组应在两次检查中都保留 1.25、色块显示为 50×30，且下一个槽位没被盖住；直接子项在完成容器排版后回到 1。</p>
+<p>Build two synthetic layouts at the same size: a direct 40×24 colored Control under a VBoxContainer, and the same rectangle at the top-left of a plain slot with a 64×36 minimum size. Set both rectangles&#39; scale to (1.25, 1.25). Read each scale after layout, then resize the container and check again after re-layout. The nested rectangle should retain 1.25 at both checkpoints, display at 50×30, and not overlap the next slot. The direct child&#39;s scale should be reset to 1 after container layout.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.4/classes/class_control.html#class-control-property-scale">Godot 4.4 Control.scale</a></li>
+<li><a href="https://github.com/godotengine/godot/blob/4.4-stable/scene/gui/box_container.cpp#L231">Godot 4.4 官方源码：BoxContainer 的排版调用</a></li>
+<li><a href="https://github.com/godotengine/godot/blob/4.4-stable/scene/gui/container.cpp#L125-L128">Godot 4.4 官方源码：fit_child_in_rect 重置缩放</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

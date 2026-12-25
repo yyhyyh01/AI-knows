@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy savemat 把一维读数写成行向量，接收方要的是列 | Set MAT vector orientation explicitly when exporting 1-D data | AI知道</title><meta name="description" content="Issue #1363 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · SciPy savemat 把一维读数写成行向量，接收方要的是列 | Set MAT vector orientation explicitly when exporting 1-D data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1363.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SciPy savemat 把一维读数写成行向量，接收方要的是列 | Set MAT vector orientation explicitly when exporting 1-D data</h1><p class="meta">Issue #1363 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1363">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1363">
+<!-- AIK-DOC:MED-SCIPY-SAVEMAT-ONED-AS-ROW-VS-COLUMN -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>同样三个样点，保存后的 MAT 文件给接收方的矩阵是 <code>1×3</code>，但交换规范要求 <code>3×1</code>。 / A MAT export contains a row vector where the downstream interface expects a column.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy <code>scipy.io.savemat</code> MAT v5 路线，离线合成读数；不针对 MATLAB v7.3。 / Local MAT v5 fixtures written with SciPy, not v7.3/HDF5.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>明确交换约定，再把数组 reshape 成 <code>(N,1)</code>，或对确实是一维的写入指定 <code>oned_as=&#39;column&#39;</code>。不要对已经是二维的输入指望这个开关转置。验收回读时关闭 squeeze，核轴和元素顺序。 / Write explicit 2D shape or set <code>oned_as</code> for true 1D input and turn off squeezing during the round-trip check.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>输入 <code>[4,8,12]</code>。默认导出对照应为 <code>(1,3)</code>；列向量路线应为 <code>(3,1)</code>，三元素顺序不变。分别回读验证形状和值。 / Check both shapes with the same three ordered values.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.savemat.html">SciPy savemat format and oned_as</a></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.loadmat.html">SciPy loadmat squeeze_me</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

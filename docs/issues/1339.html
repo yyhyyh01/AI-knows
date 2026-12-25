@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RDKit 把 MolWt 写进 exact_mass，和参考值对不上 | Keep average molecular weight distinct from exact mass | AI知道</title><meta name="description" content="Issue #1339 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · RDKit 把 MolWt 写进 exact_mass，和参考值对不上 | Keep average molecular weight distinct from exact mass"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1339.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RDKit 把 MolWt 写进 exact_mass，和参考值对不上 | Keep average molecular weight distinct from exact mass</h1><p class="meta">Issue #1339 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1339">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1339">
+<!-- AIK-DOC:MED-RDKIT-EXACT-VS-AVERAGE-MASS -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>结构登记表把乙烷的平均分子量写成 <code>exact_mass</code>，同一结构的两个软件输出不能对账。 / A structure catalog populates exact_mass with the average molecular weight, producing a reproducible mismatch for ethane.</p>
+<h2>适用环境 / Environment</h2>
+<p>RDKit <code>Chem.Descriptors</code>，用解析后的简单结构做字段转换；不提供合成或实验操作。 / RDKit descriptor export with simple fictional catalog rows, not a synthesis or laboratory procedure.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确定列的定义。平均分子量用 <code>MolWt</code>，确切分子质量用 <code>ExactMolWt</code>；两者分列并记录实现版本与同位素标注。如果老表没有定义，保留旧值来源并重算，别直接改标题认为已纠正。 / Use MolWt for the average and ExactMolWt for exact mass. Store them separately with isotope and implementation provenance.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>仅以 <code>CC</code> 为合成登记记录，<code>ExactMolWt</code> 期望约 30.04695，<code>MolWt</code> 约 30.07；用适当的数值容差验收，并确认字段没有互换。 / Check the approximate exact and average results independently for CC, not merely that both columns are numeric.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rdkit.org/docs/source/rdkit.Chem.Descriptors.html">RDKit：ExactMolWt 与 MolWt 定义</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 二进制关卡包的第二字段不在 buffer_tell 刚返回的偏移 | GameMaker aligned buffer writes can insert a gap before the next field | AI知道</title><meta name="description" content="Issue #1760 · AI游戏 · 存档与数据 · 有文档依据，本站未实测 · GameMaker 二进制关卡包的第二字段不在 buffer_tell 刚返回的偏移 | GameMaker aligned buffer writes can insert a gap before the next field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1760.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>GameMaker 二进制关卡包的第二字段不在 buffer_tell 刚返回的偏移 | GameMaker aligned buffer writes can insert a gap before the next field</h1><p class="meta">Issue #1760 · AI游戏 · 存档与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1760">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1760">
+<!-- AIK-DOC:GAME-GM-BUFFER-ALIGNMENT-TELL-NEXT-FIELD -->
+<p>AI游戏 · 存档与数据</p>
+<h2>现象 / Symptom</h2>
+<p>布局声明一个 1 字节标签后接一个 2 字节计数。调试器第一笔写完显示偏移 1，但用外部解析器从 1 读计数却错了。</p>
+<p>A save fixture contains a one-byte tag followed by a two-byte count. buffer_tell reports 1 after the first write, but the reader at byte 1 does not find the count.</p>
+<h2>适用环境 / Environment</h2>
+<p>GameMaker LTS，GML buffer_create 与 buffer_write 顺序写入；指缓冲区字节对齐，不包括其他协议的编码。</p>
+<p>GameMaker LTS with sequential GML buffer_create/buffer_write. Scope: alignment, not the byte order or framing of an external protocol.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>buffer_tell 是当前游标，不是下一笔对齐后的字段起点。按固定协议要求做：紧凑文件从开始就用 1 字节对齐；需要 4 对齐时，文件定义明确字段起点或填充，两端一致。迁移旧文件时按原版本布局读，不能直接把旧结构当紧凑格式。</p>
+<p>buffer_tell reports the current cursor, before any alignment for the next sequential write. Create a byte-aligned buffer for a packed format, or specify padding and offsets for a four-byte-aligned format. Readers must use the matching layout, including for older files.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>分别建对齐 1、4 的测试缓冲，写同一 u8 标记与 u16 计数。第一笔后游标均为 1；第二字段实际起点应分别是 1、4，下笔游标是 3、6。按各自布局读回同一计数。</p>
+<p>Write the same u8 tag and u16 count to fixture buffers aligned to 1 and 4. Both first cursors should be 1, but the count offsets should be 1 and 4 and the end cursors 3 and 6. Read the same count at the specified offsets.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm">GameMaker LTS：Buffers byte alignment</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

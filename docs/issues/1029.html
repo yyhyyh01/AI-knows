@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCCT ReadFile 读 STEP 成功，却拿不到可用的形体 | STEPControl_Reader must transfer the loaded STEP roots | AI知道</title><meta name="description" content="Issue #1029 · AI软件与工程 · 机械与电气工程 · 有文档依据，本站未实测 · OCCT ReadFile 读 STEP 成功，却拿不到可用的形体 | STEPControl_Reader must transfer the loaded STEP roots"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1029.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>OCCT ReadFile 读 STEP 成功，却拿不到可用的形体 | STEPControl_Reader must transfer the loaded STEP roots</h1><p class="meta">Issue #1029 · AI软件与工程 · 机械与电气工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1029">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1029">
+<!-- AIK-DOC:ENG-OCCT-STEP-READ-TRANSFER-STAGES -->
+<p>AI软件与工程 · 机械与电气工程</p>
+<h2>现象 / Symptom</h2>
+<p><code>STEPControl_Reader::ReadFile</code> 返回成功，但紧接着读取 <code>OneShape()</code> 得到空形体；导入器误把文件读取成功当成交付成功。 / A STEP file loads successfully while no translated TopoDS shape is available.</p>
+<h2>适用环境 / Environment</h2>
+<p>Open CASCADE Technology C++ <code>STEPControl_Reader</code>，只需普通几何，不涉及装配名称或颜色等 XDE 元数据。 / OCCT C++ STEP geometry import via STEPControl_Reader, not XDE metadata import.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取是把文件加载为 STEP 模型，几何转换另算。先确认 <code>ReadFile</code> 返回 <code>IFSelect_RetDone</code>，再运行 <code>TransferRoots()</code> 或按需求转换指定根；验收实际产出的 <code>NbShapes()</code> 和非空 <code>OneShape()</code>，若需全量几何还要按预期根及警告检查完整性。 / Treat file load, root transfer and geometry validation as separate gates.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用同一版本写出一个已知尺寸的简单方块 STEP，使用全新 reader。只调用 <code>ReadFile</code> 时不应把加载状态计为形体；调用 <code>TransferRoots()</code> 后应有成功转换的根，读出的非空形体包围盒应匹配原方块。 / Assert both translation and expected bounding-box extents for a generated cube.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.opencascade.org/doc/refman/html/class_s_t_e_p_control___reader.html">OCCT C++ API：STEPControl_Reader</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

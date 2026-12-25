@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RxNorm 有当前记录不等于 Active，词表缓存多收了一类 | Check RXNCONSO vocabulary and suppression before labeling RxNorm Active | AI知道</title><meta name="description" content="Issue #1466 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · RxNorm 有当前记录不等于 Active，词表缓存多收了一类 | Check RXNCONSO vocabulary and suppression before labeling RxNorm Active"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1466.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RxNorm 有当前记录不等于 Active，词表缓存多收了一类 | Check RXNCONSO vocabulary and suppression before labeling RxNorm Active</h1><p class="meta">Issue #1466 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1466">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1466">
+<!-- AIK-DOC:MED-RXNORM-RXNCONSO-ACTIVE-SAB-SUPPRESS -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>导入器见某个 RxCUI 在本月文件里出现就标 Active，连仅有外部源词汇的概念也混进来。 / Current presence is misclassified as an Active RxNorm concept.</p>
+<h2>适用环境 / Environment</h2>
+<p>NLM RxNorm 每月快照的 RXNCONSO 与 getAllConceptsByStatus 定义；本地模拟词表标识。 / Synthetic RxNorm vocabulary metadata, not medication selection or substitution.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>构建 Active 索引时按 RxCUI 汇总，检查是否至少有一条同一快照的 <code>SAB=RXNORM</code> 且 <code>SUPPRESS=N</code> 的 atom。不要用任一源的未抑制词或一条可见行替代这个判断；其余状态按 NLM 文档和相应元数据另分。 / Require at least one non-suppressed atom from the RxNorm vocabulary for the Active flag; other concept statuses are separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 A 含原生未抑制词，B 仅第三方未抑制词，C 含原生抑制词加第三方未抑制词。Active 索引只命中 A；重复 A 的词不应重复输出 A。 / Expect one concept in this Active-only view, regardless of source-atom duplication.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getAllConceptsByStatus.html">NLM RxNorm API getAllConceptsByStatus</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

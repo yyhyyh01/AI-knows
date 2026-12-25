@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HDF5 虚拟数据集搬目录后形状正常，一整段却只剩填充值 | A missing VDS source can read as fill values | AI知道</title><meta name="description" content="Issue #1314 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · HDF5 虚拟数据集搬目录后形状正常，一整段却只剩填充值 | A missing VDS source can read as fill values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1314.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>HDF5 虚拟数据集搬目录后形状正常，一整段却只剩填充值 | A missing VDS source can read as fill values</h1><p class="meta">Issue #1314 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1314">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1314">
+<!-- AIK-DOC:MED-HDF5-VDS-MISSING-SOURCE-IS-FILL -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>合成仪器批次的 VDS 读出预定形状，但一个块都是填充值；采集汇总仍把它算成成功。 / A virtual dataset still has the intended shape after a move, but one synthetic data block contains only its fill value and is counted as imported.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.x Virtual Dataset，HDF5 1.10+；本地合成分片，不把静态映射记录当成文件存在证明。 / h5py 3.x Virtual Datasets on HDF5 1.10+, with local synthetic source files. Recorded mappings are not proof of availability.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>VDS 存的是到源数据集的映射，缺失源文件时可能读到 fill value，并不保证报读取失败。用已知的源位置和数据集路径做预检，检查有效范围；按缺失分片报不完整，或在受控布局下恢复/重新生成映射。不要用 <code>shape</code> 或全零率当唯一验收。 / A VDS stores source mappings, and a missing source can produce the fill value. Verify the expected source paths and datasets in the deployed layout and flag missing shards or rebuild correct mappings. Shape or zero counts alone do not establish completeness.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两份合成源分别为 <code>[1,2]</code> 与 <code>[3,4]</code>，VDS 设 <code>fillvalue=-99</code> 并映射到连续四格。夹具缺第二源时预期 <code>[1,2,-99,-99]</code>、完整性失败；恢复该源并重新打开后应得到 <code>[1,2,3,4]</code>。 / Map two fixtures into four values with fill −99. With the second source absent, expect <code>[1,2,-99,-99]</code> and a failed completeness check; reopening with both files restores <code>[1,2,3,4]</code>.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.hdfgroup.org/documentation/hdf5/latest/_v_d_s_t_n.html">HDF Group：Introduction to the Virtual Dataset</a></li>
+<li><a href="https://docs.h5py.org/en/3.14.0/vds.html">h5py 3.14 documentation：Virtual Datasets</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

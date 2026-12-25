@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray 两张网格形状相同，相加后却少一列 | Xarray arithmetic aligns indexed coordinates by intersection | AI知道</title><meta name="description" content="Issue #1039 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · xarray 两张网格形状相同，相加后却少一列 | Xarray arithmetic aligns indexed coordinates by intersection"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1039.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>xarray 两张网格形状相同，相加后却少一列 | Xarray arithmetic aligns indexed coordinates by intersection</h1><p class="meta">Issue #1039 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1039">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1039">
+<!-- AIK-DOC:ENG-XARRAY-BINARY-INNER-ALIGN-DROPS-COORDINATES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>两份模型输出的轴长度一致，直接相加未报错，但结果少了一部分格点，因为坐标标签错开而不是元素数量不同。 / Same-size grids can lose coordinates during arithmetic if their coordinate labels differ.</p>
+<h2>适用环境 / Environment</h2>
+<p>xarray 2025.x/2026.x，双方具有同名的索引坐标，默认算术对齐未重设，业务要求严格同一网格。 / Xarray with indexed dimensions and default arithmetic alignment; exact grid agreement is required.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认二元运算在匹配维度上按坐标交集对齐，不按数组位置。运行 <code>xr.align(a, b, join=&#39;exact&#39;)</code> 先验同网格，不一致就处理坐标口径；如果业务要保留并集，用显式 outer 对齐并处理缺失，不把缺值当零。 / Enforce exact alignment when grids must match; use an explicit union only with a missing-data policy.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用索引 x=[0,1]、[1,2] 两个长度为2的 DataArray，相加只应留下 x=1；要求严格一致时预检查要拒绝这一组。再用相同索引的正对照，两格都保留且和正确。 / Assert the coordinate index and values, not only the shape of the inputs.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/user-guide/computation.html#automatic-alignment">xarray：Automatic alignment</a></li>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.align.html">xarray：align 的 join 语义</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

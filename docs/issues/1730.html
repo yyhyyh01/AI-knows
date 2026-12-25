@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pandas 读 XLSB 日期列得到浮点序列号，读 XLSX 却正常 | pandas pyxlsb returns Excel serials for date cells; use calamine when dates matter | AI知道</title><meta name="description" content="Issue #1730 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · pandas 读 XLSB 日期列得到浮点序列号，读 XLSX 却正常 | pandas pyxlsb returns Excel serials for date cells; use calamine when dates matter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1730.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>pandas 读 XLSB 日期列得到浮点序列号，读 XLSX 却正常 | pandas pyxlsb returns Excel serials for date cells; use calamine when dates matter</h1><p class="meta">Issue #1730 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1730">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1730">
+<!-- AIK-DOC:OFFICE-PANDAS-XLSB-DATE-SERIAL-CALAMINE -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>月报换成了 .xlsb，日期列读成数字，日期分组和日期格式输出失效。</p>
+<p>An .xlsb report yields numeric values in a date column that used to parse as dates in the .xlsx workflow.</p>
+<h2>适用环境 / Environment</h2>
+<p>pandas 文档 3.1 线；对比支持 XLSB 的 pyxlsb 与已安装 python-calamine 的 calamine 读引擎。</p>
+<p>pandas 3.1 documentation baseline; compare its XLSB-capable pyxlsb and calamine readers with their optional dependencies present.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>pyxlsb 会交给 pandas 原始序列号，不区分普通数字和日期格式。需要保留日期类型时显式 read_excel(..., engine=&#39;calamine&#39;)，并按列建立类型校验；不要把所有数字列按日期序列号转换，旧文件的日期系统也需要单独确认。</p>
+<p>pyxlsb can return raw Excel serials rather than recognize date cells. Select engine=&#39;calamine&#39; and validate the output schema. Do not reinterpret arbitrary numbers as dates or guess a workbook’s date system.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做本地合成 XLSB：日期格显示 2026-02-03，数量格为 10.25。对照两种读取结果；验收 calamine 读出的日期可无猜测地解析成该日、数量仍为 10.25，并拒绝无日期类型的结果进入日期分组。</p>
+<p>Read one synthetic XLSB containing a date-formatted 2026-02-03 and an ordinary quantity 10.25. Require a date-like value for the first and unchanged numeric 10.25 for the second with calamine; reject a serial-only date column before grouping.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/io.html#binary-excel-xlsb-files">pandas I/O guide: Binary Excel files</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

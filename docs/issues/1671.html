@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pypdf 合并后插入的空白隔页大小不对：add_blank_page 默认沿用上一页 | pypdf add_blank_page can inherit the preceding sheet size in a mixed-size packet | AI知道</title><meta name="description" content="Issue #1671 · AI办公 · PDF与文档自动化 · 有文档依据，本站未实测 · pypdf 合并后插入的空白隔页大小不对：add_blank_page 默认沿用上一页 | pypdf add_blank_page can inherit the preceding sheet size in a mixed-size packet"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1671.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>pypdf 合并后插入的空白隔页大小不对：add_blank_page 默认沿用上一页 | pypdf add_blank_page can inherit the preceding sheet size in a mixed-size packet</h1><p class="meta">Issue #1671 · AI办公 · PDF与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1671">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1671">
+<!-- AIK-DOC:OFFICE-PYPDF-BLANK-PAGE-INHERITS-LAST-SHEET-SIZE -->
+<p>AI办公 · PDF与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>不同尺寸的扫描件合并后追加固定版式隔页，页是空白但打印时成了前一页的尺寸。</p>
+<p>A blank divider appears at the previous sheet&#39;s dimensions instead of the required packet format.</p>
+<h2>适用环境 / Environment</h2>
+<p>pypdf 7.x 的 PdfWriter.add_blank_page，输入资料中存在混合页面尺寸，隔页应统一。</p>
+<p>pypdf 7.x PdfWriter.add_blank_page in a packet with mixed source page sizes and a fixed divider size.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>未给页面尺寸时 pypdf 使用上一页尺寸，没有上一页也没有尺寸会报错。生成统一隔页时写出明确的 width、height（PDF 点），仅调整隔页，不重缩已经合并的页面。输出后读回 MediaBox。</p>
+<p>An unspecified page size takes the preceding page&#39;s size, and an empty writer has no such fallback. Pass both width and height in PDF points for a fixed divider. Leave source pages intact and inspect the saved MediaBox.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一份最后页 420×300 的小 PDF，分别另存默认和明确追加 612×792 两版。重开比较原末页仍为 420×300，而两版隔页分别为 420×300 和 612×792。</p>
+<p>Make a synthetic packet ending with a 420×300-point page. Reopen both a default and a 612×792-point explicit divider export. The old page should remain unchanged, and the divider should have the intended MediaBox only in the explicit branch.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pypdf.readthedocs.io/en/stable/modules/PdfWriter.html#pypdf.PdfWriter.add_blank_page">pypdf PdfWriter.add_blank_page: optional size and fallback</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

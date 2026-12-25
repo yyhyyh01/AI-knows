@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shapely 逐块简化后相邻分区裂开 | Simplify a polygon coverage without breaking shared edges | AI知道</title><meta name="description" content="Issue #1187 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · Shapely 逐块简化后相邻分区裂开 | Simplify a polygon coverage without breaking shared edges"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1187.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Shapely 逐块简化后相邻分区裂开 | Simplify a polygon coverage without breaking shared edges</h1><p class="meta">Issue #1187 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1187">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1187">
+<!-- AIK-DOC:ENG-SHAPELY-INDEPENDENT-SIMPLIFY-BREAKS-SHARED-EDGES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>单块面仍然有效，拼回区域图时共边却出现缝或重叠，设备查询落到两边或哪边都不归。 / Individually valid simplified polygons no longer form a valid coverage.</p>
+<h2>适用环境 / Environment</h2>
+<p>Shapely 2.1.2、GEOS 3.12+；输入为边点匹配、无重叠的平面 Polygon/MultiPolygon 集合。 / Shapely 2.1.2 with GEOS 3.12+ and a valid polygon coverage.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先用 <code>coverage_is_valid</code> 核查拓扑；无效的输入不能靠简化来修。需要共边一同变化时，传整组给 <code>coverage_simplify</code>；外轮廓必须不动时用 <code>simplify_boundary=False</code>。例如坐标用米，阈值也应以当前坐标单位选，而不是直接套经纬度尺度。 / Validate the input as a coverage, simplify shared edges together, and keep the outer boundary fixed when required.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 20×6 的矩形，两分区仅共享一条折线 <code>(10,0)→(10.2,2)→(9.8,4)→(10,6)</code>；用平面容差 2.0 重算。验收共边点减少、整体 <code>coverage_is_valid=True</code>，并且并集与原矩形的对称差面积近零。 / Assert a simpler seam, valid edge matching, and no change to the union footprint within numeric tolerance.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://shapely.readthedocs.io/en/2.1.2/reference/shapely.coverage_simplify.html">Shapely 2.1.2 coverage_simplify</a></li>
+<li><a href="https://shapely.readthedocs.io/en/2.1.2/reference/shapely.coverage_is_valid.html">Shapely 2.1.2 coverage_is_valid</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

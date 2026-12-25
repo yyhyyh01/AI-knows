@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy 的 COO 转 CSR 后条目变少，两个读数被加到了一格 | Choose an aggregation rule before a COO-to-CSR conversion sums duplicate coordinates | AI知道</title><meta name="description" content="Issue #1492 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · SciPy 的 COO 转 CSR 后条目变少，两个读数被加到了一格 | Choose an aggregation rule before a COO-to-CSR conversion sums duplicate coordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1492.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SciPy 的 COO 转 CSR 后条目变少，两个读数被加到了一格 | Choose an aggregation rule before a COO-to-CSR conversion sums duplicate coordinates</h1><p class="meta">Issue #1492 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1492">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1492">
+<!-- AIK-DOC:MED-SCIPY-COO-DUPLICATE-CELL-SEMANTICS -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>把两批采样事件叠进同一坐标后，COO 中出现两个条目；转 CSR 只剩一个非零格，导入器误报丢了一次写入。 / Conversion coalesces duplicate coordinates; it does not preserve one sparse entry per raw event.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy <code>sparse.coo_matrix</code>、<code>tocsr</code> 与 <code>sum_duplicates</code>；仅合成实验计数。 / Sparse experimental observations with a deliberately repeated cell.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>若值代表可加贡献，可让 COO 转 CSR 时按格求和，同时独立保留原事件数。若要保留多次测量或采用均值、最新值等口径，先按明确规则聚合或继续保留明细，不靠转换隐式帮你选。 / Treat sparse storage cells and raw measurement events as different counting units.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把 <code>2,3</code> 写在同格，<code>7</code> 写在另格。COO 原输入是 3 条贡献，CSR 应有 2 格非零且重合格为 5；若业务需要均值，前置聚合应输出 2.5 而不是 5。 / Compare both sparse cell counts and the independent raw ledger.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_matrix.html">SciPy COO sparse matrix: duplicates and construction</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

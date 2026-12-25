@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPackage 几何列直接按 WKB 读，起始字节无法识别 | GeoPackage wraps WKB in a header with an optional envelope | AI知道</title><meta name="description" content="Issue #1283 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · GeoPackage 几何列直接按 WKB 读，起始字节无法识别 | GeoPackage wraps WKB in a header with an optional envelope"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1283.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GeoPackage 几何列直接按 WKB 读，起始字节无法识别 | GeoPackage wraps WKB in a header with an optional envelope</h1><p class="meta">Issue #1283 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1283">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1283">
+<!-- AIK-DOC:ENG-OGC-GEOPACKAGE-GEOMETRY-HEADER-WKB -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>从 GeoPackage 取出的点几何 BLOB 传给普通 WKB 读取器，第一个字节就无效；固定剥掉 8 字节后，只有部分对象能读。 / A raw geometry BLOB from a GeoPackage fails plain WKB parsing. Skipping eight bytes works for some rows but still fails on others.</p>
+<h2>适用环境 / Environment</h2>
+<p>OGC GeoPackage 1.4 标准几何序列化，不包含扩展几何。 / OGC GeoPackage 1.4 standard binary geometries, excluding extension geometries.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>几何 BLOB 先有 GeoPackageBinary 标头，再有可选包围盒，最后才是 WKB。优先使用理解 GeoPackage 的读取器；自有导入器须验证 <code>GP</code>、版本与标志，根据包围盒类型确定 WKB 偏移，并让 WKB 自己的端序字段决定其字节序。对于不支持的类型明示失败，不能盲猜总偏移。 / The GeoPackageBinary header and optional envelope precede WKB. Prefer a GeoPackage-aware reader. In a custom importer, validate magic, version and flags, derive the offset from the envelope indicator, and respect WKB’s own byte order. Report unsupported encodings instead of guessing an offset.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造两个已知标准点 BLOB，坐标都为 <code>(12,34)</code>，一个无包围盒，另一个有 XY 包围盒。应分别定位到第 8 和第 40 字节偏移（从 0 起），两者都还原成同一点；截断标头的夹具应拒绝。 / Use two standard point BLOB fixtures for <code>(12,34)</code>, one without an envelope and one with an XY envelope. Require zero-based payload offsets 8 and 40 and identical coordinates; a truncated header must be rejected.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.geopackage.org/spec140/">OGC GeoPackage Encoding Standard 1.4: Geometry Encoding</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

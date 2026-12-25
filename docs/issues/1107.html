@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>.NET System.Text.Json 序列化后丢了 public 字段，属性却还在 | System.Text.Json omits fields unless they are included | AI知道</title><meta name="description" content="Issue #1107 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · .NET System.Text.Json 序列化后丢了 public 字段，属性却还在 | System.Text.Json omits fields unless they are included"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1107.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>.NET System.Text.Json 序列化后丢了 public 字段，属性却还在 | System.Text.Json omits fields unless they are included</h1><p class="meta">Issue #1107 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1107">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1107">
+<!-- AIK-DOC:ENG-DOTNET-JSON-PUBLIC-FIELDS-OMITTED -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>调试器里的工程记录有字段值，生成的 JSON 却只剩属性；反序列化后该字段又回到默认值。 / A populated field disappears from the JSON while a property survives the round trip.</p>
+<h2>适用环境 / Environment</h2>
+<p>.NET 8 或 9；System.Text.Json 默认设置；普通 public 实例字段，不涉及自定义转换器。 / .NET 8 or 9 with default System.Text.Json behavior and an ordinary public instance field.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认不序列化字段。接口应该公开成员时，优先把它做成明确的属性，或用 [JsonInclude] 定点纳入该 public 字段；只在合约允许纳入其他 public 字段时，才为该调用启用 IncludeFields。读写必须使用一致的合约。 / Prefer an explicit property or targeted JsonInclude; enable IncludeFields only if all affected fields belong in the wire contract.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做一个临时 DTO：public int SampleCount = 3；public int Channel { get; set; } = 2。默认 JSON 应有 Channel 而无 SampleCount；给 SampleCount 加 JsonInclude 后要求 JSON 中为 3，再把初值去掉用测试输入 7 回读，确认最终读到 7，并比较键集合无额外泄露。 / Assert emitted field presence, a nondefault round-trip value, and the expected key set.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/fields">Microsoft Learn：Include fields in serialization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

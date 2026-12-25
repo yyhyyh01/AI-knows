@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 只指定要转数量，描述列却变 Error：检查 defaultTransformation | Power Query Table.TransformColumns can coerce unlisted columns via its default transformation | AI知道</title><meta name="description" content="Issue #1705 · AI办公 · Power Query · 有文档依据，本站未实测 · Power Query 只指定要转数量，描述列却变 Error：检查 defaultTransformation | Power Query Table.TransformColumns can coerce unlisted columns via its default transformation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1705.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 只指定要转数量，描述列却变 Error：检查 defaultTransformation | Power Query Table.TransformColumns can coerce unlisted columns via its default transformation</h1><p class="meta">Issue #1705 · AI办公 · Power Query</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1705">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1705">
+<!-- AIK-DOC:OFFICE-POWERQUERY-TRANSFORMCOLUMNS-DEFAULT-TOUCHES-OTHER-COLS -->
+<p>AI办公 · Power Query</p>
+<h2>现象 / Symptom</h2>
+<p>M 代码只列出 Qty 转整数，后来新增的 Description 却全部变成 Error，而步骤看起来没点过那列。</p>
+<p>The transform list explicitly converts Qty, but a newly added Description column becomes Error even though it is not listed.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel Power Query / Power BI Desktop M，<code>Table.TransformColumns</code> 带第三个参数。</p>
+<p>Excel Power Query or Power BI Desktop M, with a third argument to <code>Table.TransformColumns</code>.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查第三个参数是否用了 <code>Number.From</code> 一类转换。它会用于没列在操作清单里的其他列；只想转换 Qty 时去掉默认操作（需要后续第四参数时，用 <code>null</code> 保留其位置），为确需转换的列逐项指定类型。</p>
+<p>Look for a default such as <code>Number.From</code>; it applies to the columns that were not specified. Omit it, or pass <code>null</code> when a later optional argument is required, and give explicit conversions only to the intended fields.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 <code>Qty=&quot;12&quot;, Description=&quot;North&quot;</code> 的输入。负例保留默认 <code>Number.From</code> 可在查询中检查 Description 错误；修正版要求 Qty 为整数 12、Description 保持 North，新增文本列也不变。</p>
+<p>Use <code>Qty=&quot;12&quot;, Description=&quot;North&quot;</code>. In the control inspect Description after the numeric default runs; on the corrected path require integer 12 and text <code>North</code>, and verify an additional text column is not transformed either.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-transformcolumns">Microsoft Learn: Table.TransformColumns defaults and optional arguments</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROS 2 回放时节点还活着，模拟时间和定时器却不走 | With use_sim_time, a node needs an advancing /clock | AI知道</title><meta name="description" content="Issue #1268 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · ROS 2 回放时节点还活着，模拟时间和定时器却不走 | With use_sim_time, a node needs an advancing /clock"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1268.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>ROS 2 回放时节点还活着，模拟时间和定时器却不走 | With use_sim_time, a node needs an advancing /clock</h1><p class="meta">Issue #1268 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1268">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1268">
+<!-- AIK-DOC:ENG-ROS2-USE-SIM-TIME-MISSING-CLOCK-ZERO -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>离线传感数据回放脚本启动后，节点日志继续打印，但时间戳为零，使用 ROS 时间的定时回调不触发。 / A replay node is alive, but it reports zero simulated time and its ROS-time timer makes no progress.</p>
+<h2>适用环境 / Environment</h2>
+<p>ROS 2 Humble 或 Jazzy 的本地离线节点，使用节点管理的时钟、<code>use_sim_time=true</code>，不连真实硬件。 / A local ROS 2 Humble or Jazzy replay node with its managed ROS clock and <code>use_sim_time=true</code>; no physical hardware involved.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分开检查节点参数、<code>/clock</code> 是否收到消息和收到的值是否持续推进。模拟时钟源没初始化时是零；暂停的回放也不会按墙钟补时。让回放控制器发出同一时间轴的 <code>/clock</code>，等非零后才消费依赖时间的流。只用于防挂住的健康超时用单调时钟，不要悄悄把回放时间戳换成墙钟。 / Check parameter state, actual reception of <code>/clock</code>, and clock progress separately. An uninitialized simulated clock is zero, and a paused clock does not follow wall time. Gate time-sensitive replay until the expected source advances. Use a steady clock for watchdog deadlines rather than quietly substituting wall time for replay stamps.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>隔离本地 ROS 域先不给 <code>/clock</code>，断言模拟 now 为 0 且定时逻辑不推进。再用测试发布器依次发非零、递增的合成时刻，确认节点 now 跟随，跨过一个定时周期后有回调；冻结时钟且等超过墙钟周期，不得再出现模拟周期回调。 / Use an isolated local ROS domain. Withhold <code>/clock</code> and check zero simulated time and no timer progress. Publish increasing nonzero times and assert the node follows them and fires after crossing a period. Freeze the clock and ensure no further simulated callback after a wall-clock wait.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://design.ros2.org/articles/clock_and_time.html#ros-time">ROS 2 设计文档：Clock and Time</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 多帧导入时第二帧像素标尺被套成第一帧的 | Resolve Pixel Measures in its shared or frame-specific Functional Group | AI知道</title><meta name="description" content="Issue #1477 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 多帧导入时第二帧像素标尺被套成第一帧的 | Resolve Pixel Measures in its shared or frame-specific Functional Group"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1477.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 多帧导入时第二帧像素标尺被套成第一帧的 | Resolve Pixel Measures in its shared or frame-specific Functional Group</h1><p class="meta">Issue #1477 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1477">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1477">
+<!-- AIK-DOC:MED-DICOM-PIXEL-MEASURES-SHARED-FRAME-MACRO -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>数组解帧正常，但导出工具把第一帧的 <code>PixelSpacing</code> 套到每一帧；另一份只带共享组的示例又显示完全没标尺。 / One reader copies the first frame&#39;s calibration or misses a shared calibration entirely.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 2024e 多帧 Functional Groups；测试 Pixel Measures Macro <code>(0028,9110)</code> 的元数据路径，不用于诊断。 / Synthetic metadata trees for a multi-frame IOD that permits the applicable macro.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读第 N 帧的组时对照 <code>Per-Frame Functional Groups Sequence</code> 的第 N 个 Item；若该 Macro 为共享，改读 <code>Shared Functional Groups Sequence</code> 的 Item。标准不允许同一 Macro 同时在这两处出现，碰到冲突应标错而不是选某一边覆盖。 / Read a frame-local macro by item position, or the shared macro if declared there; reject conflicting placement.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个二帧元数据树：一个为两帧分别填 <code>0.5</code> 与 <code>0.8</code> mm，另一个只在共享组填 <code>0.6</code> mm。预期分别读出 <code>(0.5,0.8)</code> 与 <code>(0.6,0.6)</code>；构造双处定义的负例应报冲突。 / Test resolver routing, not validity of an entire clinical object.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/2024e/output/chtml/part03/sect_C.7.6.16.html">DICOM PS3.3: Multi-frame Functional Groups</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/2024e/output/chtml/part03/sect_C.7.6.16.2.html">DICOM PS3.3: Pixel Measures Macro</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

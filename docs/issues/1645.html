@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebCodecs 裁切帧做缩略图时尺寸算偏：codedWidth 不等于可见或显示宽度 | WebCodecs VideoFrame coded size is not the visible crop or intended display size | AI知道</title><meta name="description" content="Issue #1645 · AI影视 · 视频后期 · 有文档依据，本站未实测 · WebCodecs 裁切帧做缩略图时尺寸算偏：codedWidth 不等于可见或显示宽度 | WebCodecs VideoFrame coded size is not the visible crop or intended display size"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1645.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>WebCodecs 裁切帧做缩略图时尺寸算偏：codedWidth 不等于可见或显示宽度 | WebCodecs VideoFrame coded size is not the visible crop or intended display size</h1><p class="meta">Issue #1645 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1645">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1645">
+<!-- AIK-DOC:FILM-WEBCODECS-VIDEOFRAME-CODED-VISIBLE-DISPLAY -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>帧缓冲有对齐边距，缩略图代码直接用 codedWidth 算画面宽高，结果裁掉的边又算进了布局。 / A thumbnail pipeline sizes the image from coded pixels even though the video has a tighter visible crop and different display geometry.</p>
+<h2>适用环境 / Environment</h2>
+<p>支持 WebCodecs VideoFrame 的浏览器；本地 RGBA 测试帧具备显式 visibleRect、displayWidth 与 displayHeight。 / WebCodecs VideoFrame in a supporting browser, using local RGBA pixels with an explicit visible crop and display dimensions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>codedWidth/Height 描述像素存储网格，visibleRect 描述其中要显示的区域，displayWidth/Height 描述预期呈现大小。按目标分别取值：裁剪或取样前保留可见矩形坐标，预览布局按显示尺寸；不要用 coded 尺寸覆盖裁剪，也不要把显示尺寸拿去索引原始行。</p>
+<p>Use coded size for backing pixel storage, visibleRect for which samples form the image, and display size for presentation geometry. Preserve the crop origin when sampling. Avoid using display width as the storage stride or coded dimensions as the presentation aspect.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 8×6 RGBA 网格放洋红边框和绿色中心，取 (2,1,4,4) 的绿色可见区，显示尺寸设 8×4。验收记录三组值分别是 8×6、(2,1,4,4)、8×4；按显示大小生成预览，抽查四角没有洋红边框。</p>
+<p>Construct an 8×6 RGBA grid with a magenta border, a green crop at (2,1,4,4), and an 8×4 display size. Verify all three metadata geometries independently and check that the 8×4 preview contains none of the discarded magenta border.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/webcodecs/#videoframe-interface">W3C WebCodecs: VideoFrame coded and visible rectangles and display size</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Actions 已写 GITHUB_ENV，同一步还是空变量 | Writing GitHub Actions GITHUB_ENV updates later steps, not the current shell | AI知道</title><meta name="description" content="Issue #1044 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · GitHub Actions 已写 GITHUB_ENV，同一步还是空变量 | Writing GitHub Actions GITHUB_ENV updates later steps, not the current shell"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1044.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GitHub Actions 已写 GITHUB_ENV，同一步还是空变量 | Writing GitHub Actions GITHUB_ENV updates later steps, not the current shell</h1><p class="meta">Issue #1044 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1044">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1044">
+<!-- AIK-DOC:ENG-GITHUB-ACTIONS-GITHUB-ENV-SAME-STEP -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>在 <code>run</code> 里生成一个非机密版本号并写到 <code>GITHUB_ENV</code>，下一行立刻引用变量却发现是空的；在后一个步骤又能读到。 / Appending a name/value pair does not update the already running step&#39;s shell.</p>
+<h2>适用环境 / Environment</h2>
+<p>GitHub Actions Linux runner、Bash、同一 job 的两个步骤，单行非敏感文本。 / GitHub Actions with Bash and two steps within one job.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>GITHUB_ENV</code> 由 runner 在该步骤结束后读取。当前步骤也要用，就先赋值并按需 <code>export</code>，再把同一值写入 <code>GITHUB_ENV</code> 给后续步骤；跨 job 则使用约定的输出机制，不依赖这个文件。 / Set the shell variable locally and append the same value for subsequent steps of the job.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在现有授权的测试工作流只用 <code>DEMO_BUILD=fixture42</code>。对照步骤不做当前赋值，应在同一 shell 看不到新值，而下一步能读到；同时赋值和写文件后，两步均应断言等于该常量。 / Verify same-step and next-step visibility separately with a dummy value.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-environment-variable">GitHub Actions：Setting an environment variable</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

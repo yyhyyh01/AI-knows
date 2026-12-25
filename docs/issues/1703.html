@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 固定拆成两列，第三段数据静悄悄丢了 | Power Query Table.SplitColumn silently ignores surplus fields by default | AI知道</title><meta name="description" content="Issue #1703 · AI办公 · Power Query · 有文档依据，本站未实测 · Power Query 固定拆成两列，第三段数据静悄悄丢了 | Power Query Table.SplitColumn silently ignores surplus fields by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1703.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 固定拆成两列，第三段数据静悄悄丢了 | Power Query Table.SplitColumn silently ignores surplus fields by default</h1><p class="meta">Issue #1703 · AI办公 · Power Query</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1703">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1703">
+<!-- AIK-DOC:OFFICE-POWERQUERY-SPLITCOLUMN-EXTRA-VALUES-IGNORE -->
+<p>AI办公 · Power Query</p>
+<h2>现象 / Symptom</h2>
+<p>处理 <code>代码|数量</code> 时有一行多了批号，刷新和行数检查都过了，却没有任何地方保留第三段。</p>
+<p>A <code>code|quantity</code> import refreshes with the expected row count, but a row containing a third lot field loses that field.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel Power Query / Power BI Desktop 的 M 查询，<code>Table.SplitColumn</code> 输出列数固定。</p>
+<p>Excel Power Query or Power BI Desktop M using a fixed-width <code>Table.SplitColumn</code>.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分隔结果多于目标列时，默认策略是 <code>ExtraValues.Ignore</code>。固定格式严格校验时，明确将 <code>ExtraValues.Error</code> 作为第六个参数，并保留原始字段帮助定位；若第三段已是合法新字段，应升级列集合或显式保留额外字段，不要悄悄丢掉。</p>
+<p>The default drops surplus values. For a strict schema pass <code>ExtraValues.Error</code> as the sixth argument and retain the source field for diagnosis; for a legitimate third field, change the schema or explicitly preserve extra data.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对合成值 <code>A|12</code>、<code>B|5|LOT9</code> 分到 Code 和 Qty。默认对照应从 B 行丢掉 LOT9；严格版必须在验证时显式报告 B 行异常，或在升级三列后能还原 LOT9。不要用行数相同替代验收。</p>
+<p>Split <code>A|12</code> and <code>B|5|LOT9</code> into Code and Qty. The default control discards LOT9; the strict path must surface the B-row fault, or the revised three-column schema must preserve LOT9. A matching row count alone is insufficient.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-splitcolumn">Microsoft Learn: Table.SplitColumn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/extravalues-type">Microsoft Learn: ExtraValues.Type</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

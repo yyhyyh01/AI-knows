@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg framerate 加帧后硬切处闪出灰帧：检查场景变化检测 | FFmpeg framerate interpolation blends across hard cuts when scene detection is disabled | AI知道</title><meta name="description" content="Issue #1649 · AI影视 · 视频后期 · 有文档依据，本站未实测 · FFmpeg framerate 加帧后硬切处闪出灰帧：检查场景变化检测 | FFmpeg framerate interpolation blends across hard cuts when scene detection is disabled"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1649.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg framerate 加帧后硬切处闪出灰帧：检查场景变化检测 | FFmpeg framerate interpolation blends across hard cuts when scene detection is disabled</h1><p class="meta">Issue #1649 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1649">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1649">
+<!-- AIK-DOC:FILM-FFMPEG-FRAMERATE-HARD-CUT-SCENE-FLAG -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>两镜头原本是硬切，补到高帧率后切点多了一张混合画面。</p>
+<p>A hard edit gains a blended frame after conversion to a higher cadence.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg 8.x 的 framerate 滤镜，逐行素材；不是 fps 滤镜或运动估计 minterpolate。</p>
+<p>FFmpeg 8.x framerate filter on progressive material, not the fps or minterpolate filters.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>framerate 可在相邻帧之间线性混合。先排除关闭了默认的 scd 标志；通过 scene 门限按素材抽查，别把阈值当成可靠的镜头分割器。若剪辑点是已知且不允许混画，按镜头分别处理再拼接，隔绝两边帧。</p>
+<p>The framerate filter can interpolate adjacent frames. Check whether its default scene-change detection was disabled. Validate the scene threshold on actual cuts; with explicit edit points and a strict no-blend requirement, convert each shot separately so the filter never sees both sides together.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做 10 fps 纯黑和纯白无声硬切，转 20 fps。检查硬切两侧所有插入帧的中间像素。flags=0 对照应在切点间有中间亮度；保留 scd 或分开处理时，边界处只允许黑或白，且下一镜头起点仍要按目标时间核对。</p>
+<p>Convert a silent 10 fps black/white hard cut to 20 fps. Inspect center samples around the boundary. A flags=0 control should expose a blended level; accepted output using detection or isolated shots has only black/white at that boundary and preserves the intended cut time.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#framerate">FFmpeg Filters: framerate and scene detection</a></li>
+<li><a href="https://github.com/FFmpeg/FFmpeg/blob/n8.0/libavfilter/vf_framerate.c">FFmpeg 8.0 comparison before blending</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

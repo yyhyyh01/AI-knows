@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cargo 在工作区根目录测全绿，另一个 crate 的失败测试没有跑 | cargo test without --workspace may only test default members | AI知道</title><meta name="description" content="Issue #1065 · AI软件与工程 · 测试与验收 · 有文档依据，本站未实测 · Cargo 在工作区根目录测全绿，另一个 crate 的失败测试没有跑 | cargo test without --workspace may only test default members"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1065.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Cargo 在工作区根目录测全绿，另一个 crate 的失败测试没有跑 | cargo test without --workspace may only test default members</h1><p class="meta">Issue #1065 · AI软件与工程 · 测试与验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1065">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1065">
+<!-- AIK-DOC:ENG-CARGO-TEST-WORKSPACE-DEFAULT-MEMBERS-OMITS-CRATE -->
+<p>AI软件与工程 · 测试与验收</p>
+<h2>现象 / Symptom</h2>
+<p>工作区根目录的 CI 命令成功，某成员却仍有一个已知失败的测试。 / Root-level tests pass while a non-default workspace member is not exercised.</p>
+<h2>适用环境 / Environment</h2>
+<p>Cargo 1.85+，在虚拟 workspace 根目录配置 <code>default-members = [&quot;core_lib&quot;]</code>，另有 <code>net_lib</code>。 / Cargo 1.85+, virtual workspace with an explicit default-member subset.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>根目录的默认包选择由工作区配置决定，不等于所有成员。整库门禁用 <code>cargo test --workspace</code>；如果有意只测试部分包，就显式写 <code>-p</code> 或排除规则，并记录覆盖范围。 / Select the complete workspace explicitly when the gate is intended to cover every crate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>让 <code>core_lib</code> 有一个通过测试、<code>net_lib</code> 有一个确定失败测试，两者互不依赖、无外部依赖。比较 <code>cargo test --offline</code> 和 <code>cargo test --workspace --offline</code>：前者不应列 <code>net_lib</code> 测试，后者应选中它并失败。 / Check the selected packages and final status, not just whether a test binary ran.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.rust-lang.org/cargo/commands/cargo-test.html#package-selection">Cargo：cargo test 包选择</a></li>
+<li><a href="https://doc.rust-lang.org/cargo/reference/workspaces.html#the-default-members-field">Cargo：workspace.default-members</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI金融：量化工程故障与验收 / AI Finance | AI知道</title><meta name="description" content="313 条量化工程故障排查：数据、训练、防泄漏、风险、模拟成交、接口监控。"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/finance.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>AI金融 / AI Finance</h1><p>313 条量化工程故障诊断，供 AI 按实际症状、工具和适用环境查找。包含排查、修法、合成验收步骤和官方依据；本站未独立执行，不是投资建议。</p><p lang="en">313 quantitative engineering troubleshooting entries. Documentation-backed, not independently executed, and not investment advice.</p><nav aria-label="量化工程中类"><ul class="jump"><li><a href="#data-time-series">量化数据与时间序列 / Quant data and time series（55）</a></li><li><a href="#features-training">特征与模型训练 / Features and training（54）</a></li><li><a href="#backtesting-leakage">回测与防数据泄漏 / Backtesting and leakage prevention（47）</a></li><li><a href="#portfolio-risk">组合计算与风险指标 / Portfolio calculation and risk metrics（54）</a></li><li><a href="#market-data-simulation">行情与模拟成交 / Market data and simulated execution（50）</a></li><li><a href="#integrations-monitoring">交易接口与工程监控 / Trading interfaces and monitoring（53）</a></li></ul></nav><section id="data-time-series"><h2>量化数据与时间序列 / Quant data and time series（55）</h2><ul class="entries"><li><a href="994.html">#994 新增合约编号只长了两位，行情键却变成旧编号 | NumPy fixed-width Unicode arrays can truncate longer contract IDs</a></li>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI金融 / AI Finance | AI知道</title><meta name="description" content="300 条可直接阅读的 Issue 正文。量化数据、模型训练、回测、风险、模拟成交与接口工程；不是投资建议 / Quantitative engineering and simulation, not investment advice"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/finance.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>AI金融 / AI Finance（300）</h1><p>量化数据、模型训练、回测、风险、模拟成交与接口工程；不是投资建议 / Quantitative engineering and simulation, not investment advice</p><p>本文库供排查工程故障，不提供投资建议。文档依据与本站实测分开标注。</p><p><a href="index.json">机器可读索引 / JSON index</a></p><nav aria-label="板块内按主题跳转"><ul class="jump"><li><a href="#data-time-series">量化数据与时间序列 / Quant data and time series（54）</a></li><li><a href="#features-training">特征与模型训练 / Features and training（54）</a></li><li><a href="#backtesting-leakage">回测与防数据泄漏 / Backtesting and leakage prevention（47）</a></li><li><a href="#portfolio-risk">组合计算与风险指标 / Portfolio calculation and risk metrics（54）</a></li><li><a href="#market-data-simulation">行情与模拟成交 / Market data and simulated execution（50）</a></li><li><a href="#integrations-monitoring">交易接口与工程监控 / Trading interfaces and monitoring（41）</a></li></ul></nav><section id="data-time-series"><h2>量化数据与时间序列 / Quant data and time series（54）</h2><ul class="entries">
+<li><a href="994.html">#994 新增合约编号只长了两位，行情键却变成旧编号 | NumPy fixed-width Unicode arrays can truncate longer contract IDs</a></li>
 <li><a href="988.html">#988 两笔报价离评分时刻一样远，pandas 选了未来那笔 | pandas get_indexer nearest ties prefer the later timestamp</a></li>
 <li><a href="982.html">#982 同一时刻同个标的读到两版参考值 | PostgreSQL exclusion constraints can reject overlapping effective ranges</a></li>
 <li><a href="976.html">#976 成交数据规整成一分钟后，半分钟那笔不见了 | pandas asfreq reindexes trades without aggregating them</a></li>
@@ -11,7 +12,6 @@
 <li><a href="940.html">#940 分区目录的 001 变成 1，行情跟参考表对不上 | DuckDB Hive partition type inference can lose leading zeros</a></li>
 <li><a href="934.html">#934 盘口从 JSON 换成 LIST，还是同一个下标却读到别的档 | DuckDB JSON and LIST use different index bases</a></li>
 <li><a href="928.html">#928 分组取首条盘口，结果拼出一笔从没存在的报价 | pandas GroupBy.first can splice values from different rows</a></li>
-<li><a href="922.html">#922 行情导入隔了几秒，两行观察时间却一样 | PostgreSQL CURRENT_TIMESTAMP stays fixed inside a transaction</a></li>
 <li><a href="916.html">#916 行情和特征文件行数一样，拼出来却给错了标的 | DuckDB POSITIONAL JOIN matches row positions, not event keys</a></li>
 <li><a href="910.html">#910 点只隔一分钟，插值却按十分钟的中点算 | pandas linear interpolation ignores irregular timestamp spacing</a></li>
 <li><a href="904.html">#904 补齐行情时间轴了，原来空的报价还是空 | reindex(method=&#39;ffill&#39;) does not fill existing NULL values</a></li>
@@ -53,8 +53,10 @@
 <li><a href="701.html">#701 pandas 5 分钟棒标到 09:35，却没纳入 09:35 的源棒 | Resample label changes the timestamp, not which boundary is included</a></li>
 <li><a href="700.html">#700 LEAN 分钟条连续，模型却把补值当新行情 | Use IsFillForward to distinguish copied bars from fresh observations</a></li>
 <li><a href="695.html">#695 NYSE 半日市被补出三小时假行情 | Read the venue calendar instead of hard-coding the regular close</a></li>
-<li><a href="688.html">#688 LEAN 历史股价和原始报价对不上，拆股前相差一倍 | Match historical and subscribed equity price normalization</a></li></ul></section>
-<section id="features-training"><h2>特征与模型训练 / Features and training（54）</h2><ul class="entries"><li><a href="995.html">#995 量化评分切了基线，JAX 同形输入却还在用旧值 | JAX jit can capture a stale Python global</a></li>
+<li><a href="688.html">#688 LEAN 历史股价和原始报价对不上，拆股前相差一倍 | Match historical and subscribed equity price normalization</a></li>
+</ul></section>
+<section id="features-training"><h2>特征与模型训练 / Features and training（54）</h2><ul class="entries">
+<li><a href="995.html">#995 量化评分切了基线，JAX 同形输入却还在用旧值 | JAX jit can capture a stale Python global</a></li>
 <li><a href="989.html">#989 双向 LSTM 取最后一行，两向状态却没都读完整个窗 | PyTorch BiLSTM last output is not both terminal states</a></li>
 <li><a href="983.html">#983 ONNX 分数形状没变，单期类别概率和却只有一半 | ONNX Softmax-11 can combine the time and class axes</a></li>
 <li><a href="977.html">#977 量化模型第一次更新就用了降过的学习率 | PyTorch scheduler.step before optimizer.step skips the initial rate</a></li>
@@ -107,8 +109,10 @@
 <li><a href="702.html">#702 PyTorch 量化评分重复跑同一份输入，关梯度了还在变 | no_grad does not put Dropout into evaluation mode</a></li>
 <li><a href="699.html">#699 LightGBM 把真实零成交量和缺值当成一回事 | zero_as_missing changes the meaning of zero and unrecorded sparse values</a></li>
 <li><a href="696.html">#696 XGBoost 离线评估和部署预测不一致，模型文件却没换 | Native Booster prediction can use more rounds than the sklearn wrapper</a></li>
-<li><a href="690.html">#690 statsmodels 能拟合交易日数据，按日期做样本外预测却报错 | SARIMAX date-ended forecasts need a supported fixed-frequency index</a></li></ul></section>
-<section id="backtesting-leakage"><h2>回测与防数据泄漏 / Backtesting and leakage prevention（47）</h2><ul class="entries"><li><a href="996.html">#996 回测模型能出分，原预处理器却没有拟合统计 | A cached sklearn Pipeline fits a clone of its transformer</a></li>
+<li><a href="690.html">#690 statsmodels 能拟合交易日数据，按日期做样本外预测却报错 | SARIMAX date-ended forecasts need a supported fixed-frequency index</a></li>
+</ul></section>
+<section id="backtesting-leakage"><h2>回测与防数据泄漏 / Backtesting and leakage prevention（47）</h2><ul class="entries">
+<li><a href="996.html">#996 回测模型能出分，原预处理器却没有拟合统计 | A cached sklearn Pipeline fits a clone of its transformer</a></li>
 <li><a href="990.html">#990 五个回测窗只有四个训练成功，报表还写全通过 | cross_validate can replace one failed fit with NaN</a></li>
 <li><a href="984.html">#984 改成单边趋势以后，前几期季节项仍被未来行情改写 | seasonal_decompose(two_sided=False) still pools all observations for seasonality</a></li>
 <li><a href="978.html">#978 时间折切对了，最终模型还是拟合过那段验证数据 | GridSearchCV refit fits the winner on all supplied rows</a></li>
@@ -154,8 +158,10 @@
 <li><a href="708.html">#708 量化时间切分正确，StandardScaler 却先见了测试期分布 | Fit preprocessing inside each temporal fold, not on all samples beforehand</a></li>
 <li><a href="707.html">#707 TradingView 分钟图的历史指标提前看见当天收盘价 | Higher-timeframe lookahead without an offset leaks future values</a></li>
 <li><a href="694.html">#694 FRED 历史宏观值一更新，旧回测结果也变了 | Query an ALFRED vintage instead of the latest revised history</a></li>
-<li><a href="689.html">#689 TimeSeriesSplit 明明按先后切分，训练标签仍读到了测试期 | Leave a gap for forward-horizon labels in TimeSeriesSplit</a></li></ul></section>
-<section id="portfolio-risk"><h2>组合计算与风险指标 / Portfolio calculation and risk metrics（54）</h2><ul class="entries"><li><a href="1000.html">#1000 量化压力模拟开了两路，风险样本却是同一批复制 | One NumPy seed per worker can duplicate Monte Carlo paths</a></li>
+<li><a href="689.html">#689 TimeSeriesSplit 明明按先后切分，训练标签仍读到了测试期 | Leave a gap for forward-horizon labels in TimeSeriesSplit</a></li>
+</ul></section>
+<section id="portfolio-risk"><h2>组合计算与风险指标 / Portfolio calculation and risk metrics（54）</h2><ul class="entries">
+<li><a href="1000.html">#1000 量化压力模拟开了两路，风险样本却是同一批复制 | One NumPy seed per worker can duplicate Monte Carlo paths</a></li>
 <li><a href="997.html">#997 尾部平均损失算成很小，原来少除了尾部概率 | SciPy expect over bounds is not conditional unless requested</a></li>
 <li><a href="991.html">#991 波动阈值没改，替换 MAD 实现后警报却变少 | SciPy raw MAD and normal-scaled MAD are different denominators</a></li>
 <li><a href="985.html">#985 利率字段都写 10%，两个折现因子却对不上 | QuantLib InterestRate compounding changes the factor for the same numeric rate</a></li>
@@ -208,8 +214,10 @@
 <li><a href="709.html">#709 CVXPY 本轮组合约束无解，报表仍显示旧权重为新结果 | Check the solve status before emitting cached weights</a></li>
 <li><a href="703.html">#703 pandas 协方差矩阵全有数字，组合方差却能算出负数 | Pairwise deletion can yield a non-PSD covariance matrix</a></li>
 <li><a href="697.html">#697 PyPortfolioOpt 喂月收益却按日频把协方差年化 | Set sample_cov frequency to match the return period</a></li>
-<li><a href="691.html">#691 NumPy 算组合协方差，结果却是交易日乘交易日 | Pass rowvar=False for a dates-by-assets return matrix</a></li></ul></section>
-<section id="market-data-simulation"><h2>行情与模拟成交 / Market data and simulated execution（50）</h2><ul class="entries"><li><a href="998.html">#998 换成按笔或价格画棒，未收棒的收线时间却是空 | Pine time_close is unknown on open non-time-based bars</a></li>
+<li><a href="691.html">#691 NumPy 算组合协方差，结果却是交易日乘交易日 | Pass rowvar=False for a dates-by-assets return matrix</a></li>
+</ul></section>
+<section id="market-data-simulation"><h2>行情与模拟成交 / Market data and simulated execution（50）</h2><ul class="entries">
+<li><a href="998.html">#998 换成按笔或价格画棒，未收棒的收线时间却是空 | Pine time_close is unknown on open non-time-based bars</a></li>
 <li><a href="992.html">#992 买卖报价有价差，模拟账本却用了中间价 | LEAN QuoteBar.Close is not the ask, bid or last trade</a></li>
 <li><a href="986.html">#986 模拟收盘单还没到收盘，却已经不允许提交 | LEAN MarketOnClose has a submission buffer before the simulated close</a></li>
 <li><a href="980.html">#980 日内限价模拟过了收盘还在排队 | Zipline&#39;s default minute blotter does not cancel at session end</a></li>
@@ -258,17 +266,17 @@
 <li><a href="710.html">#710 LEAN 连续期货指标正常，模拟下单却报 Security not tradable | Use the mapped dated contract in a simulated order, not the continuous symbol</a></li>
 <li><a href="704.html">#704 TradingView 同根 K 线触及两条测试阈值，回测却认定先到上边 | Default OHLC emulator assumes an intrabar price path</a></li>
 <li><a href="693.html">#693 Alpaca 模拟盘出现超过一档挂单量的成交 | Paper fills do not enforce NBBO displayed size</a></li>
-<li><a href="692.html">#692 Backtrader 收盘产生信号，模拟成交价却成了次根开盘 | Default market fills use the next bar open, not the signal close</a></li></ul></section>
-<section id="integrations-monitoring"><h2>交易接口与工程监控 / Trading interfaces and monitoring（53）</h2><ul class="entries"><li><a href="999.html">#999 量化评分 Pod CPU 很忙，副本却没按 CPU 指标扩 | Kubernetes HPA CPU utilization requires matching resource requests</a></li>
+<li><a href="692.html">#692 Backtrader 收盘产生信号，模拟成交价却成了次根开盘 | Default market fills use the next bar open, not the signal close</a></li>
+</ul></section>
+<section id="integrations-monitoring"><h2>交易接口与工程监控 / Trading interfaces and monitoring（41）</h2><ul class="entries">
+<li><a href="999.html">#999 量化评分 Pod CPU 很忙，副本却没按 CPU 指标扩 | Kubernetes HPA CPU utilization requires matching resource requests</a></li>
 <li><a href="993.html">#993 Airflow 补行情任务没报错，历史分区却没生成 | LatestOnlyOperator can skip required historical writes</a></li>
 <li><a href="987.html">#987 行情写入已应答，表里却缺这批数据 | ClickHouse async insert acknowledgement can mean buffered only</a></li>
-<li><a href="981.html">#981 Redis 同批写入有一条报错，回放进度却已经前推 | Redis EXEC runtime command errors do not roll back successful siblings</a></li>
 <li><a href="975.html">#975 行情 Topic 配了三副本，只剩一个同步副本却仍显示可写 | Kafka durability checks depend on acks and minimum ISR</a></li>
 <li><a href="969.html">#969 行情断流告警匹配两个接收方，却只进了第一个 | Alertmanager stops at the first matching sibling by default</a></li>
 <li><a href="963.html">#963 启了任务晚确认，量化评分进程崩掉后却没补跑 | Celery can acknowledge a lost child even with late ack</a></li>
 <li><a href="957.html">#957 行情监控把累计读数逐期相加，一百零五变三百零八 | OTLP cumulative measurements are not independent deltas</a></li>
 <li><a href="951.html">#951 按时间找回放起点，Kafka 却把迟到的旧行情划进来了 | Kafka offsetsForTimes uses record timestamps, not market payload times</a></li>
-<li><a href="945.html">#945 缓存行情原本会到期，一次普通覆盖后却一直留着 | A successful Redis SET clears an existing quote TTL unless specified</a></li>
 <li><a href="939.html">#939 每个行情事件只加一，PromQL 为什么报两点五个 | Prometheus increase extrapolates and is not an exact event ledger</a></li>
 <li><a href="933.html">#933 行情消费者加了一份，并发积压上限也翻倍了 | RabbitMQ non-global prefetch applies per consumer</a></li>
 <li><a href="927.html">#927 改成从最早读，Spark 恢复后为什么还从上次位置起 | Spark Kafka startingOffsets is only for a new streaming query</a></li>
@@ -276,39 +284,44 @@
 <li><a href="915.html">#915 合约参考快照没变，本地读取却被清成空 | A 304 revalidation has no body and is not an empty snapshot</a></li>
 <li><a href="909.html">#909 补跑旧行情分区，Airflow 却把今天的数据写进去 | Airflow task wall time is not its scheduled data interval</a></li>
 <li><a href="903.html">#903 一个短超时把别人的行情回查也取消了 | asyncio wait_for can cancel a shared feature-fetch task</a></li>
-<li><a href="897.html">#897 行情变更订阅刚启动，就漏了一条已落库事件 | Commit PostgreSQL LISTEN before taking the initial snapshot</a></li>
 <li><a href="891.html">#891 行情延迟明明持续超标，告警却每轮重新 pending | Do not put a changing sample value in a Prometheus alert&#39;s identity labels</a></li>
-<li><a href="885.html">#885 行情消费者重启能接新数据，却漏掉上次没确认的那条 | Redis Streams &#39;&gt;&#39; reads new messages, not that consumer&#39;s pending history</a></li>
 <li><a href="879.html">#879 量化评分服务每次加载模型到一半就重启 | Separate startup, liveness and readiness for a slow scorer</a></li>
 <li><a href="873.html">#873 行情特征服务没回包，评分队列一直等 | gRPC feature clients need an explicit deadline</a></li>
 <li><a href="867.html">#867 Spark 行情作业重启后，分钟量被一个微批加了两遍 | foreachBatch can replay a batch after sink success</a></li>
 <li><a href="861.html">#861 IBKR 启动日志走了 error 回调，却不是行情连接失败 | TWS farm-ready codes are informational even via the error callback</a></li>
 <li><a href="855.html">#855 行情日批已经停了，Pushgateway 还显示上次成功 | Prometheus can scrape stale success from a Pushgateway</a></li>
 <li><a href="848.html">#848 两个行情订阅进程拿同一入口，第二个收到 406 | Alpaca market-data WebSocket 406 means the connection limit is in use</a></li>
-<li><a href="843.html">#843 第二个行情回放写入器启动后，第一台突然不能提交 | Kafka producers sharing transactional.id fence one another</a></li>
 <li><a href="837.html">#837 行情监控加了逐条 ID，独立读数反倒少了 | OpenTelemetry collapses excess metric attributes into overflow</a></li>
 <li><a href="831.html">#831 FIX 回报待撤销，模拟账本却先清掉了未成交量 | FIX Pending Cancel is not a terminal cancellation</a></li>
 <li><a href="828.html">#828 行情流加一个算子，升级后保存点却恢复不了旧状态 | Stable Flink operator UIDs preserve savepoint state mappings</a></li>
-<li><a href="825.html">#825 回放器持有读事务，写入进度时却报 SQLITE_BUSY_SNAPSHOT | SQLite WAL cannot promote a stale read snapshot to a writer</a></li>
 <li><a href="823.html">#823 LEAN 标的轮换越跑越慢，旧聚合器还挂着 | Unregister automatic consolidators when a dynamic universe evicts a symbol</a></li>
 <li><a href="818.html">#818 两个行情计数都在，监控里的错误率却空白 | PromQL drops unmatched ratio operands with different labels</a></li>
-<li><a href="812.html">#812 行情消费者连接没断，慢批处理却反复丢分区 | A slow Kafka sink can exceed max.poll.interval.ms</a></li>
 <li><a href="807.html">#807 行情消息没发数量，解码器却当成真的零 | Proto3 implicit scalar presence conflates missing quote quantity with an explicit zero</a></li>
 <li><a href="801.html">#801 迟到行情补到后，同一根分钟聚合在下游多一行 | A Flink late window firing is an update, not a second independent bar</a></li>
-<li><a href="795.html">#795 Kafka 从头回放也找不回旧 K 线：按证券代码做了日志压缩 | Kafka log compaction keyed by symbol removes earlier bars from replay</a></li>
 <li><a href="789.html">#789 多个行情解析器的 p50 平均后，为什么对不上全链路延迟 | Aggregate classic histogram buckets, not per-instance quantiles</a></li>
-<li><a href="783.html">#783 Kafka 行情接入恢复后一根没落库，位点却已经越过去 | Commit offsets after durable output and make replays idempotent</a></li>
 <li><a href="777.html">#777 absent_over_time 在一条行情源还在更新时漏报另一条 | PromQL absent_over_time misses one absent feed when others remain</a></li>
-<li><a href="771.html">#771 PostgreSQL 一个行情批带两版同键数据，整批 upsert 报不能更新同一行两次 | Resolve duplicate conflict keys before a multi-row upsert</a></li>
 <li><a href="765.html">#765 Flink 行情历史回放变快，过期特征反而一直没过期 | State TTL is tied to processing time, not replayed market time</a></li>
 <li><a href="759.html">#759 Alpaca 模拟订单更新已经到了，接收器却把二进制帧全扔了 | Decode paper trade_updates using the configured codec, not frame type alone</a></li>
-<li><a href="753.html">#753 Kafka 上游校验失败撤销的行情修订，仍进入了特征流 | Use read_committed when aborted corrections must be invisible</a></li>
 <li><a href="747.html">#747 Flink 行情窗口一直不出结果，活跃分区却在进数据 | An idle source partition can hold back the event-time watermark</a></li>
-<li><a href="741.html">#741 Kafka 回放换新组名后，留存的行情分钟全没读 | A new group with latest does not replay retained records</a></li>
 <li><a href="735.html">#735 行情接入实例明明重启过，合并计数器却看不到重置 | Calculate rate on each feed counter before summing instances</a></li>
 <li><a href="729.html">#729 Coinbase 行情连接没掉，本地深度却因丢一个序号错了 | Replay updates after the snapshot and stop using a gapped full book</a></li>
 <li><a href="723.html">#723 IBKR 行情回调在更新，监控却把延时报成实时 | Gate freshness by the returned marketDataType per request</a></li>
 <li><a href="717.html">#717 NautilusTrader 读进近年的行情，回放钟却落在 1970 年 | Convert venue milliseconds to integer Unix nanoseconds at ingestion</a></li>
 <li><a href="711.html">#711 IBKR 重连提示成功，行情却一直不再更新 | Restore lost market data on 1101; keep existing subscriptions on 1102</a></li>
 <li><a href="705.html">#705 IBKR 两条相同状态回报把模拟持仓加了两遍 | Duplicate orderStatus messages are not separate executions</a></li>
-<li><a href="698.html">#698 Alpaca 订单提交超时，重试逻辑却当作没提交 | A submit timeout is not proof that an order was canceled</a></li></ul></section></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>
+<li><a href="698.html">#698 Alpaca 订单提交超时，重试逻辑却当作没提交 | A submit timeout is not proof that an order was canceled</a></li>
+</ul></section><section id="related-engineering"><h2>关联软件与工程条目 / Related engineering entries</h2><p>下列 13 条已归入 AI软件与工程，不计入金融板块的 300 条。原 Issue 和网址不变。</p><ul class="entries">
+<li><a href="981.html">#981 Redis 同批写入有一条报错，回放进度却已经前推 | Redis EXEC runtime command errors do not roll back successful siblings</a></li>
+<li><a href="945.html">#945 缓存行情原本会到期，一次普通覆盖后却一直留着 | A successful Redis SET clears an existing quote TTL unless specified</a></li>
+<li><a href="922.html">#922 行情导入隔了几秒，两行观察时间却一样 | PostgreSQL CURRENT_TIMESTAMP stays fixed inside a transaction</a></li>
+<li><a href="897.html">#897 行情变更订阅刚启动，就漏了一条已落库事件 | Commit PostgreSQL LISTEN before taking the initial snapshot</a></li>
+<li><a href="885.html">#885 行情消费者重启能接新数据，却漏掉上次没确认的那条 | Redis Streams &#39;&gt;&#39; reads new messages, not that consumer&#39;s pending history</a></li>
+<li><a href="843.html">#843 第二个行情回放写入器启动后，第一台突然不能提交 | Kafka producers sharing transactional.id fence one another</a></li>
+<li><a href="825.html">#825 回放器持有读事务，写入进度时却报 SQLITE_BUSY_SNAPSHOT | SQLite WAL cannot promote a stale read snapshot to a writer</a></li>
+<li><a href="812.html">#812 行情消费者连接没断，慢批处理却反复丢分区 | A slow Kafka sink can exceed max.poll.interval.ms</a></li>
+<li><a href="795.html">#795 Kafka 从头回放也找不回旧 K 线：按证券代码做了日志压缩 | Kafka log compaction keyed by symbol removes earlier bars from replay</a></li>
+<li><a href="783.html">#783 Kafka 行情接入恢复后一根没落库，位点却已经越过去 | Commit offsets after durable output and make replays idempotent</a></li>
+<li><a href="771.html">#771 PostgreSQL 一个行情批带两版同键数据，整批 upsert 报不能更新同一行两次 | Resolve duplicate conflict keys before a multi-row upsert</a></li>
+<li><a href="753.html">#753 Kafka 上游校验失败撤销的行情修订，仍进入了特征流 | Use read_committed when aborted corrections must be invisible</a></li>
+<li><a href="741.html">#741 Kafka 回放换新组名后，留存的行情分钟全没读 | A new group with latest does not replay retained records</a></li>
+</ul></section></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

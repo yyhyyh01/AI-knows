@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Makefile 的检查目标和文件同名，命令没跑却显示 up to date | A real file can shadow a GNU make task unless it is phony | AI知道</title><meta name="description" content="Issue #1072 · AI软件与工程 · 构建与测试 · 有文档依据，本站未实测 · Makefile 的检查目标和文件同名，命令没跑却显示 up to date | A real file can shadow a GNU make task unless it is phony"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1072.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Makefile 的检查目标和文件同名，命令没跑却显示 up to date | A real file can shadow a GNU make task unless it is phony</h1><p class="meta">Issue #1072 · AI软件与工程 · 构建与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1072">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1072">
+<!-- AIK-DOC:ENG-MAKE-PHONY-FILENAME-COLLISION -->
+<p>AI软件与工程 · 构建与测试</p>
+<h2>现象 / Symptom</h2>
+<p>一次工具输出了名为 check 的文件，下一次 make check 显示已是最新，但检查动作没有执行。 / After a tool creates a file called check, make check reports it is up to date instead of running the check.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU make 4.4，目标设计为操作名，不应生成同名输出。 / GNU make 4.4; the target is an action name, not a file artifact.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>未标记的目标会按实际文件存在和依赖时间做判断。仅给动作目标加 .PHONY: check。真正生成文件的目标保留依赖及增量判断；不要把动作误挂成实际产物的普通依赖。 / Declare only action-only targets phony. Keep actual output targets timestamp-based and avoid adding a phony prerequisite to a real artifact merely to force its recipe.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时目录加一个 check 文件，令 check 配方打印 CHECK-RAN。先核对未标记时没有标记行；加 .PHONY 后分别跑两次，均须恰好出现一行。 / In a scratch directory with a file named check, compare zero marker lines before the change with one CHECK-RAN line per invocation afterward.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.gnu.org/software/make/manual/make.pdf#page=43">GNU make：Phony Targets</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

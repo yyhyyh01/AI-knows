@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XlsxWriter 把本地化公式原样写进文件，换到 Excel 打开解析失败 | XlsxWriter write_formula expects English function names and comma separators | AI知道</title><meta name="description" content="Issue #1675 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · XlsxWriter 把本地化公式原样写进文件，换到 Excel 打开解析失败 | XlsxWriter write_formula expects English function names and comma separators"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1675.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>XlsxWriter 把本地化公式原样写进文件，换到 Excel 打开解析失败 | XlsxWriter write_formula expects English function names and comma separators</h1><p class="meta">Issue #1675 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1675">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1675">
+<!-- AIK-DOC:OFFICE-XLSXWRITER-FORMULA-LOCALE-NAMES-SEPARATORS -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>从本地化 Excel 界面抄出来的函数名和分号在界面能用，交给 Python 生成 XLSX 后公式不能稳定解析。</p>
+<p>A formula copied from a localized Excel UI fails to parse reliably when stored verbatim by a Python export.</p>
+<h2>适用环境 / Environment</h2>
+<p>XlsxWriter 3.x，<code>Worksheet.write_formula()</code>；这是原本就要生成的公式，不是从表格读入的普通文本。</p>
+<p>XlsxWriter 3.x <code>Worksheet.write_formula()</code> for authored formulas, not literal input fields.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>工作簿保存的公式语法不是界面语言。由受控模板生成英文函数名和逗号分隔参数，例如 <code>=SUM(2,3)</code>。如果输入是任意本地化公式，不能全局换分号或数字逗号，涉及引号、数组和小数时要用明确的语法转换，或先拒绝未支持的写法。</p>
+<p>Generate formulas with English names and comma argument separators. Do not globally swap semicolons or decimal commas in arbitrary formulas: quoted text, array literals, and localized numeric tokens require structured conversion or rejection.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在两份临时工作簿中分别写 UI 写法 <code>=SUMME(2;3)</code> 和存储写法 <code>=SUM(2,3)</code>。离线解包检查修正版本的 <code>&lt;f&gt;</code> 文本为 <code>SUM(2,3)</code>；实际计算验收若有已安装的兼容 Excel，应重算后要求值 5，不能拿 XlsxWriter 缓存当计算结果。</p>
+<p>Use separate scratch files for <code>=SUMME(2;3)</code> and <code>=SUM(2,3)</code>. Inspect the corrected file’s <code>&lt;f&gt;</code> text before delivery. If a compatible Excel calculation engine is available, recalculate and require 5 rather than accepting the writer’s cached result.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://xlsxwriter.readthedocs.io/working_with_formulas.html#non-us-excel-functions-and-syntax">XlsxWriter: Non-US Excel functions and separators</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>科学日志跨 UTC 闰秒只算出一秒 | Use an explicit time scale for elapsed seconds across a leap second | AI知道</title><meta name="description" content="Issue #1335 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · 科学日志跨 UTC 闰秒只算出一秒 | Use an explicit time scale for elapsed seconds across a leap second"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1335.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>科学日志跨 UTC 闰秒只算出一秒 | Use an explicit time scale for elapsed seconds across a leap second</h1><p class="meta">Issue #1335 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1335">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1335">
+<!-- AIK-DOC:MED-ASTROPY-TIME-UTC-LEAP-ELAPSED -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>数据同步程序把两条 UTC 日志先变成普通 Unix 秒再相减，跨闰秒的采样间隔少了一秒。 / Differencing ordinary Unix timestamps misses one second when fictional science logs straddle a UTC leap second.</p>
+<h2>适用环境 / Environment</h2>
+<p>Astropy 8.x <code>Time</code> 与 <code>TimeDelta</code>；仅用已知历史闰秒的合成时间戳，不触发在线更新。 / Astropy 8.x with synthetic UTC timestamps around a historical leap second, no remote lookups needed.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把输入按 UTC <code>isot</code> 读入，按 Astropy 时间尺度转换，使用两端的 TAI 时间相减得到物理经过秒数。保留 UTC 原文和闰秒表版本；不要把 POSIX 秒差或本地时钟差当成同一含义。 / Parse explicit UTC, difference the TAI instants, and retain the original UTC text and leap-second table provenance. Do not interpret a POSIX-second difference as elapsed SI seconds here.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>2016-12-31T23:59:59</code> 与 <code>2017-01-01T00:00:00</code>，在带该次闰秒记录的离线表上，要求时间差在 1 微秒容差内等于 2 秒；另取非闰秒日午夜前后对照，应为 1 秒。 / Require two elapsed seconds on the leap boundary and one at a normal midnight, to within 1 microsecond.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.astropy.org/en/stable/time/index.html">Astropy Time：Time scales、Unix 和 leap seconds</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astropy 打开 FITS 的 SCI 图层总读到第一个 | Use both EXTNAME and EXTVER for repeated FITS HDU names | AI知道</title><meta name="description" content="Issue #1359 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · Astropy 打开 FITS 的 SCI 图层总读到第一个 | Use both EXTNAME and EXTVER for repeated FITS HDU names"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1359.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Astropy 打开 FITS 的 SCI 图层总读到第一个 | Use both EXTNAME and EXTVER for repeated FITS HDU names</h1><p class="meta">Issue #1359 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1359">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1359">
+<!-- AIK-DOC:MED-ASTROPY-FITS-EXTNAME-EXTVER-LOOKUP -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>模拟归档有两个同名 <code>SCI</code> 扩展，只用 <code>hdul[&#39;SCI&#39;]</code> 取到的不是指定版本的数据。 / Name-only lookup in a file with repeated extension names selects the first matching HDU.</p>
+<h2>适用环境 / Environment</h2>
+<p>Astropy FITS <code>HDUList</code> API，两个合成 ImageHDU，不含真实数据。 / Astropy FITS API, with two synthetic ImageHDUs and explicit extension versions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先保留文件声明的扩展名及版本号；需要特定同名扩展时按 <code>(name, ver)</code> 取值。若配置只给名称且查出多条，应要求来源指定编号，不把文件顺序当身份。 / Select the pair of extension name and EXTVER, not an inferred identity from relative order.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个 <code>SCI</code> 设置 EXTVER=1、2，各写 <code>[[11]]</code> 和 <code>[[22]]</code>。验收 <code>hdul[(&#39;SCI&#39;,2)].data</code> 为 <code>[[22]]</code>；仅给名称的选择不得静默当成版本 2。 / Require explicit version 2 to read the second payload and treat an unqualified name as ambiguous in the importer.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html">Astropy HDUList index_of: name and extension version</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

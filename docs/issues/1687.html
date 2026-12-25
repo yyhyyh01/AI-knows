@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Docs 一次改两处，后一步索引错，前一步也没写进去 | Google Docs rejects the entire batchUpdate if any subrequest is invalid | AI知道</title><meta name="description" content="Issue #1687 · AI办公 · 文档接口 · 有文档依据，本站未实测 · Google Docs 一次改两处，后一步索引错，前一步也没写进去 | Google Docs rejects the entire batchUpdate if any subrequest is invalid"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1687.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Google Docs 一次改两处，后一步索引错，前一步也没写进去 | Google Docs rejects the entire batchUpdate if any subrequest is invalid</h1><p class="meta">Issue #1687 · AI办公 · 文档接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1687">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1687">
+<!-- AIK-DOC:OFFICE-DOCS-BATCHUPDATE-INVALID-ATOMIC-NO-PARTIAL -->
+<p>AI办公 · 文档接口</p>
+<h2>现象 / Symptom</h2>
+<p>同一批内首条修改合法，后一条范围越界后，客户端仍把首条记成完成，结果进度和文档状态不一致。</p>
+<p>A bad second edit rejects the batch, but a client records the first change as if it had persisted.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Docs API v1 <code>documents.batchUpdate</code>，多条编辑一次提交；非多个独立 HTTP 请求。</p>
+<p>Google Docs API v1 <code>documents.batchUpdate</code> with several edits inside one HTTP request, not separately submitted calls.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>批内有不合法操作就整批不应用。计算各步在前面有效编辑后的坐标，送出前校验；收到明确校验失败时记整组失败，不记首条成功。网络结果不明另处理：先读回文档版本与内容，再决定是否需要重发。</p>
+<p>A validated batch is all-or-nothing. Check indexes against the document state after earlier edits in the same request, and mark the whole batch failed on validation rejection. A lost response is different: inspect the saved revision and content before retrying.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用模拟文档 <code>Hello</code> 和本地接口替身。一个合法开头插入在前、一个越过文档长度的插入在后，模拟 400 时应保留原文且两步都未标完成；改正后以成功响应和两处预期内容作对照。该验收不调用实际接口。</p>
+<p>With a local mock initially containing <code>Hello</code>, put a valid prefix insertion before an out-of-bounds insertion. On the mocked validation 400, the original text and both unfinished statuses must remain. On a corrected successful batch, compare both changes against the expected text.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate">Google Docs: batchUpdate validation and atomicity</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

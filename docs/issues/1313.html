@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OME-Zarr 同一级图像能读，标尺原点却被多乘了一遍 | Apply OME-NGFF scale before translation | AI知道</title><meta name="description" content="Issue #1313 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · OME-Zarr 同一级图像能读，标尺原点却被多乘了一遍 | Apply OME-NGFF scale before translation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1313.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>OME-Zarr 同一级图像能读，标尺原点却被多乘了一遍 | Apply OME-NGFF scale before translation</h1><p class="meta">Issue #1313 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1313">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1313">
+<!-- AIK-DOC:MED-OME-NGFF04-SCALE-BEFORE-TRANSLATION -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>查看器读出了合成金字塔图像，但把每级偏移量加在像素坐标上再缩放，显示的坐标偏移。 / A viewer decodes the synthetic image pyramid but scales the offset again by applying it to pixel coordinates first.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME-NGFF 0.4 <code>multiscales.datasets[].coordinateTransformations</code>，测 Y、X 两个空间轴；本夹具无 group 级额外变换。 / OME-NGFF 0.4 dataset coordinate transforms with two spatial axes and no group-level transform in the fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>数组依 <code>axes</code> 的顺序解释，dataset 的 scale 定义每轴像素步长，translation 是物理单位的偏移，应放在 scale 后。如另有 multiscales 级变化，按规范在 dataset 变换之后应用，不能用其中一层覆盖另一层。 / Interpret transform arrays in the declared axes order. Apply the dataset scale before its physical translation; if a multiscales-level transform exists, apply it afterward rather than replacing the dataset transform.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 axes <code>(y,x)</code>、scale <code>[2,3]</code>、translation <code>[10,20]</code>。像素 <code>(4,5)</code> 的坐标应是 <code>(18,35)</code>，不能是颠倒应用得到的 <code>(28,75)</code>；两轴数组长度都必须等于轴数。 / For scale <code>[2,3]</code> and translation <code>[10,20]</code>, require <code>(4,5)</code> to map to <code>(18,35)</code>, not <code>(28,75)</code>, and validate transform lengths against the axes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ngff.openmicroscopy.org/0.4/#multiscale-md">OME-NGFF 0.4：multiscales metadata</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

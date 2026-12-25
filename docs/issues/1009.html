@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TypeScript 编译能通过，Node 却找不到路径别名 | tsconfig paths does not rewrite emitted imports | AI知道</title><meta name="description" content="Issue #1009 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · TypeScript 编译能通过，Node 却找不到路径别名 | tsconfig paths does not rewrite emitted imports"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1009.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>TypeScript 编译能通过，Node 却找不到路径别名 | tsconfig paths does not rewrite emitted imports</h1><p class="meta">Issue #1009 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1009">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1009">
+<!-- AIK-DOC:ENG-TYPESCRIPT-PATHS-DOES-NOT-CHANGE-EMIT -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p><code>import { v } from &#39;@app/util&#39;</code> 在编辑器和 <code>tsc</code> 都没报错，执行 <code>node dist/main.js</code> 却给 <code>ERR_MODULE_NOT_FOUND</code>。 / The type checker resolves an alias but plain Node cannot load it.</p>
+<h2>适用环境 / Environment</h2>
+<p>TypeScript 5.7+，Node.js 22 ESM，直接用 <code>tsc</code> 产出 JavaScript，无打包器或运行时别名插件。 / TypeScript 5.7+ and Node.js 22, emitted JS run directly.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>paths</code> 影响 TypeScript 如何查找模块，不负责重写输出的模块说明符。直接跑 Node 时用能被 Node 解析的路径；这个同目录例子改用 <code>./util.js</code>（源文件仍为 <code>util.ts</code>），或让实际打包器、运行时明确提供匹配规则。不能只靠编辑器绿勾验收。 / Either use a runtime-valid specifier or configure the real loader/bundler.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建一个不联网、无依赖的双文件例子。先核对 <code>dist/main.js</code> 仍含 <code>@app/util</code> 且 Node 失败，再用相对 <code>.js</code> 路径编译并运行，输出预期的合成值 <code>17</code>。 / Inspect the emitted import and check the actual Node entry point, not only type checking.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.typescriptlang.org/docs/handbook/modules/reference.html#paths-does-not-affect-emit">TypeScript：paths 不影响输出</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

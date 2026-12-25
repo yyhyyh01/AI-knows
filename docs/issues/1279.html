@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>相对资源路径少进一层目录 | A base URI without a trailing slash loses its last path segment | AI知道</title><meta name="description" content="Issue #1279 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · 相对资源路径少进一层目录 | A base URI without a trailing slash loses its last path segment"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1279.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>相对资源路径少进一层目录 | A base URI without a trailing slash loses its last path segment</h1><p class="meta">Issue #1279 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1279">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1279">
+<!-- AIK-DOC:ENG-RFC3986-BASE-URI-TRAILING-SLASH -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>资产清单以 <code>https://example.invalid/assets/v2</code> 作基地址，相对条目 <code>icons/gear.svg</code> 解析到 <code>/assets/icons/gear.svg</code>，没有进入 <code>v2</code>。 / An asset manifest resolves <code>icons/gear.svg</code> against a base ending in <code>/assets/v2</code>, and the resulting URL drops <code>v2</code>.</p>
+<h2>适用环境 / Environment</h2>
+<p>RFC 3986 的分层绝对 URI 与非空相对路径解析；不做真实网络请求。 / RFC 3986 resolution of a nonempty relative path against a hierarchical absolute URI; no live request.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>基地址末段没有 <code>/</code> 时，在合并相对路径时会被当成要替换的末段。先区分基地址是目录还是实际文件，仅对已知目录补末尾 <code>/</code>，再用标准 URI 解析；不要用字符串拼接篡改本来就是文件的基地址。 / Without the final slash, path merging replaces the last base segment. Distinguish a directory base from a document base, add the slash only to the intended directory, and resolve using standard URI semantics instead of concatenating strings.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>同一相对路径配三个基地址：<code>/assets/v2</code> 应去 <code>/assets/icons/gear.svg</code>，<code>/assets/v2/</code> 应去 <code>/assets/v2/icons/gear.svg</code>，真实文档 <code>/assets/v2/list.json</code> 也应去 <code>/assets/v2/icons/gear.svg</code>；只比较解析出的 URL。 / Resolve the same reference against <code>/assets/v2</code>, <code>/assets/v2/</code>, and <code>/assets/v2/list.json</code>. The first should yield <code>/assets/icons/gear.svg</code>; the last two should yield <code>/assets/v2/icons/gear.svg</code>. Compare output strings offline.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3986.html#section-5.2.3">IETF RFC 3986 §5.2.3 Merge Paths</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

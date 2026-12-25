@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go 测试再次显示成功，但测试函数没有重新执行 | go test package-list mode may reuse a successful test result | AI知道</title><meta name="description" content="Issue #1050 · AI软件与工程 · 测试与验收 · 有文档依据，本站未实测 · Go 测试再次显示成功，但测试函数没有重新执行 | go test package-list mode may reuse a successful test result"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1050.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Go 测试再次显示成功，但测试函数没有重新执行 | go test package-list mode may reuse a successful test result</h1><p class="meta">Issue #1050 · AI软件与工程 · 测试与验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1050">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1050">
+<!-- AIK-DOC:ENG-GO-TEST-PACKAGE-LIST-CACHED-PASS -->
+<p>AI软件与工程 · 测试与验收</p>
+<h2>现象 / Symptom</h2>
+<p>连续检查同一个包时，输出里还能看见上轮成功日志，末尾却标了 <code>(cached)</code>。 / A second invocation prints a previous passing result with a cached marker rather than running the test again.</p>
+<h2>适用环境 / Environment</h2>
+<p>Go 1.24+，<code>go test -v ./...</code>，测试二进制、参与缓存判断的输入与参数未变。 / Go 1.24+, package-list mode and unchanged cache-key inputs.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>包列表模式能复用成功测试结果，输出日志也可能是缓存记录。需要证明本轮真的执行（例如验证本地外部服务状态）时用 <code>go test -count=1 -v ./...</code>；编译工具照常可以复用构建缓存。 / Use <code>-count=1</code> for a fresh test run; disabling test-result caching does not require discarding the build cache.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用只有一个稳定通过测试的本地模块，明确给出 <code>./...</code>，同样的命令运行两次；第一轮成功后第二轮应标记 <code>(cached)</code>。再加 <code>-count=1</code> 重跑，断言结果无缓存标记。 / Check the package result marker in an unchanged fixture, not merely whether test logs appear.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pkg.go.dev/cmd/go#hdr-Test_packages">Go 命令文档：包列表模式与缓存</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiled 正交地图有些瓦片 ID 读到十几亿 | Clear all four Tiled GID flag bits before tileset resolution | AI知道</title><meta name="description" content="Issue #1764 · AI游戏 · 地图制作 · 有文档依据，本站未实测 · Tiled 正交地图有些瓦片 ID 读到十几亿 | Clear all four Tiled GID flag bits before tileset resolution"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1764.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Tiled 正交地图有些瓦片 ID 读到十几亿 | Clear all four Tiled GID flag bits before tileset resolution</h1><p class="meta">Issue #1764 · AI游戏 · 地图制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1764">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1764">
+<!-- AIK-DOC:GAME-TILED-GID-CLEAR-HEX-ROTATION-FLAG -->
+<p>AI游戏 · 地图制作</p>
+<h2>现象 / Symptom</h2>
+<p>正交关卡内只有少数瓦片找不到贴图；解析器已处理常见三种翻转，原始 GID 仍可能高得不合理。</p>
+<p>Only some tiles in an orthogonal map fail tileset resolution. The decoder handles the common three flip flags, but the raw value can still look implausibly large.</p>
+<h2>适用环境 / Environment</h2>
+<p>Tiled 1.12.x TMX 或 JSON 中的 32 位 Global Tile ID，重点是地图转换后保留的第 29 位。</p>
+<p>Tiled 1.12.x TMX/JSON unsigned 32-bit GIDs, focusing on the fourth flag bit that can remain after changing orientation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先把 GID 读成无符号 32 位值，提取高位方向信息，然后清掉最高四位再按 firstgid 选择 tileset；0 代表空格。正交图不应用十六边形的旋转含义，但仍要清第 29 位。正交翻转只用该方向定义的标志。</p>
+<p>Decode the raw value as unsigned 32-bit, extract orientation flags, then clear all four high bits before comparing with tileset firstgid values. GID 0 is empty. An orthogonal renderer does not use the hex rotation meaning of bit 29, but still clears it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给第二套图 firstgid=17，输入普通 0x00000011 和带 bit 29 的 0x10000011。两种应落到同一图集内局部 ID 0；再用 0x90000011 验证仍识别水平翻转但取图 ID 不变。</p>
+<p>With a second tileset starting at firstgid 17, decode 0x00000011 and 0x10000011. Both must resolve to local tile 0 in that tileset. Decode 0x90000011 and require the same tile with its horizontal flip still recognized.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.mapeditor.org/en/stable/reference/global-tile-ids/">Tiled：Global Tile IDs 的四个标志位和 firstgid</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

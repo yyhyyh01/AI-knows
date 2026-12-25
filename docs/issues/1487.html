@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RDKit 批量清理 SDF 后有些记录变成零原子 | Handle all-removable records with an explicit SaltRemover policy | AI知道</title><meta name="description" content="Issue #1487 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · RDKit 批量清理 SDF 后有些记录变成零原子 | Handle all-removable records with an explicit SaltRemover policy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1487.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RDKit 批量清理 SDF 后有些记录变成零原子 | Handle all-removable records with an explicit SaltRemover policy</h1><p class="meta">Issue #1487 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1487">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1487">
+<!-- AIK-DOC:MED-RDKIT-SALT-REMOVER-EMPTY-STRUCTURE-GATE -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>清理结构字段后，只有可移除离子片段的记录被转换为空图，下游却当作有效商品结构继续写出。 / Fragment stripping can leave an empty molecular graph.</p>
+<h2>适用环境 / Environment</h2>
+<p>RDKit 2026.09 文档中的 <code>SaltRemover.StripMol</code>；例子仅为乙醇和食盐的虚构文件记录。 / Benign graph metadata checks, not synthesis, formulation, or potency predictions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>保留源记录 ID 并检查输出 <code>GetNumAtoms()</code>；若规则允许空图就单独标记，不直接写成有效结构。若业务必须保留非空图，评估 <code>dontRemoveEverything=True</code>，并把保留原因标为规则结果、不是识别出的目标分子。 / Use the keep-something option deliberately, and distinguish a retained fragment from a validated parent compound.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用仅匹配 <code>[Na+]</code>、<code>[Cl-]</code> 的合成规则，比较 <code>[Na+].[Cl-]</code> 和含一段乙醇的记录。默认时前者预期零原子；启用保留开关后前者非空但不冒充正常记录，后者仍保留乙醇骨架。 / Verify atom counts and independent status labels.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rdkit.org/docs/source/rdkit.Chem.SaltRemover.html">RDKit SaltRemover: StripMol and dontRemoveEverything</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

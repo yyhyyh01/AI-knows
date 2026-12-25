@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 合作实验室被画成机构下属部门，导入器把合作写成 partOf | FHIR OrganizationAffiliation is not an Organization.partOf hierarchy | AI知道</title><meta name="description" content="Issue #1548 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 合作实验室被画成机构下属部门，导入器把合作写成 partOf | FHIR OrganizationAffiliation is not an Organization.partOf hierarchy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1548.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 合作实验室被画成机构下属部门，导入器把合作写成 partOf | FHIR OrganizationAffiliation is not an Organization.partOf hierarchy</h1><p class="meta">Issue #1548 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1548">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1548">
+<!-- AIK-DOC:MED-FHIR-ORGANIZATION-AFFILIATION-NONHIERARCHY -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>两家独立机构有合作期限，目录树却把合作方缩进成内部部门；合作结束时又有人尝试从树上删整个机构。 / An independent laboratory appears as a subsidiary after an affiliation is imported as a part-of link.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1；合成服务机构目录，不处理患者或服务分派。 / FHIR R4 4.0.1; synthetic service-directory data, not patient routing.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把实体自身的分支关系保留在 <code>Organization.partOf</code>；两个独立机构之间的合作应建成独立 <code>OrganizationAffiliation</code>，保存两个角色与适用时间。解析时分开处理组织树和合作关系，不因合作失效而删除参与机构。不要把多家参与方塞进一个双边关系记录。 / Keep hierarchical subdivisions separate from inter-organization links. Store each applicable affiliation with its own participants and period, and do not mutate either organization&#39;s identity on expiration.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造机构 A、独立机构 B、A 的内设 C。A 与 B 放一条有结束日的合作记录；目录应在 A 下只列 C，合作列表显示 B。过了结束日不把合作列为有效，但 A、B、C 仍可查到。 / Check that expiry changes the affiliation view without changing the hierarchy or removing either organization.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/organizationaffiliation.html">HL7 R4 OrganizationAffiliation scope and boundaries</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

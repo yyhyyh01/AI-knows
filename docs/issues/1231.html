@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verilator 报 WIDTHTRUNC，12 位采样计数在 8 位端口变小 | A narrow SystemVerilog port truncates the sample count | AI知道</title><meta name="description" content="Issue #1231 · AI软件与工程 · 机械电气 · 有文档依据，本站未实测 · Verilator 报 WIDTHTRUNC，12 位采样计数在 8 位端口变小 | A narrow SystemVerilog port truncates the sample count"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1231.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Verilator 报 WIDTHTRUNC，12 位采样计数在 8 位端口变小 | A narrow SystemVerilog port truncates the sample count</h1><p class="meta">Issue #1231 · AI软件与工程 · 机械电气</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1231">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1231">
+<!-- AIK-DOC:ENG-VERILATOR-WIDTHTRUNC-SAMPLE-COUNTER-BUS -->
+<p>AI软件与工程 · 机械电气</p>
+<h2>现象 / Symptom</h2>
+<p>离线测试台把采集样本总数送成 8 位显示值，跨过 255 后看起来像计数器突然回退。 / A simulated sample counter is correct upstream but wraps at a narrower output.</p>
+<h2>适用环境 / Environment</h2>
+<p>Verilator 5.x 的 WIDTH/WIDTHTRUNC 诊断，SystemVerilog 无符号信号、纯软件测试台。 / Verilator 5.x lint and an unsigned SystemVerilog fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查源声明与接收端宽度。若必须保留总数，端口和相关接收方一并用所需位宽；若合同就是取低 8 位，显式取 [7:0] 并单独记录溢出或取模行为，而不是屏蔽警告冒充保留了计数。 / Widen the interface when the full count is required, or explicitly slice when a modulo output is intentional.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>夹具给 12 位输入 12&#39;h18A，再给 12&#39;h042。窄位对照预期前者 8&#39;h8A；保真路线须分别读回十进制 394、66，并且该赋值不再产生宽度截断诊断。 / Verify lint and the two numeric readbacks separately.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://verilator.org/guide/latest/warnings.html">Verilator：WIDTH/WIDTHTRUNC 异常和尺寸修复</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

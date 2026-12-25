@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 同一类型两张图，入库只剩最后一张 | Key DICOM objects by SOP Instance UID, not SOP Class UID | AI知道</title><meta name="description" content="Issue #1380 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 同一类型两张图，入库只剩最后一张 | Key DICOM objects by SOP Instance UID, not SOP Class UID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1380.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 同一类型两张图，入库只剩最后一张 | Key DICOM objects by SOP Instance UID, not SOP Class UID</h1><p class="meta">Issue #1380 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1380">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1380">
+<!-- AIK-DOC:MED-DICOM-SOP-CLASS-INSTANCE-INDEX -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>导入器把 SOPClassUID 当图像主键，两对象类型相同就互相覆盖；引用也被解到同一张。 / Instances of one SOP Class overwrite one another in an offline index.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 C.12.1 和 10.3，合成文件元数据及引用，不含影像或个人数据。 / Mock DICOM object headers and instance references only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>SOPClassUID (0008,0016) 标识类别，用于选择对象处理规则。SOPInstanceUID (0008,0018) 标识具体对象，用于索引和解析 Referenced SOP Instance UID；另外查引用的类是否一致。相同实例 UID 对应不同内容时报告冲突，不任意覆盖。 / Resolve instance references with the instance identifier, retaining class as a type check.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两条合成对象用同一类 UID，各有不同的实例 UID。分别引用第一个和第二个，验收有两个索引项、每个引用只返回对应对象；给一个类不匹配的引用时应标异常。 / Require two distinct records plus a reported class mismatch in the negative control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.12.html">DICOM PS3.3 C.12 SOP Common</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_10.3.html">DICOM PS3.3 10.3 Instance Reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

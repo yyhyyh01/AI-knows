@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR history 只导入有 resource 的条目，已删目录记录又冒出来 | Preserve bodyless deletion entries in a FHIR history Bundle | AI知道</title><meta name="description" content="Issue #1348 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR history 只导入有 resource 的条目，已删目录记录又冒出来 | Preserve bodyless deletion entries in a FHIR history Bundle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1348.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR history 只导入有 resource 的条目，已删目录记录又冒出来 | Preserve bodyless deletion entries in a FHIR history Bundle</h1><p class="meta">Issue #1348 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1348">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1348">
+<!-- AIK-DOC:MED-FHIR-R4-HISTORY-BUNDLE-DELETE-NO-RESOURCE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>版本清单里有一项没有 <code>entry.resource</code>，历史导入器把它当成坏行跳过，当前视图却仍显示这条已移除的假机构。 / An importer skips a history entry without a resource body, then leaves a removed test record visible.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1，支持版本历史的系统；只解析离线 <code>Bundle.type=history</code>，不向服务器发送写操作。 / R4 history responses from a versioned system, entirely offline and read-only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>版本历史包含移除事件，事件可能只有请求详情而没有资源正文。按 <code>entry.request.method</code> 区分移除事件，从已验证的条目标识关联对象，并保留事件时间和原版本轨迹；没有正文也没有足够标识的断项应单列，不猜对象。 / Treat a bodyless entry with an identified removal event as a history event, not a malformed snapshot; do not infer missing identity or replay the request.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟历史 Bundle：较老项有 <code>Organization/demo</code> 的正文，最新项带同一条目的 <code>request.method=DELETE</code> 和 <code>request.url</code>，无 <code>resource</code>。历史有两项、最新显示为已移除；交换读取顺序不应改掉事件的先后语义。 / A two-entry fixture should retain both events and mark the latest state removed without calling any endpoint.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/http.html#history">HL7 FHIR R4 REST history and version tracking</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

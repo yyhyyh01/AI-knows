@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rsync 整理构建产物，多拷出一层目录导致交付脚本找不到文件 | A source trailing slash selects directory contents in rsync | AI知道</title><meta name="description" content="Issue #1194 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · rsync 整理构建产物，多拷出一层目录导致交付脚本找不到文件 | A source trailing slash selects directory contents in rsync"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1194.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>rsync 整理构建产物，多拷出一层目录导致交付脚本找不到文件 | A source trailing slash selects directory contents in rsync</h1><p class="meta">Issue #1194 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1194">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1194">
+<!-- AIK-DOC:ENG-RSYNC-SOURCE-TRAILING-SLASH-DIRECTORY-LEVEL -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>打包脚本期望 <code>release/item.txt</code>，改过同步命令后文件却落在 <code>release/staging/item.txt</code>。 / A staging folder appears one level deeper than the downstream manifest expects.</p>
+<h2>适用环境 / Environment</h2>
+<p>rsync 3.x，本机目录到已存在的本机目录；源目录真实存在，不是 glob 或远端模块。 / Local-to-local rsync into an existing directory.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>源写 <code>staging</code> 会把目录名带进已有目标，写 <code>staging/</code> 才是拷目录内容。保持目标和清单里的相对路径约定，在临时目录先用 <code>-an --itemize-changes</code> 看清预计层级；不需要也不要加 <code>--delete</code>。 / Choose the source spelling deliberately, and preview the exact folder structure with a dry run.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时工作区建立 <code>staging/item.txt</code>，再建两个空目标 <code>outA/</code>、<code>outB/</code>。分别拷 <code>staging</code> 到 A、<code>staging/</code> 到 B，断言 A 的文件是 <code>outA/staging/item.txt</code>、B 的是 <code>outB/item.txt</code>，内容一致。 / Assert distinct relative paths and identical bytes in two isolated destinations.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://download.samba.org/pub/rsync/rsync.1">rsync official manual: source trailing slash</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

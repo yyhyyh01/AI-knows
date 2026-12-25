@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FITS 模拟探测器的 0 读成 -32768 | Respect FITS pseudo-unsigned BZERO scaling | AI知道</title><meta name="description" content="Issue #1333 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · FITS 模拟探测器的 0 读成 -32768 | Respect FITS pseudo-unsigned BZERO scaling"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1333.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FITS 模拟探测器的 0 读成 -32768 | Respect FITS pseudo-unsigned BZERO scaling</h1><p class="meta">Issue #1333 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1333">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1333">
+<!-- AIK-DOC:MED-ASTROPY-FITS-BZERO-PSEUDO-UNSIGNED -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>手工按 BITPIX=16 将文件字节读为有符号整数，结果把探测器合成数据的无符号零解释成负数。 / Reading BITPIX=16 as raw signed data changes the synthetic detector’s unsigned zero into a negative value.</p>
+<h2>适用环境 / Environment</h2>
+<p>Astropy 8.x <code>astropy.io.fits</code>，IMAGE HDU <code>BITPIX=16, BSCALE=1, BZERO=32768</code>；合成探测器数据。 / Astropy 8.x with a synthetic 16-bit pseudo-unsigned image HDU.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>区分物理值和存储值。要无符号值时，用 <code>fits.open(..., uint=True, memmap=False)</code> 的标准缩放读取；做原始字节核对才用 <code>do_not_scale_image_data=True</code>。不把已经解码的数据再加一次 BZERO。 / Use normal unsigned/scaled reads for logical counts, reserve raw reads for byte audits, and do not add BZERO a second time.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把 <code>uint16 [0,32768,65535]</code> 写进合成 FITS 图像并重新打开；逻辑读取应为原三值，禁用缩放读出的存储值应为 <code>[-32768,0,32767]</code>。用相同数据核对边界和类型。 / Reopen a synthetic FITS file and require the three logical counts and their distinct raw signed representation.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.astropy.org/en/stable/io/fits/usage/image.html">Astropy FITS：Scaled Data</a></li>
+<li><a href="https://docs.astropy.org/en/stable/io/fits/api/files.html">Astropy FITS：文件打开选项</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

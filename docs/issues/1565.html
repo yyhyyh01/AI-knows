@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OAI-PMH 文献增量日期加上秒反而报 badArgument | Use repository-declared granularity when harvesting OAI-PMH metadata | AI知道</title><meta name="description" content="Issue #1565 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · OAI-PMH 文献增量日期加上秒反而报 badArgument | Use repository-declared granularity when harvesting OAI-PMH metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1565.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>OAI-PMH 文献增量日期加上秒反而报 badArgument | Use repository-declared granularity when harvesting OAI-PMH metadata</h1><p class="meta">Issue #1565 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1565">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1565">
+<!-- AIK-DOC:MED-OAI-PMH-DAY-GRANULARITY-BOUNDARY -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>文献镜像自上次同步改成精确到秒的起止时间，老仓库的合成回放报参数错误；同一天的更正资料未进入本地书目。 / A metadata harvester sends second-level bounds to a repository that only supports day-level selection.</p>
+<h2>适用环境 / Environment</h2>
+<p>OAI-PMH 2.0 公共书目格式，离线回放 <code>Identify</code> 与 <code>ListRecords</code>。 / OAI-PMH 2.0 library metadata; offline Identify and ListRecords fixtures.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>从 <code>Identify.granularity</code> 读仓库支持精度。若只支持日，两个边界用同粒度的 UTC 日期，边界按包含处理；本地以仓库、记录标识和格式去重或更新；别对不支持秒的站点用更精细的戳硬切，也别为了去重而整天跳过边界日。 / Use the precision supported by the repository and consistent UTC bounds. Treat both ends as inclusive and reconcile repeated records by identity and metadata format.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟只支持日的仓库返回 <code>YYYY-MM-DD</code>；同一个边界日用 UTC 日期回放应成功，而加 <code>T00:00:00Z</code> 的过细请求应报 badArgument。两轮都载入同日条目时验收旧条目更新、新条目保留，不重复加行。 / Check that the day-level request succeeds, the overprecise request is rejected, and overlapping windows do not drop corrections.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.openarchives.org/OAI/openarchivesprotocol.html#SelectiveHarvesting">OAI-PMH datestamp selective harvesting and UTCdatetime</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

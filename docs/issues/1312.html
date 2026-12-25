@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIDS events.tsv 去掉预热帧后，事件仍整体晚四秒 | Anchor BIDS events to the first stored sample | AI知道</title><meta name="description" content="Issue #1312 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · BIDS events.tsv 去掉预热帧后，事件仍整体晚四秒 | Anchor BIDS events to the first stored sample"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1312.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>BIDS events.tsv 去掉预热帧后，事件仍整体晚四秒 | Anchor BIDS events to the first stored sample</h1><p class="meta">Issue #1312 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1312">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1312">
+<!-- AIK-DOC:MED-BIDS-EVENTS-ONSET-FIRST-STORED-SAMPLE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成记录从硬件采集起点记时，但导出的任务数据去掉了前两帧，事件表原样复制后与保存数据整体错四秒。 / A synthetic event log uses acquisition start, but two discarded leading volumes shift its timestamps by four seconds relative to the exported data.</p>
+<h2>适用环境 / Environment</h2>
+<p>BIDS 1.11.2 <code>events.tsv</code>，已有同一时基下的合成事件与实际保留帧时间；此处只验文件对齐。 / BIDS 1.11.2 events files with synthetic event and stored-frame times on the same clock; file alignment only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>从每个原始事件时间减去对应任务文件第一条已保存记录的时刻，再写秒单位 <code>onset</code>。不要无条件用固定预热帧数，确认每份文件真正保存的起点；负值合法，不强行截为零。 / Subtract the actual first stored sample time from each event time and write seconds. Determine the start from each recorded file instead of assuming a fixed discard count; valid negative onsets must not be clamped.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成采集时间 <code>0,2,4,6,8</code> 秒，保存从 4 秒起；原日志事件在 2 秒、6 秒。要求输出 onset 为 <code>-2</code>、<code>2</code> 秒，且 <code>onset=0</code> 对应第一张保存帧。 / For acquired frames at 0, 2, 4, 6 and 8 seconds and storage starting at 4, events at 2 and 6 must become −2 and +2 seconds.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://bids-specification.readthedocs.io/en/stable/modality-agnostic-files/events.html">BIDS specification：Events onset definition</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

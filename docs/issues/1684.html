@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheets UpdateCells 只传第一行，范围里的下一行却被清空 | Sheets UpdateCellsRequest clears masked fields in uncovered cells of a range | AI知道</title><meta name="description" content="Issue #1684 · AI办公 · 表格接口 · 有文档依据，本站未实测 · Sheets UpdateCells 只传第一行，范围里的下一行却被清空 | Sheets UpdateCellsRequest clears masked fields in uncovered cells of a range"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1684.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Sheets UpdateCells 只传第一行，范围里的下一行却被清空 | Sheets UpdateCellsRequest clears masked fields in uncovered cells of a range</h1><p class="meta">Issue #1684 · AI办公 · 表格接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1684">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1684">
+<!-- AIK-DOC:OFFICE-SHEETS-UPDATECELLS-RANGE-UNSENT-FIELD-CLEARED -->
+<p>AI办公 · 表格接口</p>
+<h2>现象 / Symptom</h2>
+<p>更新表头旁一格时，批处理指定了更大的 range，但 payload 只包含一格；原本未编辑的下一行值消失。</p>
+<p>A one-cell patch unexpectedly clears the following row because the request describes a larger range than the data supplied.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Sheets API v4 <code>spreadsheets.batchUpdate</code> 中的 <code>UpdateCellsRequest</code>；不是 <code>spreadsheets.values.update</code>。</p>
+<p>Google Sheets API v4 <code>UpdateCellsRequest</code> inside <code>spreadsheets.batchUpdate</code>, not the values.update endpoint.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>range</code> 覆盖的格若没有对应数据，<code>fields</code> 指定的字段会被清空。只更新单点时用 <code>start</code> 加精确数量的 CellData 和字段名；如确需矩形替换，显式验证边界和负例。写值时不要把掩码扩大到格式和备注。</p>
+<p>For a small patch, use <code>start</code>, the exact CellData block, and a narrow field mask. A <code>range</code> patch clears the masked properties of uncovered cells. A rectangle replacement should explicitly validate the intended boundaries before execution.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线构造 B1=旧标题、B2=保留，且 B2 有黄色填充。对 <code>range=B1:B2</code>、只传 B1、掩码 <code>userEnteredValue</code> 的合同模拟应仅清空 B2 的值，不清格式；以 <code>start=B1</code> 发送一格的修正版应保留 B2 两项。</p>
+<p>In an offline contract fixture, let B1 be the old label and give B2 a value and yellow fill. A B1:B2 range request with only B1 data and a <code>userEnteredValue</code> mask should model blanking B2’s value only. The one-cell <code>start=B1</code> version must retain both B2 properties.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/request#UpdateCellsRequest">Google: UpdateCellsRequest fields, start and range semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

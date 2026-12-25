@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DailyMed SPL 版本历史只剩一行 | Key historical label metadata by both setid and spl_version | AI知道</title><meta name="description" content="Issue #1345 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · DailyMed SPL 版本历史只剩一行 | Key historical label metadata by both setid and spl_version"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1345.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DailyMed SPL 版本历史只剩一行 | Key historical label metadata by both setid and spl_version</h1><p class="meta">Issue #1345 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1345">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1345">
+<!-- AIK-DOC:MED-DAILYMED-SPL-HISTORY-VERSION-KEY -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>同步公开目录的历史列表时，数据库只按 <code>setid</code> UPSERT，后来的版本覆盖了此前版本的元数据。 / An ingest keyed only by SET ID overwrites earlier catalog version records when importing SPL history.</p>
+<h2>适用环境 / Environment</h2>
+<p>美国 NLM DailyMed REST v2 <code>/spls/{SETID}/history</code> 的目录元数据；使用模拟响应，不作药物建议。 / NLM DailyMed REST v2 history metadata with offline mock responses only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>历史表按 <code>setid + spl_version</code> 保存，并把原版本令牌与发布时间保留；同一版本重跑才覆盖该行。如果另做当前版本视图，独立计算，不删历史。历史清单记录不是那个版本的完整标签正文。 / Use a composite history key, retain the source version token and date, and keep any current-version view separate. Metadata rows are not archived full label texts.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟一个 SET ID 返回版本字符串 <code>&quot;2&quot;</code>、<code>&quot;10&quot;</code>，再重复导入 <code>&quot;10&quot;</code>。要求历史仍为两行；若本地最新视图按数字版本排序，得到 10 而非按字符串得 2。 / Replaying version 10 must not duplicate it or erase version 2; a numeric latest view over the fixture selects 10.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.dailymed.nlm.nih.gov/dailymed/webservices-help/v2/spls_setid_history_api.cfm">NLM DailyMed v2：SPL history 与 spl_version</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

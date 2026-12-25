@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darwin Core 观察表一排序，子事件挂错上级 | Build event hierarchy from parentEventID | AI知道</title><meta name="description" content="Issue #1414 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · Darwin Core 观察表一排序，子事件挂错上级 | Build event hierarchy from parentEventID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1414.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Darwin Core 观察表一排序，子事件挂错上级 | Build event hierarchy from parentEventID</h1><p class="meta">Issue #1414 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1414">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1414">
+<!-- AIK-DOC:MED-DARWINCORE-PARENT-EVENT-ID-NOT-ROW-ORDER -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>树木观测表导入时用上方最近一行作为父事件；按名称重排后，子样方全部挂到另一组。 / An ecology-data importer takes the preceding row as the parent event, so sorting observations changes the hierarchy.</p>
+<h2>适用环境 / Environment</h2>
+<p>TDWG Darwin Core <code>eventID</code> / <code>parentEventID</code>；虚构公园树木观察记录，不含真实地点或实验流程。 / Darwin Core event metadata with fictional park observation records and no actual locations.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先建数据集内 <code>eventID</code> 索引，再按子事件的 <code>parentEventID</code> 查父节点；若使用跨数据集共享 ID，先确认命名空间。缺失父、重复 ID 或循环引用单列质量问题，不在导入时修改父子关系；没有父值的正常根节点另计。 / Index event identifiers first and resolve parents by the declared ID, not by row order or ID typography. Flag broken links and cycles separately from legitimate roots.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>随机顺序给子 T2（父 P）、无父的 P、子 T1（父 P）以及孤立子 Q（父 Z）。图只有 P→T1、P→T2 两条有效边，Q 进入未解析清单，调整行序后结果不变。 / Require a stable two-edge hierarchy and one unresolved reference across row permutations.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dwc.tdwg.org/terms/#dwc:parentEventID">TDWG Darwin Core terms: eventID and parentEventID</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

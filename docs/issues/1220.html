@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenSCAD 三维几何正常，projection(cut=true) 导出的截面却是空的 | A cut projection only intersects the model at Z=0 | AI知道</title><meta name="description" content="Issue #1220 · AI软件与工程 · 机械与工业仿真 · 有文档依据，本站未实测 · OpenSCAD 三维几何正常，projection(cut=true) 导出的截面却是空的 | A cut projection only intersects the model at Z=0"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1220.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>OpenSCAD 三维几何正常，projection(cut=true) 导出的截面却是空的 | A cut projection only intersects the model at Z=0</h1><p class="meta">Issue #1220 · AI软件与工程 · 机械与工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1220">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1220">
+<!-- AIK-DOC:ENG-OPENSCAD-PROJECTION-CUT-ZERO-PLANE -->
+<p>AI软件与工程 · 机械与工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>零件在上方离开 XY 平面时，三维视图看得到，切面导出的二维形状却没有轮廓。 / A valid solid can miss the fixed cutting plane entirely.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenSCAD 2021.01 及兼容语法；只讨论抽象长方体二维轮廓，区别截面与投影外形。 / OpenSCAD projection syntax with a simple synthetic solid.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>想要特定标高的截面，先把模型该高度移到 <code>z=0</code>，再用 <code>projection(cut=true)</code>；若需要完整俯视外形，使用 <code>cut=false</code>。不可把投影外形当作局部高度的截面。 / Move the requested section height to the cutting plane, or use an uncut projection for the silhouette.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>将居中的 <code>20×10×2</code> 长方体抬到 <code>z=5</code>。直接 <code>cut=true</code> 预期无轮廓，将同一几何再沿 Z 移 <code>-5</code> 后截面应有一个 <code>20×10</code> 外框；用轮廓和尺寸验收，不只看文件是否生成。 / Compare empty and translated sections of the same offline solid.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openscad.org/documentation.html">OpenSCAD 官方文档索引</a></li>
+<li><a href="https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/3D_to_2D_Projection">OpenSCAD User Manual：3D to 2D Projection</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

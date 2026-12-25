@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ImageMagick 缩小高反差字卡后灰边变暗：要判断是不是在 sRGB 编码值上求了平均 | ImageMagick sRGB-domain downsampling can darken a high-contrast graphic edge | AI知道</title><meta name="description" content="Issue #1642 · AI影视 · 素材处理 · 有文档依据，本站未实测 · ImageMagick 缩小高反差字卡后灰边变暗：要判断是不是在 sRGB 编码值上求了平均 | ImageMagick sRGB-domain downsampling can darken a high-contrast graphic edge"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1642.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>ImageMagick 缩小高反差字卡后灰边变暗：要判断是不是在 sRGB 编码值上求了平均 | ImageMagick sRGB-domain downsampling can darken a high-contrast graphic edge</h1><p class="meta">Issue #1642 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1642">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1642">
+<!-- AIK-DOC:FILM-IMAGEMAGICK-LINEAR-LIGHT-BOX-DOWNSCALE -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>细白线缩成预览后，比按光量混合的参考图暗很多；尺寸和缩放滤镜名称都一样。 / A high-contrast graphic edge looks darker than the light-linear reference at the same dimensions.</p>
+<h2>适用环境 / Environment</h2>
+<p>ImageMagick 7，已确认输入像素为 sRGB；测试用无 Alpha 的合成黑白平面。 / ImageMagick 7, a known sRGB input, and a synthetic opaque black/white test plate.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>要保亮度合成时，先用 -colorspace RGB 转到线性 RGB，再做同一个缩放，最后 -colorspace sRGB 回到交付空间。仅重新标记颜色空间不转换像素。来源如果是其他 ICC 色域或已经线性，不要照抄额外解码步骤；先核对颜色链。</p>
+<p>For a light-linear average of a known sRGB source, convert to linear RGB before the same resize, then convert back to sRGB for delivery. Relabeling does not transform samples. For already-linear or differently profiled material, resolve that color path first.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一张 64×64 不透明图，左黑右白；两组都用 Box 下采样到 1×1，比较标准 8 位 sRGB 输出。编码值直接平均预期约 128，线性平均再编码预期约 188；允许少量量化差，记录构建量化精度。</p>
+<p>Create a 64×64 opaque half-black, half-white plate and box-downsample each branch to 1×1. Read the final sRGB code values: about 128 for a direct code average and about 188 after a linear-light average and re-encoding, allowing small quantization differences.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://usage.imagemagick.org/resize/">ImageMagick Examples: resizing with colorspace correction</a></li>
+<li><a href="https://imagemagick.org/script/color-management.php">ImageMagick: color management</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git 加了 .gitignore，已提交的生成文件还是出现在 git status | Git ignore rules do not untrack an existing file | AI知道</title><meta name="description" content="Issue #1047 · AI软件与工程 · 版本控制与协作 · 有文档依据，本站未实测 · Git 加了 .gitignore，已提交的生成文件还是出现在 git status | Git ignore rules do not untrack an existing file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1047.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Git 加了 .gitignore，已提交的生成文件还是出现在 git status | Git ignore rules do not untrack an existing file</h1><p class="meta">Issue #1047 · AI软件与工程 · 版本控制与协作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1047">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1047">
+<!-- AIK-DOC:ENG-GIT-TRACKED-FILE-IGNORE-DOES-NOT-UNTRACK -->
+<p>AI软件与工程 · 版本控制与协作</p>
+<h2>现象 / Symptom</h2>
+<p>把 <code>build-info.txt</code> 加进 <code>.gitignore</code> 后，每次构建仍显示它有改动。 / An ignore rule was added for a generated file, but each build still modifies a tracked path.</p>
+<h2>适用环境 / Environment</h2>
+<p>Git 2.51；普通工作树，生成文件以前已提交。 / Git 2.51, ordinary working tree; the generated file had already been committed.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先用 <code>git ls-files -- build-info.txt</code> 查索引，再用 <code>git check-ignore -v --no-index -- build-info.txt</code> 单查规则。若文件就该继续受版本管理，不用忽略；若确认它是可再生输出并允许取消跟踪，可审查只移除索引记录的 <code>git rm --cached -- build-info.txt</code>。这会暂存删除，需单独审查，不能当作清除历史。 / Check tracking and pattern matching separately. If the artifact should be untracked, review the staged removal from the index while keeping the local copy; it does not erase past commits.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用一次性仓库提交一个文本文件，再加忽略规则并修改它；应同时看到索引仍含该路径、规则确实匹配。仅在该夹具内移出索引，断言文件仍在磁盘、索引不再列出它，且暂存删除符合预期。 / In a disposable repo, show that both tracking and an ignore match can coexist, then verify the file stays on disk after the intentional index removal.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://git-scm.com/docs/gitignore">Git：忽略规则</a></li>
+<li><a href="https://git-scm.com/docs/git-check-ignore">Git：排查忽略匹配</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

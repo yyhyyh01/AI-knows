@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Babel 转换后两个 SDF 条目还在一个文件 | Use -m when the importer requires one SDF record per file | AI知道</title><meta name="description" content="Issue #1340 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · Open Babel 转换后两个 SDF 条目还在一个文件 | Use -m when the importer requires one SDF record per file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1340.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Open Babel 转换后两个 SDF 条目还在一个文件 | Use -m when the importer requires one SDF record per file</h1><p class="meta">Issue #1340 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1340">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1340">
+<!-- AIK-DOC:MED-OBABEL-SDF-MULTIRECORD-SPLIT-M -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>导入器约定每文件一条结构，默认转换输出却把两条保留在一份 SDF；下游只登记了第一条。 / A one-record-per-file importer reads only the first structure from a multi-record SDF conversion.</p>
+<h2>适用环境 / Environment</h2>
+<p>Open Babel 3.x 命令行与本地 SDF；输入由水、乙醇两条虚构目录记录组成，不做化学反应或实验。 / Open Babel 3.x, local SDF records using ordinary example compounds.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>确需每文件一条时，在空输出目录里用 <code>obabel input.sdf -O part.sdf -m</code>，按工具生成的文件逐个读回；不要把成功退出码或文件存在当作记录数校验。若消费者会逐条迭代 SDF，就可保留单文件。 / Use -m only for single-record consumers and verify every generated file; keep the original multi-record format when the consumer can iterate it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用含两条已知标题的 SDF。期待生成恰好两个输出文件、每个恰好一条记录，读回标题集合和输入相同；不用预设要从哪个数字开始命名。 / Require two output files with one record each and the same two record titles as input.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openbabel.org/docs/Command-line_tools/babel.html">Open Babel CLI：-m produce multiple output files</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

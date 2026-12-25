@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remotion 文件名有 # 时渲染找不到图：v4 的 staticFile 别提前编码 | Remotion v4 staticFile double-encodes pre-escaped asset names | AI知道</title><meta name="description" content="Issue #1665 · AI影视 · 素材处理 · 有文档依据，本站未实测 · Remotion 文件名有 # 时渲染找不到图：v4 的 staticFile 别提前编码 | Remotion v4 staticFile double-encodes pre-escaped asset names"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1665.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Remotion 文件名有 # 时渲染找不到图：v4 的 staticFile 别提前编码 | Remotion v4 staticFile double-encodes pre-escaped asset names</h1><p class="meta">Issue #1665 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1665">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1665">
+<!-- AIK-DOC:FILM-REMOTION-STATICFILE-PREENCODED-DOUBLE-ESCAPE -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>本地文件存在，普通文件名能渲染，带 # 的片头图用手工 URL 转义后却读不到。</p>
+<p>A local title image with a hash in its name is present on disk but fails to load after manual URL escaping.</p>
+<h2>适用环境 / Environment</h2>
+<p>Remotion 4.x，资产在项目的 public/ 下，通过 staticFile 给 Img 传 URL。</p>
+<p>Remotion 4.x with a file in the project public directory and an Img URL generated with staticFile.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把原文件名交给 staticFile，v4 会自行转义 URL。不要把 # 替成 %23 再传给它，否则百分号也作为文件名的一部分被编码。也不要用绝对磁盘路径代替本地站点的资源地址。</p>
+<p>Pass the actual filename to staticFile; v4 escapes it. Do not turn # into %23 before calling the helper, because the percent sign itself is then encoded. Avoid replacing the bundled URL with a machine-specific path.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把本地纯绿色 PNG 存为 public/plate#A.png，渲染同一无声片头。原名支路 URL 中 # 要编码一次，抽查输出为绿色且无资源错误；传 plate%23A.png 的对照会请求不同路径。</p>
+<p>Place a solid green PNG at public/plate#A.png and render a silent title. The raw-name branch should request a once-escaped URL and show green. Verify that the pre-escaped control resolves to a different path.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.remotion.dev/docs/staticfile#handling-uri-unsafe-characters">Remotion staticFile: v4 handling of URI-unsafe characters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

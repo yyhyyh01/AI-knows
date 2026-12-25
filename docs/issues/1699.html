@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XlsxWriter 写入审计记录，网址文本却变成可点击链接 | XlsxWriter write() turns URL-shaped text into hyperlinks by default | AI知道</title><meta name="description" content="Issue #1699 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · XlsxWriter 写入审计记录，网址文本却变成可点击链接 | XlsxWriter write() turns URL-shaped text into hyperlinks by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1699.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>XlsxWriter 写入审计记录，网址文本却变成可点击链接 | XlsxWriter write() turns URL-shaped text into hyperlinks by default</h1><p class="meta">Issue #1699 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1699">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1699">
+<!-- AIK-DOC:OFFICE-XLSXWRITER-DISABLE-AUTOMATIC-URL-TYPE -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>把用户给的 URL 作为普通文字留在审计列，导出后该单元格有可点击目标，虽然脚本只调用了 <code>write()</code>。</p>
+<p>An audit column was intended to store inert URL text, but the exported cell has a clickable target even though the script used only <code>write()</code>.</p>
+<h2>适用环境 / Environment</h2>
+<p>XlsxWriter 3.x，对获授权的本地 XLSX 导出，要求该列是原始字符串。</p>
+<p>XlsxWriter 3.x, a local XLSX export that requires literal text in this column.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>通用 <code>write()</code> 会识别 URL。只在特定列需要原样文本时用 <code>write_string()</code>；所有隐式 URL 都该禁用时设工作簿 <code>strings_to_urls=False</code>。需要可点击的已知链接再按列明确调用 <code>write_url()</code>。这只处理自动链接，不是其他内容类型的防护。</p>
+<p>Use <code>write_string()</code> for the literal column, or turn off <code>strings_to_urls</code> if implicit hyperlinks are unwanted across the workbook. Keep intentional links explicit with <code>write_url()</code>. This change concerns hyperlink inference only.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成文本 <code>https://example.invalid/reference</code>，在一列用默认 <code>write()</code> 作为对照、另一列用 <code>write_string()</code>。离线读回两格字符串相同，但只对照项有 hyperlinked target；无需访问该地址。</p>
+<p>Write <code>https://example.invalid/reference</code> through default <code>write()</code> and through <code>write_string()</code> in a scratch file. Read it offline and require equal text but a hyperlink target only in the default control; never visit the URL.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://xlsxwriter.readthedocs.io/workbook.html">XlsxWriter: Workbook options and URL conversion</a></li>
+<li><a href="https://xlsxwriter.readthedocs.io/worksheet.html">XlsxWriter: Worksheet.write and write_string</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

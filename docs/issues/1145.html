@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy 做 PCHIP 标定插值时报 x must be strictly increasing，排序后仍失败 | Sorting is not enough when SciPy PchipInterpolator sees duplicate sample positions | AI知道</title><meta name="description" content="Issue #1145 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · SciPy 做 PCHIP 标定插值时报 x must be strictly increasing，排序后仍失败 | Sorting is not enough when SciPy PchipInterpolator sees duplicate sample positions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1145.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SciPy 做 PCHIP 标定插值时报 x must be strictly increasing，排序后仍失败 | Sorting is not enough when SciPy PchipInterpolator sees duplicate sample positions</h1><p class="meta">Issue #1145 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1145">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1145">
+<!-- AIK-DOC:ENG-SCIPY-PCHIP-DUPLICATE-SAMPLE-X -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>SciPy 做 PCHIP 标定插值时报 x must be strictly increasing，排序后仍失败。 / Sorting is not enough when SciPy PchipInterpolator sees duplicate sample positions.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy 1.15.3 <code>PchipInterpolator</code>，横轴是一维标定位置，两个采集文件可能包含同一采样点。 / SciPy 1.15.3 PCHIP with one-dimensional possibly repeated sample coordinates.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>PCHIP 要求横轴严格递增，排序不会去掉相等值。先把 x 与 y 成对排序并按实际测量规格核对重复位置；可合并完全相同的样本，冲突值要按标定规则处理或显式报错，不盲目平均或给重复 x 加微小量蒙混。 / Deduplicate identical measurements and explicitly handle disagreements before interpolation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <code>x=[0,1,1,2]</code>、<code>y=[0,1,1,4]</code>。修复后横轴应为 <code>[0,1,2]</code> 并在三个结点还原 <code>[0,1,4]</code>。第二个夹具把其中一个 x=1 的 y 改成 2，要求进入明确冲突分支而不是静默接受。 / Verify knot values on identical duplicates and fail deliberately on conflicting duplicates.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.interpolate.PchipInterpolator.html">SciPy 1.15.3 PchipInterpolator</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

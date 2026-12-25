@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIfTI-1 qform 体素间距正确，第三轴却上下反了 | Preserve the qfac sign when decoding NIfTI-1 qform | AI知道</title><meta name="description" content="Issue #1406 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NIfTI-1 qform 体素间距正确，第三轴却上下反了 | Preserve the qfac sign when decoding NIfTI-1 qform"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1406.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NIfTI-1 qform 体素间距正确，第三轴却上下反了 | Preserve the qfac sign when decoding NIfTI-1 qform</h1><p class="meta">Issue #1406 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1406">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1406">
+<!-- AIK-DOC:MED-NIFTI1-QFORM-QFAC-THIRD-AXIS-SIGN -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>自写仿射读取器只取 <code>pixdim[1:4]</code> 的三个正间距，影像阵列形状没变，但人工标记沿 k 轴的物理坐标方向反了。 / A loader keeps positive voxel spacings but drops the qform handedness sign, reversing the physical direction of the synthetic k-axis marker.</p>
+<h2>适用环境 / Environment</h2>
+<p>NIfTI-1 的 qform（<code>qform_code&gt;0</code>）；合成小数组与单位旋转，不讨论 sform 选择或临床坐标。 / Active NIfTI-1 qform only; a small artificial array with an identity quaternion.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>pixdim[0]</code> 存储 <code>qfac</code>；组装 qform 时将它乘到第三个缩放项上，再乘四元数旋转并加 <code>qoffset_*</code>。不要把第三列符号当成非法间距而取绝对值，也不要反转原像素数组来补偿丢失的变换。已有库时优先读其 qform 并独立比较映射点。 / Apply the qfac sign to the third scale inside the quaternion transform before adding the offset. Do not erase the sign or compensate by reversing pixel storage.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设单位旋转、间距 <code>(2,3,4)</code>、偏移 <code>(10,20,30)</code>、<code>qfac=-1</code>。原点应为 <code>(10,20,30)</code>，体素 <code>(0,0,1)</code> 应为 <code>(10,20,26)</code>；切换为 <code>qfac=+1</code> 才为 <code>(10,20,34)</code>。 / Check the origin and the physical position of one known voxel for both signs while keeping the voxel storage identical.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/qsform.html/document_view.html">NIfTI-1 official qform/sform field documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

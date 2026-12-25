@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 稀疏切片图拼错格，TILED_SPARSE 不能按帧号摆瓦片 | Place DICOM TILED_SPARSE tiles using per-frame slide positions | AI知道</title><meta name="description" content="Issue #1554 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 稀疏切片图拼错格，TILED_SPARSE 不能按帧号摆瓦片 | Place DICOM TILED_SPARSE tiles using per-frame slide positions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1554.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 稀疏切片图拼错格，TILED_SPARSE 不能按帧号摆瓦片 | Place DICOM TILED_SPARSE tiles using per-frame slide positions</h1><p class="meta">Issue #1554 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1554">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1554">
+<!-- AIK-DOC:MED-DICOM-TILED-SPARSE-POSITION-NOT-FRAME-ORDER -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>一个人造大图只保留右上和左下两块。程序按第几帧从左到右补格，结果两块都出现在第一排。 / Two tiles in a sparse synthetic mosaic are drawn in the first row when their frame order is used as placement.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM 多帧切片坐标；PS3.3 C.7.6.17.3；只用合成栅格。 / DICOM tiled slide coordinates, PS3.3 C.7.6.17.3; synthetic mosaic only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在 <code>TILED_SPARSE</code> 或标准所述未声明情形中，从每帧功能组解析实际位置，区分光路和焦面；不能套 <code>TILED_FULL</code> 的隐含顺序。按 <code>Plane Position (Slide)</code> 的总像素矩阵行列映射坐标，正确转换一基索引，未出现的格留空而非编造像素。 / Use explicit per-frame slide position and, when relevant, optical path and focal-plane metadata. Do not assume a full-raster order or invent missing tiles.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 4×4 人造总矩阵、块大小 2×2；第一帧标记值 A 坐标 (行3,列1)，第二帧 B 在 (行1,列3)。验收只有左下 A、右上 B，另两块无数据；交换帧存储顺序后布局不变。 / Swap the two stored frames and verify the same mosaic positions and missing-tile mask.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/2020a/output/chtml/part03/sect_C.7.6.17.3.html">DICOM PS3.3 tiled location rules</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/2025b/output/chtml/part03/sect_C.8.12.6.html">DICOM slide coordinate plane position</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

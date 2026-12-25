@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CMake 配置阶段第二个 COMMAND 读到旧文件，明明第一个负责生成 | Multiple COMMAND clauses in CMake execute_process form a concurrent pipeline | AI知道</title><meta name="description" content="Issue #1124 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · CMake 配置阶段第二个 COMMAND 读到旧文件，明明第一个负责生成 | Multiple COMMAND clauses in CMake execute_process form a concurrent pipeline"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1124.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CMake 配置阶段第二个 COMMAND 读到旧文件，明明第一个负责生成 | Multiple COMMAND clauses in CMake execute_process form a concurrent pipeline</h1><p class="meta">Issue #1124 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1124">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1124">
+<!-- AIK-DOC:ENG-CMAKE-EXECUTE-PROCESS-COMMANDS-PIPELINE -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>CMake 配置阶段第二个 COMMAND 读到旧文件，明明第一个负责生成。 / Multiple COMMAND clauses in CMake execute_process form a concurrent pipeline.</p>
+<h2>适用环境 / Environment</h2>
+<p>CMake 3.31 文档所述接口；依赖关系发生在 configure 阶段，而非生成后的构建规则。 / CMake 3.31 execute_process during configuration.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>一个 <code>execute_process</code> 中的多个 <code>COMMAND</code> 并发启动，前一进程的标准输出接给后一进程，不保证前一个已退出。若后一步需要已落盘的清单，分成两个单命令调用，分别检查 <code>RESULT_VARIABLE</code>，仅第一步成功才执行第二步；若实际发生于 build 阶段，改用正确声明依赖和输出的构建规则。 / Use separate calls and explicit first-step success before consuming its file.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在新目录拿本地脚本产生固定标记，第二步只读该文件。成功路径验证第二步读到本次标记；故意让第一步返回非零，要求配置失败且第二步的标记文件不存在，不能把最后一道命令的退出码当整个过程成功。 / Verify expected content on success and prove the consumer never runs after a producer failure.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cmake.org/cmake/help/v3.31/command/execute_process.html">CMake 3.31 execute_process</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

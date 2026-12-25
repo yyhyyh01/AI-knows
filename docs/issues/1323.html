@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 两个场地的 #org 被解析成同一家机构 | Contained #id references are scoped to their own container | AI知道</title><meta name="description" content="Issue #1323 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 两个场地的 #org 被解析成同一家机构 | Contained #id references are scoped to their own container"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1323.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 两个场地的 #org 被解析成同一家机构 | Contained #id references are scoped to their own container</h1><p class="meta">Issue #1323 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1323">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1323">
+<!-- AIK-DOC:MED-FHIR-CONTAINED-FRAGMENT-SCOPE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>导入一个 Bundle 后，两个场地都用 <code>managingOrganization.reference=&quot;#org&quot;</code>，全局 ID 表把先读到的机构覆盖了。 / Two fictional Location entries both refer to #org; indexing contained IDs globally overwrites one organization.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1，合成 Location 和 contained Organization，不做外部请求。 / FHIR R4, with fictional Location and contained Organization entries, no network resolution.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>遇到片段引用，在当前资源容器的 <code>contained</code> 里按 <code>id</code> 解析，不跨 <code>Bundle.entry.resource</code> 边界，也不把片段拼到 REST 根地址请求；缓存键包含容器的身份。缺失目标按未解析处理，不能借邻近条目补上。 / Resolve a fragment inside the current container, never across Bundle entries or through the REST base URL. Key any cache by container identity too; a missing local target stays unresolved.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造场地 A、B，各自包含同名 <code>id=org</code> 且机构名分别为 Alpha、Beta。期望 A→Alpha、B→Beta；删掉 A 的 contained 机构后，A 应未解析，B 不变。 / A and B each contain id org with distinct names. Require separate resolution; removing A’s contained target leaves only A unresolved.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/references.html#contained">HL7 FHIR R4：Contained resources</a></li>
+<li><a href="https://hl7.org/fhir/R4/location-definitions.html#Location.managingOrganization">HL7 FHIR R4：Location.managingOrganization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR Organization 只有一个 endpoint，XML 转 JSON 后字段验不过 | Keep a singleton FHIR Organization.endpoint in an array | AI知道</title><meta name="description" content="Issue #1448 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR Organization 只有一个 endpoint，XML 转 JSON 后字段验不过 | Keep a singleton FHIR Organization.endpoint in an array"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1448.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR Organization 只有一个 endpoint，XML 转 JSON 后字段验不过 | Keep a singleton FHIR Organization.endpoint in an array</h1><p class="meta">Issue #1448 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1448">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1448">
+<!-- AIK-DOC:MED-FHIR-R4-JSON-SINGLETON-REFERENCE-ARRAY -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>通用 XML 转 JSON 工具遇到一个 <code>endpoint</code> 时输出对象，遇到两个才输出数组，导致消费方只在单条时出错。 / A generic converter changes the type of <code>endpoint</code> from an array to an object when one endpoint is present.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 Organization JSON；离线引用样本，不调用 Endpoint。 / FHIR R4 serialization of synthetic Organization references, without resolving them.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>Organization.endpoint</code> 的最大基数不是 1，所以 JSON 用数组，包括只出现一项的情况。根据资源元素基数选择 JSON 形状，不根据本次的实例数猜测。没有值时不主动写空数组；用结构校验保护外部交换边界。 / Derive JSON array shape from the model’s cardinality, not the instance count; omit an absent field rather than emitting a singleton object or empty array.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为假机构分别提供 0、1、2 条引用 <code>Endpoint/test-a</code>、<code>Endpoint/test-b</code>。预期字段分别不出现、为长度 1 和长度 2 的数组；从 JSON 转回去时顺序不变。 / Verify the missing, singleton, and two-item cases and preserve reference order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/json.html">HL7 FHIR R4 JSON repeating elements</a></li>
+<li><a href="https://hl7.org/fhir/R4/organization.html#resource">HL7 FHIR R4 Organization structure and cardinalities</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

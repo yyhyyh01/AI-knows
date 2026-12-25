@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java ByteBuffer 只写 3 字节，读侧却把空余也当数据 | Flip a filled ByteBuffer before reading only the bytes written | AI知道</title><meta name="description" content="Issue #1148 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Java ByteBuffer 只写 3 字节，读侧却把空余也当数据 | Flip a filled ByteBuffer before reading only the bytes written"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1148.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Java ByteBuffer 只写 3 字节，读侧却把空余也当数据 | Flip a filled ByteBuffer before reading only the bytes written</h1><p class="meta">Issue #1148 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1148">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1148">
+<!-- AIK-DOC:ENG-JAVA-BYTEBUFFER-FLIP-WRITE-TO-READ -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>复用 8 字节缓冲区装一个 3 字节记录，读侧看到的是余下空间或上一次的尾部。 / A reused eight-byte buffer yields spare bytes or old tail data after writing a three-byte record.</p>
+<h2>适用环境 / Environment</h2>
+<p>JDK 21 <code>java.nio.ByteBuffer</code>，相对 <code>put/get</code>，每轮写完再整体读取；尚未进入处理半包的流程。 / JDK 21 ByteBuffer with relative puts and gets, using a whole-record write/read cycle.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>写完时 <code>position</code> 是录入长度，<code>limit</code> 通常还等于容量。<code>flip()</code> 把当前 position 变成读上限，再把 position 设为零；<code>clear()</code> 只重设范围，不会抹零也不会保留有效长度。写读切换用 <code>flip()</code>，读尽后才 <code>clear()</code> 用于下一轮写入；需要保留未读字节时另判断是否用 <code>compact()</code>。 / Use flip to read the written prefix; clear only resets the cursor for reuse and does not erase bytes. Handle unread bytes separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>容量取 8，相对写入 <code>[1,2,3]</code>；flip 后断言位置 0、上限 3、remaining 3，读取恰好这 3 字节。对照在写完后调用 clear，此时 remaining 是 8，因此不能当有效长度。 / Check exact cursor state and payload length rather than buffer capacity.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/Buffer.html#flip()">Java SE 21 Buffer.flip and clear</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

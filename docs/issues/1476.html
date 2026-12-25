@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CDA 导表把 nullFlavor=UNK 和 NA 变成同样的空白 | Preserve CDA missing-information qualifiers through a tabular round trip | AI知道</title><meta name="description" content="Issue #1476 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · CDA 导表把 nullFlavor=UNK 和 NA 变成同样的空白 | Preserve CDA missing-information qualifiers through a tabular round trip"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1476.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>CDA 导表把 nullFlavor=UNK 和 NA 变成同样的空白 | Preserve CDA missing-information qualifiers through a tabular round trip</h1><p class="meta">Issue #1476 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1476">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1476">
+<!-- AIK-DOC:MED-CDA-NULLFLAVOR-EXCEPTION-ROUNDTRIP -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>两个 CDA 文档字段在 CSV 都显示成空；回来以后再也分不出“原来没记录”与“不适用”。 / A flat export loses the distinction between unknown and inapplicable metadata.</p>
+<h2>适用环境 / Environment</h2>
+<p>CDA R2 XML 到表再到 XML；按采用的 CDA 模板核对哪些元素允许 <code>nullFlavor</code>。夹具仅用虚构元数据，不含诊疗内容。 / CDA R2 metadata interchange using synthetic XML snippets.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对于目标模板允许的情况，把真实值和 <code>nullFlavor</code> 分开存；导入保留属性原码，导出时按模板回写，不凭空填 <code>UNK</code> 或造一个默认值。普通未填还要与原 XML 明示的空值原因分开。 / Retain the null qualifier as a separate field and restore it only where permitted by the document template.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给转换器三条夹具：属性为 <code>UNK</code>、<code>NA</code> 和有明确字面值。往返后前两条分别保留属性且没有伪造值，第三条保留字面值且没有新添缺值属性。 / Assert unknown, inapplicable and supplied metadata remain distinct.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/cda/us/ccda/generalguidance.html">HL7 C-CDA: nullFlavor handling</a></li>
+<li><a href="https://www.hl7.org/cda/stds/core/ValueSet-CDANullFlavor.html">HL7 CDA: null-flavor value set</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

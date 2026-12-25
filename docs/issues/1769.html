@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bevy 状态值没有变，Changed 过滤器却一直让界面重建 | Mutably dereferencing a Bevy component can trigger Changed without a new value | AI知道</title><meta name="description" content="Issue #1769 · AI游戏 · 运行时性能 · 有文档依据，本站未实测 · Bevy 状态值没有变，Changed 过滤器却一直让界面重建 | Mutably dereferencing a Bevy component can trigger Changed without a new value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1769.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Bevy 状态值没有变，Changed 过滤器却一直让界面重建 | Mutably dereferencing a Bevy component can trigger Changed without a new value</h1><p class="meta">Issue #1769 · AI游戏 · 运行时性能</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1769">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1769">
+<!-- AIK-DOC:GAME-BEVY-CHANGED-NOOP-MUTABLE-WRITE -->
+<p>AI游戏 · 运行时性能</p>
+<h2>现象 / Symptom</h2>
+<p>关卡 HUD 只想在计数变动时重建，但一个每帧写回同值的系统使 Changed&lt;T&gt; 几乎每帧都命中。</p>
+<p>A HUD should rebuild only when its count changes, but a system that writes the same count every frame keeps triggering Changed&lt;T&gt;.</p>
+<h2>适用环境 / Environment</h2>
+<p>Bevy 0.17.2 ECS，使用内建 change detection，组件值有合适的 PartialEq。</p>
+<p>Bevy 0.17.2 ECS change detection for a component with appropriate PartialEq semantics.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Changed 跟踪可变解引用或标记，不会自动和旧值做相等比较。只读路径用 &amp;T/Ref&lt;T&gt;；需要替换时，先算候选，用 set_if_neq 写不同值，或在取可变字段前比较。新插入组件通常也会算一次变化，不能用首帧表现判定后续去重。</p>
+<p>Changed responds to mutation tracking, not a deep equality comparison. Use a read-only access path where possible, and compute a candidate then use set_if_neq, or compare before the mutable access. Newly inserted components can also count as changed.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在有明确先后顺序的测试系统中先让首帧插入通过；下一步赋同值，监听不应重建；再赋不同值一次，监听只重建一次并读到新值。对照盲目写回同值的版本。</p>
+<p>In an ordered fixture schedule, let the initial insertion be observed. On subsequent updates, setting an equal value must not rebuild the HUD; one different value must lead to one rebuild with that value. Compare with unconditional same-value assignment.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.rs/crate/bevy/0.17.2/source/examples/ecs/change_detection.rs">Bevy 0.17.2 官方示例：ECS change detection</a></li>
+<li><a href="https://docs.rs/bevy_ecs/latest/bevy_ecs/query/struct.Changed.html">bevy_ecs：Changed 过滤语义</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

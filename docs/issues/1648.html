@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 角标提前切换：framesync 的 nearest 可能选未来帧 | FFmpeg framesync nearest can show the next overlay cue before its timestamp | AI知道</title><meta name="description" content="Issue #1648 · AI影视 · 视频后期 · 有文档依据，本站未实测 · FFmpeg 角标提前切换：framesync 的 nearest 可能选未来帧 | FFmpeg framesync nearest can show the next overlay cue before its timestamp"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1648.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg 角标提前切换：framesync 的 nearest 可能选未来帧 | FFmpeg framesync nearest can show the next overlay cue before its timestamp</h1><p class="meta">Issue #1648 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1648">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1648">
+<!-- AIK-DOC:FILM-FFMPEG-OVERLAY-TS-SYNC-MODE-EARLY-CUE -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>主画面时间码没改，剪接角标却在它的切换时间到来前就写进了成片。</p>
+<p>An overlay updates before its scheduled cue even though the main plate&#39;s timestamps are unchanged.</p>
+<h2>适用环境 / Environment</h2>
+<p>报告支持 ts_sync_mode 的 FFmpeg 8.x overlay；主画面与低帧率角标已经统一时间原点。</p>
+<p>FFmpeg 8.x overlay exposing ts_sync_mode, with a common time origin for the main plate and a slower overlay track.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>nearest 按绝对时间差选副输入，因此后面的角标可能更近。字幕状态、进度牌等不得提前时，选默认的 ts_sync_mode=default，它只选不晚于主帧的最新副帧。对历史行为还要分开核对 EOF 和首个副帧的处理；repeatlast 不决定中途匹配哪帧。</p>
+<p>Nearest uses absolute timestamp distance and may choose a later secondary frame. Use the default timestamp mode when a visual state must not appear early. Verify before-first-frame and EOF behavior separately; repeatlast is not the in-stream selection rule.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>主画面用 4 fps 空白板，副输入用 1 fps 色块，0 秒红，1 秒蓝，2 秒也给蓝色帧，避免选点贴着 EOF。在无损输出抽查角标中心：0.75 秒时 default 应为红，nearest 应为蓝；1 秒双方都应为蓝。</p>
+<p>Use a 4 fps blank plate and a 1 fps overlay changing red to blue at 1 s, with another blue frame at 2 s. Sample the overlay at 0.75 s before either stream ends: default should be red and nearest blue. Both should be blue at 1 s.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#overlay">FFmpeg Filters: framesync and overlay</a></li>
+<li><a href="https://github.com/FFmpeg/FFmpeg/blob/n8.0/libavfilter/framesync.c">FFmpeg 8.0 framesync options source</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PubMed ESearch 显示超过一万条，但翻页导出只有一万条 | A single PubMed search window does not cover all hits | AI知道</title><meta name="description" content="Issue #1442 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · PubMed ESearch 显示超过一万条，但翻页导出只有一万条 | A single PubMed search window does not cover all hits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1442.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>PubMed ESearch 显示超过一万条，但翻页导出只有一万条 | A single PubMed search window does not cover all hits</h1><p class="meta">Issue #1442 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1442">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1442">
+<!-- AIK-DOC:MED-PUBMED-ESEARCH-10000-WINDOW-NOT-COMPLETE -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>批次导入器把 <code>Count</code> 当作能用 <code>retstart</code> 连续拿齐的条数，大查询在一万附近停止，却被标记成完整。 / A bibliography importer assumes simple offset paging covers every reported PubMed hit.</p>
+<h2>适用环境 / Environment</h2>
+<p>NCBI Entrez E-utilities ESearch 的 PubMed 文献元数据，离线模拟 <code>Count</code> 与 UID 清单。 / Bibliographic ingestion only; no live call.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>PubMed 的单次搜索窗口只能返回前 10,000 条匹配记录。遇到超窗结果时，用 NCBI 文档推荐的 EDirect 批次逻辑，或用有明确边界的公开日期条件把检索分成各自窗口内的批次；按 PMID 去重并记录无法覆盖的分段。不能把能取到的条数等同于完整性。 / Use a documented batching route, and keep an explicit incomplete state if the results window was not fully covered.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟总命中 10,003，单窗口最多返回 10,000。普通分页分支须报未取全；预先准备的两个不重叠子集合并后应有 10,003 个唯一假 PMID。 / Assert incomplete status on the capped query and complete deduplicated coverage on the mock split.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/">NCBI Entrez Programming Utilities Help: ESearch retstart and retmax</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

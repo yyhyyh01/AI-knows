@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NiBabel as_closest_canonical 后仿射还有斜项 | Closest-canonical NIfTI orientation does not deoblique a grid | AI知道</title><meta name="description" content="Issue #1354 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NiBabel as_closest_canonical 后仿射还有斜项 | Closest-canonical NIfTI orientation does not deoblique a grid"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1354.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NiBabel as_closest_canonical 后仿射还有斜项 | Closest-canonical NIfTI orientation does not deoblique a grid</h1><p class="meta">Issue #1354 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1354">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1354">
+<!-- AIK-DOC:MED-NIBABEL-CANONICAL-AXES-NOT-DEOBLIQUE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>程序把 RAS 方向标签当成网格已经和世界轴平行，但体模的仿射矩阵仍有明显的非对角项。 / An exporter mistakes orientation labels for a world-axis-aligned voxel grid.</p>
+<h2>适用环境 / Environment</h2>
+<p>NiBabel 5.5 API，合成 NIfTI 栅格和已知仿射矩阵。 / NiBabel 5.5 with a synthetic NIfTI grid and known affine.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>as_closest_canonical</code> 可重排或翻转轴，并更新仿射，不插值到新网格。如果任务只是统一朝向就保留结果仿射；如果必须轴对齐，先用 <code>enforce_diag=True</code> 检查，再显式选择目标参考网格做坐标重采样。不要手动归零非对角项。 / Reorientation changes array axes, not obliquity. Require near-diagonality for aligned grids or explicitly resample to a chosen target while preserving geometry.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>比较两个合成仿射：单位阵和绕 Z 轴旋转 20° 的矩阵。方向检查对单位阵放行；旋转格用默认模式仍有非对角项，用 <code>enforce_diag=True</code> 应被拒绝。 / Identity should pass the diagonal check; canonical reordering of the tilted grid must not be accepted as axis alignment.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nipy.org/nibabel/reference/nibabel.funcs.html#nibabel.funcs.as_closest_canonical">NiBabel as_closest_canonical API</a></li>
+<li><a href="https://nipy.org/nibabel/image_orientation.html">NiBabel image voxel orientation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

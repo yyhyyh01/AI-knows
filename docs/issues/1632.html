@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kdenlive 批量拆片比预期多出文件：Multi-Export 把审片标记也当了切点 | Kdenlive Markers Multi-Export splits at selected marker categories, not only chapter marks | AI知道</title><meta name="description" content="Issue #1632 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · Kdenlive 批量拆片比预期多出文件：Multi-Export 把审片标记也当了切点 | Kdenlive Markers Multi-Export splits at selected marker categories, not only chapter marks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1632.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Kdenlive 批量拆片比预期多出文件：Multi-Export 把审片标记也当了切点 | Kdenlive Markers Multi-Export splits at selected marker categories, not only chapter marks</h1><p class="meta">Issue #1632 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1632">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1632">
+<!-- AIK-DOC:FILM-KDENLIVE-MULTI-EXPORT-MARKER-CATEGORY -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>批量交付本应在章节边界拆片，却在中间的备注位置也切出了一个短文件。 / A chapter export creates an unintended extra segment at an editorial review note.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kdenlive 26.12 手册所述的 Markers Multi-Export；时间线同时有章节与备注标记。 / Kdenlive with the Markers Multi-Export behavior documented in the 26.12 manual, with chapter and review markers.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把交付章节标记划到独立类别，选 Markers Multi-Export 时只选该类别。选定切点会按时间线分段，首个切点早于片尾且不在起点时，还会生成从起点到首标记的文件。不要用片段本身的标记代替时间线标记，验收以导出边界为准。</p>
+<p>Put delivery boundaries in a dedicated timeline-marker category and select only that category in multi-export. A first in-range boundary after the timeline start also produces a leading file. Verify rendered cut points, not just the count of markers or notes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>25 fps 无声色块时间线共 4 秒；第 50 帧为交付切点，第 75 帧为审片标记。选章节类别应得 2 个 50 帧文件；All Categories 对照应分成 50、25、25 帧。逐个抽查首帧色或编号。</p>
+<p>Use a four-second, 25-fps silent sequence. Place a delivery boundary at frame 50 and a review note at frame 75. Expect two 50-frame files for the delivery category, versus 50/25/25 frames for all categories. Check each file&#39;s first frame label.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kdenlive.org/en/exporting/render.html#using-markers-for-multi-export">Kdenlive Manual: Rendering, Using Markers for Multi-Export</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

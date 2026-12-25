@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cocos Creator 动画侧栏位置每帧被拉回：Widget 的 ALWAYS 覆盖摆位 | Cocos Creator Widget ALWAYS can override a scripted UI position | AI知道</title><meta name="description" content="Issue #1787 · AI游戏 · 界面与状态 · 有文档依据，本站未实测 · Cocos Creator 动画侧栏位置每帧被拉回：Widget 的 ALWAYS 覆盖摆位 | Cocos Creator Widget ALWAYS can override a scripted UI position"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1787.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Cocos Creator 动画侧栏位置每帧被拉回：Widget 的 ALWAYS 覆盖摆位 | Cocos Creator Widget ALWAYS can override a scripted UI position</h1><p class="meta">Issue #1787 · AI游戏 · 界面与状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1787">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1787">
+<!-- AIK-DOC:GAME-COCOS-WIDGET-POSITION-RESET-ALIGN-ALWAYS -->
+<p>AI游戏 · 界面与状态</p>
+<h2>现象 / Symptom</h2>
+<p>脚本或补间不断更新侧栏的 x，编辑器也看到值变动，但运行时侧栏反复回到父节点对齐边。</p>
+<p>A script or tween changes a sidebar&#39;s x position, but it repeatedly returns to the same aligned edge at runtime.</p>
+<h2>适用环境 / Environment</h2>
+<p>Cocos Creator 3.8 UI；受 Widget 对齐约束的节点也被脚本或补间改位置。</p>
+<p>Cocos Creator 3.8 UI, with a Widget-controlled node whose position is also edited by a script or tween.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>ALWAYS 会每帧按 Widget 约束重新排位置与尺寸。把持续对齐留给外层容器，动画只改不受 Widget 控制的内层；或确实需要时动画 Widget 的边距。按设计选择只在窗口变化时对齐或每帧对齐，不把编辑器预览值当运行布局。</p>
+<p>ALWAYS reapplies its layout constraints each frame. Let a wrapper own alignment and animate an unconstrained child, or deliberately animate Widget margins. Choose resize-only or continuous alignment based on layout needs rather than treating the editor preview as runtime proof.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在一个假父面板中用边缘对齐固定外框，内层做 0 到 60 的横移。要求逐帧采样的相对位置单调且到 60；再缩放窗口，外框仍贴对齐边，内层不会被每帧拉回原点。</p>
+<p>Pin a dummy wrapper to a parent edge and animate its child from offset 0 to 60. Require monotonic sampled displacement reaching 60. Resize the window and check the wrapper still follows its edge without resetting the child&#39;s relative position every frame.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.cocos.com/creator/3.8/manual/en/ui-system/components/editor/widget.html#limitation-on-node-position-control">Cocos Creator 3.8：Widget 对位置的限制</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

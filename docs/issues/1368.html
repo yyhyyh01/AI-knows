@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darwin Core 把未知定位误差填成 0，地图假装是精确点 | Leave unknown coordinate uncertainty blank | AI知道</title><meta name="description" content="Issue #1368 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · Darwin Core 把未知定位误差填成 0，地图假装是精确点 | Leave unknown coordinate uncertainty blank"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1368.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Darwin Core 把未知定位误差填成 0，地图假装是精确点 | Leave unknown coordinate uncertainty blank</h1><p class="meta">Issue #1368 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1368">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1368">
+<!-- AIK-DOC:MED-DARWINCORE-COORDINATE-UNCERTAINTY-NULL-NOT-ZERO -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>生态观测交换表遇到没给误差半径的行，一律填 0，地图就画成已知零误差。 / A data import converts unknown coordinate uncertainty into a zero-sized measurement.</p>
+<h2>适用环境 / Environment</h2>
+<p>TDWG Darwin Core <code>coordinateUncertaintyInMeters</code> 字段，仅合成公园观测记录，不含真实点位。 / Darwin Core metadata and synthetic observations, without sensitive locations.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>该字段是覆盖位置的水平距离（米）。值未知、不能估计或不适用时留空；0 不是有效值，因而旧输入中的 0 应标为需修订并保留原值用于审计，不默认换成正数。 / Keep unknown uncertainty absent, carry positive supplied uncertainty, and flag zero instead of treating it as precision.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>测试三个记录的半径分别为缺失、0、25。第一行输出缺失、第二行产生质量提示且无可用半径、第三行保留 25 米；界面不能把前两行显示成精确无误差。 / Require separate missing and invalid cases and one preserved 25 m value.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters">TDWG Darwin Core coordinateUncertaintyInMeters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

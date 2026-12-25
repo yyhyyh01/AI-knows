@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 用 ds_map_find_first 展示背包，顺序和加入时不一样 | GameMaker DS map iteration is not insertion order | AI知道</title><meta name="description" content="Issue #1761 · AI游戏 · 存档与数据 · 有文档依据，本站未实测 · GameMaker 用 ds_map_find_first 展示背包，顺序和加入时不一样 | GameMaker DS map iteration is not insertion order"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1761.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>GameMaker 用 ds_map_find_first 展示背包，顺序和加入时不一样 | GameMaker DS map iteration is not insertion order</h1><p class="meta">Issue #1761 · AI游戏 · 存档与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1761">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1761">
+<!-- AIK-DOC:GAME-GM-DSMAP-INSERTION-ORDER -->
+<p>AI游戏 · 存档与数据</p>
+<h2>现象 / Symptom</h2>
+<p>依次加入的材料在界面没有按拾取顺序显示；UI 把 ds_map_find_first 和后续枚举当成了稳定列表。</p>
+<p>Crafting materials are not displayed in pickup order because the UI treats ds_map_find_first and later enumeration as an ordered list.</p>
+<h2>适用环境 / Environment</h2>
+<p>GameMaker GML，DS map 保存键到数据的查找关系，且列表必须保持业务顺序。</p>
+<p>GameMaker GML with a DS map for lookup and a UI that requires a defined business order.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>DS map 的 first 是存储结构中的某个首键，不是最早插入的键。要按拾取顺序展示，用独立数组记录稳定 ID，从 map 查对应值；要排序展示，则对明确的优先级和唯一 ID 排序。删除时同步清掉顺序表里的 ID。</p>
+<p>The map&#39;s first key comes from its storage, not chronological insertion. Maintain a separate ordered ID array and use the map for lookups, or sort explicitly by priority and a unique ID. Remove entries from the order index when they are deleted.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把测试物依次写为 C、A、B，要求显示 C、A、B。删除 A 再加回，要求顺序 C、B、A，三个键各显示一次；不要求 map 自己的枚举一定错，只要求 UI 不依赖它。</p>
+<p>Insert C, A and B, and require display order C, A, B. Remove A and append it again; require C, B, A with each key present once. The UI must not depend on whatever order the map happens to enumerate.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Data_Structures/DS_Maps/ds_map_find_first.htm">GameMaker：ds_map_find_first 的顺序说明</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

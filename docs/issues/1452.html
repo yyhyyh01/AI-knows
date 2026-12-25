@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HL7 v2 目录消息没坏，写死竖线的解析器读不到 MSH-3 | Read the HL7 v2 field delimiter from MSH-1 | AI知道</title><meta name="description" content="Issue #1452 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · HL7 v2 目录消息没坏，写死竖线的解析器读不到 MSH-3 | Read the HL7 v2 field delimiter from MSH-1"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1452.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>HL7 v2 目录消息没坏，写死竖线的解析器读不到 MSH-3 | Read the HL7 v2 field delimiter from MSH-1</h1><p class="meta">Issue #1452 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1452">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1452">
+<!-- AIK-DOC:MED-HL7-V251-MSH1-CUSTOM-FIELD-SEPARATOR -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>发送方头部声明 <code>$</code> 作为字段分隔符，固定用 <code>|</code> 切串的导入器把整段 MSH 当成一列。 / Hard-coded pipe splitting fails when MSH declares a different field separator.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 v2.5.1 第 2 章；只有一个合成消息头片段，不进行真实信息交换。 / Offline HL7 v2.5.1 header-fragment parsing only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确认段标识为 <code>MSH</code>，从字符位置 4 读 MSH-1，再用它分隔后续字段；随后的第一个字段为 MSH-2，不能按通常段的分割下标去读 MSH-1。其余分隔符从 MSH-2 读，不用硬编码替代声明。 / Bootstrapping MSH is special: the fourth character defines the separator, and the first field after it contains the other encoding characters.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对比合成片段 <code>MSH|^~\&amp;|TEST</code> 与 <code>MSH$^~\&amp;$TEST</code>。预期 MSH-1 分别为 <code>|</code> 和 <code>$</code>，MSH-2 相同，MSH-3 都为 <code>TEST</code>；不把片段标为完整消息。 / Check delimiter extraction and identical downstream field assignments for the two fragments.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.hl7.eu/HL7v2x/v251/std251/ch02.html">HL7 v2.5.1 Chapter 2: message delimiters and MSH</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

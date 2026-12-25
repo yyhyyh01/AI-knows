@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究目录地图的 GeoJSON 点是对的，ClinicalTrials.gov 距离查询却搜错地方 | ClinicalTrials.gov DISTANCE takes latitude first, unlike a GeoJSON position | AI知道</title><meta name="description" content="Issue #1582 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · 研究目录地图的 GeoJSON 点是对的，ClinicalTrials.gov 距离查询却搜错地方 | ClinicalTrials.gov DISTANCE takes latitude first, unlike a GeoJSON position"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1582.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>研究目录地图的 GeoJSON 点是对的，ClinicalTrials.gov 距离查询却搜错地方 | ClinicalTrials.gov DISTANCE takes latitude first, unlike a GeoJSON position</h1><p class="meta">Issue #1582 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1582">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1582">
+<!-- AIK-DOC:MED-CTG-DISTANCE-LATLONG-VS-GEOJSON -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>适配器把地图点的两项按原顺序填进研究目录的距离表达式。两个值都在允许范围内，查询看似合法却换了地理位置。 / Both values can be in range while a copied GeoJSON tuple still swaps the search center.</p>
+<h2>适用环境 / Environment</h2>
+<p>ClinicalTrials.gov Expert Search <code>LocationGeoPoint</code> 距离参数，导入源为 RFC 7946 <code>Point</code>；只测构建器，不发送检索。 / Offline query serialization for research catalog location metadata.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>解析 GeoJSON 时先赋名 <code>lon,lat</code>，生成 ClinicalTrials.gov 查询时输出 <code>AREA[LocationGeoPoint] DISTANCE[lat,lon,radius]</code>。两端分别做经纬度范围和必要字段校验；范围校验挡不住两值均在 ±90° 的颠倒。 / Convert axis order explicitly at the API boundary instead of treating the arrays as interchangeable.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成地图点只给 <code>[-77,39]</code>，半径 25km。预期生成的参数顺序为 <code>DISTANCE[39,-77,25km]</code>；交换后应被字符串断言抓住，缺任一坐标不生成查询。 / Compare the serialized parameters without sending a request or using a real study.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://clinicaltrials.gov/find-studies/constructing-complex-search-queries">ClinicalTrials.gov complex search: DISTANCE operator</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7946#section-3.1.1">RFC 7946 §3.1.1 GeoJSON positions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MonoGame 切 Texture 排序后 HUD 遮挡不按 layerDepth 了 | SpriteSortMode.Texture ignores layerDepth | AI知道</title><meta name="description" content="Issue #1765 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · MonoGame 切 Texture 排序后 HUD 遮挡不按 layerDepth 了 | SpriteSortMode.Texture ignores layerDepth"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1765.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>MonoGame 切 Texture 排序后 HUD 遮挡不按 layerDepth 了 | SpriteSortMode.Texture ignores layerDepth</h1><p class="meta">Issue #1765 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1765">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1765">
+<!-- AIK-DOC:GAME-MONOGAME-SPRITEBATCH-TEXTURE-SORT-DEPTH -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>原来在前面的半透明角标换了一张纹理后被底板盖住，即使角标的 layerDepth 没改。</p>
+<p>A translucent badge ends up behind the background after changing textures, even though its layerDepth is unchanged.</p>
+<h2>适用环境 / Environment</h2>
+<p>MonoGame 3.8.x SpriteBatch，多个纹理的 alpha 混合二维图层。</p>
+<p>MonoGame 3.8.x SpriteBatch with overlapping alpha-composited sprites from different textures.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Texture 模式按纹理优化批次，不使用 layerDepth 作为顺序。对要求可控层级的局部批次使用显式绘制顺序的 Deferred，或使用 BackToFront 并给相交精灵不同的深度。不要依赖相同深度的相对顺序，也不要给全场景强行改排序。</p>
+<p>Texture mode groups by texture and ignores depth. For order-sensitive groups, use Deferred with explicit submission order or BackToFront with distinct depths for overlapping sprites. Do not rely on ties or change unrelated draw passes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用不同纹理画重叠的蓝底、半透明黄角标。对 BackToFront 测试给底 0.8、角标 0.2，交换提交顺序，两次捕获的重叠像素应一致，并有角标混合；无重叠像素保持原色。</p>
+<p>Draw an overlapping blue background and translucent yellow badge from separate textures. Under BackToFront use depths 0.8 and 0.2 respectively. Reverse submission between captures; the overlap must match and include the badge, while the uncovered pixel remains unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.monogame.net/api/Microsoft.Xna.Framework.Graphics.SpriteSortMode.html">MonoGame：SpriteSortMode 枚举行为</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

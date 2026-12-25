@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DataCite 的旧数据反被标成新版 | Ingest IsNewVersionOf and IsPreviousVersionOf in the right direction | AI知道</title><meta name="description" content="Issue #1412 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · DataCite 的旧数据反被标成新版 | Ingest IsNewVersionOf and IsPreviousVersionOf in the right direction"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1412.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DataCite 的旧数据反被标成新版 | Ingest IsNewVersionOf and IsPreviousVersionOf in the right direction</h1><p class="meta">Issue #1412 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1412">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1412">
+<!-- AIK-DOC:MED-DATACITE-NEW-VERSION-RELATION-DIRECTION -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>科研目录解析 DOI 关系时只认关系里出现的 <code>NewVersion</code>，不区分当前记录和被指向的记录。列表最终把旧版当成最新版，或把两个独立 DOI 合并掉。 / A metadata importer reverses version edges when it ignores which DOI owns the relation, causing old data to look newer or distinct releases to collapse.</p>
+<h2>适用环境 / Environment</h2>
+<p>DataCite Metadata Schema 4.7 <code>relatedIdentifier.relationType</code>，用本地合成 DOI 元数据，不注册或改任何 DOI。 / DataCite 4.7 version relation metadata in offline fixtures; no DOI registration or mutation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>关系描述的是当前记录 A 相对于 B。A 的 <code>IsNewVersionOf</code> 指向较旧 B；A 的 <code>IsPreviousVersionOf</code> 指向较新 B。归一到同一条由旧到新的边后只去重关系，不合并端点。<code>HasVersion/IsVersionOf</code> 是资源与某个版本的关系，不表示两个发布版的先后。 / Read the relation from the owning record. Normalize reciprocal chronology edges into an old-to-new edge without merging distinct releases. Do not infer chronological ordering from resource-to-version links.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造离线 A 较旧、B 较新：A 对 B 写 <code>IsPreviousVersionOf</code>，B 对 A 写 <code>IsNewVersionOf</code>。图中只出现一条 A→B 边，两个记录仍在；聚合记录 C 写 <code>HasVersion</code> 指向 A/B 时不新增时间顺序。 / Require one chronological edge despite reciprocal metadata and no ordering inferred solely from concept-to-version membership.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://datacite-metadata-schema.readthedocs.io/en/4.7/appendices/appendix-1/relationType/">DataCite 4.7 relation types: version relationship direction</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

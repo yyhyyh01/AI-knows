@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 搜索名称里的逗号被拆成两个条件 | Percent encoding alone does not escape FHIR search separators | AI知道</title><meta name="description" content="Issue #1422 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 搜索名称里的逗号被拆成两个条件 | Percent encoding alone does not escape FHIR search separators"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1422.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 搜索名称里的逗号被拆成两个条件 | Percent encoding alone does not escape FHIR search separators</h1><p class="meta">Issue #1422 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1422">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1422">
+<!-- AIK-DOC:MED-FHIR-R4-SEARCH-TWO-LAYER-ESCAPING -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>目录搜索把机构名 <code>Lab,A</code> 直接做 URL 编码，FHIR 仍把解码后的逗号当作两个备选值。 / A directory search URL-encodes a name containing a comma, but the FHIR search parser still treats the decoded comma as a separator.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 搜索参数序列化；以支持 <code>name:exact</code> 的合成 Organization 搜索适配器为例。 / An offline Organization search adapter implementing <code>name:exact</code>.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>只在参数的**字面数据部分**按 FHIR 规则转义 <code>$</code>、<code>,</code>、<code>|</code> 和反斜杠，再做一层 URL 参数编码。发送 <code>Lab%5C%2CA</code> 让接收方 URL 解码后得到 <code>Lab\,A</code>；有意表示 OR 的逗号则保留为 FHIR 分隔符。避免对整条查询统一加反斜杠或重复做 URL 编码。 / Escape literal data at the FHIR layer first, then URL-encode once. Do not escape separators deliberately inserted by the query builder.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟目录含 <code>Lab,A</code>、<code>Lab</code>、<code>A</code>。断言 <code>name:exact=Lab%5C%2CA</code> 只取第一项；故意查询两个备选词时取后两项；编码器与解析器的往返测试还应覆盖一个字面反斜杠。 / Require one literal match, two matches for an intentional OR, and a preserved literal backslash.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/search.html">HL7 FHIR R4 Search: Escaping Search Parameters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

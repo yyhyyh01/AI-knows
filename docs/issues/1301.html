@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR batch 返回 HTTP 200，却有条记录根本没成功 | Check each batch-response entry’s status | AI知道</title><meta name="description" content="Issue #1301 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR batch 返回 HTTP 200，却有条记录根本没成功 | Check each batch-response entry’s status"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1301.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR batch 返回 HTTP 200，却有条记录根本没成功 | Check each batch-response entry’s status</h1><p class="meta">Issue #1301 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1301">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1301">
+<!-- AIK-DOC:MED-FHIR-R4-BATCH-HTTP-200-INNER-STATUS -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>合成目录批量读取界面把外层 HTTP 200 直接显示成“全部成功”，没有指出第二个请求的 404。 / The directory loader reports every operation as successful because the outer HTTP status is 200, hiding an inner 404.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1，独立目录项 GET 的 <code>batch</code>，不是 <code>transaction</code>；全离线回放。 / HL7 FHIR R4 4.0.1 <code>batch</code> of independent directory GET requests, not a transaction; offline replay only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>确认响应是 <code>batch-response</code>，按请求顺序读取各 <code>Bundle.entry.response.status</code> 的三位状态码，分开统计 2xx 和错误；状态缺失或响应项数量不符就报协议异常。外层 200 不能代替条目级成功判定。 / Validate the response type and cardinality, parse the three-digit status in each entry in request order, and count successful and failed entries separately. Missing statuses are protocol errors, not successes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给两个虚构机构 GET 回放外层 200、条目 <code>200 OK</code> 和 <code>404 Not Found</code>，预期只确认第一条，另一条有自己的错误状态。删掉第二条 status 再回放，预期判响应不完整。 / Replay outer 200 with inner <code>200 OK</code> and <code>404 Not Found</code>; require one success and one item-specific failure. Removing the second status must flag an incomplete response.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/http.html#batch">HL7 FHIR R4：Batch and transaction responses</a></li>
+<li><a href="https://hl7.org/fhir/R4/bundle-definitions.html#Bundle.entry.response.status">HL7 FHIR R4：Bundle.entry.response.status</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

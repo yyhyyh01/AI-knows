@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GBIF 名称匹配成功，但同一植物的旧名被数成第二种 | Store GBIF v1 matched usage and accepted taxon as separate fields | AI知道</title><meta name="description" content="Issue #1490 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · GBIF 名称匹配成功，但同一植物的旧名被数成第二种 | Store GBIF v1 matched usage and accepted taxon as separate fields"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1490.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>GBIF 名称匹配成功，但同一植物的旧名被数成第二种 | Store GBIF v1 matched usage and accepted taxon as separate fields</h1><p class="meta">Issue #1490 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1490">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1490">
+<!-- AIK-DOC:MED-GBIF-V1-SYNONYM-USAGE-VS-ACCEPTED-KEY -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>一个植物调查目录输入当前名和历史同义名，名称匹配都成功；软件把不同 <code>usageKey</code> 各算成一个已接受物种。 / Grouping v1 name matches by matched usage can split a species from its synonym.</p>
+<h2>适用环境 / Environment</h2>
+<p>GBIF 旧版 <code>/v1/species/match</code> 兼容模型 <code>NameUsageMatch</code>；仅针对分类目录元数据，另版响应结构不要照套。 / Cached plant-name matching responses from a single taxonomy context.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>保存命中的 <code>usageKey</code> 及原始名称用于溯源；仅当响应确实指向同义关系且给出 <code>acceptedUsageKey</code> 时，才按已接受键做汇总。没有接受键、匹配只到高阶等结果保留未决，不创造归并。 / Preserve the matched identity; derive a separate accepted identity only from a real synonym link in the chosen checklist.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造两个响应：一个已接受 <code>usageKey=10</code>，一个同义 <code>usageKey=20, acceptedUsageKey=10</code>。输出明细仍保两条，按接受键汇总为一组；加一个无接受键的待定同义记录，不能自动并入 10。 / Assert detail retention and controlled grouping using mocked results.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gbif.github.io/gbif-api/apidocs/org/gbif/api/model/checklistbank/NameUsageMatch.html#getAcceptedUsageKey()">GBIF API NameUsageMatch model</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

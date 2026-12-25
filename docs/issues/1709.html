@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-docx 提取 Word 表格时某行整行左移：该行前导网格没有单元格 | python-docx row.cells omits unoccupied leading grid positions | AI知道</title><meta name="description" content="Issue #1709 · AI办公 · Word与文档自动化 · 有文档依据，本站未实测 · python-docx 提取 Word 表格时某行整行左移：该行前导网格没有单元格 | python-docx row.cells omits unoccupied leading grid positions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1709.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-docx 提取 Word 表格时某行整行左移：该行前导网格没有单元格 | python-docx row.cells omits unoccupied leading grid positions</h1><p class="meta">Issue #1709 · AI办公 · Word与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1709">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1709">
+<!-- AIK-DOC:OFFICE-PYTHON-DOCX-TABLE-OMITTED-GRID-OFFSET -->
+<p>AI办公 · Word与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>视觉上 <code>Subtotal</code> 在第二列，抽成二维数据后却跑到第一列，同一行的其他字段也整体偏移。</p>
+<p>A visually second-column <code>Subtotal</code> becomes field one in a tabular export, shifting every remaining field in its row.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-docx 1.2.0，Word 表格有在行首或行尾省略的布局网格位置；并非正常空单元格。</p>
+<p>python-docx 1.2.0, a Word table with absent layout-grid positions at the start or end of rows, not simply empty cells.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按 <code>_Row.grid_cols_before</code> 与 <code>.grid_cols_after</code> 给省略位置补明确的缺席标记，再按网格位置写入 <code>row.cells</code>。被合并后重复映射到多个网格的单元格另按下游策略处理；不要把真实空单元格与省略位置混为一谈。</p>
+<p>Pad absent positions using <code>grid_cols_before</code> and <code>grid_cols_after</code> before interpreting <code>row.cells</code> as grid columns. Define separately whether a merged value is emitted once or across its slots; keep absent positions distinct from existing blank cells.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>从空白 DOCX 创建三列测试表，其中一行在第一网格位置省略单元格（可在测试 OOXML 里定义 <code>w:gridBefore=1</code> 与两个真实单元格）。预期抽取为 <code>[缺席, Subtotal, 7]</code>；另造真实的空白第一格，要求其标识与缺席不同。</p>
+<p>Make a three-column scratch table with <code>w:gridBefore=1</code> on a row containing two real cells. Require <code>[absent, Subtotal, 7]</code>; a separate row with an actual empty first cell must use a different marker.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-docx.readthedocs.io/en/latest/user/tables.html">python-docx: Working with Tables, omitted cells and layout grid</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyVista 单元值只有 2 和 10，转换到点后边界冒出 6 | Converting cell data to point data averages adjacent cells | AI知道</title><meta name="description" content="Issue #1215 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · PyVista 单元值只有 2 和 10，转换到点后边界冒出 6 | Converting cell data to point data averages adjacent cells"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1215.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PyVista 单元值只有 2 和 10，转换到点后边界冒出 6 | Converting cell data to point data averages adjacent cells</h1><p class="meta">Issue #1215 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1215">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1215">
+<!-- AIK-DOC:ENG-PYVISTA-CELL-TO-POINT-SMOOTHS-DISCRETE-VALUES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>按单元写入的区域系数只有两档，转点显示后，共享边上出现了第三档。 / A shared vertex can obtain a value that no original cell had.</p>
+<h2>适用环境 / Environment</h2>
+<p>PyVista 0.49，规则 <code>ImageData</code>；要保留单元级工程检查值，而非在边界平滑显示。 / Cell-associated engineering values, where smoothing is not part of the data contract.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>cell_data_to_point_data()</code> 以共享点的相邻单元平均来生成点值。离散区或单元验收时保留并明确读取 <code>cell_data</code>；需要同时画平滑层可以用 <code>pass_cell_data=True</code>，但仍按关联类型分别核对。 / Keep cell associations for validation and treat converted point values as derived.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 <code>ImageData(dimensions=(3,2,2))</code>，两个单元赋 <code>2.0, 10.0</code>。在默认单位网格中间 x=1 的共享点预期为6；<code>pass_cell_data=True</code> 时原 <code>cell_data</code> 仍必须严格等于 <code>[2.0, 10.0]</code>。 / Confirm the shared-point mean without accepting it as a source cell value.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.pyvista.org/api/core/_autosummary/pyvista.DataObjectFilters.cell_data_to_point_data.html">PyVista cell_data_to_point_data：平均与 pass_cell_data</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

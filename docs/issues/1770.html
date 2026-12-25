@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Box2D 删除区域内的道具后，SensorEnd 回调读形状出错 | A Box2D sensor-end event may refer to a destroyed shape | AI知道</title><meta name="description" content="Issue #1770 · AI游戏 · 物理与碰撞 · 有文档依据，本站未实测 · Box2D 删除区域内的道具后，SensorEnd 回调读形状出错 | A Box2D sensor-end event may refer to a destroyed shape"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1770.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Box2D 删除区域内的道具后，SensorEnd 回调读形状出错 | A Box2D sensor-end event may refer to a destroyed shape</h1><p class="meta">Issue #1770 · AI游戏 · 物理与碰撞</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1770">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1770">
+<!-- AIK-DOC:GAME-BOX2D-SENSOR-END-DESTROYED-SHAPE -->
+<p>AI游戏 · 物理与碰撞</p>
+<h2>现象 / Symptom</h2>
+<p>道具在传感区域里被移除，下一次处理结束事件时访问该形状的属性失败；如果简单丢掉事件，界面占位计数又不归零。</p>
+<p>A prop is removed inside a sensor. The next end event refers to an invalid shape, but dropping the event altogether can leave the UI occupancy stale.</p>
+<h2>适用环境 / Environment</h2>
+<p>Box2D 3.x C API，使用 b2World_GetSensorEvents 和 b2Shape_IsValid 的版本；不是 2.x 接触监听接口。</p>
+<p>Box2D 3.x C API with b2World_GetSensorEvents and b2Shape_IsValid. This does not describe the 2.x listener API.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>结束事件也可能来自形状销毁或过滤变化。进入时记应用自己的占位 ID，把可用事件字段在本步处理；退出清理用自己的登记表，避免从已销毁形状取数据。需要查询引擎形状前先检验 ID，并不要把事件数组跨步持有。</p>
+<p>End events can be caused by teardown or filter changes. Record an application-owned occupancy ID on entry, process event data for the current step, and clear occupancy from that registry rather than querying a destroyed shape. Validate an engine shape ID before dereferencing it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在离线世界让一个假道具进入已启用事件的传感区，要求占位 1；销毁道具形状后推进一步并处理结束事件，要求占位 0，不向无效 ID 查询属性。再用正常移动离开作对照。</p>
+<p>In an offline fixture, move one synthetic prop into an event-enabled sensor and require occupancy 1. Destroy the prop shape, step and handle the end event; require occupancy 0 and no property lookup through an invalid ID. Also test normal separation.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://box2d.org/documentation/group__events.html">Box2D：b2SensorEndTouchEvent 的失效 ID</a></li>
+<li><a href="https://box2d.org/documentation/group__world.html">Box2D：b2World_GetSensorEvents</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

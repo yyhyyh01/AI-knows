@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go json 解到 map[string]any 后，工程流水号末位变了 | Preserve large JSON integer tokens with Go Decoder.UseNumber | AI知道</title><meta name="description" content="Issue #1108 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Go json 解到 map[string]any 后，工程流水号末位变了 | Preserve large JSON integer tokens with Go Decoder.UseNumber"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1108.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Go json 解到 map[string]any 后，工程流水号末位变了 | Preserve large JSON integer tokens with Go Decoder.UseNumber</h1><p class="meta">Issue #1108 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1108">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1108">
+<!-- AIK-DOC:ENG-GO-ENCODING-JSON-USE-NUMBER-INTEGER -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>同一个 JSON 文件的流水号用强类型结构体读对了，用 map[string]any 读再写却变了。 / A counter survives typed decoding but changes after a generic JSON round trip.</p>
+<h2>适用环境 / Environment</h2>
+<p>Go 1.23+，标准库 encoding/json（v1 API），输入是可表示为 int64 的 JSON 整数。 / Go 1.23+ using encoding/json&#39;s v1 API and an integer within int64 range.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>未知类型字段的默认数字表示是 float64，不能保证大整数精确。已知结构就用 int64；确需动态结构时，在 Decoder.Decode 前调用 UseNumber，并对相应 json.Number 调用 Int64、显式检查语法与范围错误。超过 int64 时按合同保留数字文本或用恰当的整数类型，不能再绕回 float64。 / Use typed integer fields or UseNumber followed by checked conversion. Keep out-of-range values as tokens or parse them using a contract-appropriate integer representation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线解析 {&quot;counter&quot;:9007199254740995}。默认 map 的值在转换成 int64 后应与输入不同；UseNumber 的 Int64() 应精确等于 9007199254740995。再给 counter 输入大于 int64 上限的整数及带小数的数字，要求报告不符合整数合同而不是默默舍入。 / Use a deterministic local fixture above the exact binary64 integer range and verify exact parsing and explicit rejection controls.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pkg.go.dev/encoding/json#Decoder.UseNumber">Go 标准库：encoding/json Decoder.UseNumber、Number.Int64</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

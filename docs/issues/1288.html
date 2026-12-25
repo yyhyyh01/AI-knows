@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 文件名排得整齐，合成斜切片体却乱序 | Sort compatible DICOM planes by projected position | AI知道</title><meta name="description" content="Issue #1288 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 文件名排得整齐，合成斜切片体却乱序 | Sort compatible DICOM planes by projected position"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1288.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 文件名排得整齐，合成斜切片体却乱序 | Sort compatible DICOM planes by projected position</h1><p class="meta">Issue #1288 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1288">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1288">
+<!-- AIK-DOC:MED-DICOM-PARALLEL-PLANES-PROJECTED-POSITION -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>批量读取一套合成单帧图像后，按文件名或固定世界 Z 坐标叠放，体块平面顺序错误。 / A synthetic single-frame volume is assembled in the wrong order when slices are sorted by file name or global Z alone.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 的经典单帧 Image Plane Module；同一 Series、Frame of Reference，切片平行且采用一致方向，不适用于混合序列、多帧或非平行几何。只验合成空间坐标。 / The DICOM PS3.3 single-frame Image Plane Module, same series and frame of reference with consistent parallel orientations. Excludes mixed series, enhanced multiframe and nonparallel geometry; synthetic coordinates only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确认空间基准和方向一致，再从 <code>Image Orientation (Patient)</code> 的行列方向求法向量，将 <code>Image Position (Patient)</code> 投影到该法向量上按投影排序。固定输出方向约定；重复位置、几何不一致或缺标签先标异常，不靠文件名补猜。 / Check that geometry and frame of reference agree. Use the row and column direction cosines to derive the normal, and order planes by the projection of their Image Position onto that normal. Declare the output direction and flag duplicate positions, missing attributes or inconsistent geometry instead of guessing.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成行方向 <code>(1,0,0)</code>、列方向 <code>(0,0,1)</code>，写三个位置 <code>(0,-3,0)</code>、<code>(0,-1,0)</code>、<code>(0,-2,0)</code>，按法向投影应为 1、2、3 的顺序，与文件名无关。换一个平面方向或留空位置标签应阻止自动堆叠。 / Create row direction <code>(1,0,0)</code>, column direction <code>(0,0,1)</code>, and shuffled positions <code>(0,-3,0)</code>, <code>(0,-1,0)</code>, <code>(0,-2,0)</code>. Require projected order 1, 2, 3 regardless of file name, and refuse automatic stacking for an inconsistent orientation or missing position.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/2026c/output/chtml/part03/sect_C.7.6.2.html">DICOM PS3.3 §C.7.6.2.1.1 Image Position and Orientation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 栅格采样点整体偏半格 | GDAL geotransform maps integer pixel coordinates to corners | AI知道</title><meta name="description" content="Issue #1031 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · GDAL 栅格采样点整体偏半格 | GDAL geotransform maps integer pixel coordinates to corners"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1031.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GDAL 栅格采样点整体偏半格 | GDAL geotransform maps integer pixel coordinates to corners</h1><p class="meta">Issue #1031 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1031">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1031">
+<!-- AIK-DOC:ENG-GDAL-GEOTRANSFORM-PIXEL-CENTER-OFFSET -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>把行列号直接代入 GeoTransform 写出每格的中心采样点。叠加参考点后全图偏半格，图像旋转后还同时偏两个坐标轴。 / Pixel sample locations are displaced because corner coordinates were exported as centers.</p>
+<h2>适用环境 / Environment</h2>
+<p>GDAL 3.x，已有六参数 GeoTransform；下游需要的是像元中心的投影坐标。 / GDAL 3.x with a valid affine geotransform and a center-sampling contract.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把 <code>(col + 0.5, row + 0.5)</code> 代入 <code>gdal.ApplyGeoTransform</code> 或同一六参数公式。若要导出的是格网外边界，就应保留边界用的整数像素坐标。旋转栅格要使用完整仿射项，不只在输出 X、Y 分别加半个分辨率。 / Offset in pixel space first, preserve the full affine transform, and keep corner and center use cases separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>令六参数为 <code>(100,10,2,200,3,-10)</code>。首格左上角应为 <code>(100,200)</code>，中心应为 <code>(106,196.5)</code>。单独断言输出的中心，并用旋转项非零的用例防止只修正北向图的代码误通过。 / Check both a corner and a center on an affine grid with non-zero rotation terms.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/tutorials/geotransforms_tut.html">GDAL GeoTransform：坐标变换公式与像元中心</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

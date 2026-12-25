@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 明明还有符合条件的记录，Table.FirstN 却在中途停了 | Power Query Table.FirstN with a predicate returns a prefix, not all matching rows | AI知道</title><meta name="description" content="Issue #1728 · AI办公 · Power Query · 有文档依据，本站未实测 · Power Query 明明还有符合条件的记录，Table.FirstN 却在中途停了 | Power Query Table.FirstN with a predicate returns a prefix, not all matching rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1728.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 明明还有符合条件的记录，Table.FirstN 却在中途停了 | Power Query Table.FirstN with a predicate returns a prefix, not all matching rows</h1><p class="meta">Issue #1728 · AI办公 · Power Query</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1728">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1728">
+<!-- AIK-DOC:OFFICE-POWERQUERY-FIRSTN-PREDICATE-PREFIX -->
+<p>AI办公 · Power Query</p>
+<h2>现象 / Symptom</h2>
+<p>按 Checked=true 取已检查记录，一条未检查记录之后的合格记录都没出来。</p>
+<p>A query takes checked records, but it drops matches that appear after the first unchecked row.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel Power Query / Power BI Desktop M，向 Table.FirstN 的 countOrCondition 传匹配函数。</p>
+<p>Excel Power Query or Power BI Desktop M using a predicate as Table.FirstN’s countOrCondition.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>要取所有匹配行，用 Table.SelectRows(t, each [Checked])；要截取连续合格的开头，才用 Table.FirstN。后者依赖输入顺序；若顺序具有业务含义，明确排序键及并列规则。</p>
+<p>Use Table.SelectRows(t, each [Checked]) for all matches. Keep Table.FirstN only for an initial contiguous qualifying sequence and specify ordering and tie-breaking when that sequence matters.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成表依次是 A/true、B/false、C/true。FirstN 条件版应只取 A，SelectRows 应取 A 和 C，且两者均不取 B。</p>
+<p>Use ordered fixture rows A/true, B/false and C/true. The predicate form of FirstN should return A only, while SelectRows should keep A and C but not B.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-firstn">Microsoft Learn: Table.FirstN predicate</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-selectrows">Microsoft Learn: Table.SelectRows</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>libGDX 两个视口顺序绘制时，小地图被画进上一面板 | Apply the active libGDX Viewport before each render pass | AI知道</title><meta name="description" content="Issue #1768 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · libGDX 两个视口顺序绘制时，小地图被画进上一面板 | Apply the active libGDX Viewport before each render pass"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1768.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>libGDX 两个视口顺序绘制时，小地图被画进上一面板 | Apply the active libGDX Viewport before each render pass</h1><p class="meta">Issue #1768 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1768">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1768">
+<!-- AIK-DOC:GAME-LIBGDX-APPLY-EACH-VIEWPORT -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>两个 Stage 单独显示都正确，一起渲染时第二个画面被缩在第一个视口或拉到错误的区域。</p>
+<p>Two stages render correctly alone, but when drawn together one is clipped to the other&#39;s region or scaled into the wrong area.</p>
+<h2>适用环境 / Environment</h2>
+<p>libGDX 1.x，两个实际屏幕矩形不同的 Stage/Viewport，在同一帧串行绘制。</p>
+<p>libGDX 1.x with two Stage/Viewport pairs that occupy different screen rectangles and render sequentially in one frame.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查每一遍渲染前的 glViewport，而不是仅在 resize 时算投影。绘制各 Stage 前调用它自己的 getViewport().apply()，之后用该 Stage 的投影绘制。每次 resize 仍需要更新两者的尺寸和位置。</p>
+<p>Check the active glViewport before each pass, not only the projection set at resize time. Call each stage&#39;s getViewport().apply() immediately before drawing that stage, and update both viewports on resize.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个不重叠的矩形视口，各画一种固有纯色的测试 Actor；交换两遍的绘制顺序，要求各色在自己的视口中心出现，另一视口中心与间隙不被覆盖。禁用交替 apply 作对照。</p>
+<p>Use two disjoint viewport rectangles, each with a contrasting solid-color test Actor. Swap pass order and require both colors at their respective centers, with no bleed into the gap. Compare with the per-pass apply calls omitted.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://libgdx.com/wiki/graphics/viewports#multiple-viewports">libGDX：Multiple viewports and Viewport.apply</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust 产物在临时目录写完，发布到挂载卷时 rename 报跨设备错误 | Rust fs::rename does not move a file across mount points | AI知道</title><meta name="description" content="Issue #1125 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Rust 产物在临时目录写完，发布到挂载卷时 rename 报跨设备错误 | Rust fs::rename does not move a file across mount points"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1125.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Rust 产物在临时目录写完，发布到挂载卷时 rename 报跨设备错误 | Rust fs::rename does not move a file across mount points</h1><p class="meta">Issue #1125 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1125">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1125">
+<!-- AIK-DOC:ENG-RUST-FS-RENAME-CROSS-MOUNT -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>Rust 产物在临时目录写完，发布到挂载卷时 rename 报跨设备错误。 / Rust fs::rename does not move a file across mount points.</p>
+<h2>适用环境 / Environment</h2>
+<p>Rust 标准库 <code>std::fs</code>；Linux 两个独立挂载点上的普通本地文件，不涉及运行中业务数据。 / Rust std::fs on Linux with distinct mounts and a regular output file.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>fs::rename</code> 不会自动替你跨挂载点复制。若要求目标路径只看到完整文件，最好直接在目标目录创建临时文件，可选在成功写入并同步后再同挂载点改名；若原文件已在别的卷上，先复制到目标卷的临时路径，核对完整性再改名，确认后才能清理源文件。该顺序不是跨卷原子事务。 / Stage in the destination filesystem and only promote after a complete write; retain the source on a failed transfer.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在两个已确认不同挂载的测试路径放置一份短文本：直接跨挂载改名应失败；改为目标同目录暂存再改名，验收目标精确等于源数据。再故意触发暂存写失败，要求最终路径不被替换、源仍存在。 / Use synthetic data to verify both promotion and failure protection.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.rust-lang.org/std/fs/fn.rename.html">Rust std::fs::rename</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

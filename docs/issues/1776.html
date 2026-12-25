@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 两个拼装角色重叠时头手互相穿插：用各自的 Sorting Group | Unity Sorting Groups keep overlapping multipart characters from interleaving | AI知道</title><meta name="description" content="Issue #1776 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · Unity 两个拼装角色重叠时头手互相穿插：用各自的 Sorting Group | Unity Sorting Groups keep overlapping multipart characters from interleaving"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1776.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unity 两个拼装角色重叠时头手互相穿插：用各自的 Sorting Group | Unity Sorting Groups keep overlapping multipart characters from interleaving</h1><p class="meta">Issue #1776 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1776">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1776">
+<!-- AIK-DOC:GAME-UNITY-SORTINGGROUP-INTERLEAVED-CHARACTERS -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>每个纸片角色含身体、手和帽子。在同一 Sorting Layer 相遇时，两个角色的部件按各自的局部排序混在一起。</p>
+<p>Each paper-doll character has a body, hand and hat. When two copies overlap on the same sorting layer, their parts interleave by individual renderer order.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unity 6.3（6000.3）2D SpriteRenderer；角色由一个根节点下的多个渲染器组成。</p>
+<p>Unity 6.3 (6000.3) 2D SpriteRenderer hierarchies, with each character&#39;s renderers under a common root.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>每个独立角色根添加 Sorting Group，组外比较各组的层、顺序和相机距离，组内保留身体、手和帽子的相对顺序。核对用于组外比较的点是挂 Sorting Group 的对象位置，不是某个子贴图的中心。不要把两个角色都塞进一个共同组来代替独立组。</p>
+<p>Put a Sorting Group on each character root. Use group sort criteria for ordering between characters and retain local part order within each group. The group&#39;s root position is used for the distance comparison, rather than each child sprite&#39;s center. One group around both characters does not give each its own sort boundary.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两套纯色矩形搭同样的身体和帽子。交换两个组的 Order in Layer，要求前组的所有可见部件一起前移，组内帽子仍压在身体上；再关掉一组结构用来比对穿插现象。</p>
+<p>Build two overlapping sets of solid-color body and hat rectangles. Swap the groups&#39; Order in Layer and require all front-group parts to remain together while the hat stays above its own body. Compare with equivalent ungrouped renderers.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/manual/unity2d/sprite/sort-sprites/use-sorting-groups">Unity 6.3：防止不同角色部件交叉排序</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

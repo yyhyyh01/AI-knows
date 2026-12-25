@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel DGET 原来能拉出一个值，新记录进来后报 #NUM! | Excel DGET returns #NUM! when criteria match multiple records | AI知道</title><meta name="description" content="Issue #1679 · AI办公 · 电子表格 · 有文档依据，本站未实测 · Excel DGET 原来能拉出一个值，新记录进来后报 #NUM! | Excel DGET returns #NUM! when criteria match multiple records"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1679.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Excel DGET 原来能拉出一个值，新记录进来后报 #NUM! | Excel DGET returns #NUM! when criteria match multiple records</h1><p class="meta">Issue #1679 · AI办公 · 电子表格</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1679">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1679">
+<!-- AIK-DOC:OFFICE-EXCEL-DGET-MULTI-MATCH-NUM -->
+<p>AI办公 · 电子表格</p>
+<h2>现象 / Symptom</h2>
+<p>一条摘要公式没有改动，数据范围新增同组记录后，原来能提出来的数值变成 #NUM!。</p>
+<p>A DGET summary flips to #NUM! after a second record matches the previously unique criteria.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel 桌面版，DGET 用带列标题的数据库区和条件区，预期每次只取一个记录。</p>
+<p>Desktop Excel DGET with headed database and criteria ranges and a one-record lookup contract.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先数清满足同一组条件的行。条件没有命中返回 #VALUE!，多于一条返回 #NUM!。按明确的唯一键或足以约束一条记录的组合条件收窄，并把冲突留给复核；不要用首行或 IFERROR 的空值掩盖重复。</p>
+<p>Count records under the same criteria. DGET distinguishes no match (#VALUE!) from multiple matches (#NUM!). Narrow to a verified unique key or report a conflict rather than quietly choosing the first row or hiding the error.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 <code>Group,RecordID,Score</code> 三列三行 <code>(7,101,10),(7,102,20),(8,103,30)</code>。用 Group=7 应报 #NUM!；按 RecordID=102 应得 20；按 RecordID=999 应报 #VALUE!。</p>
+<p>Use three test rows <code>(7,101,10),(7,102,20),(8,103,30)</code> under <code>Group,RecordID,Score</code>. Require #NUM! for Group 7, 20 for RecordID 102, and #VALUE! for RecordID 999.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/dget-function">Microsoft Support: DGET 的无匹配与多匹配结果</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

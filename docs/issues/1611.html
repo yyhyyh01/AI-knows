@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenTimelineIO 留了黑场间隔，导出时下面那条轨的画面却露出来 | OpenTimelineIO Gap is transparent across tracks, not an opaque black slate | AI知道</title><meta name="description" content="Issue #1611 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · OpenTimelineIO 留了黑场间隔，导出时下面那条轨的画面却露出来 | OpenTimelineIO Gap is transparent across tracks, not an opaque black slate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1611.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenTimelineIO 留了黑场间隔，导出时下面那条轨的画面却露出来 | OpenTimelineIO Gap is transparent across tracks, not an opaque black slate</h1><p class="meta">Issue #1611 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1611">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1611">
+<!-- AIK-DOC:FILM-OTIO-GAP-TRANSPARENT-NOT-OPAQUE-BLACK -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>时间线顶轨留了一段 Gap，单看上轨以为会变黑，多轨预览却看见下层视频。 / A spacer expected to insert black instead exposes the lower visual track.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenTimelineIO 多视频轨 Stack；工具能解释轨道合成，所选适配器对黑场发生器的支持需另核对。 / OpenTimelineIO multitrack stacks, with a consumer that composites tracks; generator support is adapter-specific.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>Gap</code> 只表示该轨没有媒体贡献。明确要遮住下层时使用同长的不透明黑色视频片段，或目标编辑器能处理的黑场发生器引用。保留 Gap 只适用于想让下面透出或仅平移片段时。</p>
+<p>A gap contributes no visible plate. Use silent opaque black media, or a supported black generator represented as a clip, when the lower track must be covered. Keep a gap only for transparency or timing.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 16 帧绿色底轨，在上轨 4–8 帧区间分别放 Gap 和同长的不透明黑片。用实际消费工具渲染，验收区间内部中心像素分别为绿和黑，区间外帧数和两侧切点持平。</p>
+<p>Render a green lower track with an equal-duration gap or opaque black plate on the upper track over frames [4,8). Probe decoded pixels inside and ensure the edit boundaries and total duration remain unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-timeline-structure.html">OpenTimelineIO Timeline Structure: transparent gaps in multiple tracks</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

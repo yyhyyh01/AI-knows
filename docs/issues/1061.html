@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bash 管道里的 while 读到了两行，循环外计数还是零 | A loop on a Bash pipeline runs in a subshell by default | AI知道</title><meta name="description" content="Issue #1061 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · Bash 管道里的 while 读到了两行，循环外计数还是零 | A loop on a Bash pipeline runs in a subshell by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1061.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Bash 管道里的 while 读到了两行，循环外计数还是零 | A loop on a Bash pipeline runs in a subshell by default</h1><p class="meta">Issue #1061 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1061">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1061">
+<!-- AIK-DOC:ENG-BASH-PIPELINE-WHILE-SUBSHELL-LOSES-COUNTER -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>循环体的打印证明读到了记录；管道执行结束后，父 shell 的计数变量却没更新。 / The pipeline loop sees the input, but its counter update is not visible to the caller.</p>
+<h2>适用环境 / Environment</h2>
+<p>Bash 5.x，默认 <code>lastpipe</code> 关闭，脚本从已有输入文件统计行数。 / Bash 5.x with default lastpipe behavior, counting a prepared file.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>管道各段通常在子 shell 中运行，右侧循环修改的是子进程状态。用 <code>while IFS= read -r line; do n=$((n+1)); done &lt; input.txt</code>，让循环留在当前 shell。若输入来自另一个程序且要查其退出状态，先确认产出再读，不把管道错误与作用域混为一谈。 / Redirect the loop&#39;s standard input instead of putting the loop on the right of a pipe; verify producer failures separately if needed.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>新建两行、都以换行结尾的合成文本，两次都从 <code>n=0</code> 开始。用 <code>cat input.txt | while ...</code> 时外部计数预期 0；改为重定向后外部计数应为 2。 / Compare parent-shell counters with the same two-line input and no job-control override.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.gnu.org/software/bash/manual/bash.html#Pipelines">GNU Bash：Pipelines 与 lastpipe</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

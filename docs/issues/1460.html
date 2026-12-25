@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matrix Market 稀疏表只有下三角数据，被当成缺了一半 | Read the Matrix Market symmetry flag before expanding coordinates | AI知道</title><meta name="description" content="Issue #1460 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · Matrix Market 稀疏表只有下三角数据，被当成缺了一半 | Read the Matrix Market symmetry flag before expanding coordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1460.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Matrix Market 稀疏表只有下三角数据，被当成缺了一半 | Read the Matrix Market symmetry flag before expanding coordinates</h1><p class="meta">Issue #1460 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1460">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1460">
+<!-- AIK-DOC:MED-MATRIXMARKET-SYMMETRIC-LOWER-TRIANGLE -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>离线实验矩阵在文本里没有 <code>(1,2)</code> 行，但不是数据丢失：头注明了 <code>symmetric</code>。 / A coordinate loader treats entries implied by symmetry as missing data.</p>
+<h2>适用环境 / Environment</h2>
+<p>NIST Matrix Market <code>coordinate real symmetric</code> 与 SciPy <code>scipy.io.mmread</code>；用于本地合成矩阵。 / Matrix Market coordinate files and a synthetic 2×2 fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先依据文件头选择格式，再解释条目；<code>symmetric</code> 的下三角条目意味着对应的上三角值，而 <code>general</code> 不补镜像。可交给 <code>mmread</code>，不要把已经展开的结果再自行相加转置；对角线也不重复。 / Let a format-aware reader interpret symmetry, or explicitly mirror only appropriate off-diagonal entries once.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>写一个 2×2 <code>coordinate real symmetric</code> 文件，条目 <code>(1,1,4)、(2,1,7)、(2,2,9)</code>。预期密集表示是 <code>[[4,7],[7,9]]</code>；同条目标记为 <code>general</code> 时 <code>(1,2)</code> 不会被自动填 7。 / Require the expected diagonal and off-diagonal values for both a symmetric fixture and a general control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://math.nist.gov/MatrixMarket/formats.html">NIST Matrix Market exchange formats</a></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.mmread.html">SciPy mmread API</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vegan 距离设 na.rm=TRUE 还剩 NA，两块样地可能压根没共同观测列 | vegan vegdist pairwise NA removal can leave undefined distances | AI知道</title><meta name="description" content="Issue #1568 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · vegan 距离设 na.rm=TRUE 还剩 NA，两块样地可能压根没共同观测列 | vegan vegdist pairwise NA removal can leave undefined distances"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1568.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>vegan 距离设 na.rm=TRUE 还剩 NA，两块样地可能压根没共同观测列 | vegan vegdist pairwise NA removal can leave undefined distances</h1><p class="meta">Issue #1568 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1568">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1568">
+<!-- AIK-DOC:MED-VEGAN-VEGDIST-NA-PAIRWISE-SUPPORT -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>三块合成植物样地都有至少一个数，但允许忽略 NA 后，仍有一对距离无定义；后续画图代码把 NA 变成了 0。 / Pairwise removal leaves an undefined distance when two sample rows lack shared observed entries.</p>
+<h2>适用环境 / Environment</h2>
+<p>R vegan <code>vegdist</code>，欧氏距离；合成样地特征，不是分类或健康判断。 / R vegan vegdist with Euclidean distance on synthetic vegetation records.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>na.rm=TRUE</code> 是成对排除缺失观测，不会推测原值。先核对每对样地共同可用的列数，零重叠时保留不可计算并明确标注；若需要跨样地可比，先决定共同的覆盖规则。不能把 NA 或没测过的列当成真实的零。 / Track the per-pair support used by the metric, keep pairs with no overlap undefined, and choose a common observation policy when comparisons must use the same coverage.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 A=[1,NA]、B=[1,7]、C=[NA,5]，用 Euclidean 验收 A–B 为 0（仅一列），B–C 为 2（仅一列），A–C 为 NA（无共同列）；界面明确区分前一种零和未知。 / Assert 0, 2 and NA for the three pairs and retain the supporting feature count with each result.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://vegandevs.github.io/vegan/reference/vegdist.html">vegan vegdist pairwise handling of NA</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

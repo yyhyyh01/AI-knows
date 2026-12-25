@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 序列化把 _alias 的 null 删掉，元素 ID 串位 | Retain primitive metadata alignment in FHIR JSON arrays | AI知道</title><meta name="description" content="Issue #1286 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 序列化把 _alias 的 null 删掉，元素 ID 串位 | Retain primitive metadata alignment in FHIR JSON arrays"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1286.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 序列化把 _alias 的 null 删掉，元素 ID 串位 | Retain primitive metadata alignment in FHIR JSON arrays</h1><p class="meta">Issue #1286 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1286">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1286">
+<!-- AIK-DOC:MED-FHIR-R4-PRIMITIVE-ARRAY-UNDERSCORE-ALIGN -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>目录转换器把所有 <code>null</code> 从 JSON 数组移走，再导出时第二个机构别名的元素 ID 跑到第一项。 / A generic null-pruner removes a placeholder and moves metadata from the second organization alias to the first.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 JSON 重复原始类型，用虚构 <code>Organization.alias</code> 举例，不处理真实人员或机构记录。 / HL7 FHIR R4 4.0.1 JSON repeating primitives, using a fictional <code>Organization.alias</code> fixture only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>原始值和下划线元数据按相同索引配对，允许用 null 占无值位置。在导入层把同索引的值和元数据关联在一起；若过滤或排序，同时重排两组，输出时保留中间的必要占位。不要独立压缩 <code>_alias</code> 或把这一例外推广到所有 JSON 属性。 / Pair each primitive value with its underscore metadata at the same index, keeping placeholder nulls as needed. Filter or reorder the pairs together and preserve interior placeholders when serializing; do not compact <code>_alias</code> independently or generalize this special case to ordinary fields.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <code>alias=[&quot;SIM-A&quot;,&quot;SIM-B&quot;]</code>、<code>_alias=[null,{&quot;id&quot;:&quot;second&quot;}]</code>，往返转换后 <code>second</code> 仍属于 <code>SIM-B</code>，不是 <code>SIM-A</code>；交换别名次序的对照也必须保持值与元数据配对。 / Round-trip <code>alias=[&quot;SIM-A&quot;,&quot;SIM-B&quot;]</code> and <code>_alias=[null,{&quot;id&quot;:&quot;second&quot;}]</code>. The <code>second</code> element ID must stay with <code>SIM-B</code>. If the aliases are reordered, retain that association in the output.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/json.html#primitive">HL7 FHIR R4 JSON Representation of Primitive Elements</a></li>
+<li><a href="https://hl7.org/fhir/R4/organization.html">HL7 FHIR R4 Organization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

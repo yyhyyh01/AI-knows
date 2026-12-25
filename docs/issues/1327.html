@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pydicom 解出 [0,1,2] 就导表，忽略了 Rescale Slope/Intercept | Decode stored samples and apply modality rescale separately | AI知道</title><meta name="description" content="Issue #1327 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · pydicom 解出 [0,1,2] 就导表，忽略了 Rescale Slope/Intercept | Decode stored samples and apply modality rescale separately"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1327.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>pydicom 解出 [0,1,2] 就导表，忽略了 Rescale Slope/Intercept | Decode stored samples and apply modality rescale separately</h1><p class="meta">Issue #1327 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1327">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1327">
+<!-- AIK-DOC:MED-PYDICOM-MODALITY-RESCALE-STORED -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>一个合成影像数值导出器直接把解码后的整数当成声明换算后的数值，斜率和截距没有生效。 / A synthetic image export uses the stored integers as transformed values, omitting the declared slope and intercept.</p>
+<h2>适用环境 / Environment</h2>
+<p>pydicom 3.0.x，带图像级 RescaleSlope 和 RescaleIntercept、无 Modality LUT Sequence 的合成 Dataset；不作临床解释。 / pydicom 3.0.x, a synthetic dataset with image-level rescale attributes and no Modality LUT Sequence.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>明确导出是要存储值还是换算值。对未换算的数组，用 <code>pydicom.pixels.apply_modality_lut(arr, ds)</code> 应用元数据；有斜率和截距时输出浮点结果。分开留存两种值，已换算的数组不再重复乘加，避免转回无符号整数而丢失负值。 / Separate stored samples from transformed values, apply the modality transform once, and retain the signed float result.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>uint16 [0,1,2]</code>，合成 <code>RescaleSlope=2</code>、<code>RescaleIntercept=-3</code>。变换输出应为 <code>[-3,-1,1]</code>，源数组仍为 <code>[0,1,2]</code>，且导出结果保留负数。 / Require the transformed array [-3,-1,1], a preserved source array, and signed values in the export.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pydicom.github.io/pydicom/stable/reference/generated/pydicom.pixels.apply_modality_lut.html">pydicom 3.0：apply_modality_lut</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

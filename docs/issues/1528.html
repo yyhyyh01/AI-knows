@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM SR 报告按标题排序后，引用仍能解析却指错了节点 | DICOM SR by-reference targets are content-tree positions, not stable IDs | AI知道</title><meta name="description" content="Issue #1528 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM SR 报告按标题排序后，引用仍能解析却指错了节点 | DICOM SR by-reference targets are content-tree positions, not stable IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1528.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM SR 报告按标题排序后，引用仍能解析却指错了节点 | DICOM SR by-reference targets are content-tree positions, not stable IDs</h1><p class="meta">Issue #1528 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1528">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1528">
+<!-- AIK-DOC:MED-DICOM-SR-CONTENT-REFERENCE-POSITION -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>结构化报告导出器把同级项重排后照抄 <code>Referenced Content Item Identifier</code>；数字路径仍合法，却落到了另一个模拟图块。 / Reordering content items without remapping position-based references changes their target silently.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 C.17.3.2.5；支持 by-reference 的 SR 对象，仅合成树结构。 / SR content tree handling for an IOD supporting by-reference relationships; no clinical report.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先在原有 <code>Content Sequence</code> 顺序中解析所有引用路径，再区分只排序展示和重写原树。若要导出重排过的树，按新位置反算每条路径并检查目标一致；不支持完整更新时保留原序。 / Keep the encoded order when sorting only a display view; otherwise remap and verify references against the reordered tree.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在本地树建 A、B 源标签及引用 B 的记录；交换 A/B 展示顺序仍应引用 B。若交换编码顺序，路径需随 B 的位置变化，旧路径应被复核发现。 / Verify the resolved target by a synthetic identity label before and after reordering.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.17.3.2.5.html">DICOM PS3.3 C.17.3.2.5 Referenced Content Item Identifier</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

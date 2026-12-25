@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenTimelineIO 字卡在源片内是第 101 帧，写入时间线却不应该从 101 帧出现 | OpenTimelineIO source_range is media time, not the clip offset in its parent track | AI知道</title><meta name="description" content="Issue #1609 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · OpenTimelineIO 字卡在源片内是第 101 帧，写入时间线却不应该从 101 帧出现 | OpenTimelineIO source_range is media time, not the clip offset in its parent track"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1609.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenTimelineIO 字卡在源片内是第 101 帧，写入时间线却不应该从 101 帧出现 | OpenTimelineIO source_range is media time, not the clip offset in its parent track</h1><p class="meta">Issue #1609 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1609">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1609">
+<!-- AIK-DOC:FILM-OTIO-SOURCE-RANGE-VS-PARENT-TIME -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>生成剪辑单时把片段源入点写成成片中的开始位置，自动加的角标偏了几十帧。 / An export or overlay planner reads a media In as a track start, putting a title at the wrong frame.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenTimelineIO Python API（有 <code>range_in_parent</code>），同帧率、无转场的简单 Track，后续可扩到带裁剪的父轨。 / OpenTimelineIO Python API with <code>range_in_parent</code>, on a simple same-rate track without retiming or transitions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>从 <code>source_range</code> 得到在媒体中的取样范围；普通父轨位置从 <code>range_in_parent()</code> 读。若父轨定义了裁剪范围，按可见片段要求取 <code>trimmed_range_in_parent()</code> 并处理没有交集的条目；直接父轨的时间不等于任意嵌套之后的总时间线。</p>
+<p>Use <code>source_range</code> for media selection and <code>range_in_parent()</code> for the immediate track position. Use <code>trimmed_range_in_parent()</code> when visible content after parent trimming is required, and handle a fully excluded item. Do not assume that a nested parent&#39;s coordinates equal the root timeline.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>24 fps 轨道前置一个 12 帧 Gap，然后放源区间从 101 帧开始、长 5 帧的片段。预期媒体范围 <code>[101,106)</code>，该父轨范围 <code>[12,17)</code>；导出的角标应按后者出现，不以源时间码代替。</p>
+<p>At 24 fps, put a five-frame source range starting at 101 after a twelve-frame gap. The expected media range is [101,106) and the track range is [12,17). Place the overlay by the track range.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html">OpenTimelineIO Time Ranges: clip source and parent coordinates</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

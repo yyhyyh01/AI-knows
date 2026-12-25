@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iCalendar 全天多日事件少一天 | A VEVENT DTEND date is an exclusive boundary | AI知道</title><meta name="description" content="Issue #1284 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · iCalendar 全天多日事件少一天 | A VEVENT DTEND date is an exclusive boundary"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1284.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>iCalendar 全天多日事件少一天 | A VEVENT DTEND date is an exclusive boundary</h1><p class="meta">Issue #1284 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1284">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1284">
+<!-- AIK-DOC:ENG-ICAL-ALL-DAY-DTEND-EXCLUSIVE -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>导出一项从 1 月 10 日持续到 1 月 12 日（含）的全天事项，导入后只显示 10、11 日。 / An all-day item intended to include January 10 through 12 imports as just January 10 and 11.</p>
+<h2>适用环境 / Environment</h2>
+<p>RFC 5545 <code>VEVENT</code>，全天日期用 <code>VALUE=DATE</code>，不牵涉时区或定时会议。 / RFC 5545 <code>VEVENT</code> with all-day <code>VALUE=DATE</code> properties, not time zones or timed meetings.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>VEVENT 的 <code>DTSTART</code> 包含起始日，<code>DTEND</code> 不包含终止日。界面输入的是含最后一天时，序列化前转换成下一天作为 <code>DTEND</code>；读取时按半开日期区间展示，不对 UTC 小时数做加减来代替日期处理。 / A VEVENT includes the start date but excludes the end boundary. If the UI collects an inclusive last day, convert it to the next calendar date on export and display the half-open date range on import. Do not substitute UTC-hour arithmetic for date arithmetic.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线写 <code>DTSTART;VALUE=DATE:20270110</code> 和 <code>DTEND;VALUE=DATE:20270113</code>；解码后应有 10、11、12 三日，改成 <code>20270112</code> 的对照只覆盖 10、11 日。单日夹具则验证相邻日期界限。 / Check <code>DTSTART;VALUE=DATE:20270110</code> with <code>DTEND;VALUE=DATE:20270113</code>: it covers exactly January 10, 11 and 12. With end date <code>20270112</code>, it covers only 10 and 11. Use adjacent date boundaries for a single-day control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.1">IETF RFC 5545 §3.6.1 Event Component</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

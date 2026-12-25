@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiled 无限地图导出后，左上角关卡在引擎里丢块 | Tiled infinite JSON layers use chunks with signed tile origins | AI知道</title><meta name="description" content="Issue #1763 · AI游戏 · 地图制作 · 有文档依据，本站未实测 · Tiled 无限地图导出后，左上角关卡在引擎里丢块 | Tiled infinite JSON layers use chunks with signed tile origins"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1763.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Tiled 无限地图导出后，左上角关卡在引擎里丢块 | Tiled infinite JSON layers use chunks with signed tile origins</h1><p class="meta">Issue #1763 · AI游戏 · 地图制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1763">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1763">
+<!-- AIK-DOC:GAME-TILED-INFINITE-CHUNKS-SIGNED-ORIGINS -->
+<p>AI游戏 · 地图制作</p>
+<h2>现象 / Symptom</h2>
+<p>自行编写的地图加载器能读有限地图，改为无限地图后只出原点附近的块或整层为空。</p>
+<p>A custom loader handles a finite JSON map, but after switching to an infinite map it shows only tiles near the origin or no tile layer at all.</p>
+<h2>适用环境 / Environment</h2>
+<p>Tiled 1.12.x JSON 无限地图，使用数组编码的 tilelayer.chunks；以下不假定压缩版本数据可直接读。</p>
+<p>Tiled 1.12.x infinite JSON maps with uncompressed array-encoded tilelayer.chunks. Compressed payloads require their own decoding stage.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>不要用有限图的 layer.data 或 layer.width 给无限图建全局表。逐个读取 chunk 的有符号 x、y（单位是格），用自己的 width、height 解行；索引 i 映射到 x+i%width、y+floor(i/width)。稀疏坐标表不能裁掉负数或混用像素偏移。</p>
+<p>Read each chunk&#39;s signed x and y in tile units and its own width and height instead of flattening from finite-layer data. Convert index i to (x+i%width, y+floor(i/width)). Preserve negative positions in a sparse tile map.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造宽 2、高 1、起点 (-2,-1) 的块，放两个不同编号；另造宽 1、起点 (0,0) 的块。要求三个格在 (-2,-1)、(-1,-1)、(0,0) 各有正确编号，(-1,0) 仍无格。</p>
+<p>Use a 2×1 chunk at (-2,-1) with two different IDs and a 1×1 chunk at (0,0). Require the IDs at (-2,-1), (-1,-1) and (0,0) and no fabricated tile at (-1,0).</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.mapeditor.org/en/stable/reference/json-map-format/#chunk">Tiled 1.12：JSON Map Format，Chunk</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

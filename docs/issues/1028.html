@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CadQuery 想选最高端面，faces(&#39;+Z&#39;) 却选中两层 | CadQuery +Z filters face normals, while &gt;Z selects by position | AI知道</title><meta name="description" content="Issue #1028 · AI软件与工程 · 机械与电气工程 · 有文档依据，本站未实测 · CadQuery 想选最高端面，faces(&#39;+Z&#39;) 却选中两层 | CadQuery +Z filters face normals, while &gt;Z selects by position"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1028.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CadQuery 想选最高端面，faces(&#39;+Z&#39;) 却选中两层 | CadQuery +Z filters face normals, while &gt;Z selects by position</h1><p class="meta">Issue #1028 · AI软件与工程 · 机械与电气工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1028">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1028">
+<!-- AIK-DOC:ENG-CADQUERY-FACE-PLUS-Z-VS-MAX-Z -->
+<p>AI软件与工程 · 机械与电气工程</p>
+<h2>现象 / Symptom</h2>
+<p>模型高低两层都有向上的平面。用 <code>faces(&#39;+Z&#39;)</code> 找最高面去做下一次特征，结果两个高度的面都进了选择集。 / Upward-facing faces at multiple elevations are all selected.</p>
+<h2>适用环境 / Environment</h2>
+<p>CadQuery 2.x，XY 工作平面，选择对象均为普通平面实体上的面。 / CadQuery 2.x, XY workplane, planar faces only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>+Z</code> 按面法向筛选；<code>&gt;Z</code> 按形心在 Z 向的极值筛选。若需求是法向向上且处于全体面中的最高位置，把两个约束一起写为 <code>faces(&#39;+Z and &gt;Z&#39;)</code> 并验证唯一性，不要依赖任选第一个面。对于有坡度或同高度并列的面，需另加明确选择条件。 / Combine orientation and position and assert the intended face count before creating a feature.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个分离方块放进同一选择集，顶面分别在 Z=5 和 Z=10；<code>+Z</code> 应返回两顶面，组合条件只应返回 Z=10 的面。另设两块同高的对照，若并列不要自动取第一个。 / Compare face-center Z values and treat tied matches as ambiguous.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cadquery.readthedocs.io/en/stable/selectors.html">CadQuery：Selectors Reference</a></li>
+<li><a href="https://cadquery.readthedocs.io/en/stable/classreference.html#cadquery.DirectionMinMaxSelector">CadQuery：DirectionMinMaxSelector</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

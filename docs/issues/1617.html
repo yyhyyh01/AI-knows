@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 片头光晕出现直角硬边：feGaussianBlur 超出了 filter 的区域 | SVG Gaussian blur is cut off by the filter region even if the root canvas is large enough | AI知道</title><meta name="description" content="Issue #1617 · AI影视 · 视频后期 · 有文档依据，本站未实测 · SVG 片头光晕出现直角硬边：feGaussianBlur 超出了 filter 的区域 | SVG Gaussian blur is cut off by the filter region even if the root canvas is large enough"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1617.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>SVG 片头光晕出现直角硬边：feGaussianBlur 超出了 filter 的区域 | SVG Gaussian blur is cut off by the filter region even if the root canvas is large enough</h1><p class="meta">Issue #1617 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1617">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1617">
+<!-- AIK-DOC:FILM-SVG-FILTER-REGION-CLIPS-GAUSSIAN-BLUR -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>把徽标转为透明叠画后，光晕有一圈直线般的断边，SVG 根画布明明还留有余量。 / A blurred logo or glow hits an abrupt rectangular edge despite space on the root canvas.</p>
+<h2>适用环境 / Environment</h2>
+<p>符合 Filter Effects 的 SVG 渲染器；一个位于大画布内部的合成图形和 <code>feGaussianBlur</code>。 / An SVG renderer supporting Filter Effects, with a centered synthetic shape and an SVG Gaussian blur.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先检查 <code>&lt;filter&gt;</code> 的 <code>x/y/width/height</code>，这些边界会裁掉超出的滤镜结果。按实际扩散范围加大区域，确认 <code>filterUnits</code> 是相对于对象还是用户坐标；也要保证根画布足够，且单个图元没有另设更小的子区域。</p>
+<p>Enlarge the filter region in the appropriate coordinate system. Check the root viewport and primitive subregion as separate clipping boundaries; increasing the blur strength alone cannot recover pixels outside the filter region.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用宽高 100、左上角 <code>(80,80)</code> 的实色方块，在 260×260 画布用标准差 12 的模糊。对照默认区域与覆盖 <code>(40,40)</code> 至 <code>(220,220)</code> 的用户坐标区域；检查左侧 <code>(65,130)</code> 由完全透明变为可测的柔边，远处仍透明。</p>
+<p>Blur a 100×100 square at (80,80) in a 260×260 SVG. Compare default bounds with a user-space filter region stretching from (40,40) to (220,220); sample (65,130) for nonzero coverage in the expanded version.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/filter-effects-1/#FilterElement">W3C Filter Effects: filter region and clipping</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

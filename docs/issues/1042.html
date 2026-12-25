@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CTest 筛错测试名，CI 一条没测却显示成功 | Make CTest fail when the test selection is empty | AI知道</title><meta name="description" content="Issue #1042 · AI软件与工程 · 测试与验收 · 有文档依据，本站未实测 · CTest 筛错测试名，CI 一条没测却显示成功 | Make CTest fail when the test selection is empty"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1042.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CTest 筛错测试名，CI 一条没测却显示成功 | Make CTest fail when the test selection is empty</h1><p class="meta">Issue #1042 · AI软件与工程 · 测试与验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1042">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1042">
+<!-- AIK-DOC:ENG-CTEST-NO-TESTS-EXECUTED-EXIT-STATUS -->
+<p>AI软件与工程 · 测试与验收</p>
+<h2>现象 / Symptom</h2>
+<p>CI 用 <code>ctest -R</code> 筛选一组测试，改名后筛选不到任何一条；日志提示没有测试，但普通命令行模式下一步仍执行。 / A stale name filter can leave a CI job green without running a test.</p>
+<h2>适用环境 / Environment</h2>
+<p>CMake/CTest 3.26 及以上，普通 CLI 调用，已配置一个小测试工程，不是 CTest 脚本模式。 / CTest 3.26+, regular command-line test mode.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对预期至少执行一条的阶段用 <code>ctest --test-dir build -R &#39;&lt;pattern&gt;&#39; --no-tests=error</code>，并查测试登记与真实报告，不把无测试当通过。若某个项目明确定义测试可选，要独立标出，不全局把空选项变为忽略。 / Fail closed on empty selections where tests are required, and inspect registration and the test report.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在一次性构建目录用 <code>enable_testing()</code> 注册一个名字确定的通过测试。<code>--no-tests=error</code> 下，错名过滤需退出非零；用正确过滤时应实际运行1条并返回0。 / Test both the empty filter and a one-test positive control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cmake.org/cmake/help/v3.31/manual/ctest.1.html#cmdoption-ctest-no-tests">CMake 3.31：CTest --no-tests</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 批处理导入中途报错，之后资源导入一直不动 | Unity AssetDatabase editing batch must release its import suspension | AI知道</title><meta name="description" content="Issue #1751 · AI游戏 · 资源管线 · 有文档依据，本站未实测 · Unity 批处理导入中途报错，之后资源导入一直不动 | Unity AssetDatabase editing batch must release its import suspension"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1751.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unity 批处理导入中途报错，之后资源导入一直不动 | Unity AssetDatabase editing batch must release its import suspension</h1><p class="meta">Issue #1751 · AI游戏 · 资源管线</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1751">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1751">
+<!-- AIK-DOC:GAME-UNITY-ASSETEDITING-FINALLY-RESUME -->
+<p>AI游戏 · 资源管线</p>
+<h2>现象 / Symptom</h2>
+<p>定制编辑器工具批量拷贝资源时抛异常；之后即使处理一份简单资源，导入事件也不再按预期发生。</p>
+<p>An editor asset batch throws during a copy. Later, a small unrelated asset no longer imports as expected.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unity 6.0 编辑器脚本；仅触及脚本主动开启的 AssetDatabase.StartAssetEditing 批次。</p>
+<p>Unity 6.0 editor scripting. Applies to an explicit AssetDatabase.StartAssetEditing batch owned by the script.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>StartAssetEditing 会暂缓多数资源导入，异常不能跳过对应的 StopAssetEditing。在成功进入批次之后，把批处理放在 try 内，把 StopAssetEditing 放在 finally 内；每个嵌套批次必须平衡。需要导入后对象的校验放到恢复之后，不要在挂起期间判断导入失败。</p>
+<p>StartAssetEditing suspends most imports. After successfully entering the batch, run its operations in try and pair it with StopAssetEditing in finally, balancing every nested entry. Inspect fully imported objects only after imports resume.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>仅在临时项目写入两份文本资产；在受保护的批次中间主动抛预期异常，检查 finally 被调用一次。恢复后导入第三份文本并检查可读内容；再跑成功路径，确认也只释放一次。</p>
+<p>In a temporary project, write two test text assets and throw a controlled exception inside the protected batch. Require exactly one cleanup call and a subsequent independent text import with the expected contents. Check balanced release on the success path too.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AssetDatabase.StartAssetEditing.html">Unity 6.0：AssetDatabase.StartAssetEditing 与异常清理</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>显微大图导出到后段才报经典 TIFF 偏移超限 | Choose 64-bit BigTIFF before writing an oversized stack | AI知道</title><meta name="description" content="Issue #1337 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · 显微大图导出到后段才报经典 TIFF 偏移超限 | Choose 64-bit BigTIFF before writing an oversized stack"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1337.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>显微大图导出到后段才报经典 TIFF 偏移超限 | Choose 64-bit BigTIFF before writing an oversized stack</h1><p class="meta">Issue #1337 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1337">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1337">
+<!-- AIK-DOC:MED-TIFF-OFFSET32-BIGTIFF-PREFLIGHT -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>分块图像写到后面，条带或目录预计会落在 32 位偏移之外；改 PNG 压缩选项或改后缀都没改变 TIFF 容器。 / A desktop exporter only discovers late that a directory or strip offset cannot fit in classic TIFF.</p>
+<h2>适用环境 / Environment</h2>
+<p>LibTIFF 4.x BigTIFF 规格；使用支持 BigTIFF 的 <code>tifffile</code> 写入器和兼容读器，仅合成栅格。 / BigTIFF as described by LibTIFF 4.x, with compatible tifffile reader and writer.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>以最大预计文件偏移（含像素块、目录和元数据）做预检。需要 64 位偏移且所有下游能读时，在打开写入器前选 <code>bigtiff=True</code>；旧读器只支持经典 TIFF 时，拆成索引明确的小文件。单改后缀或押注压缩率不是修复。 / Preflight the planned offsets, choose BigTIFF up front when readers support it, or split the stack into documented smaller files for classic-only readers.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>不建 4 GiB 文件：用预检夹具分别给出低于及不低于 2³² 的计划偏移，验证分支；同一 8×8 栅格分别写经典 TIFF 与 BigTIFF，按文件字节序解析头部版本号应为 42、43，已选读器应均保留像素值。 / Check a simulated offset boundary, then verify explicit container selection and exact pixel readback on two tiny files.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://libtiff.gitlab.io/libtiff/specification/bigtiff.html">LibTIFF：BigTIFF 64 位目录与文件头</a></li>
+<li><a href="https://github.com/cgohlke/tifffile">tifffile：BigTIFF 写入示例</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

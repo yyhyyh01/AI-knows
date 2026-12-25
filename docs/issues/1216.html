@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiCad 元件已标 DNP，却还在贴片坐标 CSV 里 | Exclude Do Not Populate footprints explicitly in the position export | AI知道</title><meta name="description" content="Issue #1216 · AI软件与工程 · 机械与电气设计 · 有文档依据，本站未实测 · KiCad 元件已标 DNP，却还在贴片坐标 CSV 里 | Exclude Do Not Populate footprints explicitly in the position export"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1216.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>KiCad 元件已标 DNP，却还在贴片坐标 CSV 里 | Exclude Do Not Populate footprints explicitly in the position export</h1><p class="meta">Issue #1216 · AI软件与工程 · 机械与电气设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1216">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1216">
+<!-- AIK-DOC:ENG-KICAD-DNP-FOOTPRINT-IN-POSITION-EXPORT -->
+<p>AI软件与工程 · 机械与电气设计</p>
+<h2>现象 / Symptom</h2>
+<p>工程图把可选元件标为不装，但贴片坐标文件仍有它的参考编号；不能把原理图标记当成导出已排除。 / A DNP footprint appears in the placement data even after being marked do not populate.</p>
+<h2>适用环境 / Environment</h2>
+<p>KiCad 9 PCB Editor 第三方贴片坐标交付流程；只处理项目约定要排除 DNP 的 CSV。 / KiCad 9 position export where the intended contract excludes DNP footprints.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>核对 PCB 上该封装的 Do Not Populate 属性和坐标导出选项。约定不交付 DNP 时启用排除该标记的选项，再按参考编号对照输出；只验收坐标文件，不据此推断 BOM 或 Gerber 也改变。 / Enable the DNP exclusion for this export and audit references; do not assume it changes other artifacts.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用离线测试板放两个同面 SMD 电阻位 <code>R1</code> 与 <code>R2</code>，只标 <code>R2</code> 为 DNP。固定导出格式和筛选，仅切换 DNP 排除。未排除对照有两行，排除后必须只剩 <code>R1</code>，并核对 <code>R1</code> 坐标单位和数值不变。 / Compare the reference set while keeping side, units and other filters fixed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html">KiCad 9 PCB Editor：Component placement files 的 DNP 排除选项</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

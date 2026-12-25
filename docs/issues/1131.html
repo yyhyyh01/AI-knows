@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruby 按设备分组，给 A 追加一条，没写过的 B 也出现同一条 | Ruby Hash.new([]) shares a single mutable default across missing keys | AI知道</title><meta name="description" content="Issue #1131 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Ruby 按设备分组，给 A 追加一条，没写过的 B 也出现同一条 | Ruby Hash.new([]) shares a single mutable default across missing keys"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1131.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Ruby 按设备分组，给 A 追加一条，没写过的 B 也出现同一条 | Ruby Hash.new([]) shares a single mutable default across missing keys</h1><p class="meta">Issue #1131 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1131">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1131">
+<!-- AIK-DOC:ENG-RUBY-HASH-SHARED-MUTABLE-DEFAULT -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>Ruby 按设备分组，给 A 追加一条，没写过的 B 也出现同一条。 / Ruby Hash.new([]) shares a single mutable default across missing keys.</p>
+<h2>适用环境 / Environment</h2>
+<p>Ruby 3.3 <code>Hash</code>，单线程本地分类脚本。 / Ruby 3.3 Hash in single-threaded grouping code.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>Hash.new([])</code> 让所有不存在的键返回同一个数组，而且读取缺键不等于已经写入键。若每个 ID 都该积累自己的列表，使用 <code>Hash.new { |h, k| h[k] = [] }</code> 或在第一次索引前显式赋值；只读场景不要误用会向容器插入键的默认块。 / Allocate and store a separate group on demand for writes, and make read-only lookup explicit.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>将两条合成传感器事件依次附给 A 和 B。确认 A 只有自身事件、B 只有自身事件、字典正好两个键、两个数组并非同一对象；空字典对照能暴露旧写法共享列表且不保存分组键。 / Check values, key count and object identity with two devices.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ruby-doc.org/3.3.0/Hash.html#class-Hash-label-Default+Values">Ruby 3.3 Hash 默认值和默认块</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

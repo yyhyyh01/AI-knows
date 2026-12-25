@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ImageJ HyperStack 循环取错通道，合成标记被写进另一层 | Convert zero-based CZT coordinates before ImageJ stack indexing | AI知道</title><meta name="description" content="Issue #1356 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · ImageJ HyperStack 循环取错通道，合成标记被写进另一层 | Convert zero-based CZT coordinates before ImageJ stack indexing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1356.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ImageJ HyperStack 循环取错通道，合成标记被写进另一层 | Convert zero-based CZT coordinates before ImageJ stack indexing</h1><p class="meta">Issue #1356 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1356">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1356">
+<!-- AIK-DOC:MED-IMAGEJ1-HYPERSTACK-CZT-INDEX-BASE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>外部数组的通道、层、帧计数从零起，直接拿去算 ImageJ 堆栈位置，改动跑到别的平面。 / A zero-based loop targets the wrong plane in an ImageJ hyperstack.</p>
+<h2>适用环境 / Environment</h2>
+<p>ImageJ 1.x <code>ij.ImagePlus</code>/<code>ij.ImageStack</code>，合成通道、层、帧可区分。 / ImageJ 1.x hyperstack API with uniquely marked synthetic planes.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在边界把外部 <code>(c,z,t)</code> 三项各加 1，先按 <code>getNChannels/getNSlices/getNFrames</code> 验边界，再用 <code>getStackIndex</code> 转一基堆栈位置。不要让内部钳位替代验证，也不要假定传来的数组顺序就是通道优先。 / Validate one-based CZT positions before calling the ImagePlus mapper, then pass its one-based index to the stack.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>创建 C=2、Z=3、T=2 的 12 面合成栈，每面填唯一 ID；外部二号通道、三号层、二号帧 <code>(1,2,1)</code> 应转成内部 <code>(2,3,2)</code>，命中第 12 面。越界 C=2 的零基输入应被拒。 / Check the expected terminal plane and reject a zero-based channel outside 0–1 before mapping.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://imagej.net/ij/developer/api/ij/ij/ImagePlus.html">ImageJ ImagePlus API</a></li>
+<li><a href="https://github.com/imagej/ImageJ/blob/master/ij/ImagePlus.java">ImageJ ImagePlus implementation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

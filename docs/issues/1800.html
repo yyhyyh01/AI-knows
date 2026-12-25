@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bevy 移动父实体后同帧读子节点还在原地 | Read GlobalTransform after transform propagation | AI知道</title><meta name="description" content="Issue #1800 · AI游戏 · 场景与坐标 · 有文档依据，本站未实测 · Bevy 移动父实体后同帧读子节点还在原地 | Read GlobalTransform after transform propagation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1800.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Bevy 移动父实体后同帧读子节点还在原地 | Read GlobalTransform after transform propagation</h1><p class="meta">Issue #1800 · AI游戏 · 场景与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1800">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1800">
+<!-- AIK-DOC:GAME-BEVY-GLOBALTRANSFORM-BEFORE-PROPAGATION -->
+<p>AI游戏 · 场景与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>Update 里修改父实体的位置，同帧定位子节点上的互动提示却用到旧坐标。下一帧提示才跟上，子节点自身 Transform 并没有被改过。</p>
+<p>A parent moves in Update, but a marker placed at its child using GlobalTransform still uses the old position in that frame. The marker catches up a frame later even though the child&#39;s local Transform never changed.</p>
+<h2>适用环境 / Environment</h2>
+<p>Bevy 0.17.3，启用了 TransformPlugin，父子都使用正常的 Transform，消费者需要当前帧的世界坐标。</p>
+<p>Bevy 0.17.3 with TransformPlugin and ordinary Transform components on the parent and child. The consumer needs current-frame world coordinates.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>GlobalTransform</code> 是在 <code>PostUpdate</code> 的 <code>TransformSystems::Propagate</code> 系统组写入的派生数据。在 <code>Update</code> 中写父级 Transform，把读取子节点世界坐标的系统放在 <code>PostUpdate</code> 并排在该组之后。必须在传播前取得已经写入的局部变换时，在写系统之后的单独读系统调用 <code>TransformHelper::compute_global_transform</code>，检查 Result；它遍历父链，不必每帧为所有节点重复计算。不要直接写 GlobalTransform，也不要把一次帧内排序误当成跨阶段更新。</p>
+<p>GlobalTransform is derived by <code>TransformSystems::Propagate</code> in <code>PostUpdate</code>. Write the parent&#39;s local Transform in <code>Update</code>, and run the world-space reader in <code>PostUpdate</code> after propagation. If the consumer must run earlier, schedule a separate read-only system after the relevant write, call <code>TransformHelper::compute_global_transform</code>, and handle its Result. It walks the ancestor chain, so keep the cached component for ordinary reads. Do not write GlobalTransform directly.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>无资源的最小 App 中，父实体初始 X=10，子实体相对 X=2，等待一次传播使子节点世界 X=12。下一帧把父级本地 X 改为 30：传播前读取缓存作为对照，传播后同帧要求子节点世界 X=32，同时子节点本地 X 仍为 2；如果加了即时读系统，要求它在传播前也返回 32。</p>
+<p>In a minimal asset-free app, start the parent at X=10 and the child at local X=2. After one propagation, the child&#39;s world X is 12. On the next frame set the parent&#39;s local X to 30. Log the pre-propagation cached read as a control; the same frame&#39;s post-propagation child world X should be 32, with local X still 2. If an early helper-based reader is added after the write, it should return 32 before propagation as well.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/bevyengine/bevy/blob/v0.17.3/crates/bevy_transform/src/components/global_transform.rs#L18-L41">Bevy 0.17.3 官方源文件：GlobalTransform 和传播时序</a></li>
+<li><a href="https://github.com/bevyengine/bevy/blob/v0.17.3/crates/bevy_transform/src/plugins.rs#L20-L45">Bevy 0.17.3 官方源文件：TransformPlugin 排程</a></li>
+<li><a href="https://github.com/bevyengine/bevy/blob/v0.17.3/crates/bevy_transform/src/helper.rs#L13-L45">Bevy 0.17.3 官方源文件：TransformHelper</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

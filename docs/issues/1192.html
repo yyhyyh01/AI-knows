@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graphviz 两个节点写了 rank=same，为何排成上下而不是同一行 | In dot, rank=same follows the rankdir axis | AI知道</title><meta name="description" content="Issue #1192 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · Graphviz 两个节点写了 rank=same，为何排成上下而不是同一行 | In dot, rank=same follows the rankdir axis"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1192.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Graphviz 两个节点写了 rank=same，为何排成上下而不是同一行 | In dot, rank=same follows the rankdir axis</h1><p class="meta">Issue #1192 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1192">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1192">
+<!-- AIK-DOC:ENG-GRAPHVIZ-RANK-SAME-FOLLOWS-RANKDIR -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>设备拓扑图预期两节点横向并列，样式升级到 <code>rankdir=LR</code> 后，相同 rank 的节点却变成纵列。 / A <code>rank=same</code> group forms a column after switching the graph to left-to-right.</p>
+<h2>适用环境 / Environment</h2>
+<p>Graphviz <code>dot</code> 布局引擎；不是 neato、固定坐标，或 SVG 后处理带来的旋转。 / Graphviz dot layout without fixed positioning or post-render rotation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>rank=same</code> 约束的是同层，不直接锁屏幕上的同一行。若整体流程允许上到下，设 <code>rankdir=TB</code> 并保留同层子图，同层才表现为同行。若必须保留 LR，将列视为当前同层表现，另设计整体布局而不是单靠该属性要求横排。 / Choose top-to-bottom ranking when horizontal alignment of same-rank nodes is the requirement.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个节点 <code>L</code>、<code>R</code> 写在 <code>{ rank=same; L; R; }</code>，第三节点 <code>out</code> 接两条边；分别 <code>dot -Tplain</code> 读取节点坐标。TB 版断言 L、R 的 y 相同且 x 不同，LR 版断言 x 相同且 y 不同。 / Compare machine-readable node positions under otherwise identical TB and LR graphs.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://graphviz.org/docs/attrs/rank/">Graphviz rank</a></li>
+<li><a href="https://graphviz.org/docs/attrs/rankdir/">Graphviz rankdir</a></li>
+<li><a href="https://graphviz.org/docs/outputs/plain/">Graphviz plain output coordinates</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

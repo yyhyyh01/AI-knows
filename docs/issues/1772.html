@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 第二个手柄触发错玩家：检查是否读了共享输入动作 | A Unity PlayerInput must read that player&#39;s action copy, not the shared actions | AI知道</title><meta name="description" content="Issue #1772 · AI游戏 · 输入与交互 · 有文档依据，本站未实测 · Unity 第二个手柄触发错玩家：检查是否读了共享输入动作 | A Unity PlayerInput must read that player&#39;s action copy, not the shared actions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1772.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unity 第二个手柄触发错玩家：检查是否读了共享输入动作 | A Unity PlayerInput must read that player&#39;s action copy, not the shared actions</h1><p class="meta">Issue #1772 · AI游戏 · 输入与交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1772">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1772">
+<!-- AIK-DOC:GAME-UNITY-PLAYERINPUT-PRIVATE-ACTION-COPIES -->
+<p>AI游戏 · 输入与交互</p>
+<h2>现象 / Symptom</h2>
+<p>本地双人各有一只手柄，但计分或菜单监听订阅了共享 Action，设备归属与画面上显示的玩家不一致。</p>
+<p>Two local players have separate pads, but a score or menu listener observes the shared action and can attribute a press to the wrong player.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unity Input System 1.10；两个 PlayerInput 使用同一个 Action 资产设计，分别配对设备。</p>
+<p>Unity Input System 1.10; two PlayerInput components configured with the same action asset and paired to different devices.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>PlayerInput 指向的是与该玩家、设备配对关联的动作实例。以 PlayerInput.actions 取得所需动作，或使用该组件发出的动作通知；不要以 InputSystem.actions 或 Inspector 上原始资产的动作冒充玩家实例。排查默认 Action Map 是否已启用，并保持注册和取消注册对称。</p>
+<p>Resolve each action through that PlayerInput.actions collection, or use notifications from that PlayerInput. Do not treat a project-wide InputSystem.actions entry or the asset reference as the player-specific instance. Check that the intended action map is enabled, and pair subscriptions with removal.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建立两个本地测试玩家，各配一只可控测试手柄。先只发送二号手柄一次确认，要求计数为 0/1；再只发送一号一次，要求 1/1。停用一号再发一号事件，不应增加二号计数。</p>
+<p>Pair two test pads with two local test players. Confirm once on pad 2 and expect counters 0/1; confirm once on pad 1 and expect 1/1. Disable player 1 and verify a pad-1 event does not increment player 2.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.10/manual/PlayerInput.html">Unity Input System 1.10：PlayerInput 的动作实例与设备配对</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

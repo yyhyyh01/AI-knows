@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pytest 参数化的第二个用例读到第一个留下的列表内容 | Give each pytest case independent mutable parameter data | AI知道</title><meta name="description" content="Issue #1120 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · pytest 参数化的第二个用例读到第一个留下的列表内容 | Give each pytest case independent mutable parameter data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1120.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>pytest 参数化的第二个用例读到第一个留下的列表内容 | Give each pytest case independent mutable parameter data</h1><p class="meta">Issue #1120 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1120">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1120">
+<!-- AIK-DOC:ENG-PYTEST-PARAM-MUTABLE-OBJECT-LEAK -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>一组测试参数使用同一测试数据对象；单跑第二个通过，两个一起跑却因列表多了元素失败。 / The second parametrized case passes alone but sees the first case&#39;s appended item when run together.</p>
+<h2>适用环境 / Environment</h2>
+<p>pytest 8 或 9；单进程执行，参数含同一列表/字典引用，测试会改动它。 / pytest 8 or 9 running serially with the same list or dict referenced by multiple cases.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>参数值按原样传入，不会逐例复制。对会被修改的测试数据，使用逐例调用的工厂、函数作用域夹具，或按结构正确复制；嵌套对象不能随意用浅拷贝。无需隔离时使用不可变输入，避免依赖执行顺序。 / Generate or copy mutable data per case. Use a factory or an appropriate function-scoped fixture rather than relying on order.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>令 shared=[]，显式用 [shared, shared] 参数化：每例先断言列表为空再 append 一个值。两例顺序运行应出现一例失败；改成每个用例内部生成独立列表后，两例均通过，再分别单跑作为对照。 / Intentionally reuse the same object in a serial two-case fixture, then require independent initialization and both cases passing.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.pytest.org/en/stable/how-to/parametrize.html">pytest：How to parametrize fixtures and test functions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

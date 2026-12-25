@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 两个组件共用 SerializeReference 配置，重载后却各有一份 | Unity SerializeReference identity is local to each host | AI知道</title><meta name="description" content="Issue #1749 · AI游戏 · 存档与数据 · 有文档依据，本站未实测 · Unity 两个组件共用 SerializeReference 配置，重载后却各有一份 | Unity SerializeReference identity is local to each host"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1749.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unity 两个组件共用 SerializeReference 配置，重载后却各有一份 | Unity SerializeReference identity is local to each host</h1><p class="meta">Issue #1749 · AI游戏 · 存档与数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1749">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1749">
+<!-- AIK-DOC:GAME-UNITY-SERIALIZEREFERENCE-TWO-HOSTS -->
+<p>AI游戏 · 存档与数据</p>
+<h2>现象 / Symptom</h2>
+<p>关卡编辑器里把同一个普通 C# 配置实例交给两个组件，保存重开后改 A 的值，B 不再一起变。</p>
+<p>A level tool assigns one managed settings object to two components. After saving and reopening, edits through A no longer appear in B.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unity 6.0，两个独立 UnityEngine.Object 宿主，字段带 SerializeReference，目标是可序列化普通类。</p>
+<p>Unity 6.0, two distinct UnityEngine.Object hosts, with SerializeReference fields referencing a serializable non-UnityEngine.Object class.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>区分同一宿主内部的引用关系和跨宿主共享。每个宿主有自己的托管引用集合。若两个组件重载后必须看同一份配置，把要共享的配置做成项目内 ScriptableObject 资产，让组件引用同一资产；每个实例应独立时则保留托管引用布局。</p>
+<p>A managed-reference table belongs to a single host; it is not cross-host identity. If sharing across components must survive reload, put the shared settings in a ScriptableObject asset that both reference. Keep managed references for intentionally per-host values.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在测试场景放两个组件：对照组给两个宿主同一普通类实例，保存并重开后应可区分；共享组指向同一临时资产，重开后检查资产引用相等，且只改一次资产的测试字段就能通过两端读到新值。</p>
+<p>Save and reopen a fixture with two different hosts sharing a plain object before serialization; confirm they are distinct after reload. In a second pair that references one temporary asset, require equal asset references and the same value after one edit.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html">Unity 6.0：SerializeReference 宿主与共享限制</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

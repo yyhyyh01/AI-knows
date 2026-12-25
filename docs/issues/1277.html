@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSS sticky 写了 top:0，滚动页面时标题还是消失 | An overflow-hidden wrapper changes the sticky scrollport | AI知道</title><meta name="description" content="Issue #1277 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · CSS sticky 写了 top:0，滚动页面时标题还是消失 | An overflow-hidden wrapper changes the sticky scrollport"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1277.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CSS sticky 写了 top:0，滚动页面时标题还是消失 | An overflow-hidden wrapper changes the sticky scrollport</h1><p class="meta">Issue #1277 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1277">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1277">
+<!-- AIK-DOC:ENG-CSS-STICKY-OVERFLOW-HIDDEN-SCROLLPORT -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>可滚动页面里的工具栏已设 <code>position: sticky; top: 0</code>，但只要包一层截边容器，随页面滚动就不再吸顶。 / A toolbar has <code>position: sticky; top: 0</code> but stops sticking during page scrolling after a clipping wrapper is added.</p>
+<h2>适用环境 / Environment</h2>
+<p>CSS Positioned Layout 3 和 CSS Overflow 3；横、纵两轴均设置了 <code>overflow: hidden</code> 的中间容器，实际滚动发生在外层页面。 / CSS Positioned Layout 3 and CSS Overflow 3; an intermediate wrapper has <code>overflow: hidden</code> on both axes, while the outer page actually scrolls.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>sticky 相对最近滚动视口计算，<code>hidden</code> 的盒仍可程序滚动，因此可成为该祖先。若中间盒只要裁切、没有程序滚动或独立格式化上下文的用途，且浏览器支持，可用双轴 <code>overflow: clip</code>；也可把 sticky 标题移出裁切盒。若有意用内层滚动，则保留内层作为目标并确保其自身可滚动。 / Sticky offsets refer to the nearest scrollport. A hidden-overflow box can still be programmatically scrolled. If the wrapper only needs clipping and does not need programmatic scrolling or a formatting context, use supported <code>overflow: clip</code> on both axes or move the sticky element outside that wrapper. Keep an intentional inner scrolling target when that is the desired behavior.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线页面做长内容和一个可滚动的外层，保持标题有足够的容器行程。在内层 <code>hidden</code> 与 <code>clip</code> 两个版本中滚动同一距离；在应吸顶的区间里，验收 <code>clip</code> 版标题顶边贴近目标滚动视口上沿，而 <code>hidden</code> 对照随页面滚走。 / Use a local long page with room for sticky travel. Scroll by the same amount in hidden and clip variants. Within the sticky interval require the clip variant’s header to remain at the intended scrollport top, while the hidden control scrolls away.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/css-position-3/#stickypos-insets">W3C CSS Positioned Layout §3.4 Sticky positioning</a></li>
+<li><a href="https://www.w3.org/TR/css-overflow-3/#overflow-properties">W3C CSS Overflow §3.1 overflow values</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

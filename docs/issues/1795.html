@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ren&#39;Py 返回标题再开新档，旧路线变量泄漏到新档 | Use Ren&#39;Py default for mutable playthrough state, not define or init python | AI知道</title><meta name="description" content="Issue #1795 · AI游戏 · 存档与状态 · 有文档依据，本站未实测 · Ren&#39;Py 返回标题再开新档，旧路线变量泄漏到新档 | Use Ren&#39;Py default for mutable playthrough state, not define or init python"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1795.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Ren&#39;Py 返回标题再开新档，旧路线变量泄漏到新档 | Use Ren&#39;Py default for mutable playthrough state, not define or init python</h1><p class="meta">Issue #1795 · AI游戏 · 存档与状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1795">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1795">
+<!-- AIK-DOC:GAME-RENPY-DEFAULT-RESET-MUTABLE-GAME-STATE -->
+<p>AI游戏 · 存档与状态</p>
+<h2>现象 / Symptom</h2>
+<p>走完一条剧情分支返回标题，点 New Game 仍带着上一轮积分或分支标记；旧存档也可能没有新加变量。</p>
+<p>Starting a new playthrough after returning to the title screen retains an old route score or flag; an older save may also lack a newly added variable.</p>
+<h2>适用环境 / Environment</h2>
+<p>Ren&#39;Py 8 系列，保存在游戏 store 的普通可变状态，不是跨档 persistent 解锁或静态配置。</p>
+<p>Ren&#39;Py 8 series using mutable game-store state, not a cross-save persistent unlock or immutable configuration.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 default 声明可变的积分和分支状态。define 及 init python 用于不该在本轮存档中变动的定义和初始化；不要把跨档 persistent 与普通存档混用。已有档案缺字段时让 default 提供默认值，不在每次加载后覆盖已有值。</p>
+<p>Declare mutable route and score variables with default. Reserve define or init python for definitions or initialization that should not act as playthrough state, and do not mix that state with persistent data. Add a default for a missing old-save field without overwriting values already saved.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用一个短合成分支把积分从 0 改为 3 并保存，然后回标题开新档应是 0；读回刚才的档仍应是 3。再读一个没有新加标志的合成旧档，要求只初始化该缺失标志。</p>
+<p>In a short fixture story, raise a score from 0 to 3 and save. A new game from the title menu must start at 0, while reloading the save restores 3. A fixture save missing a newly added flag should only initialize that missing value.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.renpy.org/doc/html/python.html#default-statement">Ren&#39;Py：Define Statement 与 Default Statement</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

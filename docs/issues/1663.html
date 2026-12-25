@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 动效放大图标时描边也变厚：只需固定笔画时用 non-scaling-stroke | SVG vector-effect can keep an overlay outline from thickening with geometric scale | AI知道</title><meta name="description" content="Issue #1663 · AI影视 · 素材处理 · 有文档依据，本站未实测 · SVG 动效放大图标时描边也变厚：只需固定笔画时用 non-scaling-stroke | SVG vector-effect can keep an overlay outline from thickening with geometric scale"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1663.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>SVG 动效放大图标时描边也变厚：只需固定笔画时用 non-scaling-stroke | SVG vector-effect can keep an overlay outline from thickening with geometric scale</h1><p class="meta">Issue #1663 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1663">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1663">
+<!-- AIK-DOC:FILM-SVG-VECTOR-EFFECT-NONSCALING-OUTLINE -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>同一个角标在动画中放大，轮廓线也被一起放大，有些版的纵横看起来厚薄不一。</p>
+<p>An animated overlay icon gains a thicker outline, and non-uniform scaling can make this particularly obvious.</p>
+<h2>适用环境 / Environment</h2>
+<p>支持 SVG 2 stroke vector-effect 的浏览器导出链，最终按同一像素尺寸渲染。</p>
+<p>A browser SVG render path supporting vector-effect, using a fixed output raster size during comparison.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认描边随局部坐标变换缩放。若项目要求轮廓按 SVG 宿主视口的单位保持恒定，给被描边元素设置 vector-effect=&quot;non-scaling-stroke&quot;。如果导出后再缩放整张位图，这个属性并不能防止像素缩放。</p>
+<p>Normal strokes are drawn in the shape&#39;s transformed coordinate system. Set vector-effect=&quot;non-scaling-stroke&quot; on the stroked elements to maintain stroke width in host viewport units. Scaling an already-rasterized graphic is a separate operation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>固定 120×80 像素导出，一条 stroke-width=2 的水平线应用 scale(3,2)。在中点做竖向像素抽样，默认四像素宽，非缩放描边应两像素宽；两版线段的几何位置和长度相同。</p>
+<p>At a fixed 120×80 raster, render a horizontal line of stroke-width=2 under scale(3,2). Probe its middle away from caps: expect four pixels of thickness normally and two under non-scaling-stroke, while the geometric path placement is unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/painting.html#NonScalingStroke">W3C SVG 2 painting: non-scaling-stroke vector effect</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

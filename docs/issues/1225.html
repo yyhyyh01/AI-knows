@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust flatten 后导入少了一条，解析错误也不见了 | Flattening Result values discards the errors | AI知道</title><meta name="description" content="Issue #1225 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Rust flatten 后导入少了一条，解析错误也不见了 | Flattening Result values discards the errors"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1225.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Rust flatten 后导入少了一条，解析错误也不见了 | Flattening Result values discards the errors</h1><p class="meta">Issue #1225 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1225">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1225">
+<!-- AIK-DOC:ENG-RUST-ITERATOR-FLATTEN-DROPS-RESULT-ERROR -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>逐行解析零件数量，程序报告成功，只发现输出少了一行；对 Iterator&lt;Item=Result&lt;…&gt;&gt; 调用了 flatten。 / A malformed line goes missing rather than making the import fail.</p>
+<h2>适用环境 / Environment</h2>
+<p>Rust stable 标准库、本地文本解析，输入设计为有错误就拒绝整批。 / Rust standard-library iterators with a fail-whole-batch contract.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Result 的迭代只产生 Ok 值，Err 不产生元素，flatten 不是错误处理。整批失败用 collect::&lt;Result&lt;Vec&lt;_&gt;,_&gt;&gt;() 并向调用者传送 Err；要保留部分成功时显式按行记录错误与成功，不能仍报全批成功。 / Collect the Result values directly for fail-fast behavior, or retain both paths for a partial-import policy.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>目录无写入，解析 [&#39;12&#39;,&#39;bad&#39;,&#39;7&#39;]。flatten 的对照值是 [12,7]，修复分支必须返回 Err 且不发布产物；无 bad 的输入仍应保序得到 [12,7]。 / Check error propagation and the ordered valid control before any output is published.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.flatten">Rust Iterator::flatten</a></li>
+<li><a href="https://doc.rust-lang.org/stable/std/result/enum.Result.html">Rust Result 的 FromIterator 实现</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

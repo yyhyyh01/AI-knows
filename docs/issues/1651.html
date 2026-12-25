@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GStreamer 直播预览停在等首帧：is-live 的 appsrc 不在 PAUSED 送帧 | A GStreamer live appsrc cannot supply a PAUSED preroll frame | AI知道</title><meta name="description" content="Issue #1651 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · GStreamer 直播预览停在等首帧：is-live 的 appsrc 不在 PAUSED 送帧 | A GStreamer live appsrc cannot supply a PAUSED preroll frame"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1651.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GStreamer 直播预览停在等首帧：is-live 的 appsrc 不在 PAUSED 送帧 | A GStreamer live appsrc cannot supply a PAUSED preroll frame</h1><p class="meta">Issue #1651 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1651">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1651">
+<!-- AIK-DOC:FILM-GSTREAMER-APPSRC-LIVE-PAUSED-PREROLL -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>剪辑面板启动时先设 PAUSED，界面无限等预览画面，发送测试帧后仍没有显示。</p>
+<p>A preview remains stuck waiting for its first frame after parking a live appsrc pipeline in PAUSED.</p>
+<h2>适用环境 / Environment</h2>
+<p>GStreamer 1.x，应用把本地测试帧推入 appsrc，配置 is-live=true。</p>
+<p>GStreamer 1.x with synthetic raw frames supplied by an application to appsrc configured as live.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>live 源只在 PLAYING 往下推帧；NO_PREROLL 不是初始化失败。需要实时预览就让管线进入 PLAYING 后异步获取首帧，不要以 PAUSED 首帧作为切换前置条件。若产品需要打开静态素材时就有暂停画面，用确实可预供帧的非实时源，并给等待加上超时和错误处理。</p>
+<p>A live appsrc produces downstream buffers only while PLAYING; NO_PREROLL is not an initialization error. Start live playback before waiting asynchronously for its first sample. For a genuine paused file preview, use a non-live source that can supply preroll and handle timeouts and bus errors.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>同一条只含本地 RGB 合成卡片的测试管线，分别验证 live 模式进入 PAUSED 时报告 NO_PREROLL 且没有首帧，进入 PLAYING 后收到预期颜色；非 live 对照进入 PAUSED 后提供预滚首帧。等待都有明确截止时间。</p>
+<p>In a local RGB fixture, test bounded waits: live PAUSED reports NO_PREROLL without a sample, PLAYING delivers the expected color, and a non-live control can preroll in PAUSED.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gstreamer.freedesktop.org/documentation/app/appsrc.html#appsrc:is-live">GStreamer appsrc: is-live semantics</a></li>
+<li><a href="https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#gst_element_get_state">GStreamer GstElement state return: NO_PREROLL</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

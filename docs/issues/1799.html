@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SDL3 等比缩放后按钮点偏，画面对但命中区域没跟着变 | Convert SDL3 events into logical render coordinates | AI知道</title><meta name="description" content="Issue #1799 · AI游戏 · 输入与交互 · 有文档依据，本站未实测 · SDL3 等比缩放后按钮点偏，画面对但命中区域没跟着变 | Convert SDL3 events into logical render coordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1799.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>SDL3 等比缩放后按钮点偏，画面对但命中区域没跟着变 | Convert SDL3 events into logical render coordinates</h1><p class="meta">Issue #1799 · AI游戏 · 输入与交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1799">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1799">
+<!-- AIK-DOC:GAME-SDL3-LOGICAL-PRESENTATION-INPUT-COORDINATES -->
+<p>AI游戏 · 输入与交互</p>
+<h2>现象 / Symptom</h2>
+<p>将画面固定在 320×240 并等比缩放留黑边；按钮显示在正确位置，但实际点上去没反应，点击会随窗口大小偏向不同位置。</p>
+<p>With a fixed 320×240 logical view and letterboxing, the button is drawn in the right place but its clickable region drifts as the window is resized.</p>
+<h2>适用环境 / Environment</h2>
+<p>SDL 3.2.0 或后续 3.x，SDL_Renderer 启用逻辑呈现，用轮询到的鼠标按钮事件做矩形命中测试；不适用于已自动转换过坐标的上层框架。</p>
+<p>SDL 3.2.0 or later 3.x, an SDL_Renderer with logical presentation enabled, and hit-testing polled mouse button events. This is not for frameworks that already remap the event.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>SDL3 不会替应用把鼠标、触摸事件自动换成渲染坐标。用事件所在窗口的 renderer，在主线程调用一次 <code>SDL_ConvertEventToRenderCoordinates</code>，成功后用逻辑坐标与按钮的绘制矩形比较；原坐标仍需保留时先复制事件。若只要转换原始鼠标点，可用 <code>SDL_RenderCoordinatesFromWindow</code>。不要再次分摊 DPI 或黑边；转换后落在内容区外的事件直接不参与游戏 UI 命中。</p>
+<p>SDL3 does not automatically remap mouse or touch events to render coordinates. On the main thread, convert once with <code>SDL_ConvertEventToRenderCoordinates</code> and the renderer for the event&#39;s window, then compare the result with the button&#39;s logical draw rectangle. Copy the event if the raw values are also needed. For just a raw mouse point, use <code>SDL_RenderCoordinatesFromWindow</code>. Do not apply a second DPI or letterbox correction, and exclude converted points outside the content area from game UI hit-testing.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 1× 像素密度、不自定义视口、不另设渲染缩放 的合成窗口上开 <code>SDL_LOGICAL_PRESENTATION_LETTERBOX</code>，逻辑按钮中心为 (250,80)。窗口 1200×600 时点击 (825,200)，1280×720 时点击 (910,240)；两次都应映射回逻辑中心附近并命中一次。分别点左侧黑边 (100,200) 应不命中。保留未转换事件做对照。</p>
+<p>Use a synthetic window at pixel density 1 with no custom viewport or extra render scale. Enable <code>SDL_LOGICAL_PRESENTATION_LETTERBOX</code> and center a button at logical (250,80). Click (825,200) at 1200×600 and (910,240) at 1280×720. Both should map near the same logical center and trigger one hit. A click at (100,200) in the left bar should trigger none in either window. Retain raw events as a control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://wiki.libsdl.org/SDL3/README-migration">SDL 3 官方迁移指南</a></li>
+<li><a href="https://wiki.libsdl.org/SDL3/SDL_ConvertEventToRenderCoordinates">SDL 3 官方 SDL_ConvertEventToRenderCoordinates</a></li>
+<li><a href="https://wiki.libsdl.org/SDL3/SDL_RenderCoordinatesFromWindow">SDL 3 官方 SDL_RenderCoordinatesFromWindow</a></li>
+<li><a href="https://wiki.libsdl.org/SDL3/SDL_RendererLogicalPresentation">SDL 3 官方逻辑呈现模式</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 目录的组织详情能读，列表搜索却不支持 | Do not infer search-type from an advertised FHIR read interaction | AI知道</title><meta name="description" content="Issue #1499 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 目录的组织详情能读，列表搜索却不支持 | Do not infer search-type from an advertised FHIR read interaction"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1499.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 目录的组织详情能读，列表搜索却不支持 | Do not infer search-type from an advertised FHIR read interaction</h1><p class="meta">Issue #1499 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1499">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1499">
+<!-- AIK-DOC:MED-FHIR-R4-CAPABILITY-READ-NOT-SEARCH-TYPE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>配置页面在 CapabilityStatement 看见 Organization 就打开列表查询，读单条没问题却在查询时失败。 / A directory enables collection search merely because single-resource read is advertised.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4（4.0.1）服务端 CapabilityStatement，机构目录能力开关；只读离线 JSON。 / Offline metadata for an administrative directory client.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>针对 <code>rest.mode=&#39;server&#39;</code> 的对应 <code>rest.resource.type</code> 读取该资源的 <code>interaction.code</code>，区分 <code>read</code> 与 <code>search-type</code>，别用系统级交互或另一种资源的能力代替。完整声明只看到 read 时，搜索不标为已支持；摘要省掉交互时记“未知”，不要自动试探。 / Gate each capability on the matching resource and interaction in the server section, and keep an omitted summary separate from a negative result.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>三份合成元数据：Organization 只有 read、Organization 包含 search-type、摘要不列 interaction；预期列表状态分别是未声明支持、已声明支持、待核，单项 read 独立显示。 / Test read-only, search-enabled and omitted summaries without making HTTP requests.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/capabilitystatement-definitions.html#CapabilityStatement.rest.resource.interaction.code">HL7 FHIR R4 capability per resource and operation</a></li>
+<li><a href="https://hl7.org/fhir/R4/valueset-type-restful-interaction.html">HL7 FHIR R4 TypeRestfulInteraction</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

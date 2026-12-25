@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 小地图读回明明完成，下一帧取像素却报数据已释放 | Unity AsyncGPUReadbackRequest data is not a persistent pixel buffer | AI知道</title><meta name="description" content="Issue #1773 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · Unity 小地图读回明明完成，下一帧取像素却报数据已释放 | Unity AsyncGPUReadbackRequest data is not a persistent pixel buffer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1773.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unity 小地图读回明明完成，下一帧取像素却报数据已释放 | Unity AsyncGPUReadbackRequest data is not a persistent pixel buffer</h1><p class="meta">Issue #1773 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1773">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1773">
+<!-- AIK-DOC:GAME-UNITY-READBACK-REQUEST-LIFETIME -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>GPU 小地图截图任务返回完成，代码只把请求或它返回的视图入队；后台消费者晚几帧取像素时失败。</p>
+<p>A minimap readback completes, but the code queues the request or its data view. A consumer reading it several frames later sees an invalid result.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unity 6.0 支持异步 GPU 读回的图形后端，使用 AsyncGPUReadback.Request 和 GetData。</p>
+<p>Unity 6.0 on a graphics backend supporting asynchronous GPU readback, using AsyncGPUReadback.Request and GetData.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>成功读回结果只有短暂有效期。完成回调里先检查 hasError，再把 GetData 的像素复制到应用拥有的数组或其他独立缓冲，传给后续编码任务。不要缓存引擎借出的视图跨帧使用；识别不支持的后端，而不是把空帧当成功。</p>
+<p>Check hasError on completion and copy GetData into an application-owned buffer before handing it to a later encoder. Do not retain the borrowed view across frames. Handle unsupported backends explicitly rather than treating a missing image as a valid result.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 2×2 纯色标记目标发起一次读回，在成功回调拷贝四个约定像素；两帧之后从副本校验颜色与坐标关系。另用失败状态的替身验证不会提交空图。</p>
+<p>Read back a 2×2 target with known color markers and copy its four pixels in the successful callback. Two frames later, verify the marker values and positions in the owned copy. A mocked failure must not enqueue a blank image.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rendering.AsyncGPUReadbackRequest.html">Unity 6.0：AsyncGPUReadbackRequest 的有效期</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

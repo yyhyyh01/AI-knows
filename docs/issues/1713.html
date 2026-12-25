@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pandoc 传了 reference.docx，报告页边距对了但模板里的封面正文没带过来 | Pandoc reference DOCX supplies styles and properties, not the template document body | AI知道</title><meta name="description" content="Issue #1713 · AI办公 · Word与文档自动化 · 有文档依据，本站未实测 · Pandoc 传了 reference.docx，报告页边距对了但模板里的封面正文没带过来 | Pandoc reference DOCX supplies styles and properties, not the template document body"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1713.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Pandoc 传了 reference.docx，报告页边距对了但模板里的封面正文没带过来 | Pandoc reference DOCX supplies styles and properties, not the template document body</h1><p class="meta">Issue #1713 · AI办公 · Word与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1713">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1713">
+<!-- AIK-DOC:OFFICE-PANDOC-REFERENCEDOC-STYLES-NOT-BODY -->
+<p>AI办公 · Word与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>使用参考 DOCX 后标题格式、页边距已生效，参考文件开头的正文封面和注意事项却没进入输出。</p>
+<p>A DOCX reference changes heading styles and margins but its cover paragraph and boilerplate body are missing.</p>
+<h2>适用环境 / Environment</h2>
+<p>Pandoc 3.x，Markdown→DOCX，使用 <code>--reference-doc</code>。</p>
+<p>Pandoc 3.x Markdown to DOCX with <code>--reference-doc</code>.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把参考 DOCX 当样式与文档属性来源。必须交付的封面文字、说明页应纳入 Markdown 源或生成输入；版式、页眉和页脚按模板支持情况留在参考文件。不要把必须交付的正文只存在模板 body 中。</p>
+<p>Use the reference DOCX for styles and document properties. Put required cover and disclosure text into the actual Markdown input (or generate that input); do not rely on copying the reference file’s body.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在测试参考 DOCX 的正文放 <code>TEMPLATE BODY ONLY</code>，并定一个可辨认的页边距，在 Markdown 放 <code>REPORT BODY</code>。负例导出后页边距与参考一致，但正文只含 REPORT BODY。把封面文字加入 Markdown 后，重开检查正文恰好有一份封面且页边距未变。</p>
+<p>Use a reference DOCX with marker <code>TEMPLATE BODY ONLY</code> and a distinctive margin, and Markdown with <code>REPORT BODY</code>. The style-only control must keep the margin without importing the reference marker. Add cover content to Markdown and verify it appears once in the revised DOCX.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pandoc.org/MANUAL.html#option--reference-doc">Pandoc User’s Guide: reference-doc for DOCX</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

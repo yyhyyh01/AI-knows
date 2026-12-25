@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git 同一主仓提交却构建出不同子模块版本 | git submodule update --remote does not follow the pinned gitlink | AI知道</title><meta name="description" content="Issue #1205 · AI软件与工程 · 版本控制与协作 · 有文档依据，本站未实测 · Git 同一主仓提交却构建出不同子模块版本 | git submodule update --remote does not follow the pinned gitlink"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1205.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Git 同一主仓提交却构建出不同子模块版本 | git submodule update --remote does not follow the pinned gitlink</h1><p class="meta">Issue #1205 · AI软件与工程 · 版本控制与协作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1205">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1205">
+<!-- AIK-DOC:ENG-GIT-SUBMODULE-UPDATE-REMOTE-VS-GITLINK -->
+<p>AI软件与工程 · 版本控制与协作</p>
+<h2>现象 / Symptom</h2>
+<p>主仓提交没变，但用 <code>submodule update --remote</code> 后子模块文件变化，构建不再可复现。 / A fixed superproject commit can be paired with a moving tracked branch.</p>
+<h2>适用环境 / Environment</h2>
+<p>现代 Git 2.x；主仓 gitlink 已钉住；发布构建需复现而非主动升级依赖。 / A clean Git checkout whose release must use its committed submodule revision.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>复现构建在干净工作区使用 <code>git submodule update --init --recursive --checkout</code>，不加 <code>--remote</code>，必要时对账 <code>git ls-tree HEAD -- path</code> 与子目录 <code>git rev-parse HEAD</code>；想升级时把新子模块版本作为主仓改变审核和提交，不强制覆盖本地修改。 / Build from the recorded gitlink; handle a remote-branch upgrade as an explicit dependency change.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时、本地样例中，主仓锁定子模块提交 A，预置其跟踪分支引用指向 B，两个提交分别含不同 <code>version.txt</code>。确认钉住路线始终得到 A；<code>--remote --no-fetch --checkout</code> 对照在跟踪引用已填好的条件下选到 B。 / Use a pre-populated local fixture, no real repository updates or fetches.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://git-scm.com/docs/git-submodule">Git git-submodule：默认更新和 --remote</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

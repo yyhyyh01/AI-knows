@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes Pod 不接新流量但没重启 | A failed readiness probe is not a liveness failure | AI知道</title><meta name="description" content="Issue #1006 · AI软件与工程 · 容器与部署 · 有文档依据，本站未实测 · Kubernetes Pod 不接新流量但没重启 | A failed readiness probe is not a liveness failure"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1006.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Kubernetes Pod 不接新流量但没重启 | A failed readiness probe is not a liveness failure</h1><p class="meta">Issue #1006 · AI软件与工程 · 容器与部署</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1006">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1006">
+<!-- AIK-DOC:ENG-KUBERNETES-READINESS-NOT-RESTART-PROBE -->
+<p>AI软件与工程 · 容器与部署</p>
+<h2>现象 / Symptom</h2>
+<p>应用进程活着，Pod 显示 <code>Running</code>，Service 没有可用后端，但 <code>restartCount</code> 没涨。 / The process stays up and the Service has no ready backend; the container never restarts.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kubernetes v1.34，普通 Service，未打开 <code>publishNotReadyAddresses</code>；Deployment 配置独立的 <code>/ready</code> 与 <code>/live</code>。 / Kubernetes v1.34, normal Service endpoint readiness.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>探针负责不同的事：readiness 失败使 Pod 不作为就绪流量后端；liveness 持续失败才会触发重启。先比对 Pod 的 <code>Ready</code>、探针事件和 EndpointSlice 的就绪条件。就绪依赖外部资源时不要机械复制一份做 liveness，否则依赖短暂中断会反复重启健康进程。 / Check endpoint readiness and restart counts separately; do not turn transient dependency failure into process churn.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地单副本夹具让 <code>/live</code> 保持 200，只把 <code>/ready</code> 切成 503，等待探针反映：没有可供正常转发的就绪端点，重启次数不变。把 <code>/ready</code> 改回 200，应在不重启的情况下重新就绪。 / Toggle only the readiness response and observe endpoint recovery without restarts.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes：Readiness 与 liveness 探针</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

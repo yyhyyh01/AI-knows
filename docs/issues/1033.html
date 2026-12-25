@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas 图层标成米制后，原来按度的坐标一点没变 | GeoPandas set_crs changes metadata, not geometry | AI知道</title><meta name="description" content="Issue #1033 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · GeoPandas 图层标成米制后，原来按度的坐标一点没变 | GeoPandas set_crs changes metadata, not geometry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1033.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GeoPandas 图层标成米制后，原来按度的坐标一点没变 | GeoPandas set_crs changes metadata, not geometry</h1><p class="meta">Issue #1033 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1033">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1033">
+<!-- AIK-DOC:ENG-GEOPANDAS-SET-CRS-NOT-REPROJECT -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>把经纬度图层标成 EPSG:3857 后，显示 CRS 已统一，但坐标数字还是原来的度数，距离和叠图错位。 / An updated CRS label disguises untransformed degree coordinates.</p>
+<h2>适用环境 / Environment</h2>
+<p>GeoPandas 1.2.x，二维点图层，已经独立确认输入坐标参考系确是 EPSG:4326。 / GeoPandas 1.2.x, point geometry with independently known source CRS.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>set_crs</code> 只是声明输入数值的 CRS，不转换几何。缺少源标记时先按已知数据口径标 EPSG:4326，再 <code>to_crs(3857)</code> 生成目标几何。<code>allow_override=True</code> 仅用于已证实写错的元数据，不是把原始坐标变成目标单位。 / Assign the true input CRS, then reproject; correct a label only when the existing metadata is demonstrably wrong.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <code>Point(1,0)</code>。设 4326 后几何 x 仍为 1；真正转 3857 后 x 约 111,319.49 m、y 为 0。另做 <code>set_crs(3857, allow_override=True)</code> 对照，虽然 CRS 字段相同，geometry.x 仍为 1，应被验收拒绝。 / Compare both metadata and raw coordinates against the projected reference.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.set_crs.html">GeoPandas：set_crs 与 to_crs 的差别</a></li>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_crs.html">GeoPandas：to_crs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

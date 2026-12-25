@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 保存 DirEntry 后，文件已重写，stat 仍返回旧大小 | Refresh metadata instead of keeping a cached DirEntry stat | AI知道</title><meta name="description" content="Issue #1103 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Python 保存 DirEntry 后，文件已重写，stat 仍返回旧大小 | Refresh metadata instead of keeping a cached DirEntry stat"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1103.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Python 保存 DirEntry 后，文件已重写，stat 仍返回旧大小 | Refresh metadata instead of keeping a cached DirEntry stat</h1><p class="meta">Issue #1103 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1103">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1103">
+<!-- AIK-DOC:ENG-PYTHON-SCANDIR-DIRENTRY-STAT-CACHE -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>扫描归档目录时读到的文件大小正常，写入程序更新文件后，同一个 entry.stat().st_size 还是原来的值。 / Rechecking a retained directory entry reports the old size after a file update.</p>
+<h2>适用环境 / Environment</h2>
+<p>Python 3.13；os.scandir 返回的 DirEntry，其 stat 方法已调用过；本地普通文件。 / Python 3.13, a local regular file, and a previously queried DirEntry.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>DirEntry 会缓存部分元数据，不适合作长期快照。持久保存绝对路径等必要标识；在需要当前元数据时使用 os.stat(path)，按任务处理文件变动、消失或权限错误。一次 stat 并不保证随后打开的内容没变。 / Keep a path rather than a long-lived DirEntry and take a fresh stat when needed; handle later file changes separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时目录写入 1 字节，用同一个 entry 先读并保存 stat，之后原地增至 9 字节并关闭文件。再比较缓存的 entry.stat 与新 os.stat：预期前者 1、后者 9。另加文件已被移除时捕获 FileNotFoundError 的验收。 / Prime the cached size, grow a closed scratch file, assert old versus fresh sizes, and test the missing-file path.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.python.org/3.13/library/os.html#os.DirEntry.stat">Python 3.13：os.scandir / os.DirEntry.stat</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

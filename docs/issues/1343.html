@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>regionprops 的最大行列再加 1，裁剪多了一圈 | scikit-image bounding-box maxima are already exclusive | AI知道</title><meta name="description" content="Issue #1343 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · regionprops 的最大行列再加 1，裁剪多了一圈 | scikit-image bounding-box maxima are already exclusive"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1343.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>regionprops 的最大行列再加 1，裁剪多了一圈 | scikit-image bounding-box maxima are already exclusive</h1><p class="meta">Issue #1343 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1343">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1343">
+<!-- AIK-DOC:MED-SKIMAGE-REGIONPROPS-BBOX-HALF-OPEN -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>把 <code>regionprops</code> 的包围框最大值当成末像素下标，再加一做切片，显微合成目标的裁图多一行一列。 / Treating the maximum row and column as inclusive grows the crop beyond the detected synthetic region.</p>
+<h2>适用环境 / Environment</h2>
+<p>scikit-image 0.26.x 的二维 <code>regionprops(...).bbox</code>，仅合成标签栅格。 / scikit-image 0.26.x 2-D regionprops on a synthetic label grid.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按 <code>(min_row,min_col,max_row,max_col)</code> 含左不含右直接切片 <code>image[min_row:max_row, min_col:max_col]</code>。如果要画包含边界的像素框，才把显示的最后包含下标改为最大值减 1，存档坐标惯例另标。 / Use the bounds directly for NumPy slices. Convert to an inclusive endpoint only at an API boundary that requires it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>5×5 零背景，给 <code>rows 1:3, cols 2:4</code> 的方块填标签 4。应得到 <code>(1,2,3,4)</code> 与 2×2 裁图，裁图内四值全为 4；另测贴图边缘的矩形，预防切片截断掩盖错误。 / Require the exact bounding box and crop shape, plus a separate edge fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops">scikit-image：regionprops 的 bbox 坐标区间</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

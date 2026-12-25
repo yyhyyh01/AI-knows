@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy find_peaks 传了 0.5 秒，distance 报必须至少为 1 | Convert elapsed time to samples for scipy.signal.find_peaks distance | AI知道</title><meta name="description" content="Issue #1546 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · SciPy find_peaks 传了 0.5 秒，distance 报必须至少为 1 | Convert elapsed time to samples for scipy.signal.find_peaks distance"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1546.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SciPy find_peaks 传了 0.5 秒，distance 报必须至少为 1 | Convert elapsed time to samples for scipy.signal.find_peaks distance</h1><p class="meta">Issue #1546 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1546">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1546">
+<!-- AIK-DOC:MED-SCIPY-FIND-PEAKS-DISTANCE-IN-SAMPLES -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>实验仪器采样从 100 Hz 换到 200 Hz，同一个 <code>distance=50</code> 让峰能挨得更近；直接填 0.5 也不符合参数定义。 / A peak-separation threshold is passed as seconds instead of samples.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy <code>scipy.signal.find_peaks</code>，固定采样频率的合成传感器波形。 / A regularly sampled synthetic signal, not a clinical detection task.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>distance</code> 比较索引差，要求至少 1 个采样点。对等间隔数据，用 <code>max(1, ceil(seconds * sampling_hz))</code> 转换；不规则时间轴先按实际时间筛选候选或经验证后再重采样，不能把平均频率直接当保证。 / Convert a time interval to a sample count only on a regular grid.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用等间隔 100 Hz 和 200 Hz 的两条合成序列，各造 0.20 和 0.55 秒的高低峰。阈值 0.5 秒应分别映射为 50 和 100；两条序列都应只保留较高的一个峰。 / Ensure the selection matches in physical time across both grids.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html">SciPy find_peaks distance parameter</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h5py 明明另存了快照，修改原数据后快照也变了 | Assigning an HDF5 Dataset to another name creates a hard link | AI知道</title><meta name="description" content="Issue #1508 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · h5py 明明另存了快照，修改原数据后快照也变了 | Assigning an HDF5 Dataset to another name creates a hard link"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1508.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>h5py 明明另存了快照，修改原数据后快照也变了 | Assigning an HDF5 Dataset to another name creates a hard link</h1><p class="meta">Issue #1508 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1508">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1508">
+<!-- AIK-DOC:MED-H5PY-DATASET-HARDLINK-NOT-SNAPSHOT -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>存档程序执行 <code>f[&#39;snapshot&#39;]=f[&#39;raw&#39;]</code> 后以为有两份测量，但写 raw 同时改了 snapshot。 / Two paths address one HDF5 object, not independent datasets.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.x，同一 HDF5 文件内两条普通 Dataset 路径；只用合成数组。 / A local HDF5 file with no external links.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把已存在的 Dataset 对象赋给路径只创建新的硬链接。若要独立副本，使用 <code>Group.copy</code> 明确复制对象；若要别名，保留硬链接但在清单上标为同一对象，不按两个独立采样源统计。 / Copy for isolation, keep a link for deliberate aliasing, and distinguish those two outcomes in the manifest.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>将 <code>[1,2]</code> 同时做 link 和 copy，再把 raw 的第一个值改为 9。重开后 link 应是 <code>[9,2]</code>，copy 仍为 <code>[1,2]</code>。 / Mutate only the original and verify which path reflects the change.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.h5py.org/en/stable/high/group.html#hard-links">h5py Group: hard links and object copy</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

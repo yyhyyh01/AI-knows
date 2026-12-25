@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSBuild 子目录新增 Directory.Build.props，根目录公共属性却不见了 | MSBuild stops at the nearest Directory.Build.props | AI知道</title><meta name="description" content="Issue #1182 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · MSBuild 子目录新增 Directory.Build.props，根目录公共属性却不见了 | MSBuild stops at the nearest Directory.Build.props"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1182.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>MSBuild 子目录新增 Directory.Build.props，根目录公共属性却不见了 | MSBuild stops at the nearest Directory.Build.props</h1><p class="meta">Issue #1182 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1182">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1182">
+<!-- AIK-DOC:ENG-MSBUILD-DIRECTORY-BUILD-PROPS-FIRST-MATCH -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>同一个仓库的两个项目原本都读根级配置；一个子目录加了自己的 props 后，只剩本地属性。 / Adding a nested props file hides the root defaults for that project.</p>
+<h2>适用环境 / Environment</h2>
+<p>.NET SDK 8 / MSBuild 17.8+，SDK-style 项目，常规隐式 <code>Directory.Build.props</code> 导入未被关闭。 / .NET 8 with normal Directory.Build.props discovery.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查找从项目目录向上，遇到第一份便停止，并不会自动叠加所有父级文件。若子目录要继承且确知根级位置，在子级 props 开头明确 <code>Import</code> 预期父文件，避免导回自身；之后再覆写本地项。在 Linux 同时核对文件名大小写。 / Explicitly import the intended outer file before local overrides, or remove the nested file if it isn&#39;t needed.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时目录根 props 写 <code>SharedStamp=root</code>，其 <code>src</code> 下的 props 写 <code>LocalStamp=child</code>，把小项目放在 <code>src</code>。用 <code>dotnet msbuild -getProperty:SharedStamp,LocalStamp</code> 读取评估结果：未导入时共享值为空，显式导入后分别为 <code>root</code>、<code>child</code>。 / Evaluate both properties before and after adding the import, without building targets.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-by-directory">Microsoft Learn: multi-level Directory.Build.props merging</a></li>
+<li><a href="https://learn.microsoft.com/en-us/visualstudio/msbuild/evaluate-items-and-properties">Microsoft Learn: evaluate items and properties</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

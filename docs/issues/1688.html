@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-docx 分开遍历段落和表格，导出的表格和说明顺序错了 | python-docx iter_inner_content keeps top-level paragraphs and tables in document order | AI知道</title><meta name="description" content="Issue #1688 · AI办公 · 文档自动化 · 有文档依据，本站未实测 · python-docx 分开遍历段落和表格，导出的表格和说明顺序错了 | python-docx iter_inner_content keeps top-level paragraphs and tables in document order"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1688.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-docx 分开遍历段落和表格，导出的表格和说明顺序错了 | python-docx iter_inner_content keeps top-level paragraphs and tables in document order</h1><p class="meta">Issue #1688 · AI办公 · 文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1688">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1688">
+<!-- AIK-DOC:OFFICE-PYTHON-DOCX-PARA-TABLE-INTERLEAVED-ORDER -->
+<p>AI办公 · 文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>段落文字和表格都导出了，但本来夹在说明之间的表跑到最后，给自动摘要的上下文串了段。</p>
+<p>All text and tables are present, but collecting them in two passes moves interleaved tables away from their explanatory paragraphs.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-docx 1.2.x，读取 DOCX 正文的顶层段落和表格；不把此方法当作脚注、修订或页眉遍历。</p>
+<p>python-docx 1.2.x collecting top-level body paragraphs and tables; headers, footnotes and tracked revisions remain out of scope.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>document.paragraphs</code> 和 <code>document.tables</code> 各自列表不能恢复交叉次序。使用 <code>document.iter_inner_content()</code> 按顺序分派给段落或表处理；表格内部内容需要按自己的结构处理，不要再遍历整份正文造成重复。</p>
+<p>Dispatch the ordered stream from <code>document.iter_inner_content()</code> by Paragraph or Table type. Process nested cell structures separately if needed, without appending a second full document pass.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>生成正文三块依次为 <code>Intro</code> 段落、1×1 且含 <code>Row1</code> 的表、<code>Conclusion</code> 段落。保存重开后应得到 <code>Intro → Table(Row1) → Conclusion</code>，且每块出现一次；不按是否有三个对象就判成功。</p>
+<p>Create and reopen a document with Intro, a one-cell Row1 table, then Conclusion. Check the full ordered sequence and exactly one occurrence of each block, not merely the item count.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-docx.readthedocs.io/en/latest/api/document.html#docx.document.Document.iter_inner_content">python-docx: Document.iter_inner_content and top-level collections</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

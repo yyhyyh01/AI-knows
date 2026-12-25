@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GStreamer 导出多份 MP4 但单个都打不开：multifilesink 不是分段封装器 | GStreamer multifilesink cannot produce independently playable MP4 segments | AI知道</title><meta name="description" content="Issue #1650 · AI影视 · 编码交付 · 有文档依据，本站未实测 · GStreamer 导出多份 MP4 但单个都打不开：multifilesink 不是分段封装器 | GStreamer multifilesink cannot produce independently playable MP4 segments"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1650.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GStreamer 导出多份 MP4 但单个都打不开：multifilesink 不是分段封装器 | GStreamer multifilesink cannot produce independently playable MP4 segments</h1><p class="meta">Issue #1650 · AI影视 · 编码交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1650">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1650">
+<!-- AIK-DOC:FILM-GSTREAMER-MULTIFILESINK-UNPLAYABLE-MP4 -->
+<p>AI影视 · 编码交付</p>
+<h2>现象 / Symptom</h2>
+<p>保存目录出现好几个以 .mp4 结尾的文件，单独打开时却没有完整的容器结构或不能解码。</p>
+<p>A pipeline emits several files named .mp4, but an individual fragment cannot be parsed and decoded by itself.</p>
+<h2>适用环境 / Environment</h2>
+<p>GStreamer 1.x，本地静音视频；当前管线把一个封装输出交给 multifilesink 分文件。</p>
+<p>GStreamer 1.x with a local video-only fixture and a single muxed output split by multifilesink.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>multifilesink 按缓冲数据写分文件，不会替每段构建完整的 MP4。要独立交付 MP4 片段，把编码后的视频交给 splitmuxsink，由它按可用的关键帧边界封装每个文件；要求闭合 GOP，并在 EOS 后等文件完成。需要按帧输出独立 PNG 时仍可用 multifilesink。</p>
+<p>multifilesink writes incoming buffers, not a new independently muxed MP4 per portion. Use encoded video with splitmuxsink for individually playable MP4s, supply closed GOPs and wait for finalization. Use multifilesink for formats with standalone per-buffer images when that is the actual deliverable.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>生成 4 秒无声编号画格，编码为闭合 GOP，关键帧间距不超 1 秒，设置约 1 秒切片。完结后逐个从自己的文件开头重新解码。至少得到两段，每段能独立读到画格，顺序拼读得到原先标记；不要求时间阈值落在非关键帧上。</p>
+<p>Generate four silent seconds of indexed frames with closed GOPs at most one second long and request roughly one-second fragments. After completion there should be multiple MP4s, each independently decodable from its own beginning, with the union preserving frame labels in order. Do not demand a split away from a keyframe.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gstreamer.freedesktop.org/documentation/multifile/multifilesink.html">GStreamer: multifilesink MP4 limitation</a></li>
+<li><a href="https://gstreamer.freedesktop.org/documentation/multifile/splitmuxsink.html">GStreamer: splitmuxsink and closed GOPs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

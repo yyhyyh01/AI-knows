@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIfTI-1 带扩展后从 352 字节读，首个体素值错了 | Read the NIfTI-1 payload at vox_offset | AI知道</title><meta name="description" content="Issue #1383 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NIfTI-1 带扩展后从 352 字节读，首个体素值错了 | Read the NIfTI-1 payload at vox_offset"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1383.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NIfTI-1 带扩展后从 352 字节读，首个体素值错了 | Read the NIfTI-1 payload at vox_offset</h1><p class="meta">Issue #1383 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1383">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1383">
+<!-- AIK-DOC:MED-NIFTI1-VOX-OFFSET-WITH-EXTENSION -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>手写 .nii 读取器把 352 写死作体素起点；文件加有效头部扩展后，扩展内容被当成首批体素。 / A fixed byte offset treats extension bytes as voxel data.</p>
+<h2>适用环境 / Environment</h2>
+<p>未压缩 single-file NIfTI-1，magic 为 n+1，合成 int16 图块。 / Uncompressed single-file NIfTI-1 only, with fictional voxel values.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>根据 magic 识别存放方式。对有效 n+1 文件用头里的 vox_offset 定位，按规范处理默认下限 352，并核对文件长度、数据类型和体素数量；有扩展时不能把默认值硬套到每份文件。若读双文件格式，偏移针对 .img 而非 .hdr。 / Locate the voxel stream with the documented offset and validate bounds before decoding.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建立一个 352 起始的无扩展对照及一个含 16 字节扩展、vox_offset=368 的合成 n+1 文件，二者首两个体素均为 11、22。分别读取应得到同样两个值；在扩展文件从 352 盲读则不得判通过。 / Both layouts must produce the same voxels, not extension bytes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nifti.nimh.nih.gov/nifti-1/documentation/faq/index.html">NIH NIfTI-1 FAQ: single-file layout, vox_offset and extensions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

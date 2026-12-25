@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SummarizedExperiment 单独重排列矩阵，样本标签却没跟着走 | Subset the SummarizedExperiment object and its metadata together | AI知道</title><meta name="description" content="Issue #1321 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · SummarizedExperiment 单独重排列矩阵，样本标签却没跟着走 | Subset the SummarizedExperiment object and its metadata together"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1321.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SummarizedExperiment 单独重排列矩阵，样本标签却没跟着走 | Subset the SummarizedExperiment object and its metadata together</h1><p class="meta">Issue #1321 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1321">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1321">
+<!-- AIK-DOC:MED-BIOCONDUCTOR-SE-SUBSET-COORDINATED-METADATA -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>报表先抽出矩阵，把第 3、1 列放到一起，再贴原来的元数据顺序，导致虚构样本标签与值错配。 / A report reorders assay columns to 3 and 1 but reuses the original metadata order, mislabeling fictional sample values.</p>
+<h2>适用环境 / Environment</h2>
+<p>Bioconductor <code>SummarizedExperiment</code> 的列是样本，<code>colData</code> 是列元数据；只使用本地合成矩阵。 / Bioconductor SummarizedExperiment with sample columns and colData, using synthetic identifiers and numeric data only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>优先在容器上 <code>se[, c(&quot;c&quot;,&quot;a&quot;)]</code>，再从同一子容器取 <code>assay</code> 与 <code>colData</code>。容器方法协同裁切；如果必须对外部表操作，按唯一 ID 显式连接，并断言列名与元数据行名同序。 / Subset the container first, then extract the assay and colData from that subset. If external tables must be joined, align by unique IDs and assert that the names agree in order.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成列 a/b/c 对应标签 A/B/C、第一行数值 10/20/30。取 c、a 后要求矩阵值 <code>[30,10]</code>、元数据 <code>[C,A]</code>，同时 <code>colnames(assay(out))</code> 等于 <code>rownames(colData(out))</code> 且次序相同。 / Subset to c,a and require assay values 30,10 and labels C,A, with identical names in the same order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://bioconductor.org/packages/release/bioc/vignettes/SummarizedExperiment/inst/doc/SummarizedExperiment.html#subsetting">Bioconductor SummarizedExperiment vignette：coordinated subsetting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

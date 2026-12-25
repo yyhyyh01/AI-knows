@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TypeScript 开了 ES2023 lib，旧运行器却报 toSorted is not a function | lib declarations do not provide runtime APIs | AI知道</title><meta name="description" content="Issue #1250 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · TypeScript 开了 ES2023 lib，旧运行器却报 toSorted is not a function | lib declarations do not provide runtime APIs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1250.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>TypeScript 开了 ES2023 lib，旧运行器却报 toSorted is not a function | lib declarations do not provide runtime APIs</h1><p class="meta">Issue #1250 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1250">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1250">
+<!-- AIK-DOC:ENG-TS-ES2023-LIB-TOSORTED-OLDER-RUNTIME -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>为了使用 <code>toSorted</code> 增加 <code>ES2023</code> 类型库，构建绿灯；生成的 JavaScript 在旧 Node 镜像一跑就报该方法不存在。 / Adding the <code>ES2023</code> lib makes <code>toSorted</code> type-check, but emitted JavaScript crashes in a legacy Node build image.</p>
+<h2>适用环境 / Environment</h2>
+<p>支持 ES2023 声明的 TypeScript（例如 5.2+），发布物仍可能在没有 <code>Array.prototype.toSorted</code> 的 Node 18 环境运行。旧版只用于合成对照。 / TypeScript with ES2023 declarations (e.g. 5.2+) and a legacy fixture runtime without <code>Array.prototype.toSorted</code>, such as stock Node 18.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>核对实际运行器版本、<code>typeof Array.prototype.toSorted</code> 和生成 JS；<code>lib</code> 给编译器类型，降低 <code>target</code> 也不会给内建对象安装这个方法。把真实执行镜像统一到支持该 API 的受支持版本；若必须兼容旧运行器，而且输入是普通密集数组，可复制后用 <code>.sort(compareFn)</code>，保留“不改原数组”和原比较器的约定。 / Check the runtime and emitted call. <code>lib</code> supplies type declarations; lowering <code>target</code> does not install a missing built-in method. Use a supported runtime that implements it, or for ordinary dense arrays use a copied array with the same sort comparator if legacy compatibility is required.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对 <code>[3,1,2]</code> 用数字比较器编译同一夹具。在缺少方法的旧对照中，保留原调用应失败；修正版在目标运行器返回 <code>[1,2,3]</code> 且原数组仍为 <code>[3,1,2]</code>。加入运行时测试，不以 <code>tsc</code> 退出码代替。 / Compile a fixture that sorts <code>[3,1,2]</code> numerically. Confirm the unsupported runtime fails with the original call and the chosen supported implementation returns <code>[1,2,3]</code> without changing the input. Gate on runtime behavior, not only on a green compiler.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.typescriptlang.org/tsconfig/lib.html">TypeScript：lib</a></li>
+<li><a href="https://www.typescriptlang.org/tsconfig/target.html">TypeScript：target</a></li>
+<li><a href="https://nodejs.org/en/blog/announcements/v20-release-announce">Node.js：V8 新增非原地数组操作</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

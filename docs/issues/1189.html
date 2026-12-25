@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NumPy isclose 调换实测与目标的顺序，验收结果也反过来了 | np.isclose treats the second argument as its relative reference | AI知道</title><meta name="description" content="Issue #1189 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · NumPy isclose 调换实测与目标的顺序，验收结果也反过来了 | np.isclose treats the second argument as its relative reference"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1189.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>NumPy isclose 调换实测与目标的顺序，验收结果也反过来了 | np.isclose treats the second argument as its relative reference</h1><p class="meta">Issue #1189 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1189">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1189">
+<!-- AIK-DOC:ENG-NUMPY-ISCLOSE-REFERENCE-ARGUMENT-ASYMMETRY -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>校准脚本认为「接近」互换两边仍一样；在相对误差边界处，正反两次检查却一过一不过。 / A tolerance check gives different results when measurement and reference are swapped.</p>
+<h2>适用环境 / Environment</h2>
+<p>NumPy 2.2，有限标量或数组；验收规格以目标值为相对容差基准。 / NumPy 2.2 and a reference-relative tolerance policy.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>表达式为 <code>abs(a-b) &lt;= atol + rtol*abs(b)</code>；调用应写成 <code>isclose(observed, reference, ...)</code>。根据明确的业务单位设置绝对容差，尤其是参考值接近零；如果规范要求对称误差，改用其明确定义的对称准则，而不是任意交换参数。 / Put the reference second and choose the absolute floor from the specification, not the default by accident.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设 <code>rtol=0.1, atol=0</code>，<code>isclose(111,100)</code> 应为 False，反过来应为 True；再用一个零参考值验证规格明确给出的绝对容差。 / Check both orderings and a zero-reference boundary, with explicit tolerances.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://numpy.org/doc/2.2/reference/generated/numpy.isclose.html">NumPy 2.2 isclose: formula and reference ordering</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIfTI 第四轴的 250 被当成 250 秒 | Interpret pixdim[4] using its declared temporal unit | AI知道</title><meta name="description" content="Issue #1329 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NIfTI 第四轴的 250 被当成 250 秒 | Interpret pixdim[4] using its declared temporal unit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1329.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NIfTI 第四轴的 250 被当成 250 秒 | Interpret pixdim[4] using its declared temporal unit</h1><p class="meta">Issue #1329 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1329">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1329">
+<!-- AIK-DOC:MED-NIFTI1-PIXDIM4-TIME-UNITS -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>对四维合成栅格标时间时，直接把 header 的 <code>pixdim[4]=250</code> 当秒，所有帧间隔放大一千倍。 / A time-axis exporter interprets pixdim[4]=250 as seconds even though the fixture declares milliseconds.</p>
+<h2>适用环境 / Environment</h2>
+<p>NIfTI-1 的第四轴确认为时间；NiBabel 5.x 读取头，非疾病相关影像。 / NIfTI-1 with a confirmed time dimension, read through NiBabel 5.x using synthetic arrays.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>同时取时间步长与 <code>header.get_xyzt_units()</code> 的时间单位；对 s/ms/µs 归一化，在无单位或频率编码时停止生成秒轴并提示。若要绝对起点，另检查时间偏移和项目约定，不把相对轴当绝对时刻。 / Read the time unit as well as the zoom, normalize recognized time units, and refuse to guess seconds for unknown or frequency units. Keep absolute offset handling separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两份 4 帧合成文件、相对起点为 0，一份步长 250 msec、一份 0.25 sec；导出两条轴均为 <code>[0,0.25,0.5,0.75]</code> 秒。再把单位设为未知，期望报待定而非默认秒。 / Both time-axis fixtures must agree in seconds; an unknown unit must remain unresolved.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields/nifti1fields_pages/pixdim.html/view.html">NIfTI-1：pixdim 与 xyzt_units</a></li>
+<li><a href="https://nipy.org/nibabel/reference/nibabel.nifti1.html#nibabel.nifti1.Nifti1Header.get_xyzt_units">NiBabel：Nifti1Header.get_xyzt_units</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VapourSynth 新增逐帧剪辑属性报只读：ModifyFrame 先复制输入帧 | VapourSynth ModifyFrame requires copying a frame before writing frame properties | AI知道</title><meta name="description" content="Issue #1668 · AI影视 · 素材处理 · 有文档依据，本站未实测 · VapourSynth 新增逐帧剪辑属性报只读：ModifyFrame 先复制输入帧 | VapourSynth ModifyFrame requires copying a frame before writing frame properties"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1668.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>VapourSynth 新增逐帧剪辑属性报只读：ModifyFrame 先复制输入帧 | VapourSynth ModifyFrame requires copying a frame before writing frame properties</h1><p class="meta">Issue #1668 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1668">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1668">
+<!-- AIK-DOC:FILM-VAPOURSYNTH-MODIFYFRAME-READONLY-PROPS -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>逐帧附加镜头编号时，选择器被调用，但直接修改输入帧的 props 报错。</p>
+<p>A selector runs for each frame but fails when trying to assign an edit marker directly on the incoming frame.</p>
+<h2>适用环境 / Environment</h2>
+<p>VapourSynth R80 std.ModifyFrame 的 Python selector，本地合成剪辑需要增添自用属性。</p>
+<p>VapourSynth R80 Python std.ModifyFrame attaching custom properties to a synthetic clip.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在要修改属性的帧上先 copy，再写副本的 props 并返回；额外输入只能用来读所需属性并且输出格式须满足节点约定。无需修改的帧可以原样通过，不写它。</p>
+<p>Copy the chosen input frame, update the copy&#39;s props and return it. Treat auxiliary inputs as read-only and preserve the required output format. Pass through unmodified frames without writing into them.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>三帧同样像素的合成视频，只给 n=1 的副本加自定义 EditFlag=1。逐帧求值，只有输出第 1 帧有该属性；源视频仍三帧都没有，且输出的形状、像素与格式保持不变。</p>
+<p>Add a custom EditFlag=1 only to a copy of frame n=1 in a three-frame synthetic clip. Verify output frame 1 is the only flagged frame, the original stays unflagged, and pixels and format remain unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.vapoursynth.com/doc/functions/video/modifyframe.html">VapourSynth R80 std.ModifyFrame: copying before edits and pass-through</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

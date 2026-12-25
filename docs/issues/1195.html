@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R 校准档位明明是 100、20，as.numeric 后却变成 1、2 | as.numeric on an R factor returns level codes | AI知道</title><meta name="description" content="Issue #1195 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · R 校准档位明明是 100、20，as.numeric 后却变成 1、2 | as.numeric on an R factor returns level codes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1195.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>R 校准档位明明是 100、20，as.numeric 后却变成 1、2 | as.numeric on an R factor returns level codes</h1><p class="meta">Issue #1195 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1195">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1195">
+<!-- AIK-DOC:ENG-R-AS-NUMERIC-FACTOR-LEVEL-CODES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>导入历史表后，档位列被当成 factor；求均值没报错，但用了因子内部编号，不是原数值。 / A numeric summary runs on factor codes instead of the settings printed in the table.</p>
+<h2>适用环境 / Environment</h2>
+<p>R 4.x base factor，本列的标签确定是有数值语义的文本；不要把普通分类 ID 强转数值。 / Base R factors with labels intentionally representing numeric readings.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>as.numeric(f)</code> 得到内部编码。确定要恢复数值时用 <code>as.numeric(as.character(f))</code>，或先将 levels 转数值再按编码索引。区分原缺失与新解析失败，并显式检查非数字、单位和小数格式。 / Parse the labels, not the codes, and fail validation on unexpected label formats.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <code>factor(c(&#39;100&#39;,&#39;20&#39;,NA), levels=c(&#39;100&#39;,&#39;20&#39;))</code>，对照直接转换是 <code>[1,2,NA]</code>，按标签转换应为 <code>[100,20,NA]</code>。再加 <code>invalid</code> 标签验证它会被标成解析失败，而不是合法缺测。 / Check the expected numeric values, original missing value, and a distinct invalid-label branch.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html">R base documentation: Factors</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

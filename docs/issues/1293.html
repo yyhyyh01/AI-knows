@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OME-TIFF 页数没少，显微栅格的两层 Z 却反了 | Explicit TiffData can override default plane rasterization | AI知道</title><meta name="description" content="Issue #1293 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · OME-TIFF 页数没少，显微栅格的两层 Z 却反了 | Explicit TiffData can override default plane rasterization"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1293.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>OME-TIFF 页数没少，显微栅格的两层 Z 却反了 | Explicit TiffData can override default plane rasterization</h1><p class="meta">Issue #1293 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1293">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1293">
+<!-- AIK-DOC:MED-OME-TIFF-EXPLICIT-TIFFDATA-PLANE-MAP -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>离线导入合成双层 OME-TIFF 后，平面都在，但标注的 Z=0 和 Z=1 正好互换。 / Both planes of a synthetic two-layer OME-TIFF are decoded, but the assigned Z=0 and Z=1 positions are reversed.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME-TIFF with OME-XML 2016-06，单文件、一个 Pixels、无金字塔，使用合成切片值。 / Single-file OME-TIFF with OME-XML 2016-06, one Pixels element and no pyramid, using synthetic plane values.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查 <code>TiffData</code> 的 <code>IFD</code>、<code>FirstZ</code>、<code>FirstC</code>、<code>FirstT</code> 和 <code>PlaneCount</code>。<code>DimensionOrder</code> 提供默认遍历顺序，不能覆盖明示的 IFD 到起始坐标映射。根据元数据建立映射，对超界、重复和未映射坐标报错或按明确的缺失策略处理。 / Read the <code>TiffData</code> IFD, first coordinates and plane count. <code>DimensionOrder</code> gives the default rasterization and does not override explicit IFD starting coordinates. Use the metadata mapping, and report out-of-range, duplicate or unmapped positions rather than filling them silently.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造两个常量页，IFD 0 像素为 200、显式映到 Z=1，IFD 1 为 100、映到 Z=0，各 <code>PlaneCount=1</code>。验收 Z=0 读 100、Z=1 读 200；若夹具改用空 <code>TiffData</code> 的默认遍历，则索引顺序应反转。 / Use constant IFD 0 pixels of 200 explicitly mapped to Z=1 and constant IFD 1 pixels of 100 mapped to Z=0, one plane each. Require Z=0 to yield 100 and Z=1 to yield 200. The default empty TiffData control instead maps in page order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ome-model.readthedocs.io/en/stable/ome-tiff/specification.html#the-tiffdata-element">Open Microscopy Environment: OME-TIFF TiffData elements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

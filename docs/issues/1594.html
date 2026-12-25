@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ImageMagick 从优化 GIF 抽出的第二帧只剩一个小色块 | Coalesce an optimized GIF before exporting each displayed frame as a PNG | AI知道</title><meta name="description" content="Issue #1594 · AI影视 · 动画制作 · 有文档依据，本站未实测 · ImageMagick 从优化 GIF 抽出的第二帧只剩一个小色块 | Coalesce an optimized GIF before exporting each displayed frame as a PNG"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1594.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>ImageMagick 从优化 GIF 抽出的第二帧只剩一个小色块 | Coalesce an optimized GIF before exporting each displayed frame as a PNG</h1><p class="meta">Issue #1594 · AI影视 · 动画制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1594">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1594">
+<!-- AIK-DOC:FILM-IMAGEMAGICK-GIF-COALESCE-FULL-FRAMES -->
+<p>AI影视 · 动画制作</p>
+<h2>现象 / Symptom</h2>
+<p>动画在播放器里正常，抽帧脚本得到不同尺寸的小图，后续逐帧合成时背景缺失。 / Extracting stored GIF subframes directly loses the canvas state the player composites.</p>
+<h2>适用环境 / Environment</h2>
+<p>ImageMagick 7 读取本地原创合成 GIF，后续需要每张 PNG 都是完整画布。 / A self-authored GIF fixture and standalone visible-frame export.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>优化 GIF 可只存发生变化的局部图，配合偏移、透明与 disposal 更新显示画布。要全帧应用 <code>magick input.gif -coalesce frame-%03d.png</code>，在重置任何位置元数据之前重建每帧。PNG 序列需要时另记 GIF 各帧延时，不能从名字推出播放速度。 / Rebuild the displayed frames before PNG export and preserve animation timing separately if needed.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>自制两帧 64×32，第一帧有蓝色背景，第二帧只更新右下角 8×8 为红且保留前帧背景。对优化文件抽帧，预期经 coalesce 两张皆为完整画布，第二张红块之外仍蓝。 / Compare the updated corner and an unchanged background pixel.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://usage.imagemagick.org/anim_basics/#coalesce">ImageMagick Animation Basics, Coalesce</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

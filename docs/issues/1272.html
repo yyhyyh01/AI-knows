@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JSON Pointer 的 /a~01 取错字段 | Decode ~1 before ~0 in JSON Pointer tokens | AI知道</title><meta name="description" content="Issue #1272 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · JSON Pointer 的 /a~01 取错字段 | Decode ~1 before ~0 in JSON Pointer tokens"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1272.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>JSON Pointer 的 /a~01 取错字段 | Decode ~1 before ~0 in JSON Pointer tokens</h1><p class="meta">Issue #1272 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1272">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1272">
+<!-- AIK-DOC:ENG-RFC6901-POINTER-TILDE-DECODE-ORDER -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>字段名含字面量 <code>~1</code> 的配置能正常读，但按路径取值时 <code>/a~01</code> 指向了另一个含斜杠的字段。 / The configuration loads, but a JSON Pointer aimed at a literal <code>~1</code> in a key selects a different key containing a slash.</p>
+<h2>适用环境 / Environment</h2>
+<p>RFC 6901 字符串形式的 JSON Pointer，处理普通 JSON 对象键；此处不处理 URI fragment 的百分号解码。 / An RFC 6901 JSON Pointer in string form addressing JSON object keys, not its URI-fragment encoding.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先按 <code>/</code> 分段，再对每一段只解码一轮：先把 <code>~1</code> 变为 <code>/</code>，再把 <code>~0</code> 变为 <code>~</code>。若顺序颠倒或重复解码，生成的 <code>~1</code> 会被误作新的转义；也不要在分段前把转义斜杠展开。 / Split on literal <code>/</code> first. Within each token convert <code>~1</code> to <code>/</code> before converting <code>~0</code> to <code>~</code>, once only. Reversing or repeating the replacements can misread a newly produced literal <code>~1</code>; decoding before splitting also changes the path.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对对象 <code>{&quot;a~1&quot;:&quot;literal&quot;,&quot;a/&quot;:&quot;slash&quot;}</code>，断言 <code>/a~01</code> 得 <code>literal</code>，<code>/a~1</code> 得 <code>slash</code>；两者不可落到同一键。 / For <code>{&quot;a~1&quot;:&quot;literal&quot;,&quot;a/&quot;:&quot;slash&quot;}</code>, require <code>/a~01</code> to return <code>literal</code> and <code>/a~1</code> to return <code>slash</code>, not the same member.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6901.html#section-4">IETF RFC 6901 §4 Evaluation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SDL3 移到高分屏后，后处理缓冲仍按逻辑窗口大小分配 | SDL3 pixel-size events should size drawable buffers | AI知道</title><meta name="description" content="Issue #1771 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · SDL3 移到高分屏后，后处理缓冲仍按逻辑窗口大小分配 | SDL3 pixel-size events should size drawable buffers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1771.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>SDL3 移到高分屏后，后处理缓冲仍按逻辑窗口大小分配 | SDL3 pixel-size events should size drawable buffers</h1><p class="meta">Issue #1771 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1771">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1771">
+<!-- AIK-DOC:GAME-SDL3-HIGHDPI-PIXEL-SIZE-RESIZE -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>逻辑窗口的宽高没变，换到不同像素密度的屏幕时，自己分配的后处理目标变糊或截掉边缘。</p>
+<p>Logical window dimensions remain unchanged, but moving to a display with another pixel density leaves a custom post-processing target blurry or cropped.</p>
+<h2>适用环境 / Environment</h2>
+<p>SDL 3.x 支持高像素密度的窗口，游戏自己按drawable像素大小建立 GPU 目标。</p>
+<p>SDL 3.x high-pixel-density windows where the game owns the drawable-sized GPU render targets.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>不要用 SDL_GetWindowSize 的窗口坐标或手动乘密度来猜实际像素。读取 SDL_GetWindowSizeInPixels，遇到 SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED 重建相应目标并同步视口，另外保留逻辑尺寸用于布局。只在像素维度确实变化时重新分配。</p>
+<p>Use SDL_GetWindowSizeInPixels, not logical window dimensions or manual density multiplication. On SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED, update the viewport and recreate drawable-sized targets as needed; keep layout dimensions separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用假事件验证逻辑仍为 640×360，但像素尺寸从 640×360 到 1280×720 的路径。要求目标/视口更新到 1280×720、逻辑 UI 尺寸不变；重复像素尺寸的事件不触发无用重建。在支持双密度的机器上再核实际返回值。</p>
+<p>Mock a constant logical 640×360 window whose pixel extent changes from 640×360 to 1280×720. Require target and viewport to follow the latter while UI layout stays unchanged; a repeated identical pixel extent must not recreate targets. Check actual returned sizes on a dual-density setup when available.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://wiki.libsdl.org/SDL3/README-highdpi">SDL3 官方 Wiki：高 DPI 及像素尺寸事件</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

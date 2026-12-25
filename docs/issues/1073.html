@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CMake 代码生成器重新编译，生成的头文件还是旧版 | A CMake TARGET_FILE reference does not rebuild custom output when the generator changes | AI知道</title><meta name="description" content="Issue #1073 · AI软件与工程 · 构建与测试 · 有文档依据，本站未实测 · CMake 代码生成器重新编译，生成的头文件还是旧版 | A CMake TARGET_FILE reference does not rebuild custom output when the generator changes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1073.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CMake 代码生成器重新编译，生成的头文件还是旧版 | A CMake TARGET_FILE reference does not rebuild custom output when the generator changes</h1><p class="meta">Issue #1073 · AI软件与工程 · 构建与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1073">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1073">
+<!-- AIK-DOC:ENG-CMAKE-CODEGEN-TARGET-FILE-DEPENDENCY -->
+<p>AI软件与工程 · 构建与测试</p>
+<h2>现象 / Symptom</h2>
+<p>增量编译时生成器二进制已更新，但 add_custom_command 的输出仍是旧内容；清空构建目录后才正常。 / The generator executable is rebuilt, but a generated header remains stale until a clean build.</p>
+<h2>适用环境 / Environment</h2>
+<p>CMake 3.31、Ninja、同一构建项目中的本地生成器和 OUTPUT 自定义命令。 / CMake 3.31 with Ninja, a locally built code generator and an OUTPUT custom command.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>$&lt;TARGET_FILE:codegen&gt; 建立的是先构建 codegen 的目标级顺序，并不保证 codegen 重新编译后重跑生成规则。把可执行目标和实际输入文件列入 DEPENDS，让生成输出确实被消费目标依赖。 / List the executable target and real input files in DEPENDS; the generator expression alone adds build order, not the required file-level trigger.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在空项目用 codegen 写入固定版本值。首编为 1，只改生成器源码的常量为 2，不删构建目录；增加 DEPENDS 后须生成 2，消费方也须读到 2；第三次无改动不重跑。 / Build version 1, change only the generator constant to 2 and rebuild in place. The header and consumer should reflect 2, with no regeneration on a third unchanged build.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cmake.org/cmake/help/v3.31/command/add_custom_command.html">CMake 3.31：add_custom_command 与文件级依赖</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

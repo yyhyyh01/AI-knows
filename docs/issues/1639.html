@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remotion 字卡整体后移，烧录的帧计数又从零开始：区分 Sequence 帧和全片帧 | Remotion useCurrentFrame becomes sequence-local inside a moved title component | AI知道</title><meta name="description" content="Issue #1639 · AI影视 · 动画制作 · 有文档依据，本站未实测 · Remotion 字卡整体后移，烧录的帧计数又从零开始：区分 Sequence 帧和全片帧 | Remotion useCurrentFrame becomes sequence-local inside a moved title component"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1639.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Remotion 字卡整体后移，烧录的帧计数又从零开始：区分 Sequence 帧和全片帧 | Remotion useCurrentFrame becomes sequence-local inside a moved title component</h1><p class="meta">Issue #1639 · AI影视 · 动画制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1639">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1639">
+<!-- AIK-DOC:FILM-REMOTION-USECURRENTFRAME-LOCAL-SEQUENCE -->
+<p>AI影视 · 动画制作</p>
+<h2>现象 / Symptom</h2>
+<p>将图层放进晚开场的 Sequence 后，片内动画没问题，但画面上写着第 0 帧，和全片时间码对不上。 / An overlay restarts its counter at zero after being placed in a later Sequence, even though the edit uses global frame numbers.</p>
+<h2>适用环境 / Environment</h2>
+<p>Remotion 4.x，本地渲染，一个子组件在非零 from 的 Sequence 中。 / Remotion 4.x local rendering with a child component inside a Sequence starting at a nonzero frame.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>子组件读到的是相对 Sequence 开头的帧，用它驱动字卡自己的进场。需要烧录全片帧号或对齐交付时间码时，在最外层先读全片帧，再以显式属性传入子组件，别手工只加一层偏移导致嵌套后再错。</p>
+<p>A child reads the local sequence frame, which is useful for its entrance animation. For a global burn-in, read the frame in the top-level composition and pass it explicitly to the child; adding one manually chosen offset is brittle with nesting.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>30 fps 的无声测试合成，Sequence from=20，出两行标签。总帧 20 时应显示全片 20、局部 0；总帧 25 时是全片 25、局部 5。再在中间套一层有偏移的 Sequence，核对全片一行不受其影响。</p>
+<p>At 30 fps put a silent label overlay in a Sequence from frame 20. At global 20 and 25, expect (global, local) labels of (20, 0) and (25, 5). Add one nested offset and confirm the absolute label still comes from the same top-level frame.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.remotion.dev/docs/use-current-frame">Remotion useCurrentFrame: sequence-local and absolute frames</a></li>
+<li><a href="https://www.remotion.dev/docs/sequence">Remotion Sequence: time-shifting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

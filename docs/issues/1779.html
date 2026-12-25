@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 目标转到镜头背后，头顶标识却跑到屏幕另一侧 | Godot Camera3D screen markers must reject points behind the camera | AI知道</title><meta name="description" content="Issue #1779 · AI游戏 · 界面与状态 · 有文档依据，本站未实测 · Godot 目标转到镜头背后，头顶标识却跑到屏幕另一侧 | Godot Camera3D screen markers must reject points behind the camera"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1779.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Godot 目标转到镜头背后，头顶标识却跑到屏幕另一侧 | Godot Camera3D screen markers must reject points behind the camera</h1><p class="meta">Issue #1779 · AI游戏 · 界面与状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1779">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1779">
+<!-- AIK-DOC:GAME-GODOT-UNPROJECT-BEHIND-CAMERA-OVERLAY -->
+<p>AI游戏 · 界面与状态</p>
+<h2>现象 / Symptom</h2>
+<p>把世界坐标投影到屏幕的队友标识在镜头转过去后没有隐藏，反而跳到对侧。</p>
+<p>A teammate HUD label driven by world-to-screen projection jumps across the display instead of disappearing when the camera turns away.</p>
+<h2>适用环境 / Environment</h2>
+<p>Godot 4.4 Camera3D.unproject_position，同一 Viewport 上的二维 HUD。</p>
+<p>Godot 4.4 Camera3D.unproject_position and a 2D HUD associated with the same viewport.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>unproject_position 给坐标，不单独回答目标是否在镜头前。在计算或显示标识前调用 is_position_behind；镜头前但在屏幕外、以及被墙挡住，是另外两种判断。坐标交给与对应视口一致的 UI 容器。</p>
+<p>unproject_position supplies a coordinate, not a visibility decision. Reject is_position_behind before placing or showing the label. An off-screen front-facing point or a target occluded by a wall needs a separate test. Use the HUD coordinate system for the matching viewport.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>让一个空节点先沿相机正前方轴，再移到后方对称点。要求前者可出现且坐标在视口中心附近，后者不显示；另用前方画面外的点确认它不会被误分类为镜头后方。</p>
+<p>Place a dummy node on the camera&#39;s forward axis, then at the mirrored point behind it. Require the first label near viewport center and the second hidden. A separate front-facing off-screen point must not be classified as behind.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.4/classes/class_camera3d.html#class-camera3d-method-unproject-position">Godot 4.4：Camera3D 的投影与前后检测</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

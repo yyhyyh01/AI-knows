@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Popen.wait 小日志正常，大日志就卡死 | Drain child pipes while waiting for exit | AI知道</title><meta name="description" content="Issue #1012 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Python Popen.wait 小日志正常，大日志就卡死 | Drain child pipes while waiting for exit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1012.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Python Popen.wait 小日志正常，大日志就卡死 | Drain child pipes while waiting for exit</h1><p class="meta">Issue #1012 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1012">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1012">
+<!-- AIK-DOC:ENG-PYTHON-POPEN-WAIT-UNREAD-PIPE-DEADLOCK -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>任务在输出大量日志时不退出，没有 CPU 繁忙或网络等待；不抓取输出时问题消失。 / Large captured output makes a local job hang before the parent reads it.</p>
+<h2>适用环境 / Environment</h2>
+<p>CPython 3.13，本地受控子进程，<code>stdout=PIPE</code>，父进程先 <code>wait()</code> 再读 stdout。 / CPython 3.13; the parent waits before reading a captured pipe.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>当管道写满，子进程等父进程读取，父进程又在等子进程退出。有限输出用 <code>communicate(timeout=...)</code> 同时排空并等待；超时要回收子进程并继续排空。大输出应边读或写进有界文件，不让 <code>communicate</code> 无限制囤积。 / Drain pipes concurrently with exit; for bounded output use communicate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地测试子进程只写固定 4 MiB 字节，然后退出。给原流程 <code>wait</code> 设短超时，若管道小于数据量应触发超时，并在 <code>finally</code> 回收；修复流程收齐 4 MiB，<code>returncode=0</code>。不依赖操作系统具体管道容量。 / Time-box the baseline and confirm byte count plus exit code in the corrected fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.python.org/3.13/library/subprocess.html#subprocess.Popen.wait">Python 3.13：Popen.wait 与管道</a></li>
+<li><a href="https://docs.python.org/3.13/library/subprocess.html#subprocess.Popen.communicate">Python 3.13：communicate 与超时</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

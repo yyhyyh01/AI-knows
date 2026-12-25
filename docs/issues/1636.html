@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoviePy 拼横竖两种尺寸时预览能逐帧读，写文件却形状不一致：chain 不铺画布 | MoviePy concatenate_videoclips chain does not normalize differently sized frames | AI知道</title><meta name="description" content="Issue #1636 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · MoviePy 拼横竖两种尺寸时预览能逐帧读，写文件却形状不一致：chain 不铺画布 | MoviePy concatenate_videoclips chain does not normalize differently sized frames"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1636.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>MoviePy 拼横竖两种尺寸时预览能逐帧读，写文件却形状不一致：chain 不铺画布 | MoviePy concatenate_videoclips chain does not normalize differently sized frames</h1><p class="meta">Issue #1636 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1636">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1636">
+<!-- AIK-DOC:FILM-MOVIEPY-CONCAT-COMPOSE-MIXED-SIZE -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>两个素材单独可读，直接拼成一个视频后，在切点之后输出写入失败或画面像素布局异常。 / Both clips decode individually, but writing the concatenation breaks when frames switch dimensions.</p>
+<h2>适用环境 / Environment</h2>
+<p>MoviePy 2.x，concatenate_videoclips 输入是本地无声、像素尺寸不同的两个视频剪辑。 / MoviePy 2.x concatenate_videoclips with two local silent clips at different pixel dimensions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>chain 直接串接取帧，不会把每张帧整成一个尺寸。需要保留各素材像素并允许留边时用 method=&#39;compose&#39;，明确背景颜色：输出宽度取最宽，高度取最高，小片段居中。若交付一定是另一种尺寸或要求铺满，先按同一缩放/裁剪策略规整，再合并。</p>
+<p>Chain leaves each source frame at its native size. Compose instead when centering unscaled clips on one largest-width, largest-height canvas is acceptable; set the background deliberately. For a prescribed fill or canvas size, normalize upstream according to an explicit crop/scale policy.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>让第一秒是 64×32 红块、第二秒是 32×64 绿块，10 fps，compose 设黑底。抽查 0.5 与 1.5 秒中心及边缘，期望都是 64×64，第一段上下留黑、第二段左右留黑；解码总帧数应为 20。</p>
+<p>At 10 fps, join a 64×32 red second and a 32×64 green second with a black compose background. Both sample frames must be 64×64, with top/bottom or left/right borders respectively, and the output must decode to 20 frames.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://zulko.github.io/moviepy/reference/reference/moviepy.video.compositing.CompositeVideoClip.concatenate_videoclips.html">MoviePy concatenate_videoclips reference: chain and compose behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

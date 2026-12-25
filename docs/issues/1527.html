@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM Waveform 两路值都读到了，导出 CSV 却每个通道混了一半 | Deinterleave DICOM waveform channels within each multiplex group | AI知道</title><meta name="description" content="Issue #1527 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM Waveform 两路值都读到了，导出 CSV 却每个通道混了一半 | Deinterleave DICOM waveform channels within each multiplex group"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1527.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM Waveform 两路值都读到了，导出 CSV 却每个通道混了一半 | Deinterleave DICOM waveform channels within each multiplex group</h1><p class="meta">Issue #1527 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1527">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1527">
+<!-- AIK-DOC:MED-DICOM-WAVEFORM-INTERLEAVE-SAMPLE-MAJOR -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成波形有两路、各三点，字节长度核对正确。解析器把前一半直接作为第一路，导致两列都混杂。 / A reader treats channel-interleaved waveform samples as consecutive channel blocks.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 Waveform Module，二维合成线性样值，单独的 <code>WaveformSequence</code> 项。 / A synthetic two-channel multiplex group, no recorded patient waveform.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对每个组分别按其采样解释、位宽及编码字节序解码。每个时间点先连续读取全部通道，再进入下一个时间点；以 <code>(NumberOfWaveformSamples, NumberOfWaveformChannels)</code> 整形后出列，通道按该组的 <code>ChannelDefinitionSequence</code> 顺序标记。 / Decode using the group’s declared representation, then reshape sample-major and label columns in the same group’s channel-definition order.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造两路三点样值，存储顺序 <code>[1,101,2,102,3,103]</code>。预期第一列 <code>[1,2,3]</code>，第二列 <code>[101,102,103]</code>，同时验证数值总数正好等于 3×2。 / Assert both channel vectors, not just the byte count.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.10.9.html#sect_C.10.9.1.7">DICOM PS3.3 C.10.9.1.7 Waveform Data</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

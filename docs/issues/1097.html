@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meson 交叉编译库能编，生成头文件时却报 Exec format error | Build Meson code generators for the build machine | AI知道</title><meta name="description" content="Issue #1097 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · Meson 交叉编译库能编，生成头文件时却报 Exec format error | Build Meson code generators for the build machine"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1097.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Meson 交叉编译库能编，生成头文件时却报 Exec format error | Build Meson code generators for the build machine</h1><p class="meta">Issue #1097 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1097">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1097">
+<!-- AIK-DOC:ENG-MESON-CROSS-NATIVE-CODEGEN -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>交叉编译进度已经走到生成头文件，构建机却无法运行刚编出的生成器。 / The cross build reaches header generation, but the build machine cannot execute the generated tool.</p>
+<h2>适用环境 / Environment</h2>
+<p>Meson 1.x、Ninja；例如 Linux x86_64 构建机面向 AArch64 Linux，已有本地交叉工具链。 / Meson 1.x and Ninja, with an existing local x86_64-to-AArch64 Linux toolchain.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>核对失败命令调用的可执行文件，以及它的架构。编译期间要直接运行的工具单独建为 executable(..., native: true)，依赖也用构建机版本；最终库仍按 cross file 为目标主机编译。不要把最终交付的程序一并改成 native。 / Check the executable named in the failing command and its architecture. Mark only the generator executable and its build-machine dependencies as native; keep the deliverable cross-built for the host.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在离线构建目录中让小生成器从文本写出常量头文件，最终静态库引用该常量。分别核对生成器与库内目标文件的架构、生成头文件的常量和 Ninja 退出码；生成器为 x86_64、库对象为 AArch64 才算通过。 / Generate a constant header in an offline build, compile it into the cross-built library, and check both binary architectures, generated text and the build exit code.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://mesonbuild.com/Cross-compilation.html">Meson：Cross compilation — mixing host and build machine targets</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

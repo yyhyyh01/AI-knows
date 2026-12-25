@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnnData 合并两个批次后，重复 obs 名把记录串到别的批次 | Use batch-qualified observation names during concatenation | AI知道</title><meta name="description" content="Issue #1341 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · AnnData 合并两个批次后，重复 obs 名把记录串到别的批次 | Use batch-qualified observation names during concatenation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1341.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>AnnData 合并两个批次后，重复 obs 名把记录串到别的批次 | Use batch-qualified observation names during concatenation</h1><p class="meta">Issue #1341 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1341">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1341">
+<!-- AIK-DOC:MED-ANNDATA-CONCAT-INDEX-UNIQUE -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>两个模拟显微分析批次都叫 <code>tile01</code>，合并后按观察名关联结果表出现歧义。 / Two fictional microscopy batches reuse tile01, so joining by the concatenated observation name is ambiguous.</p>
+<h2>适用环境 / Environment</h2>
+<p>AnnData 0.10.x 或支持 <code>anndata.concat(..., keys, index_unique)</code> 的版本；仅合成计数矩阵。 / AnnData with keys and index_unique, using fictional numeric matrices only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>各批次内部先验证名称唯一，批次拼接时设置唯一 keys、<code>label=&#39;batch&#39;</code> 和非空分隔符 <code>index_unique=&#39;:&#39;</code>；保留原名另列，不能用拼接后的行号猜来源。若原名或 key 可含分隔符，额外验证组合键确实不重复。 / Validate within-batch IDs, concatenate with unique batch keys and a delimiter, preserve original names, and assert that composed IDs are collision-free.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个批次 A、B 各有 <code>tile01</code>，数值分别 5、9。合并后观察索引应为 <code>tile01:A</code>、<code>tile01:B</code>，按键关联分别得 5、9；如单个批次内重复，预检须报错而非丢行。 / Require two distinct keys, correct values and failure on a deliberately duplicated within-batch ID.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://anndata.scverse.org/en/0.10.x/generated/anndata.concat.html">AnnData 0.10：concat 的 keys、label 与 index_unique</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

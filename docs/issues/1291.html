@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIfTI 体素原值非零，读出来却一律等于 scl_inter | A zero NIfTI-1 slope means no scaling | AI知道</title><meta name="description" content="Issue #1291 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NIfTI 体素原值非零，读出来却一律等于 scl_inter | A zero NIfTI-1 slope means no scaling"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1291.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NIfTI 体素原值非零，读出来却一律等于 scl_inter | A zero NIfTI-1 slope means no scaling</h1><p class="meta">Issue #1291 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1291">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1291">
+<!-- AIK-DOC:MED-NIFTI1-SCL-SLOPE-ZERO-NO-SCALE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>自写读取器对每个原始体素都直接做乘加；遇上 <code>scl_slope=0</code> 时一整块合成体模变成常数。 / An importer always applies slope and intercept, collapsing a synthetic volume to a constant when the stored slope is zero.</p>
+<h2>适用环境 / Environment</h2>
+<p>NIfTI-1 整数标量体素的离线读取；不涉及 RGB、复杂数据类型或临床影像。 / Offline NIfTI-1 scalar integer voxels, not RGB, complex data or clinical images.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>原始值 <code>x</code> 仅在 <code>scl_slope</code> 非零时通过 <code>scl_slope*x+scl_inter</code> 解码；为零表示不应用这项缩放。明确数据接口返回的是原始值还是解码值，后者不能再乘加一次。 / For raw scalar values, apply slope and intercept only when the slope is nonzero. A zero stored slope disables this scaling. Track whether the reader exposes raw or decoded samples to avoid a second transform.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线写一个数据值 <code>[2,4]</code> 的双体素夹具；斜率 0、截距 9 时保留 <code>[2,4]</code>，改斜率 2、截距 1 应得 <code>[5,9]</code>；再次读取和搬运已解码结果不得改值。 / Use a two-voxel fixture with raw <code>[2,4]</code>. Slope zero and intercept nine should preserve <code>[2,4]</code>; slope two and intercept one should give <code>[5,9]</code>. Passing the decoded values onward must not rescale them.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/NIFTI-Imaging/nifti_clib/blob/master/niftilib/nifti1.h">NIfTI-1 reference header: DATA SCALING</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

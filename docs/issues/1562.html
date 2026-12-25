@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NWB 两个通道的原始数一样，导出时漏乘 channel_conversion 就错了 | Apply NWB ElectricalSeries channel_conversion along the channel axis | AI知道</title><meta name="description" content="Issue #1562 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · NWB 两个通道的原始数一样，导出时漏乘 channel_conversion 就错了 | Apply NWB ElectricalSeries channel_conversion along the channel axis"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1562.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NWB 两个通道的原始数一样，导出时漏乘 channel_conversion 就错了 | Apply NWB ElectricalSeries channel_conversion along the channel axis</h1><p class="meta">Issue #1562 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1562">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1562">
+<!-- AIK-DOC:MED-PYNWB-ELECTRICALSERIES-PER-CHANNEL-CONVERSION -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>同一时刻两条合成电压通道原始读数都是 10。只乘全局比例后两路相同，但第二路还有自己的比例。 / Using only the global scale loses a calibration factor declared for the second channel.</p>
+<h2>适用环境 / Environment</h2>
+<p>PyNWB 4.x ElectricalSeries；离线生成的两路电子信号，不用生物记录。 / PyNWB 4.x ElectricalSeries; offline fabricated electrical data, no biological recording.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>data</code> 按时间、通道排列。换算对每路先乘全局 <code>conversion</code> 和该路 <code>channel_conversion</code>，再加 <code>offset</code>；未提供通道比例时等效为 1。小文件可用 <code>get_data_in_units()</code>；若要分块，使用同样的轴与公式，把结果单位和原始读数分开，避免重复换算。 / Multiply along the channel axis by both scales and add the offset after multiplication. Use the built-in conversion on small files or apply identical semantics to slices in a streaming export.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设第一行原值 [10,10]，第二行 [20,20]，全局 0.1，通道比例 [1,2]，偏移 0.5。验收输出应为 [[1.5,2.5],[2.5,4.5]] V，并确认数值对应原通道顺序。 / Compare every converted row and channel to its expected value, not just a flattened aggregate.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pynwb.readthedocs.io/en/stable/pynwb.ecephys.html#pynwb.ecephys.ElectricalSeries">PyNWB ElectricalSeries</a></li>
+<li><a href="https://pynwb.readthedocs.io/en/stable/pynwb.base.html#pynwb.base.TimeSeries.get_data_in_units">PyNWB get_data_in_units</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

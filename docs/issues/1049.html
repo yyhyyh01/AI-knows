@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradle 写了 mustRunAfter，单跑 verify 却没有先生成文件 | Gradle mustRunAfter orders selected tasks but does not add a dependency | AI知道</title><meta name="description" content="Issue #1049 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · Gradle 写了 mustRunAfter，单跑 verify 却没有先生成文件 | Gradle mustRunAfter orders selected tasks but does not add a dependency"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1049.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gradle 写了 mustRunAfter，单跑 verify 却没有先生成文件 | Gradle mustRunAfter orders selected tasks but does not add a dependency</h1><p class="meta">Issue #1049 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1049">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1049">
+<!-- AIK-DOC:ENG-GRADLE-MUSTRUNAFTER-NOT-TASK-DEPENDENCY -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>一起请求 <code>generateFixture verify</code> 时顺序正确；CI 只请求 <code>verify</code> 后找不到应先生成的文件。 / The two-task invocation works, but running only the consumer skips the producer.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gradle 8.x/9.x，两个自定义任务，消费任务确实需要生成输出。 / Gradle 8.x/9.x, custom producer and consumer tasks with an actual output dependency.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>mustRunAfter</code> 只在两个任务都已选入图时约束顺序。确需运行生产任务，就在消费任务上声明 <code>dependsOn</code>，并让其输入与实际输出文件对应；只是排序而不需要把另一任务拉进来时才用 <code>mustRunAfter</code>。 / Schedule the producer as a dependency only when the consumer genuinely needs it; ordering alone is not task selection.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在无插件的本地夹具定义两个打印短标记的任务。用已安装的 Gradle 执行 <code>--offline --dry-run verify</code>；旧配置只应列消费任务，新配置应先列生产任务再列消费任务。随后在临时构建目录运行一次，断言校验读到本轮产生的临时文件。 / Compare task graphs and then verify the consumer reads the generated fixture in a clean build directory.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.gradle.org/current/userguide/controlling_task_execution.html#sec:ordering_tasks">Gradle：任务依赖和任务排序</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

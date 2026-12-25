@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pandoc 转 DOCX 静悄悄漏了一段：Markdown 的原始 HTML 没转换 | Pandoc raw HTML blocks can appear in HTML output but disappear in DOCX | AI知道</title><meta name="description" content="Issue #1741 · AI办公 · 文档转换 · 有文档依据，本站未实测 · Pandoc 转 DOCX 静悄悄漏了一段：Markdown 的原始 HTML 没转换 | Pandoc raw HTML blocks can appear in HTML output but disappear in DOCX"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1741.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Pandoc 转 DOCX 静悄悄漏了一段：Markdown 的原始 HTML 没转换 | Pandoc raw HTML blocks can appear in HTML output but disappear in DOCX</h1><p class="meta">Issue #1741 · AI办公 · 文档转换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1741">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1741">
+<!-- AIK-DOC:OFFICE-PANDOC-RAW-HTML-MISSING-DOCX -->
+<p>AI办公 · 文档转换</p>
+<h2>现象 / Symptom</h2>
+<p>同一 Markdown 导出的网页有一段说明，生成的 Word 却丢失；转换命令没有明显报错。</p>
+<p>A content block appears in HTML output from the same Markdown but disappears in the DOCX without an obvious conversion error.</p>
+<h2>适用环境 / Environment</h2>
+<p>Pandoc 3.x，markdown+raw_attribute 中通过 {=html} 标注的原始块；目标为 DOCX。</p>
+<p>Pandoc 3.x, a raw {=html} block in markdown+raw_attribute targeting DOCX.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查 Pandoc 抽象语法树，HTML RawBlock 不是 Pandoc 通用段落，在输出为 DOCX 时不依赖它保留正文。把需要跨格式的部分改为普通 Markdown 段落、列表或原生块；HTML 专属装饰另行处理。</p>
+<p>Check the parsed document: an HTML RawBlock is not a portable paragraph. Use native Markdown paragraphs, lists or other portable nodes for cross-format content, and keep HTML-only decorations separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成文档的常规段 PORTABLE 与 HTML 原始块中的 INSIDE。比对 HTML/DOCX 文字；把 INSIDE 改为普通 Markdown 后，要求 DOCX 同时含 PORTABLE 与 INSIDE，不把转档退出码当正文验收。</p>
+<p>Use PORTABLE in a normal paragraph and INSIDE in a raw HTML block. Compare outputs, then make INSIDE a normal Markdown paragraph. Require both tokens in the final DOCX, not just a zero conversion exit code.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pandoc.org/MANUAL.html#extension-raw_html">Pandoc manual: raw HTML and writer behavior</a></li>
+<li><a href="https://pandoc.org/MANUAL.html#extension-raw_attribute">Pandoc manual: raw attributes on code blocks</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

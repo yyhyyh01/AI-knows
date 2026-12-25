@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h5py 更新校准属性后读取器拒绝新类型 | Use attrs.modify when an HDF5 attribute has a fixed type and shape | AI知道</title><meta name="description" content="Issue #1434 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · h5py 更新校准属性后读取器拒绝新类型 | Use attrs.modify when an HDF5 attribute has a fixed type and shape"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1434.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>h5py 更新校准属性后读取器拒绝新类型 | Use attrs.modify when an HDF5 attribute has a fixed type and shape</h1><p class="meta">Issue #1434 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1434">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1434">
+<!-- AIK-DOC:MED-H5PY-ATTR-MODIFY-KEEP-TYPE-SHAPE -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>写回校准元数据时用普通赋值替换属性，值看起来相同，接收器却发现约定的短整型向量变了类型。 / A value-only calibration edit recreates the attribute with the incoming value’s inferred dtype.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.10 <code>AttributeManager</code>；虚构仪器配置，属性 schema 已约定为长度两项的 16 位有符号整数。 / A dummy instrument file with a fixed two-element int16 attribute.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>确认原属性存在且类型、形状正确，并先查新值的形状及范围。用 <code>attrs.modify</code> 更新已有值，保留原类型和形状；缺失属性时另走带显式 schema 的初始化分支，不能依赖 <code>modify</code> 自动创建。 / Validate the replacement and update only the existing attribute value with <code>modify</code>. Use an explicit type and shape when initializing a missing field.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>创建 int16 两项属性 <code>gain_steps=[1,2]</code>，从有符号 64 位整数输入写入 [3,4]。重开后检查值、形状 (2,) 和 16 位有符号类型。长度三项或包含 40000 的输入应在写入前明确拒绝。 / Verify value and file schema, plus shape and range rejection controls.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.h5py.org/en/3.10.0/high/attr.html">h5py 3.10 Attributes: AttributeManager.modify</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

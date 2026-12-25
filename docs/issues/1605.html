@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pillow 导出归一化的 RGB 数组报 Cannot handle this data type，三通道 float32 不是普通 RGB 模式 | Pillow Image.fromarray cannot infer an RGB image from a three-channel float32 array | AI知道</title><meta name="description" content="Issue #1605 · AI影视 · 素材处理 · 有文档依据，本站未实测 · Pillow 导出归一化的 RGB 数组报 Cannot handle this data type，三通道 float32 不是普通 RGB 模式 | Pillow Image.fromarray cannot infer an RGB image from a three-channel float32 array"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1605.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Pillow 导出归一化的 RGB 数组报 Cannot handle this data type，三通道 float32 不是普通 RGB 模式 | Pillow Image.fromarray cannot infer an RGB image from a three-channel float32 array</h1><p class="meta">Issue #1605 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1605">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1605">
+<!-- AIK-DOC:FILM-PILLOW-FROMARRAY-FLOAT-RGB-MODE -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>镜头统计程序输出高精度 RGB 画面，尺寸与通道数都对，做 8 位 PNG 预览时却被拒绝。 / The preview writer receives an H×W×3 float32 RGB array and fails before the PNG can be written.</p>
+<h2>适用环境 / Environment</h2>
+<p>Pillow <code>Image.fromarray</code> 与带 <code>dtype</code> 的数组；本例输入已按目标显示色彩编码归一为 0–1，只交付 8 位预览，非 HDR 母版。 / Pillow <code>Image.fromarray</code>; the fixture is display-encoded RGB float data normalized to 0–1, not an HDR master.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>普通 Pillow RGB 为每通道 8 位，三通道浮点不能靠强制填模式名变成合法范围。若交付仅需 8 位预览，先处理非有限值、按规范限幅并映射到 0–255，再四舍五入转 <code>uint8</code>。线性、高动态范围或需保留精度的素材走独立高精度交付，不直接套这步。</p>
+<p>Pillow&#39;s normal RGB representation is 8 bits per channel. For a display-referred preview, handle non-finite values, clip as specified, scale, round and convert to <code>uint8</code>; do not reinterpret float bytes as RGB. Keep high-precision deliverables on a separate path.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用三个均匀通道值为 0、0.5、1 的合成像素作为输入，定义最近整数取整。回读 PNG 验收 RGB 值为 0、128、255；浮点素材不覆盖。另给一个 NaN 输入，确认按照交付规则报错或走事先声明的替代值。</p>
+<p>Check reopened pixel levels against 0, 128 and 255 for a defined nearest-rounding 8-bit preview and confirm the high-precision source was untouched. Include a NaN fixture to validate the explicit policy.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pillow.readthedocs.io/en/stable/handbook/concepts.html#modes">Pillow image modes and bit depth</a></li>
+<li><a href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.fromarray">Pillow Image.fromarray: mode versus array dtype</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

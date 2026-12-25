@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OME-XML 像素大小 500 被当成 500 µm，标尺差千倍 | Read PhysicalSizeX and PhysicalSizeXUnit together | AI知道</title><meta name="description" content="Issue #1332 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · OME-XML 像素大小 500 被当成 500 µm，标尺差千倍 | Read PhysicalSizeX and PhysicalSizeXUnit together"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1332.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>OME-XML 像素大小 500 被当成 500 µm，标尺差千倍 | Read PhysicalSizeX and PhysicalSizeXUnit together</h1><p class="meta">Issue #1332 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1332">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1332">
+<!-- AIK-DOC:MED-OMEXML-PHYSICALSIZEX-UNIT -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>显微网格预览抽取 <code>PhysicalSizeX=&quot;500&quot;</code>，却没读 <code>PhysicalSizeXUnit=&quot;nm&quot;</code>，横向标尺扩大一千倍。 / A synthetic microscopy viewer reads a pixel size of 500 but omits the declared nm unit, inflating the horizontal scale.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME-XML 2016-06 Pixels；使用构造的文件和光栅尺寸，不涉及生物样本。 / OME-XML 2016-06 Pixels, using fabricated metadata and raster dimensions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按轴读取数值和单位后再统一换算。只有单位省略且 schema 属于该版本时才用默认 µm；如果尺寸本身没给，则保持为未知，不从普通 TIFF 像素分辨率猜填。X、Y 单位也各自核对。 / Normalize each axis with its own declared unit. Use the schema default only for an omitted unit in that schema, not for a missing physical size.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>三份 10 像素宽的合成元数据，X 尺寸是 500 nm、0.5 µm、0.5 且省略单位。三者的 10 像素宽区域应都标为 5 µm；另一个无尺寸对照必须显示未知。 / The three equivalent fixtures must yield a 5 µm width; the no-size control remains unknown.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/ome/ome-model/blob/master/specification/src/main/resources/released-schema/2016-06/ome.xsd">OME 2016-06 发行版 XSD：Pixels / PhysicalSizeXUnit</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

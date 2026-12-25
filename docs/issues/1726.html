@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel TRIMMEAN 设了 10%，十条数据的极端值却没剔除 | Excel TRIMMEAN rounds the number of excluded values down to an even count | AI知道</title><meta name="description" content="Issue #1726 · AI办公 · 表格计算 · 有文档依据，本站未实测 · Excel TRIMMEAN 设了 10%，十条数据的极端值却没剔除 | Excel TRIMMEAN rounds the number of excluded values down to an even count"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1726.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Excel TRIMMEAN 设了 10%，十条数据的极端值却没剔除 | Excel TRIMMEAN rounds the number of excluded values down to an even count</h1><p class="meta">Issue #1726 · AI办公 · 表格计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1726">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1726">
+<!-- AIK-DOC:OFFICE-EXCEL-TRIMMEAN-ODD-TAIL-COUNT -->
+<p>AI办公 · 表格计算</p>
+<h2>现象 / Symptom</h2>
+<p>十条观测有一个明显极端值，用 10% 做截尾均值，结果仍和普通平均值相同。</p>
+<p>A ten-row sample has a single high outlier, but a 10% trimmed mean equals the ordinary mean.</p>
+<h2>适用环境 / Environment</h2>
+<p>Microsoft 365 Excel / Excel 2024 TRIMMEAN，输入为完整的数值样本，需求可能是两头对称截尾或仅剔除高端。</p>
+<p>Excel for Microsoft 365 or Excel 2024 TRIMMEAN with numeric observations and a stated symmetric or one-sided trimming rule.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>TRIMMEAN 的比例指两端合计，并把剔除个数向下取成偶数。一条高值的单侧删除不是它的行为。核定两端各删几条再选比例；若业务只删最高值，另写明确按排序保留的规则，并检查并列、样本太短和空值。</p>
+<p>TRIMMEAN rounds down the combined trim count to an even number and trims both tails. For a one-sided requirement, use a separately specified sorted selection and handle ties, short samples and blanks explicitly.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用九个 1 和一个 101。10% 截尾预期不剔除，结果 11；20% 预期两端各去一项，结果 1。验收应记录输入数和实际截尾数，不只看显示的小数。</p>
+<p>Use nine values of 1 and one of 101. Expect 11 at 10% (zero values removed) and 1 at 20% (one per tail). Record sample size and trim count, not just the displayed result.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/trimmean-function">Microsoft Support: TRIMMEAN rounding and symmetry</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

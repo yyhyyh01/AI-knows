@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NWB/HDMF 引用值 0 能查到行，却查成另一行 | Resolve DynamicTableRegion by row index rather than table ID | AI知道</title><meta name="description" content="Issue #1510 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · NWB/HDMF 引用值 0 能查到行，却查成另一行 | Resolve DynamicTableRegion by row index rather than table ID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1510.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NWB/HDMF 引用值 0 能查到行，却查成另一行 | Resolve DynamicTableRegion by row index rather than table ID</h1><p class="meta">Issue #1510 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1510">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1510">
+<!-- AIK-DOC:MED-HDMF-DYNAMICTABLEREGION-ROW-INDEX-NOT-ID -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>展示器把 DynamicTableRegion 的整数拿去按表格主键查；当 id 和行号都存在但不同，查找成功也可能串行。 / A successful ID lookup can silently return the wrong linked row.</p>
+<h2>适用环境 / Environment</h2>
+<p>HDMF 6.x DynamicTable 和 DynamicTableRegion，使用纯合成设备目录；NWB 容器场景仅涉及表索引。 / An offline synthetic table, no recordings or participants.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>保留 region 引用的目标表和零基行位置；转 DataFrame 后按 <code>iloc</code> 解析位置而非按索引标签 <code>loc</code>。先检查范围，结果若需要持久主键，再从解析到的目标行提取 id。 / Resolve against the referenced table by position, then read the stable ID of the resolved row.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>目标表顺序 <code>[id=7: alpha, id=0: beta]</code>，region 值为 0。预期指向 alpha、报告 id 7，不能因为有 id 0 而选 beta；引用位置 2 则明确越界。 / Separate positional resolution from identity and reject an out-of-range reference.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hdmf.readthedocs.io/en/stable/tutorials/plot_dynamictable_howto.html">HDMF DynamicTable guide: DynamicTableRegion references row positions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

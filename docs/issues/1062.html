@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Makefile 同一行给 shell 变量赋值，打印却还是空 | Double the dollar sign to keep a shell variable in a GNU make recipe | AI知道</title><meta name="description" content="Issue #1062 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · Makefile 同一行给 shell 变量赋值，打印却还是空 | Double the dollar sign to keep a shell variable in a GNU make recipe"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1062.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Makefile 同一行给 shell 变量赋值，打印却还是空 | Double the dollar sign to keep a shell variable in a GNU make recipe</h1><p class="meta">Issue #1062 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1062">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1062">
+<!-- AIK-DOC:ENG-GNUMAKE-RECIPE-DOLLAR-SHELL-VARIABLE -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>同一行的 <code>v=ready; ... &quot;$v&quot;</code> 直接在 shell 能得到 <code>ready</code>，写进 make recipe 后只打印空行。 / A one-line shell assignment works outside make but loses its variable reference inside a recipe.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU make 4.x，常规 shell recipe，未定义同名 make 变量。 / GNU make 4.x, normal shell recipe and no make variable with the same name.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>recipe 先由 make 展开，再交给 shell。想让 shell 看见 <code>$v</code> 写成 <code>$$v</code>；make 自己的变量继续用 <code>$(NAME)</code>。这是同一行变量展开问题，不是不同 recipe 行进了不同 shell。 / Escape a dollar for the shell, and distinguish this from per-recipe-line shell lifetime.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时 Makefile 的同一 recipe 行依次赋值和打印。用 <code>make -n</code> 看传给 shell 的文本：修正前变量引用已消失，修正后存在 <code>$v</code>；再运行，断言命令输出一行 <code>ready</code>。 / Check the emitted recipe and the resulting stdout in a dummy target.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.gnu.org/software/make/manual/html_node/Variables-in-Recipes.html">GNU make：Using Variables in Recipes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

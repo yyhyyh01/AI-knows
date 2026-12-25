@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySQL upsert 只传一条，影响行数却是 2 | MySQL upsert affected rows are not an input-record count | AI知道</title><meta name="description" content="Issue #1163 · AI软件与工程 · 数据库与存储 · 有文档依据，本站未实测 · MySQL upsert 只传一条，影响行数却是 2 | MySQL upsert affected rows are not an input-record count"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1163.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>MySQL upsert 只传一条，影响行数却是 2 | MySQL upsert affected rows are not an input-record count</h1><p class="meta">Issue #1163 · AI软件与工程 · 数据库与存储</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1163">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1163">
+<!-- AIK-DOC:ENG-MYSQL-UPSERT-AFFECTED-ROWS-NOT-IMPORTED-COUNT -->
+<p>AI软件与工程 · 数据库与存储</p>
+<h2>现象 / Symptom</h2>
+<p>工程清单导入只有一条，监控却显示改了两条；有些正常重复导入的记录又被标成零条失败。 / A one-row upsert reports two affected rows for an update, while an unchanged replay may report zero.</p>
+<h2>适用环境 / Environment</h2>
+<p>MySQL 8.4 InnoDB，<code>INSERT … ON DUPLICATE KEY UPDATE</code>，读取连接器报告的 affected rows。 / MySQL 8.4/InnoDB, using upsert and a connector&#39;s affected-rows metadata.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认逐输入行的计数可能是新增 1、改值 2、未改值 0；启用 <code>CLIENT_FOUND_ROWS</code> 时未改值可报告 1。不能用批次的 affected rows 当输入条数或独立的新增、更新分解。记录提交前输入数，提交成功后按真实业务键对账，明确本连接器使用哪种计数模式。 / Track input count separately and reconcile persisted keys/values. Affected rows use statement and client-specific rules.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时表只设一个主键，且关闭 <code>CLIENT_FOUND_ROWS</code>。先以相同键分别写入值 10、20、20；三次单行操作的计数应分别为 1、2、0，提交后仍只有 1 行、值为 20。若连接默认开启该标志，单测应明确接受最后一次是 1。 / Verify both metadata and the final stored row under a fixed client setting.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html">MySQL 8.4: INSERT ON DUPLICATE KEY UPDATE affected rows</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

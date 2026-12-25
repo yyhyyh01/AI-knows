@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FDA Orange Book 文本导错列，成分分号被误拆 | Parse tilde-delimited Orange Book flat files | AI知道</title><meta name="description" content="Issue #1419 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · FDA Orange Book 文本导错列，成分分号被误拆 | Parse tilde-delimited Orange Book flat files"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1419.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FDA Orange Book 文本导错列，成分分号被误拆 | Parse tilde-delimited Orange Book flat files</h1><p class="meta">Issue #1419 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1419">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1419">
+<!-- AIK-DOC:MED-FDA-ORANGE-BOOK-TILDE-TOPLEVEL-DELIMITER -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>把下载 ZIP 里的文本当普通 CSV 或分号表来读，字段上的逗号、分号使后面列错位，目录上线后查不到原记录。 / Parsing the ZIP flat files as comma- or semicolon-delimited text breaks column alignment when those characters belong inside fields.</p>
+<h2>适用环境 / Environment</h2>
+<p>FDA Orange Book 下载 ZIP 的 ASCII 文本格式，不是 JSON API；只用虚构字段值做离线摄取。 / The FDA flat-file download schema, not the JSON API; artificial strings only, no drug selection or equivalence assessment.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>顶层按 <code>~</code> 读取，并以各文件的独立表头检查列数；成分字段内部的分号等分隔规则只在整行成功分列后、按字段含义使用。文件标识字段读字符串保留前导零，且 CSV 专用列定义不要套用于 API JSON。 / Read the top-level tilde-delimited records under the appropriate schema. Parse any semicolon-delimited subvalues only after field alignment, and preserve formatted identifiers as strings.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用缩小的虚构测试表，字段 <code>Ingredient~Trade_Name~Appl_No</code>，数据行 <code>MockA; MockB~Test, Demo~000123</code>。应准确读到三列且申请号仍是 <code>000123</code>；行缺分隔符应进入错误记录，不让整个表移列。 / Assert exactly three correctly aligned fields, an unchanged leading-zero identifier, and explicit rejection of a malformed row.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files">FDA Orange Book Data Files: download encoding and delimiters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

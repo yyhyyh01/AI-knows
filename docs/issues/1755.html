@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 预览器把 SpriteFrames 的 2 当两秒，逐帧时间全偏了 | Convert SpriteFrames relative duration using fps and playback speed | AI知道</title><meta name="description" content="Issue #1755 · AI游戏 · 动画制作 · 有文档依据，本站未实测 · Godot 预览器把 SpriteFrames 的 2 当两秒，逐帧时间全偏了 | Convert SpriteFrames relative duration using fps and playback speed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1755.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Godot 预览器把 SpriteFrames 的 2 当两秒，逐帧时间全偏了 | Convert SpriteFrames relative duration using fps and playback speed</h1><p class="meta">Issue #1755 · AI游戏 · 动画制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1755">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1755">
+<!-- AIK-DOC:GAME-GODOT-SPRITEFRAMES-RELATIVE-DURATION -->
+<p>AI游戏 · 动画制作</p>
+<h2>现象 / Symptom</h2>
+<p>自制动画时间线把 get_frame_duration 返回的 2 直接写成两秒；实际精灵在几帧内就播过了该帧。</p>
+<p>A custom timeline treats get_frame_duration()=2 as two seconds, while the sprite advances much sooner.</p>
+<h2>适用环境 / Environment</h2>
+<p>Godot 4.4，SpriteFrames，按实际速度播放的 AnimatedSprite2D；不含暂停时间。</p>
+<p>Godot 4.4 SpriteFrames used by an AnimatedSprite2D with nonzero effective playback speed. Paused time is excluded.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>该值是相对于普通帧的权重。用 relative_duration / (animation_fps × abs(playing_speed)) 算该帧墙钟秒数，在实际速度变化时重算；停播或速度为零时不要做除法。反播仍用绝对速度计时。</p>
+<p>The duration returned is a frame weight. Divide it by the animation fps times the magnitude of the effective playback speed. Recompute when playback speed changes and do not divide by zero for paused or stopped playback.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做 10 fps 的三色帧，权重 1、2、1。在 1× 速度预测一轮 0.4 秒，在 2× 预测 0.2 秒；第二帧两档分别是 0.2、0.1 秒。预览时长与逐帧事件对照应在采样误差内。</p>
+<p>Use three colored frames at 10 fps with weights 1, 2 and 1. At 1× require a 0.4-second pass with a 0.2-second second frame; at 2× require 0.2 and 0.1 seconds respectively. Compare transition timestamps within the sampling tolerance.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.4/classes/class_spriteframes.html#class-spriteframes-method-get-frame-duration">Godot 4.4：SpriteFrames.get_frame_duration 与换算公式</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

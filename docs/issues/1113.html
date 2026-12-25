@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenMP 设了并行线程数，omp_get_num_threads 仍打印 1 | Measure the OpenMP team from within the parallel region | AI知道</title><meta name="description" content="Issue #1113 · AI软件与工程 · 机械电气与仿真 · 有文档依据，本站未实测 · OpenMP 设了并行线程数，omp_get_num_threads 仍打印 1 | Measure the OpenMP team from within the parallel region"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1113.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>OpenMP 设了并行线程数，omp_get_num_threads 仍打印 1 | Measure the OpenMP team from within the parallel region</h1><p class="meta">Issue #1113 · AI软件与工程 · 机械电气与仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1113">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1113">
+<!-- AIK-DOC:ENG-OPENMP-CURRENT-TEAM-OUTSIDE-PARALLEL -->
+<p>AI软件与工程 · 机械电气与仿真</p>
+<h2>现象 / Symptom</h2>
+<p>工程网格处理程序明明指定了多个线程，诊断行仍报 1，因而把构建误判为无并行支持。 / A mesh-processing build requests multiple threads but its diagnostic prints one.</p>
+<h2>适用环境 / Environment</h2>
+<p>实现 OpenMP 5.1 线程 API 的编译器和运行时；已有可用本地 C 工具链，不涉及生产环境。 / A local C toolchain and an OpenMP runtime supporting the 5.1 team-size API.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>omp_get_num_threads 查询当前团队，在串行区调用会得到 1。把诊断移入需要测量的 parallel 区，由其中一个线程记录；还应区别请求值和实际值，动态调整、线程上限或环境约束可使实际值更少。 / Measure inside the relevant parallel team; record the requested and actual values separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用本地小程序在 parallel 前和内部的 single 区各记录一次，并在内部收集线程 ID。前者应为 1，后者应等于这一区域的不同 ID 数量。用允许至少两工作线程的测试环境再判定是否实际建立多线程团队，不把仅配置为 2 当成测量。 / Require an inside count matching distinct team IDs and treat a constrained one-thread run as not demonstrating multithreading.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.openmp.org/spec-html/5.1/openmpsu121.html">OpenMP API 5.1：omp_get_num_threads</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

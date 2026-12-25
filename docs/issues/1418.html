@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASE 晶胞宽度翻倍，分数坐标却缩了一半 | Set scale_atoms explicitly when resizing an ASE cell | AI知道</title><meta name="description" content="Issue #1418 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · ASE 晶胞宽度翻倍，分数坐标却缩了一半 | Set scale_atoms explicitly when resizing an ASE cell"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1418.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ASE 晶胞宽度翻倍，分数坐标却缩了一半 | Set scale_atoms explicitly when resizing an ASE cell</h1><p class="meta">Issue #1418 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1418">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1418">
+<!-- AIK-DOC:MED-ASE-SET-CELL-SCALE-ATOMS-FRACTIONAL-COORDS -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>几何预处理需要保留晶胞中的相对位置；只写 <code>set_cell</code> 后盒子变大，人工点的笛卡尔坐标没动，分数坐标改变。 / The cell is resized while Cartesian positions stay put, changing fractional coordinates in a geometry-only import/export check.</p>
+<h2>适用环境 / Environment</h2>
+<p>ASE 3.x <code>Atoms.set_cell</code>，无约束的合成正交盒和惰性点；不运行计算器、不模拟制备。 / ASE Atoms geometry only: a synthetic orthogonal cell with no constraints, force calculation, or physical procedure.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 <code>scale_atoms=False</code> 保留笛卡尔位置。明确要求保持分数坐标时，在晶胞完整、约束兼容的对象上设 <code>scale_atoms=True</code>；若要求全局位置不动，保留默认。分数坐标检查用 <code>get_scaled_positions(wrap=False)</code>，避免周期折回遮住差异。 / Choose the coordinate invariant explicitly: keep the default for fixed Cartesian positions, or move points with the cell for fixed fractional coordinates. Check the unwrapped fractional positions.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把 x 边长为 4 的合成盒中 x=1 的点随盒改到 x 边长 8。默认应得世界坐标 x=1、分数 x=0.125；按分数位置缩放时应为 x=2、分数 x=0.25。y/z 及旧副本不变。 / Compare both branches on copies of the same fixture with matching y and z, and assert the intended invariant.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ase-lib.org/ase/atoms.html">ASE Atoms documentation: unit cell and scale_atoms</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CI 两个分支都能找到，git merge-base 却空 | Shallow history can hide the common ancestor | AI知道</title><meta name="description" content="Issue #1008 · AI软件与工程 · 版本控制与协作 · 有文档依据，本站未实测 · CI 两个分支都能找到，git merge-base 却空 | Shallow history can hide the common ancestor"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1008.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CI 两个分支都能找到，git merge-base 却空 | Shallow history can hide the common ancestor</h1><p class="meta">Issue #1008 · AI软件与工程 · 版本控制与协作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1008">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1008">
+<!-- AIK-DOC:ENG-GIT-SHALLOW-CHECKOUT-MISSING-MERGE-BASE -->
+<p>AI软件与工程 · 版本控制与协作</p>
+<h2>现象 / Symptom</h2>
+<p>按合并基点收集改动文件时，<code>git merge-base</code> 不输出提交，脚本误把它当成无改动或不相关分支。 / A branch comparison sees both tips but cannot find the expected ancestor.</p>
+<h2>适用环境 / Environment</h2>
+<p>Git 2.43+，CI 从完整远端浅克隆，两个被比较的提交对象存在，但提交历史被截断。 / Git 2.43+ with a shallow clone of a complete remote.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先查 <code>git rev-parse --is-shallow-repository</code>，并确认两端 ref 的确可解析。若历史浅且上游完整，按需 <code>git fetch --deepen=&lt;n&gt;</code> 或 <code>git fetch --unshallow</code> 补足历史，再重跑 <code>git merge-base</code>。不把缺失基点默默降级成空差异；深历史仍无基点时另查真正不相关的分支。 / Fetch enough history before calculating the comparison.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用本地 <code>file://</code> 源仓库建一个共同父节点和两个分支尖端，按 <code>--depth 1 --no-single-branch</code> 浅克隆。两端都能读取但找不到共同父节点；<code>--unshallow</code> 后应得到已知父提交，比较结果应包含预设改动。 / Assert the exact common commit in a complete clone of the same synthetic history.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://git-scm.com/docs/git-fetch">Git 文档：深化浅仓库</a></li>
+<li><a href="https://git-scm.com/docs/git-merge-base">Git 文档：merge-base</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTTP 下载带 Range 却收到 200，按续传追加会重复字节 | A full 200 response must not be appended to a partial file | AI知道</title><meta name="description" content="Issue #1274 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · HTTP 下载带 Range 却收到 200，按续传追加会重复字节 | A full 200 response must not be appended to a partial file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1274.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>HTTP 下载带 Range 却收到 200，按续传追加会重复字节 | A full 200 response must not be appended to a partial file</h1><p class="meta">Issue #1274 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1274">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1274">
+<!-- AIK-DOC:ENG-HTTP-RANGE-200-NOT-APPEND -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>下载中断后已有本地前缀；下一次请求带 <code>Range</code>，完成文件却比原数据更长，开头的字节出现两次。 / A resumed download ends up longer than the resource because its saved prefix appears twice.</p>
+<h2>适用环境 / Environment</h2>
+<p>按 RFC 9110 下载同一 HTTP 表示的单段字节范围；以下验收只用离线响应样本。 / RFC 9110 single byte-range downloads for the same representation; test with offline response fixtures only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>服务器可忽略 <code>Range</code>。收到完整 <code>200</code> 时从头写新的临时文件，不要追加；只对可核对为同一表示且起点等于本地长度的单段 <code>206</code> 追加，检查 <code>Content-Range</code> 和实际收到的字节数。需要处理资源更换时可用原表示的强验证器配合 <code>If-Range</code>；没有足够元数据时从头重新下载。 / A server can ignore <code>Range</code>. Treat a full <code>200</code> as a restart into a new temporary file. Append only a validated single-range <code>206</code> for the same representation with a start offset equal to the local length, and check the declared and actual byte counts. A strong validator with <code>If-Range</code> can detect representation changes; restart when continuity cannot be established.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>初始文件 <code>ABC</code>：给模拟 <code>206</code>，范围 <code>bytes 3-5/6</code>，正文 <code>DEF</code>，结果应为 <code>ABCDEF</code>；另给 <code>200</code> 正文 <code>ABCDEF</code>，从头得到同样结果；再以起点为 2 的 <code>206</code> 作反例，必须拒绝追加。 / Use partial bytes <code>ABC</code>. A matching <code>206</code>, <code>bytes 3-5/6</code> and body <code>DEF</code> must yield <code>ABCDEF</code>. A <code>200</code> with <code>ABCDEF</code> must also yield exactly that, by restart. Reject a <code>206</code> starting at offset 2.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2">IETF RFC 9110 §14.2 Range</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.5">RFC 9110 §13.1.5 If-Range</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playwright Locator.all() 偶尔返回空列表，页面稍后却有三项 | locator.all reads the current matches without waiting | AI知道</title><meta name="description" content="Issue #1211 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · Playwright Locator.all() 偶尔返回空列表，页面稍后却有三项 | locator.all reads the current matches without waiting"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1211.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Playwright Locator.all() 偶尔返回空列表，页面稍后却有三项 | locator.all reads the current matches without waiting</h1><p class="meta">Issue #1211 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1211">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1211">
+<!-- AIK-DOC:ENG-PLAYWRIGHT-LOCATOR-ALL-NO-WAIT-DYNAMIC-LIST -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>测试一加载网页就枚举卡片，短时为空；同一个测试再跑，有时又读到了全部。 / Capturing a dynamic result list too early makes automated checks flaky.</p>
+<h2>适用环境 / Environment</h2>
+<p>Playwright Test 1.29+ JavaScript/TypeScript，自己控制的本地页面或 <code>page.setContent</code>；列表由异步任务渲染。 / A locally controlled dynamic fixture, not automation against a third-party service.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先等真实的加载完成状态及目标行数，例如 <code>await expect(rows).toHaveCount(3)</code>；确认列表稳定后再获取内容，如需逐个操作用稳定 ID 重新定位，不能假设按序取得的定位器能锁住动态条目。 / Await the application&#39;s completion condition and use stable record identities for subsequent operations.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用本地假页面先渲染0行，触发加载后插入 <code>a,b,c</code> 三个测试项。先读一次做空列表对照，再触发加载；修正后的测试应等到三行并恰好读到这三个 ID。 / Require all three business IDs after completion, not a fixed sleep.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://playwright.dev/docs/api/class-locator#locator-all">Playwright Locator.all 文档</a></li>
+<li><a href="https://playwright.dev/docs/test-assertions">Playwright Assertions：自动重试和 toHaveCount</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

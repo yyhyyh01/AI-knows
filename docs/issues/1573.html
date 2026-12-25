@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 机构搜索返回 200，但 active 过滤根本没用上 | Check the FHIR search Bundle self link for the applied filters | AI知道</title><meta name="description" content="Issue #1573 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 机构搜索返回 200，但 active 过滤根本没用上 | Check the FHIR search Bundle self link for the applied filters"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1573.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 机构搜索返回 200，但 active 过滤根本没用上 | Check the FHIR search Bundle self link for the applied filters</h1><p class="meta">Issue #1573 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1573">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1573">
+<!-- AIK-DOC:MED-FHIR-R4-SEARCH-SELF-EFFECTIVE-FILTERS -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>请求只导出启用的虚构组织，响应成功且有结果，下游却也纳入停用组。 / An HTTP 200 response was treated as evidence that the requested active filter ran.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1，REST <code>Organization</code> 搜索、<code>searchset</code> Bundle；本地模拟响应。 / R4 directory-search response validation without a live service.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>取 <code>Bundle.link</code> 中 <code>relation=self</code>，解析该 URL 的查询参数，与业务要求比较；它描述服务端实际使用的过滤条件，不是请求字符串的简单回显保证。缺少必要过滤时标记范围未确认，或在已授权、数据齐全且语义可实现时在本地明确过滤。不要把 <code>next</code> 分页链接当本次筛选证明。 / Compare the effective self-link query with required criteria before trusting the scope; pagination is a separate check.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>拟造请求 <code>Organization?name=Demo&amp;active=true</code>，响应 self 只有 <code>name=Demo</code>、结果有一真一假。预期导出收到范围告警；用完整字段做显式过滤时仅保留为真的记录。另用包含 <code>active=true</code> 的 self 作对照。 / Verify omitted-criterion detection and the controlled local fallback.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/search.html#conformance">HL7 FHIR R4 Search, server conformance</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

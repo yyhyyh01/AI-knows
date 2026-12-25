@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 查询只命中一条，页面却把 _include 算成第二条 | Search Bundle entries are not all matches | AI知道</title><meta name="description" content="Issue #1285 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 查询只命中一条，页面却把 _include 算成第二条 | Search Bundle entries are not all matches"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1285.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 查询只命中一条，页面却把 _include 算成第二条 | Search Bundle entries are not all matches</h1><p class="meta">Issue #1285 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1285">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1285">
+<!-- AIK-DOC:MED-FHIR-R4-BUNDLE-INCLUDE-NOT-MATCH -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>设备目录搜索只匹配一个场地，却因同时带回所属机构，前端按 <code>entry.length</code> 显示两条命中。 / A directory search matches one location, includes its managing organization, and mistakenly displays two matches by counting every entry.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1，<code>Bundle.type=searchset</code>，仅限用合成场地、机构和返回体做导入开发，无个人资料。 / HL7 FHIR R4 4.0.1 searchset Bundles, using only synthetic locations, organizations and response fixtures.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>区分 <code>entry.search.mode</code> 为 <code>match</code>、<code>include</code>、<code>outcome</code> 的条目；显示当前页命中只数明确的 <code>match</code>，included 资源仍可用于引用解析。有 <code>Bundle.total</code> 时按服务声明的统计精度作为跨页匹配数，不用它当本页长度；若缺少 mode 或 total，不捏造精确匹配计数。 / Distinguish match, include and outcome search modes. Count explicit matches for the current page and retain included resources for reference resolution. When supplied, use <code>Bundle.total</code> as the match count across pages at the stated precision, not the length of this page. Do not infer exact counts from absent metadata.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线返回体放一个 <code>Location</code> 标 <code>match</code> 和一个 <code>Organization</code> 标 <code>include</code>，<code>total</code> 为 1。断言当前页显示 1 条、关系仍能解析到机构；去掉 <code>total</code> 后不再显示臆造的跨页统计。 / Use an offline Bundle with one <code>Location</code> match, one <code>Organization</code> include and <code>total=1</code>. Require one counted match and successful organization reference resolution. Drop total and require no invented all-pages count.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/bundle-definitions.html">HL7 FHIR R4 Bundle definitions: total and search mode</a></li>
+<li><a href="https://hl7.org/fhir/R4/search.html">HL7 FHIR R4 Search: _total and _include</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

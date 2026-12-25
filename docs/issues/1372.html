@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 机构目录月级日期入库后变成 1 日零点 | Preserve partial FHIR dateTime precision | AI知道</title><meta name="description" content="Issue #1372 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 机构目录月级日期入库后变成 1 日零点 | Preserve partial FHIR dateTime precision"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1372.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 机构目录月级日期入库后变成 1 日零点 | Preserve partial FHIR dateTime precision</h1><p class="meta">Issue #1372 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1372">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1372">
+<!-- AIK-DOC:MED-FHIR-R4-PARTIAL-DATETIME-PRECISION -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>机构标识只给了起始月份，导出工具转成时间戳后再写回，目录却多出了原文未提供的日、时和时区。 / The directory round-trip turns a month-only start date into a fabricated midnight timestamp.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1，合成 Organization.identifier.period.start，JSON 与本地目录表互转。 / FHIR R4 organization-directory fixtures, with no personal records.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>R4 的 dateTime 可以只到年、月或日；有时分才要求同时写时区。保留原始字面值和精度标志，别用日期库的默认日或服务器时区回填。若索引需要时间范围，将范围作为派生检索键，回写仍保留原精度。 / Store the original text and precision; a derived search range is not an exact event timestamp.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 2030、2030-06、2030-06-10、2030-06-10T12:34:00+08:00 四条合成值做导出再导入。验收四个原值逐字保留；2030-06 不会变成带日或 UTC 的字段。 / Require exact round-tripping of all four precision levels.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/datatypes.html">HL7 FHIR R4 dateTime and Period</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

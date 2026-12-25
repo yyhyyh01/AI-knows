@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openFDA 分页读取到上限却标为导出完成 | Use the documented openFDA Link continuation for deep result sets | AI知道</title><meta name="description" content="Issue #1516 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · openFDA 分页读取到上限却标为导出完成 | Use the documented openFDA Link continuation for deep result sets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1516.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>openFDA 分页读取到上限却标为导出完成 | Use the documented openFDA Link continuation for deep result sets</h1><p class="meta">Issue #1516 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1516">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1516">
+<!-- AIK-DOC:MED-OPENFDA-LINK-SEARCH-AFTER-NOT-OFFSET -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>客户端只递增 skip，到了官方 skip/limit 分页窗口（最多 26,000 个匹配结果）就把异常当末页，目录快照因此少记录。 / An offset-limited import is incorrectly marked complete.</p>
+<h2>适用环境 / Environment</h2>
+<p>openFDA 官方 JSON API 分页文档；本条验收用虚构响应和记录编号，不发送实际查询。 / A mock client run; no patient reports or live service calls.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先辨别普通分页窗口与服务器提供的 search-after 续页。大结果集合可用官方数据下载，或按文档发不带 skip 的初始查询，保留响应 Link 的 next URL 原样请求，不能另拼新的偏移或游标。只在成功响应没有 next 时认定到末页；错误和限流是未完成，实际客户端应遵守使用限制。 / Do not treat hitting the offset window or a failed request as a complete export.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>三份合成成功响应的 Link 依次给 next、next、无；预期收齐所有编号且仅使用各自提供的续页链接。把第二响应替换成 429 时，预期保留游标并报告未完成，不报空结果。 / Check success termination separately from HTTP errors.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://open.fda.gov/apis/paging/">openFDA documentation: Paging, downloads and Search-After</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

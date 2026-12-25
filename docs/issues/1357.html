@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NRRD 体素位置正确，矢量箭头却转了 90 度 | NRRD measurement frame is not the voxel spacing matrix | AI知道</title><meta name="description" content="Issue #1357 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NRRD 体素位置正确，矢量箭头却转了 90 度 | NRRD measurement frame is not the voxel spacing matrix"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1357.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NRRD 体素位置正确，矢量箭头却转了 90 度 | NRRD measurement frame is not the voxel spacing matrix</h1><p class="meta">Issue #1357 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1357">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1357">
+<!-- AIK-DOC:MED-NRRD-MEASUREMENT-FRAME-VECTOR-COLUMNS -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成矢量场的采样点显示正确，箭头方向却沿着体素轴而不是文件声明的测量轴。 / Voxel positions look correct but the arrows use the array basis instead of the encoded measurement basis.</p>
+<h2>适用环境 / Environment</h2>
+<p>NRRD0005、合成三维矢量，不对真实扫描或组织建模。 / NRRD0005 with an abstract synthetic vector field.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用空间原点和 <code>space directions</code> 计算采样位置；矢量分量另用 <code>measurement frame</code> 的列向量组成变换矩阵，映射到世界坐标。未给测量框架时按所用数据约定标明未知，不把采样间距混进方向。 / Compute positions with the spatial raster transform, and transform vector coefficients with the separately declared measurement-frame matrix.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设栅格空间方向为单位阵，测量框架三列为 <code>(0,1,0) (-1,0,0) (0,0,1)</code>。文件分量 <code>(1,0,0)</code> 应成为世界矢量 <code>(0,1,0)</code>，采样点坐标不变。 / The vector must rotate into +Y while the sample position remains fixed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://teem.sourceforge.net/nrrd/format.html">Teem NRRD format definition: measurement frame</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

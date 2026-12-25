@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetCDF 分片逐个能读，MFDataset 却拒绝 NETCDF4 | MFDataset does not aggregate the enhanced NETCDF4 data model | AI知道</title><meta name="description" content="Issue #1388 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · NetCDF 分片逐个能读，MFDataset 却拒绝 NETCDF4 | MFDataset does not aggregate the enhanced NETCDF4 data model"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1388.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NetCDF 分片逐个能读，MFDataset 却拒绝 NETCDF4 | MFDataset does not aggregate the enhanced NETCDF4 data model</h1><p class="meta">Issue #1388 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1388">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1388">
+<!-- AIK-DOC:MED-NETCDF4-MFDATASET-CLASSIC-MODEL -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>每个仪器分片都能用 Dataset 打开，改成 MFDataset 一起读反而失败，文件扩展名看不出差别。 / Individual .nc files open normally but cannot be aggregated with MFDataset.</p>
+<h2>适用环境 / Environment</h2>
+<p>netCDF4-Python 的 Dataset 和 MFDataset；共享一个无限维 time 的模拟采样。 / The netCDF4-Python multi-file reader on offline numeric fixtures.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查各文件的 Dataset.data_model，不按 .nc 认定兼容。MFDataset 适用于受支持的 netCDF3 模型和 NETCDF4_CLASSIC，沿共同的 unlimited 维聚合；默认创建的增强 NETCDF4 不适用。数据能用 classic 表达才转换副本；需要增强特性时，分别读并检查坐标后显式拼接。 / Use a supported classic model or assemble enhanced files with explicit schema checks.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>各写两份只含一个 time 样本（3、7）的同构分片，一组 NETCDF4_CLASSIC，一组 NETCDF4。各文件应可单读；按已排序文件列表聚合仅 classic 组时应读到 [3,7]。增强组走逐文件路径，不写回原件。 / Assert format recognition and the exact concatenation order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://unidata.github.io/netcdf4-python/">Unidata netCDF4-Python: reading data from a multi-file dataset</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

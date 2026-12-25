@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>raylib 离屏画面贴回窗口上下反：修正 RenderTexture 的源矩形 | Use raylib&#39;s render-texture source flip when presenting the offscreen scene | AI知道</title><meta name="description" content="Issue #1796 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · raylib 离屏画面贴回窗口上下反：修正 RenderTexture 的源矩形 | Use raylib&#39;s render-texture source flip when presenting the offscreen scene"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1796.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>raylib 离屏画面贴回窗口上下反：修正 RenderTexture 的源矩形 | Use raylib&#39;s render-texture source flip when presenting the offscreen scene</h1><p class="meta">Issue #1796 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1796">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1796">
+<!-- AIK-DOC:GAME-RAYLIB-RENDERTEXTURE-INVERTED-Y -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>把低分辨率关卡画进 RenderTexture 再缩放到窗口，画面上下颠倒，而普通磁盘载入的贴图正常。</p>
+<p>A low-resolution level rendered to a RenderTexture appears vertically inverted when scaled to the window, while regular loaded textures look normal.</p>
+<h2>适用环境 / Environment</h2>
+<p>raylib 5.5，桌面 RenderTexture2D 路径，用 DrawTexturePro 将离屏目标贴回窗口。</p>
+<p>raylib 5.5 desktop RenderTexture2D path, presented with DrawTexturePro.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先检查离屏写入与呈现的坐标约定。官方 letterbox 示例对整个 RenderTexture 的源矩形使用负高度；在呈现这一步补偿，不翻转游戏物体坐标，也不要对所有普通素材统一翻转。已有其它层处理过翻转时避免再翻一次。</p>
+<p>Check the render-target presentation convention. The official letterbox example uses a negative source height for the full RenderTexture. Apply the correction when presenting that target, not in the gameplay coordinates or on every loaded texture. Do not flip twice if another pass already handles it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 80×48 离屏图的左上放红块、左下放蓝块，再用等比放大贴回窗口。要求窗口内容区左上红、左下蓝，普通对照贴图方向不变；再调整窗口比率核对 letterbox 不改变这两个上下关系。</p>
+<p>Render a red block at the top-left and a blue block at the bottom-left of an 80×48 target and scale it to the window. Require red above blue, retain the orientation of a regular control texture, and repeat at a second window aspect ratio.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/raysan5/raylib/blob/5.5/examples/core/core_window_letterbox.c">raylib 5.5 官方例程：RenderTexture letterbox 与负源高度</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

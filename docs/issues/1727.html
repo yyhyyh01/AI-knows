@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 把嵌套合并换成 Table.Join 后，未匹配行不见了 | Power Query NestedJoin and Join default to different join kinds | AI知道</title><meta name="description" content="Issue #1727 · AI办公 · Power Query · 有文档依据，本站未实测 · Power Query 把嵌套合并换成 Table.Join 后，未匹配行不见了 | Power Query NestedJoin and Join default to different join kinds"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1727.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 把嵌套合并换成 Table.Join 后，未匹配行不见了 | Power Query NestedJoin and Join default to different join kinds</h1><p class="meta">Issue #1727 · AI办公 · Power Query</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1727">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1727">
+<!-- AIK-DOC:OFFICE-POWERQUERY-NESTEDJOIN-DEFAULT-LEFT-VS-INNER -->
+<p>AI办公 · Power Query</p>
+<h2>现象 / Symptom</h2>
+<p>重构前没有价格的物料还能在报表出现，改用展平连接后这些物料整行消失，没有报错。</p>
+<p>Items without a lookup record survive the old nested merge but silently vanish after a flat-join rewrite.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel Power Query / Power BI Desktop M；比较省略 joinKind 的 Table.NestedJoin 和 Table.Join。</p>
+<p>Excel Power Query or Power BI Desktop M comparing Table.NestedJoin and Table.Join with joinKind omitted.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>NestedJoin 默认左外连接，Join 默认内连接；换 API 不等于只换返回形状。需要保留左记录时，两处都明确 JoinKind.LeftOuter；展开前报告无匹配数，并独立检查右键是否一对多。</p>
+<p>The nested operation defaults to left outer; the flat operation defaults to inner. Specify JoinKind.LeftOuter explicitly when preserving source rows. Count unmatched rows and check for duplicate right-hand keys separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>左表键 A、B，右表仅 Ref=A 且 Price=5。验收显式左外连接保留两键，B 的右值为空；显式内连接对照只保留 A。两表用不同列名排除重名问题。</p>
+<p>Join left keys A and B against a right table containing only Ref=A, Price=5. Expect both left keys with a missing right value for B under a left join; expect only A under an inner join. Use distinct column names to isolate join kind.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-nestedjoin">Microsoft Learn: Table.NestedJoin default</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-join">Microsoft Learn: Table.Join default</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

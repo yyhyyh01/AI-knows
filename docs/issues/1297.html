@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR Organization 按编号查出两家机构 | Qualify FHIR identifier token searches with the system | AI知道</title><meta name="description" content="Issue #1297 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR Organization 按编号查出两家机构 | Qualify FHIR identifier token searches with the system"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1297.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR Organization 按编号查出两家机构 | Qualify FHIR identifier token searches with the system</h1><p class="meta">Issue #1297 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1297">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1297">
+<!-- AIK-DOC:MED-FHIR-R4-IDENTIFIER-TOKEN-SYSTEM-REQUIRED -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>两个虚构机构使用同一个登记号，<code>Organization?identifier=17</code> 返回两条；导入器只取第一条，目录关联就可能指错机构。 / Two fictional organizations reuse a registry number. A bare identifier search matches both and a first-hit importer can link to the wrong record.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1，服务器支持 <code>Organization.identifier</code> token 查询；仅测试本地目录夹具。 / HL7 FHIR R4 4.0.1, with Organization identifier token search available; local directory fixtures only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>FHIR token 里单写值不限制编号系统。若来源已明确，用 <code>system|value</code> 搜索并对查询值做 URL 编码；若只知道编号，则保留候选并报告歧义，不能静默挑第一项。 / A value-only token does not restrict the identifier system. When the source namespace is known, send a URL-encoded <code>system|value</code>; otherwise keep the candidates and flag ambiguity instead of first-hit selection.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用编号同为 <code>17</code>、系统分别为 <code>https://a.example/ids</code> 和 <code>https://b.example/ids</code> 的两条假记录。裸查预期两条，指定 A 系统加值预期唯一命中 A；未知系统预期不自动关联。 / Use two fixtures with value <code>17</code> in the two namespaces. Require two bare matches, one qualified match in A, and no automatic association for an unknown namespace.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/search.html#token">HL7 FHIR R4：Token search parameters</a></li>
+<li><a href="https://hl7.org/fhir/R4/organization.html#search">HL7 FHIR R4：Organization search parameters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

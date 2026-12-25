@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR JSON 里的 2.00 传一圈变成 2 | Preserve decimal precision without turning the value into a string | AI知道</title><meta name="description" content="Issue #1326 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR JSON 里的 2.00 传一圈变成 2 | Preserve decimal precision without turning the value into a string"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1326.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR JSON 里的 2.00 传一圈变成 2 | Preserve decimal precision without turning the value into a string</h1><p class="meta">Issue #1326 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1326">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1326">
+<!-- AIK-DOC:MED-FHIR-JSON-DECIMAL-TRAILING-ZEROS -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>一个仅转发合成尺寸记录的服务把 <code>2.00</code> 读成普通浮点数，再发成 <code>2</code> 或 <code>2.0</code>，显示精度变了。 / A relay rewrites the fixture’s numeric token 2.00 as 2 or 2.0, losing the declared display precision.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1 JSON 的 <code>decimal</code>，以 Python 3 的 JSON 解码接口举例；仅合成装置尺寸。 / FHIR R4 JSON decimal, with Python 3 decoding as an example and fictional equipment dimensions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在读取数字时使用保留小数位的解析器，例如 Python <code>json.loads(..., parse_float=Decimal)</code>；输出端也用支持按十进制刻度写 JSON 数值的序列化器。不能用 <code>default=str</code> 作为保真修法，它把数值变成字符串。 / Parse with decimal-aware handling and use an encoder that emits decimal numbers with their scale. Quoting a number is not a conforming fix.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个离线 Quantity 值 <code>2.00</code>、<code>2.0</code> 做无修改往返；读回原始 JSON 令牌，两者应分别保留两个、一位小数，均无引号。数值相等这一断言不能替代对刻度的检查。 / Round-trip both numeric tokens; require the original two and one fractional digits respectively, with neither token quoted.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/json.html#primitive">HL7 FHIR R4：JSON primitive decimal precision</a></li>
+<li><a href="https://docs.python.org/3/library/json.html">Python 3：json.parse_float hook</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

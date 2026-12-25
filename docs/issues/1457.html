@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 合成图有像素，读取器却说缺了 Pixel Representation | Decode Float Pixel Data as OF, not integer Pixel Data | AI知道</title><meta name="description" content="Issue #1457 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 合成图有像素，读取器却说缺了 Pixel Representation | Decode Float Pixel Data as OF, not integer Pixel Data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1457.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 合成图有像素，读取器却说缺了 Pixel Representation | Decode Float Pixel Data as OF, not integer Pixel Data</h1><p class="meta">Issue #1457 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1457">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1457">
+<!-- AIK-DOC:MED-DICOM-NATIVE-FLOAT-PIXEL-DATA-OF -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>通用整数像素路径要求 <code>Bits Stored</code> 和 <code>Pixel Representation</code>；拿到合法浮点像素时误判缺字段。 / An integer-only decoder insists on tags that must not be present for native float pixels.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.5 2026e §8.2；自造 native Float Pixel Data 两像素，不作诊断。 / Synthetic native OF pixel values under a standard transfer syntax.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先按所出现的像素元素选择解码分支：<code>(7FE0,0008)</code> Float Pixel Data 是 OF 和 32 bits，<code>(7FE0,0009)</code> Double Float Pixel Data 是 OD 和 64 bits。按传输语法的字节序解浮点，不用整数 Pixel Representation、Bits Stored 或 High Bit 补默认值。保持旧整数路径独立。 / Dispatch from the actual pixel element and transfer syntax; do not manufacture integer signedness or bit fields for float data.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用显式 VR 小端的合成 OF 像素元素，图为 1×2，写入 <code>[-0.25,1.5]</code>。预期读回相同两值且不要求上述整数标签；单独保留一条整数图像对照。 / Assert both float values and confirm the existing integer control follows its own decoder.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html">DICOM PS3.5 Native or Encapsulated Format Encoding</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URLSearchParams 拼接 C++ 查询值，读回时加号变空格 | A literal plus must be encoded in form-style query text | AI知道</title><meta name="description" content="Issue #1199 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · URLSearchParams 拼接 C++ 查询值，读回时加号变空格 | A literal plus must be encoded in form-style query text"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1199.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>URLSearchParams 拼接 C++ 查询值，读回时加号变空格 | A literal plus must be encoded in form-style query text</h1><p class="meta">Issue #1199 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1199">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1199">
+<!-- AIK-DOC:ENG-URLSEARCHPARAMS-PLUS-FORM-DECODE -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>页面筛选传入标签 <code>C++</code>，手拼 <code>tag=C++</code> 后解码却得到 <code>C</code> 加两个空格。 / A hand-built query loses literal plus signs when parsed.</p>
+<h2>适用环境 / Environment</h2>
+<p>浏览器或 Node 20 的 WHATWG <code>URLSearchParams</code>；此处处理的是查询参数值，不是路径或整个 URL。 / WHATWG form-style query parsing in a browser or Node 20.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>字符串构造方式把查询文本按表单规则解析，不把裸 <code>+</code> 当字面值。用 <code>new URLSearchParams()</code> 后 <code>append(&#39;tag&#39;, &#39;C++&#39;)</code>，再由它编码；不要把已编码的 <code>%2B</code> 再传给 <code>append</code> 作为原始值。 / Append the unencoded value and serialize it once; do not double-encode.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>不用网络：断言 <code>new URLSearchParams(&#39;tag=C++&#39;).get(&#39;tag&#39;) === &#39;C  &#39;</code>；用 <code>append</code> 生成 <code>tag=C%2B%2B</code>，再解析必须严格得到 <code>C++</code>。也加一条含空格的标签，确认原始空格仍能往返。 / Check literal-plus and space values separately with an in-memory round-trip.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://url.spec.whatwg.org/#application/x-www-form-urlencoded">WHATWG URL Standard：表单查询解析和序列化</a></li>
+<li><a href="https://url.spec.whatwg.org/#interface-urlsearchparams">WHATWG：URLSearchParams</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

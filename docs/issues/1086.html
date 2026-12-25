@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>systemd Environment 写了 $HOME，服务拿到的是原样字符串 | systemd Environment does not expand shell variables | AI知道</title><meta name="description" content="Issue #1086 · AI软件与工程 · 系统部署与配置 · 有文档依据，本站未实测 · systemd Environment 写了 $HOME，服务拿到的是原样字符串 | systemd Environment does not expand shell variables"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1086.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>systemd Environment 写了 $HOME，服务拿到的是原样字符串 | systemd Environment does not expand shell variables</h1><p class="meta">Issue #1086 · AI软件与工程 · 系统部署与配置</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1086">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1086">
+<!-- AIK-DOC:ENG-SYSTEMD-ENVIRONMENT-NO-DOLLAR-EXPANSION -->
+<p>AI软件与工程 · 系统部署与配置</p>
+<h2>现象 / Symptom</h2>
+<p>service 配置里的输出目录用 $HOME 拼接，进程却把这段文本原样拿走。 / The service receives a literal $HOME fragment in a configured output path.</p>
+<h2>适用环境 / Environment</h2>
+<p>使用 systemd 的 Linux 用户单元；Environment= 条目，程序直接从环境读值。 / A systemd Linux user unit reading Environment= directly, without an intervening shell.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Environment= 不是 shell 语句；$ 没有这里的 shell 展开含义。明确路径更稳；如果要用 systemd 的目录说明符，应选该单元管理器实际适用的值并验收，而不是引入 shell 二次解释。 / Set an explicit path, or use a documented systemd specifier whose context matches the service. Do not treat the assignment as shell code.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>新建仅用于本地的用户 one-shot 测试单元，用 printenv 输出一个无敏感数据的样本变量。记录原值确含 $HOME，换明确路径后只检查输出字符串；重载用户管理器再运行。 / Use a disposable user unit and print a dedicated fixture variable. Compare the literal path before with the intended absolute path after reloading the changed unit.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html">systemd.exec：Environment= 的展开规则</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

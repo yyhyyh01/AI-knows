@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenColorIO 读遮罩 EXR 时套了画面色彩空间：通用扩展名规则抢先匹配 | OpenColorIO&#39;s first matching file rule can assign a beauty color space to data EXRs | AI知道</title><meta name="description" content="Issue #1643 · AI影视 · 素材处理 · 有文档依据，本站未实测 · OpenColorIO 读遮罩 EXR 时套了画面色彩空间：通用扩展名规则抢先匹配 | OpenColorIO&#39;s first matching file rule can assign a beauty color space to data EXRs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1643.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenColorIO 读遮罩 EXR 时套了画面色彩空间：通用扩展名规则抢先匹配 | OpenColorIO&#39;s first matching file rule can assign a beauty color space to data EXRs</h1><p class="meta">Issue #1643 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1643">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1643">
+<!-- AIK-DOC:FILM-OCIO-FILE-RULE-FIRST-MATCH-MASK -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>同目录的画面 EXR 与遮罩 EXR 读入时都被分到同一输入色彩空间，遮罩的灰阶随后被当作颜色转换。 / Beauty plates and mask EXRs receive the same input color-space assignment, changing numeric mask values downstream.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenColorIO v2 配置，应用启用了按路径应用 File Rules 的自动指派；配置已经定义合适的数据空间。 / OpenColorIO v2 config in a host that uses path-based File Rules, with a suitable data color space defined.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>File Rules 自上而下命中即止。让能够识别遮罩命名/路径的具体规则在全体 EXR 扩展名规则前，用现有的数据空间作为遮罩的输入指派，保留必要的兜底规则。核对应用实际选中的空间；文件后缀不是输入像素真实色彩空间的证据。</p>
+<p>Place the more specific mask path/name rule above the generic EXR wildcard because the first match wins. Assign the configured data space for masks and retain the fallback. Inspect what the host actually selected; the suffix cannot establish the real color encoding.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>让合成 beauty.exr 和 logo_mask.exr 都含数值 0.25 的小块，检查两者命中的规则和搬运到遮罩流程后的像素。遮罩必须命中 Data 且 0.25 保持；beauty 仍走原定的画面空间。再检查不匹配的文件走预定兜底。</p>
+<p>Use tiny synthetic beauty.exr and logo_mask.exr plates with a sample of 0.25. Confirm the mask gets Data and retains 0.25 in its target path, beauty keeps its intended assignment, and a nonmatching file still follows the fallback.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://opencolorio.readthedocs.io/en/main/guides/authoring/authoring.html#file-rules">OpenColorIO: authoring File Rules and their matching order</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

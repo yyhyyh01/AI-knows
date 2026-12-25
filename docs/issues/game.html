@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI游戏 / AI Game Development | AI知道</title><meta name="description" content="300 条可直接阅读的 Issue 正文。游戏引擎、界面、资产管线、存档与性能 / Engines, interfaces, asset pipelines, saves and performance"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/game.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>AI游戏 / AI Game Development（300）</h1><p>游戏引擎、界面、资产管线、存档与性能 / Engines, interfaces, asset pipelines, saves and performance</p><p><a href="index.json">机器可读索引 / JSON index</a></p><nav aria-label="板块内按主题跳转"><ul class="jump"><li><a href="#topic-1">本地化与界面（1）</a></li><li><a href="#topic-2">编辑器调试（1）</a></li><li><a href="#topic-3">编辑器工具（1）</a></li><li><a href="#topic-4">并发与界面（1）</a></li><li><a href="#topic-5">材质与渲染（2）</a></li><li><a href="#topic-6">场景与交互（1）</a></li><li><a href="#topic-7">场景与资源（2）</a></li><li><a href="#topic-8">场景与坐标（2）</a></li><li><a href="#topic-9">程序与运行机制（141）</a></li><li><a href="#topic-10">存档与数据（4）</a></li><li><a href="#topic-11">存档与状态（1）</a></li><li><a href="#topic-12">打包与资源（1）</a></li><li><a href="#topic-13">导航与移动（2）</a></li><li><a href="#topic-14">地图制作（2）</a></li><li><a href="#topic-15">调试与验收（1）</a></li><li><a href="#topic-16">动画（1）</a></li><li><a href="#topic-17">动画与流程（1）</a></li><li><a href="#topic-18">动画制作（1）</a></li><li><a href="#topic-19">动画状态（2）</a></li><li><a href="#topic-20">对话界面（1）</a></li><li><a href="#topic-21">二维美术（1）</a></li><li><a href="#topic-22">二维游戏制作（1）</a></li><li><a href="#topic-23">发布与导出（1）</a></li><li><a href="#topic-24">构建发布与调试（14）</a></li><li><a href="#topic-25">故障诊断（1）</a></li><li><a href="#topic-26">关卡设计（1）</a></li><li><a href="#topic-27">关卡与内容生成（1）</a></li><li><a href="#topic-28">光照与渲染（1）</a></li><li><a href="#topic-29">交互与界面（5）</a></li><li><a href="#topic-30">角色动画（1）</a></li><li><a href="#topic-31">角色制作（1）</a></li><li><a href="#topic-32">界面布局（2）</a></li><li><a href="#topic-33">界面动画（1）</a></li><li><a href="#topic-34">界面交互（7）</a></li><li><a href="#topic-35">界面美术（1）</a></li><li><a href="#topic-36">界面显示（1）</a></li><li><a href="#topic-37">界面与状态（7）</a></li><li><a href="#topic-38">经济系统（1）</a></li><li><a href="#topic-39">镜头系统（1）</a></li><li><a href="#topic-40">镜头与场景（1）</a></li><li><a href="#topic-41">开发工具与引擎（2）</a></li><li><a href="#topic-42">开发协作（1）</a></li><li><a href="#topic-43">模型与坐标（1）</a></li><li><a href="#topic-44">模型制作（1）</a></li><li><a href="#topic-45">碰撞与交互（1）</a></li><li><a href="#topic-46">平台移动（1）</a></li><li><a href="#topic-47">设置与存档（1）</a></li><li><a href="#topic-48">声音与运行（1）</a></li><li><a href="#topic-49">时间与暂停（1）</a></li><li><a href="#topic-50">事件与生命周期（1）</a></li><li><a href="#topic-51">视觉特效（1）</a></li><li><a href="#topic-52">输入与交互（4）</a></li><li><a href="#topic-53">素材导入导出（1）</a></li><li><a href="#topic-54">素材与资源（1）</a></li><li><a href="#topic-55">素材制作（1）</a></li><li><a href="#topic-56">素材制作与资产（16）</a></li><li><a href="#topic-57">玩法系统（1）</a></li><li><a href="#topic-58">网络同步（1）</a></li><li><a href="#topic-59">文件及数据格式（2）</a></li><li><a href="#topic-60">物理与交互（1）</a></li><li><a href="#topic-61">物理与碰撞（3）</a></li><li><a href="#topic-62">物理运动（1）</a></li><li><a href="#topic-63">性能优化（1）</a></li><li><a href="#topic-64">渲染界面（1）</a></li><li><a href="#topic-65">渲染性能（1）</a></li><li><a href="#topic-66">渲染与交互（1）</a></li><li><a href="#topic-67">渲染与贴图（13）</a></li><li><a href="#topic-68">音频路由（1）</a></li><li><a href="#topic-69">音频与交互（1）</a></li><li><a href="#topic-70">游戏界面（1）</a></li><li><a href="#topic-71">游戏开发与设计（1）</a></li><li><a href="#topic-72">游戏AI（2）</a></li><li><a href="#topic-73">运行时性能（1）</a></li><li><a href="#topic-74">战斗系统（1）</a></li><li><a href="#topic-75">资源打包（1）</a></li><li><a href="#topic-76">资源管理（1）</a></li><li><a href="#topic-77">资源管线（1）</a></li><li><a href="#topic-78">资源与性能（1）</a></li><li><a href="#legacy">原有条目 / Original entries（8）</a></li></ul></nav><section id="topic-1"><h2>本地化与界面（1）</h2><ul class="entries">
+<li><a href="1783.html">#1783 UE 切换语言后菜单还显示旧译文：FText 经 FString 往返丢了本地化 | An Unreal FText to FString round-trip discards localization data</a></li>
+</ul></section>
+<section id="topic-2"><h2>编辑器调试（1）</h2><ul class="entries">
+<li><a href="421.html">#421 Unity 编辑器第二次 Play 重复触发静态事件 | Static callbacks duplicate when Domain Reload is disabled</a></li>
+</ul></section>
+<section id="topic-3"><h2>编辑器工具（1）</h2><ul class="entries">
+<li><a href="1753.html">#1753 Unity 编辑器工具改 Prefab 实例后无法撤销，重开也没保留 | Record undo and prefab overrides for direct instance edits</a></li>
+</ul></section>
+<section id="topic-4"><h2>并发与界面（1）</h2><ul class="entries">
+<li><a href="428.html">#428 Godot 子线程里的节点直接更新主界面时报错 | Sub-thread processing cannot directly call most nodes outside its group</a></li>
+</ul></section>
+<section id="topic-5"><h2>材质与渲染（2）</h2><ul class="entries">
+<li><a href="463.html">#463 Unity 同一模型有一块不响应整体变色 | Per-material property block takes precedence</a></li>
+<li><a href="459.html">#459 Unity 换 Shader 后透明材质绘制顺序变了 | Shader changes reset Material.renderQueue</a></li>
+</ul></section>
+<section id="topic-6"><h2>场景与交互（1）</h2><ul class="entries">
+<li><a href="411.html">#411 Unity 换父节点后物件没有跟到新挂点 | SetParent preserves world transform by default</a></li>
+</ul></section>
+<section id="topic-7"><h2>场景与资源（2）</h2><ul class="entries">
+<li><a href="1767.html">#1767 Defold 收到 proxy_loaded 但新关卡画面一直不出来 | Defold proxy_loaded is not collection init and enable</a></li>
+<li><a href="1754.html">#1754 Godot 场景打包重开后节点还在，运行时分组却丢了 | Godot PackedScene needs persistent group membership</a></li>
+</ul></section>
+<section id="topic-8"><h2>场景与坐标（2）</h2><ul class="entries">
+<li><a href="1800.html">#1800 Bevy 移动父实体后同帧读子节点还在原地 | Read GlobalTransform after transform propagation</a></li>
+<li><a href="1791.html">#1791 Defold 移动父节点后立刻读子标记，拿到上一帧世界坐标 | Refresh a Defold object&#39;s world transform before a same-frame read</a></li>
+</ul></section>
+<section id="topic-9"><h2>程序与运行机制（141）</h2><ul class="entries">
+<li><a href="686.html">#686 GameMaker 乘上 delta_time 后一帧飞出屏幕 | GML delta_time is in microseconds, not seconds</a></li>
+<li><a href="685.html">#685 Godot 关掉面板后，延时 Tween 仍改了下一页的状态 | Bind a SceneTree tween to the node whose lifetime it follows</a></li>
+<li><a href="675.html">#675 Unreal UMG 临时 SetText 一次，之后计数不跟数据更新 | SetText removes the TextBlock’s existing property binding</a></li>
+<li><a href="674.html">#674 GameMaker 只想把一条音效淡出，所有相同声音却变小 | audio_sound_gain on an asset affects all its playback instances</a></li>
+<li><a href="673.html">#673 Godot 改了全局主题字体，只有一个标题没变 | LabelSettings takes precedence over the Label theme</a></li>
+<li><a href="672.html">#672 Unity 换角色动画覆盖控制器后没从待机开始 | Swapping a same-base Animator Override Controller keeps the current state</a></li>
+<li><a href="663.html">#663 Unreal UMG 数字已经更新，Retainer Box 画面却隔帧跳 | Retainer Box phase scheduling can keep prior pixels between redraws</a></li>
+<li><a href="662.html">#662 GameMaker 两个新建数据对象扣错库存 | Constructor static state is shared by its structs</a></li>
+<li><a href="661.html">#661 Godot 看得到实例里的按钮，父场景用 %Name 却找不到 | Scene-unique node names do not cross ownership boundaries</a></li>
+<li><a href="651.html">#651 Unreal 关掉 Actor Tick 后，组件的每帧逻辑还在跑 | Disable the component’s own tick separately</a></li>
+<li><a href="649.html">#649 Godot duplicate 复制出的节点看得到，原脚本方法却不见了 | Give duplicable node scripts a no-argument initialization path</a></li>
+<li><a href="648.html">#648 Unity 对象池 maxSize 设成 2，场上却能同时拿出 3 个 | ObjectPool maxSize limits retention after Release, not concurrent use</a></li>
+<li><a href="639.html">#639 Unreal 运行时 NewObject 返回有效网格组件，可场景里看不见 | Register a dynamically created component with the world</a></li>
+<li><a href="638.html">#638 GameMaker 检查目标坐标没撞墙，角色走过去身体却穿进去 | Use place_meeting for the moving instance’s full mask</a></li>
+<li><a href="637.html">#637 Godot 同时按前和右，人物斜着走反而更快 | Bound the movement input vector before applying speed</a></li>
+<li><a href="627.html">#627 Unreal 触发盒勾了 Generate Overlap Events，角色进来却没事件 | Both overlapping components must generate overlap events</a></li>
+<li><a href="626.html">#626 GameMaker 暂停关卡后再按恢复没反应 | Keep the resume controller active during instance deactivation</a></li>
+<li><a href="625.html">#625 Godot 角色明明已瞬移，画面却闪过旧位置到新位置的中间 | Reset physics interpolation after a teleport</a></li>
+<li><a href="615.html">#615 Unreal 关卡多放一个同类对象，提示牌读错实例 | Get Actor Of Class finds a class match, not the intended instance</a></li>
+<li><a href="613.html">#613 Godot 旋转换算没问题，加缩放后点击坐标偏了 | Transform2D.inverse assumes an orthonormal basis</a></li>
+<li><a href="612.html">#612 Unity 用固定比例 Slerp 转向，帧率变了转速也变 | Use RotateTowards for a degrees-per-second turn rate</a></li>
+<li><a href="603.html">#603 Unreal 跟随指示器偶尔读到目标上一帧的位置 | Add an explicit tick dependency for same-frame data</a></li>
+<li><a href="602.html">#602 GameMaker 画完半透明提示，后画的 HUD 文字也变淡 | Restore the draw alpha after temporary changes</a></li>
+<li><a href="601.html">#601 Godot 改一个背包格的数量，所有格都变了 | Array.fill repeats the same Dictionary reference</a></li>
+<li><a href="590.html">#590 GameMaker 换关后音效播两次，常驻管理器重复了 | A persistent instance travels with you; do not place another in the next room</a></li>
+<li><a href="589.html">#589 Godot 只想预判能否冲刺，角色却先被挪了一段 | move_and_collide moves by default; use test_only for a query</a></li>
+<li><a href="588.html">#588 Unity 关闭脚本勾选后，2D 触发区还是给角色加分 | 2D trigger messages can reach a disabled MonoBehaviour</a></li>
+<li><a href="579.html">#579 Unreal 复用背包面板，开关几次后一次性绑定又跑了 | UMG Construct can repeat; OnInitialized is once per widget instance</a></li>
+<li><a href="578.html">#578 GameMaker 销毁地图数据后，里面的列表仍没释放 | A plain DS map entry does not own a nested list handle</a></li>
+<li><a href="577.html">#577 Godot 背包格子加了列数，图标还挤在一个位置 | GridContainer does not arrange Node2D children</a></li>
+<li><a href="567.html">#567 Unreal 生成角色后才设外观编号，构造脚本已选了默认材质 | Set construction inputs before FinishSpawning</a></li>
+<li><a href="566.html">#566 GameMaker 镜头一移动，固定 HUD 按钮的点击位置就偏了 | Draw GUI hit tests need GUI-space pointer coordinates</a></li>
+<li><a href="565.html">#565 Godot 开了 Y 排序，角色从树后走到前面仍被挡 | Y-sorting only compares nodes at the same effective Z index</a></li>
+<li><a href="564.html">#564 Unity 清空对象池后，没激活过的实例仍留在登记表 | OnDestroy does not run on GameObjects that were never active</a></li>
+<li><a href="555.html">#555 Unreal 排了两个定时任务，先排的没跑 | SetTimer replaces the pending timer when it reuses a handle</a></li>
+<li><a href="554.html">#554 GameMaker 请求切到结算房间，旧房间逻辑仍跑了一次 | room_goto schedules the switch but does not stop the current event</a></li>
+<li><a href="553.html">#553 Godot 移动瓦片图层后，点击总选到旁边格子 | TileMapLayer.local_to_map needs layer-local coordinates</a></li>
+<li><a href="552.html">#552 Unity 指定第 9 层，射线却选中了默认层物体 | Raycast expects a layer mask, not a layer number</a></li>
+<li><a href="542.html">#542 GameMaker 把 alarm 设成 0 想立刻执行，事件却没跑 | An alarm must count down to zero; assigning zero does not run it</a></li>
+<li><a href="541.html">#541 Godot 对象池第二次挂回场景，_ready 没再初始化 | Re-adding the same node does not repeat _ready by default</a></li>
+<li><a href="530.html">#530 GameMaker 切出再回来，小地图贴图消失 | Recreate volatile custom surfaces after focus loss</a></li>
+<li><a href="529.html">#529 Godot 半径值变了，自绘范围圈还停在旧大小 | Changing a _draw input requires queue_redraw</a></li>
+<li><a href="520.html">#520 Godot 关卡退场后数据对象还活着 | A RefCounted ownership cycle prevents automatic release</a></li>
+<li><a href="519.html">#519 GameMaker 换角色贴图，过门碰撞宽度也变了 | Assign a separate collision sprite with mask_index</a></li>
+<li><a href="518.html">#518 Unity 调过音量滑块后，切快照不再改该音量 | AudioMixer.SetFloat overrides snapshot control of the parameter</a></li>
+<li><a href="511.html">#511 Unity 物体放大后局部偏移没变长 | TransformDirection ignores scale, unlike TransformVector</a></li>
+<li><a href="509.html">#509 Godot 脚本模拟按键有状态，_input 却没收到 | Input.action_press updates action state without dispatching _input</a></li>
+<li><a href="508.html">#508 GameMaker 在 with 里用了 x，特效却跑到目标自己位置 | with changes the current instance to its target</a></li>
+<li><a href="501.html">#501 Godot 连着 call_deferred 两次仍没等到下一帧 | Nested deferred calls can run in the same idle cycle</a></li>
+<li><a href="500.html">#500 GameMaker 生成道具后才赋参数，Create 已用错默认值 | instance_create_layer fires Create before the caller continues</a></li>
+<li><a href="499.html">#499 Godot 内嵌画面看得到，里面的按钮却点不了 | Standalone SubViewport textures do not forward input</a></li>
+<li><a href="491.html">#491 Unreal 指定位置生成道具却返回空 | A blocking overlap can reject Spawn Actor</a></li>
+<li><a href="490.html">#490 Godot 平台沿开口路线到终点却跳回起点 | PathFollow2D loop wraps past an open path’s end</a></li>
+<li><a href="489.html">#489 Unity 点击物品有时选到后面的 | Physics.RaycastAll does not return hits in distance order</a></li>
+<li><a href="483.html">#483 Godot 菜单伸出面板后被裁剪且点不了 | clip_contents clips child visuals and input</a></li>
+<li><a href="482.html">#482 Unity 俯视角色走到树前仍被挡住 | Sprite depth sorting needs an axis and a ground-level sort point</a></li>
+<li><a href="481.html">#481 GameMaker 加 Draw 事件后只显示血量，角色图没了 | Custom Draw replaces default sprite drawing</a></li>
+<li><a href="475.html">#475 Unity 角色走出平台却悬空 | CharacterController.Move does not apply gravity</a></li>
+<li><a href="474.html">#474 GameMaker 子对象加 Create 事件后变量未定义 | A child Create override skips parent initialization</a></li>
+<li><a href="469.html">#469 Unity 调用 Stop 后旧粒子还在 | StopEmitting leaves already-emitted particles alive</a></li>
+<li><a href="468.html">#468 Unreal 开了 Sweep，搬动道具时子碰撞体仍穿墙 | SetActorLocation sweeps only the root component</a></li>
+<li><a href="388.html">#388 Unreal Niagara effect vanishes at the viewport edge although particles remain visible in range | UE Niagara 特效贴到镜头边缘就整体消失：先看包围盒</a></li>
+<li><a href="384.html">#384 Unity interpolated Rigidbody ignores an unsynchronized direct transform edit | Unity 开启刚体插值后，直接改 Transform 的位置没生效</a></li>
+<li><a href="383.html">#383 Godot stopping voice-over leaves a finished-signal wait unresolved | Godot 跳过语音调用 stop，等 finished 的对话却卡住</a></li>
+<li><a href="379.html">#379 Unity Animator stops driving the intended nodes after a scripted hierarchy swap | Unity 运行时换了一整棵角色节点，动画控制器还走但新节点不动</a></li>
+<li><a href="375.html">#375 Godot skipping with seek to the final frame does not emit animation_finished | Godot 把动画跳到最后一帧，等结束信号的流程没继续</a></li>
+<li><a href="371.html">#371 Unreal soft reference has a path but Get returns null before asset loading | UE 软引用在面板里有资源，运行时 Get 却返回空</a></li>
+<li><a href="370.html">#370 Godot gets a zero normal on an inside-origin RayCast3D hit | Godot 射线显示命中了，拿法线算朝向却得到零向量</a></li>
+<li><a href="367.html">#367 Unity animation checker confuses states sharing the same short name | Unity 多个动画层都叫 Idle，只比较短状态名会认错</a></li>
+<li><a href="363.html">#363 Unity 3D raycast misses the collider containing its origin | Unity 射线从碰撞体里面发出，却检测不到它</a></li>
+<li><a href="362.html">#362 Godot AnimationPlayer direct play does not update the active AnimationTree state | Godot 直接调用 AnimationPlayer.play，动画树状态没切</a></li>
+<li><a href="352.html">#352 Unity game reports teleport success even when NavMeshAgent.Warp returns false | Unity 游戏报传送成功，但寻路代理其实没到</a></li>
+<li><a href="351.html">#351 Godot UI listening for Resource.changed misses a custom property edit | Godot 自定义资源的值改了，监听 changed 的界面没刷新</a></li>
+<li><a href="347.html">#347 Unreal mesh using Complex As Simple cannot simulate its own body | UE 网格能挡住别的刚体，自己却不能启用物理模拟</a></li>
+<li><a href="346.html">#346 Godot platformer briefly loses ground on a downhill slope | Godot 平台角色走下坡时短暂离地，落地动作反复触发</a></li>
+<li><a href="342.html">#342 Unreal gameplay toggle cannot change a static material switch | UE 在蓝图里切材质开关，静态分支运行时不变</a></li>
+<li><a href="338.html">#338 Unreal closes the pause widget but leaves gameplay keyboard input disabled | UE 菜单已消失，玩家仍不能用键盘移动</a></li>
+<li><a href="337.html">#337 Godot Area3D trigger detects nothing when only monitorable is enabled | Godot 检测区明明开了可被检测，本身却收不到进入信号</a></li>
+<li><a href="333.html">#333 Unity 3D trigger never fires for two static colliders | Unity 角色穿过 3D 触发区，OnTriggerEnter 一次都没触发</a></li>
+<li><a href="329.html">#329 UE UMG cache churn from a widget repainting every frame | UE HUD 开了失效缓存，逐帧变化的小控件还是拖累重绘</a></li>
+<li><a href="328.html">#328 Godot positional ambience cuts out as the listener moves away | Godot 环境声到一定距离就消失，音源却还在播放</a></li>
+<li><a href="324.html">#324 Unity transparent modal still intercepts HUD clicks | Unity 弹窗淡出后看不见，底下按钮还是点不着</a></li>
+<li><a href="323.html">#323 Godot RemoteTransform2D target drifts under a transformed parent | Godot 远程跟随对象换父节点后位置偏了</a></li>
+<li><a href="318.html">#318 Unity toggling applyRootMotion at runtime reinitializes Animator | Unity 切移动模式顺手改 applyRootMotion，动画却重新初始化</a></li>
+<li><a href="317.html">#317 Godot autostart reads false even while the timer is running | Godot 计时器明明已自动启动，读取 autostart 却是 false</a></li>
+<li><a href="313.html">#313 Unity rotation jumps when eulerAngles is read back and incremented | Unity 逐帧给欧拉角加值，多轴转动忽然跳一下</a></li>
+<li><a href="312.html">#312 Godot waypoint_reached handler re-enters path calculation | Godot 在到达路点回调里取下一点，导航持续重入</a></li>
+<li><a href="307.html">#307 Unity music stitches develop gaps when the game frame stalls | Unity 分段音乐在掉帧时接不上：用音频时钟预排</a></li>
+<li><a href="306.html">#306 Godot changing one scene instance&#39;s resource also changes another | Godot 改一个敌人的配置值，另一只也跟着变</a></li>
+<li><a href="302.html">#302 Unity smoke already emitted moves with the vehicle | Unity 车尾冒出的旧烟跟车一起走：查粒子模拟空间</a></li>
+<li><a href="301.html">#301 Godot dialogue panel measures only partly loaded rich text | Godot 对话框按文字高度布局，长文本底部被裁</a></li>
+<li><a href="297.html">#297 Unity warns about two AudioListeners after loading a scene with its own camera | Unity 切换场景后出现两个音频监听器的警告</a></li>
+<li><a href="296.html">#296 Godot RayCast2D reports the old hit after its direction changes in the same physics frame | Godot 改射线方向后立刻读，命中的还是旧目标</a></li>
+<li><a href="291.html">#291 Unity legacy GetButtonDown misses taps when sampled only in FixedUpdate | Unity 只在 FixedUpdate 读 GetButtonDown，短按偶尔没触发</a></li>
+<li><a href="290.html">#290 Godot RichTextLabel shows literal [b] tags instead of bold text | Godot 富文本把 [b] 标签原样显示，没有加粗</a></li>
+<li><a href="285.html">#285 Unity off-screen Animator state still advances while an IK-dependent transform stops updating | Unity 角色出镜后状态机还走，挂点骨骼位置却不更新</a></li>
+<li><a href="284.html">#284 Godot Camera2D pans through the old level after teleport when position smoothing is active | Godot 传送后镜头从旧地点慢慢滑过来</a></li>
+<li><a href="279.html">#279 Unreal collider responds to traces but does not participate in physics collisions | UE 射线能打到，物体却不参加物理碰撞：查 Query Only</a></li>
+<li><a href="278.html">#278 Godot gameplay replay diverges after unrelated code consumes the global random stream | Godot 回放种子相同却走偏：其它逻辑插进全局随机序列</a></li>
+<li><a href="273.html">#273 Unreal split-screen HUD covers the entire viewport instead of one local player | UE 分屏时某个玩家的 HUD 覆盖了整块屏幕</a></li>
+<li><a href="272.html">#272 Godot Timer.start() resets a paused timer but does not resume it | Godot Timer 调了 start 倒计时却不走：它仍是 paused</a></li>
+<li><a href="264.html">#264 Unity initialization misses components under inactive child objects | Unity 初始化搜子组件漏掉默认关闭的面板</a></li>
+<li><a href="263.html">#263 Godot current_scene is null immediately after change_scene_to_file succeeds | Godot 切换场景返回成功，紧接着读 current_scene 却是空</a></li>
+<li><a href="258.html">#258 Unity PlayOneShot layers sounds instead of replacing the currently playing sound | Unity 同一个 AudioSource 连续 PlayOneShot，提示音叠在一起</a></li>
+<li><a href="257.html">#257 Godot animation method track misbehaves when callbacks modify the player immediately | Godot 动画方法轨里立刻改播放器，播放状态异常</a></li>
+<li><a href="252.html">#252 Unreal runtime UObject reference becomes invalid when it is only held by a raw pointer | UE 运行时对象只用裸指针保存，稍后再读已经失效</a></li>
+<li><a href="246.html">#246 Unity UI moves the wrong distance when screen coordinates are written into anchoredPosition | Unity 把屏幕坐标直接写到 anchoredPosition，界面元素跑偏</a></li>
+<li><a href="245.html">#245 Godot autoload startup reads a service before its initialization | Godot 启动时自动加载脚本读取依赖，发现配置还没初始化</a></li>
+<li><a href="240.html">#240 Unity child remains invisible after SetActive(true) under an inactive parent | Unity 子对象已经 SetActive(true)，父层关闭时还是显示不出</a></li>
+<li><a href="239.html">#239 Godot waits forever for animation_finished on a looping animation | Godot 等循环动画的 animation_finished，后续流程一直不走</a></li>
+<li><a href="234.html">#234 Unity RenderTexture becomes blank after fullscreen switching or scene loading | Unity 全屏切换后小地图渲染贴图突然空白</a></li>
+<li><a href="233.html">#233 Godot Tween.new() exists but tween_property never animates the target | Godot 用 Tween.new() 创建了对象，属性却不动</a></li>
+<li><a href="228.html">#228 Unity child manager is destroyed on scene change despite DontDestroyOnLoad | Unity 管理器是场景子对象，调用保留后换场景还是没了</a></li>
+<li><a href="227.html">#227 Godot loading screen stalls after load_threaded_get() is called too early | Godot 明明用了后台加载，加载界面还是卡住</a></li>
+<li><a href="221.html">#221 Godot Area2D still returns the previous overlap list immediately after moving | Godot 刚把检测区移到目标身上，重叠列表还是旧的</a></li>
+<li><a href="216.html">#216 Unity Canvas size is stale when measured in Start on the first frame | Unity 在 Start 读取界面尺寸，第一帧值还没更新</a></li>
+<li><a href="215.html">#215 Godot CharacterBody2D movement is almost stationary after velocity is multiplied by delta twice | Godot move_and_slide 前给速度乘 delta，角色移动异常慢</a></li>
+<li><a href="209.html">#209 Godot HUD draws behind the default 2D world when CanvasLayer uses a negative index | Godot HUD 明明开着，却被默认二维场景遮住</a></li>
+<li><a href="204.html">#204 Unreal Enhanced Input action exists but no key events fire without a local mapping context | UE 输入动作资产建好了，按键还是没反应：检查上下文是否启用</a></li>
+<li><a href="203.html">#203 Unity OverlapSphereNonAlloc count stops growing at the supplied buffer length | Unity 球形范围查询结果总卡在固定数量</a></li>
+<li><a href="198.html">#198 Unreal World Partition actor disappears outside the player streaming range | UE 玩家走远后管理对象不见了：核对是否被空间流送</a></li>
+<li><a href="197.html">#197 Godot signal callback receives its emitted payload before arguments added via bind | Godot 信号处理参数颠倒：bind 参数追加在信号值后面</a></li>
+<li><a href="192.html">#192 Unity NavMeshAgent has no usable path immediately after SetDestination returns true | Unity SetDestination 返回成功，紧接着读路径却没有结果</a></li>
+<li><a href="191.html">#191 Godot ResourceLoader returns the old resource after a same-path settings refresh | Godot 同路径更新配置资源，重新 load 后还是旧值</a></li>
+<li><a href="186.html">#186 Unity particles restart or look discontinuous when a moving off-screen effect re-enters | Unity 移动粒子特效回到镜头后表现跳变</a></li>
+<li><a href="180.html">#180 Unity WaitForSeconds resumes late when the scheduling frame stalls | Unity 同帧发生加载卡顿时 WaitForSeconds 恢复时间比预期晚</a></li>
+<li><a href="179.html">#179 Godot AStarGrid2D starts routing through walls after update() rebuilds the grid | Godot 改网格配置调用 update() 后，寻路穿过原有墙格</a></li>
+<li><a href="172.html">#172 Godot node still appears in the tree immediately after queue_free() | Godot 调用 queue_free() 后同一帧还能查到节点</a></li>
+<li><a href="168.html">#168 Unreal root-motion locomotion sequence plays in place in Montages Only mode | UE 只从蒙太奇取根运动时，普通动画原地跑</a></li>
+<li><a href="167.html">#167 Unity IMGUI animation advances too fast when updated in OnGUI | Unity 把计时写在 OnGUI，界面动画走得过快</a></li>
+<li><a href="161.html">#161 Unity camera-followed Rigidbody visibly jitters between physics ticks | Unity 相机跟随刚体移动时画面抖动</a></li>
+<li><a href="160.html">#160 Godot AnimationTree blend has an unexpected value for a property missing in one clip | Godot 混合动画缺一条属性轨时，位置过渡不对</a></li>
+<li><a href="153.html">#153 Godot countdown runs slowly when gameplay time scale changes | Godot 开慢动作时，原本按实秒的倒计时也变慢</a></li>
+<li><a href="129.html">#129 Godot TileMapLayer scene tile is missing immediately after a cell update | Godot 同一帧改地块后还读不到场景实例</a></li>
+<li><a href="128.html">#128 Godot pause menu cannot receive input after SceneTree is paused | Godot 暂停后菜单可见但无法点继续</a></li>
+<li><a href="105.html">#105 JavaScript game data ordering: numeric leaderboard sorting and tie policy</a></li>
+<li><a href="61.html">#61 Godot scene lifecycle and persistent session state: Autoload, transitions and reset rules</a></li>
+<li><a href="55.html">#55 Game object pooling and lifecycle reset: reused entities and gameplay state</a></li>
+<li><a href="33.html">#33 Game state machines and event dispatch: animation loops and listener lifecycle</a></li>
+<li><a href="32.html">#32 Game loop timing: delta time, timestep and frame rate independent movement</a></li>
+<li><a href="20.html">#20 Game physics collision detection: AABB contact, discrete steps and tunneling</a></li>
+</ul></section>
+<section id="topic-10"><h2>存档与数据（4）</h2><ul class="entries">
+<li><a href="1761.html">#1761 GameMaker 用 ds_map_find_first 展示背包，顺序和加入时不一样 | GameMaker DS map iteration is not insertion order</a></li>
+<li><a href="1760.html">#1760 GameMaker 二进制关卡包的第二字段不在 buffer_tell 刚返回的偏移 | GameMaker aligned buffer writes can insert a gap before the next field</a></li>
+<li><a href="1758.html">#1758 Unreal 存档对象没勾 SaveGame 的临时字段仍写进槽位 | UE GameplayStatics slot saving serializes non-transient SaveGame fields</a></li>
+<li><a href="1749.html">#1749 Unity 两个组件共用 SerializeReference 配置，重载后却各有一份 | Unity SerializeReference identity is local to each host</a></li>
+</ul></section>
+<section id="topic-11"><h2>存档与状态（1）</h2><ul class="entries">
+<li><a href="1795.html">#1795 Ren&#39;Py 返回标题再开新档，旧路线变量泄漏到新档 | Use Ren&#39;Py default for mutable playthrough state, not define or init python</a></li>
+</ul></section>
+<section id="topic-12"><h2>打包与资源（1）</h2><ul class="entries">
+<li><a href="395.html">#395 Godot 编辑器能读配置文本，导出包却提示找不到文件 | Raw text missing from the Godot export</a></li>
+</ul></section>
+<section id="topic-13"><h2>导航与移动（2）</h2><ul class="entries">
+<li><a href="1777.html">#1777 Godot 开启 AStarGrid2D jumping 后走进高代价格：权重被忽略 | Godot AStarGrid2D jump mode does not apply point weights</a></li>
+<li><a href="1774.html">#1774 Unity 动画接管移动后切回导航，角色突然跳回：核对 nextPosition | Re-enabling Unity NavMeshAgent.updatePosition snaps to the simulation position</a></li>
+</ul></section>
+<section id="topic-14"><h2>地图制作（2）</h2><ul class="entries">
+<li><a href="1764.html">#1764 Tiled 正交地图有些瓦片 ID 读到十几亿 | Clear all four Tiled GID flag bits before tileset resolution</a></li>
+<li><a href="1763.html">#1763 Tiled 无限地图导出后，左上角关卡在引擎里丢块 | Tiled infinite JSON layers use chunks with signed tile origins</a></li>
+</ul></section>
+<section id="topic-15"><h2>调试与验收（1）</h2><ul class="entries">
+<li><a href="90.html">#90 Gameplay regression testing and reproducible bug reports: seeds, input traces and state assertions</a></li>
+</ul></section>
+<section id="topic-16"><h2>动画（1）</h2><ul class="entries">
+<li><a href="391.html">#391 Godot 调用 play 后同帧读取仍是旧姿势 | AnimationPlayer.play does not apply the first pose immediately</a></li>
+</ul></section>
+<section id="topic-17"><h2>动画与流程（1）</h2><ul class="entries">
+<li><a href="1784.html">#1784 UE 面板取消后再打开从半程开始：Timeline Play 与 Play from Start 不同 | Unreal Blueprint Timeline Play resumes at the current position</a></li>
+</ul></section>
+<section id="topic-18"><h2>动画制作（1）</h2><ul class="entries">
+<li><a href="1755.html">#1755 Godot 预览器把 SpriteFrames 的 2 当两秒，逐帧时间全偏了 | Convert SpriteFrames relative duration using fps and playback speed</a></li>
+</ul></section>
+<section id="topic-19"><h2>动画状态（2）</h2><ul class="entries">
+<li><a href="454.html">#454 Godot 取消一次性动作时姿势突然跳回 | AnimationNodeOneShot Abort versus Fade Out</a></li>
+<li><a href="451.html">#451 Unity 取消蹲伏改跳跃，旧动画触发仍可能生效 | Reset a superseded Animator trigger</a></li>
+</ul></section>
+<section id="topic-20"><h2>对话界面（1）</h2><ul class="entries">
+<li><a href="410.html">#410 Godot 逐字对话播出时已显示文字反复重新排版 | Text shaping changes during a typewriter reveal</a></li>
+</ul></section>
+<section id="topic-21"><h2>二维美术（1）</h2><ul class="entries">
+<li><a href="88.html">#88 Pixel art scaling and texture sampling: nearest neighbor, palette preservation and display resolution</a></li>
+</ul></section>
+<section id="topic-22"><h2>二维游戏制作（1）</h2><ul class="entries">
+<li><a href="31.html">#31 2D game assets and tilemaps: sprite alpha blending and grid coordinates</a></li>
+</ul></section>
+<section id="topic-23"><h2>发布与导出（1）</h2><ul class="entries">
+<li><a href="1775.html">#1775 Unity 编辑器能读关卡 JSON，Android 或 Web 构建却找不到 StreamingAssets | Unity StreamingAssets is a URL on Android and Web, not a normal file path</a></li>
+</ul></section>
+<section id="topic-24"><h2>构建发布与调试（14）</h2><ul class="entries">
+<li><a href="684.html">#684 Unity Android 改包名后，测试玩家打开成了空存档 | A different application ID has a different persistentDataPath</a></li>
+<li><a href="660.html">#660 Unity 截图协程等不到帧结束，切回 Game 才继续 | WaitForEndOfFrame pauses in Scene view and does not run in Editor batch mode</a></li>
+<li><a href="600.html">#600 Unity 给脚本补了 RequireComponent，旧预制件还是缺组件 | RequireComponent only adds dependencies when the script is added</a></li>
+<li><a href="591.html">#591 Unreal Live Coding 编译成功，场景里的角色还用旧默认值 | A changed .cpp constructor default does not update existing instances via Live Coding</a></li>
+<li><a href="576.html">#576 Unity 在 Inspector 改数值时，预览对象反复生成或报错 | OnValidate is for data validation, not creating scene objects</a></li>
+<li><a href="543.html">#543 Unreal 没改关卡，编辑器试玩却从镜头位置出生 | PIE can override the level’s Player Start with Camera Location</a></li>
+<li><a href="498.html">#498 Unity 加载条停 90%，后面的场景卸载也不动 | Holding scene activation stalls the AsyncOperation queue</a></li>
+<li><a href="174.html">#174 Unity Addressables packs the same implicit dependency into multiple bundles | Unity Addressables 多个包重复带上同一份隐式依赖</a></li>
+<li><a href="162.html">#162 Unreal packaged build opens to a black screen when Game Default Map is unset | UE 编辑器能玩，打包启动却黑屏</a></li>
+<li><a href="154.html">#154 Unity references break after moving an asset without its .meta file | Unity 文件搬了还在，场景引用却丢了</a></li>
+<li><a href="144.html">#144 Unity runtime material uses the pink error shader when a shader variant is missing | Unity 打包后材质变粉，核对缺失的变体</a></li>
+<li><a href="135.html">#135 Godot add_child works in memory but the child is missing after PackedScene save | Godot 新节点运行时正常，场景重开却没了</a></li>
+<li><a href="62.html">#62 Godot web export and browser compatibility: SharedArrayBuffer and cross-origin isolation</a></li>
+<li><a href="34.html">#34 Game build automation and headless testing: compiler include paths, exit codes and stale artifacts</a></li>
+</ul></section>
+<section id="topic-25"><h2>故障诊断（1）</h2><ul class="entries">
+<li><a href="104.html">#104 Game progression deadlocks: wait dependencies and bounded no-progress detection</a></li>
+</ul></section>
+<section id="topic-26"><h2>关卡设计（1）</h2><ul class="entries">
+<li><a href="100.html">#100 Game level validation: traversable connectivity and unreachable objectives</a></li>
+</ul></section>
+<section id="topic-27"><h2>关卡与内容生成（1）</h2><ul class="entries">
+<li><a href="52.html">#52 Procedural game generation and deterministic random streams</a></li>
+</ul></section>
+<section id="topic-28"><h2>光照与渲染（1）</h2><ul class="entries">
+<li><a href="447.html">#447 Unity 物体看不见却还在投影 | Shadows Only intentionally hides the object but retains shadows</a></li>
+</ul></section>
+<section id="topic-29"><h2>交互与界面（5）</h2><ul class="entries">
+<li><a href="378.html">#378 Godot Polygon2D fills the outside instead of the authored shape | Godot 明明画了实心多边形，结果只填了外面</a></li>
+<li><a href="366.html">#366 Godot top-level child stops following its moving parent | Godot 给头顶标记开了顶层显示，角色一走标记却留在原地</a></li>
+<li><a href="359.html">#359 Godot sprite flip leaves an asymmetric hit area on its previous side | Godot 角色贴图转身，单侧判定框没跟着转</a></li>
+<li><a href="355.html">#355 Godot raising z_index makes a Control visible without changing click routing | Godot 按钮提到最上面能看见，点击还是去了别的控件</a></li>
+<li><a href="77.html">#77 Godot game input routing: keyboard mappings, GUI overlays and mouse_filter</a></li>
+</ul></section>
+<section id="topic-30"><h2>角色动画（1）</h2><ul class="entries">
+<li><a href="102.html">#102 Skeletal animation interpolation: quaternion sign continuity and normalization</a></li>
+</ul></section>
+<section id="topic-31"><h2>角色制作（1）</h2><ul class="entries">
+<li><a href="49.html">#49 Game character rigging and skin weight validation</a></li>
+</ul></section>
+<section id="topic-32"><h2>界面布局（2）</h2><ul class="entries">
+<li><a href="414.html">#414 Unity 旋转提示框后裁切边界算错：取四个角而非固定两角 | A rotated RectTransform needs all four corners for an aligned bound</a></li>
+<li><a href="399.html">#399 Godot 缩小栏位仍被大图标撑开：TextureRect 最小尺寸按纹理算 | TextureRect&#39;s source image forces a larger minimum size</a></li>
+</ul></section>
+<section id="topic-33"><h2>界面动画（1）</h2><ul class="entries">
+<li><a href="418.html">#418 Unity 暂停后菜单能点但过渡动画停住 | Pause-menu Animator needs its own unscaled clock</a></li>
+</ul></section>
+<section id="topic-34"><h2>界面交互（7）</h2><ul class="entries">
+<li><a href="1759.html">#1759 Unreal UMG 一打开 Designer 就因读取对局对象出错 | Keep game-state reads out of UMG PreConstruct preview logic</a></li>
+<li><a href="1756.html">#1756 Godot 三个难度按钮用同一 ButtonGroup，中间那个还是选不上 | ButtonGroup members need toggle_mode</a></li>
+<li><a href="1750.html">#1750 Unity ListView 滚动背包后点 A 却改到旧物品 | Unity ListView recycled row callbacks can retain a stale item</a></li>
+<li><a href="687.html">#687 Unreal UMG 底板点透了，底板内的按钮也点不动 | Choose Not Hit-Testable (Self Only) to keep children clickable</a></li>
+<li><a href="440.html">#440 Godot 异形按钮透明角也触发：TextureButton 需要点击遮罩 | TextureButton transparent corners need an explicit click mask</a></li>
+<li><a href="417.html">#417 Godot 拖拽结束后预览节点引用失效：不要复用预览控件 | Drag preview controls are deleted after a Godot drag</a></li>
+<li><a href="400.html">#400 Unity UI Toolkit 有按下和抬起却没 ClickEvent：核对目标元素 | UI Toolkit down and up events do not guarantee a click</a></li>
+</ul></section>
+<section id="topic-35"><h2>界面美术（1）</h2><ul class="entries">
+<li><a href="403.html">#403 Godot 九宫格面板边缘花纹被裁半块：区分 Tile 与 Tile Fit | NinePatchRect cuts the last repeated motif</a></li>
+</ul></section>
+<section id="topic-36"><h2>界面显示（1）</h2><ul class="entries">
+<li><a href="450.html">#450 Godot HUD 移动镜头时跟着跑 | CanvasLayer viewport following moves a screen-fixed HUD</a></li>
+</ul></section>
+<section id="topic-37"><h2>界面与状态（7）</h2><ul class="entries">
+<li><a href="1797.html">#1797 Godot 背包卡片缩放一开场就还原 | Container layout resets a direct Control child&#39;s scale</a></li>
+<li><a href="1792.html">#1792 Bevy 背包父面板隐藏，子图标仍显示：Visible 不继承父状态 | Bevy Visibility::Visible overrides a hidden parent</a></li>
+<li><a href="1787.html">#1787 Cocos Creator 动画侧栏位置每帧被拉回：Widget 的 ALWAYS 覆盖摆位 | Cocos Creator Widget ALWAYS can override a scripted UI position</a></li>
+<li><a href="1785.html">#1785 UE UMG 在宽屏或窄窗时右下角提示出界：改相对锚点 | Use a bottom-right UMG Canvas anchor rather than a fixed absolute placement</a></li>
+<li><a href="1782.html">#1782 UE 名牌盖在墙前，墙挡不住 Widget Component：核对 Space | Unreal screen-space Widget Components are not occluded by scene geometry</a></li>
+<li><a href="1779.html">#1779 Godot 目标转到镜头背后，头顶标识却跑到屏幕另一侧 | Godot Camera3D screen markers must reject points behind the camera</a></li>
+<li><a href="1778.html">#1778 Godot 同帧刷新三个任务图标只更新第一个：GROUP_CALL_UNIQUE 不按参数区分 | Godot GROUP_CALL_UNIQUE keeps the first deferred call even with different arguments</a></li>
+</ul></section>
+<section id="topic-38"><h2>经济系统（1）</h2><ul class="entries">
+<li><a href="101.html">#101 Game economy validation: resource conservation, purchases and failed transaction invariants</a></li>
+</ul></section>
+<section id="topic-39"><h2>镜头系统（1）</h2><ul class="entries">
+<li><a href="103.html">#103 Game camera bounds and coordinate mapping: small levels, zoom and viewport</a></li>
+</ul></section>
+<section id="topic-40"><h2>镜头与场景（1）</h2><ul class="entries">
+<li><a href="443.html">#443 Godot 镜头设置了边界，震屏时仍看到地图外 | Camera2D offset can exceed camera limits</a></li>
+</ul></section>
+<section id="topic-41"><h2>开发工具与引擎（2）</h2><ul class="entries">
+<li><a href="145.html">#145 Godot WASD bindings move to different key positions on non-QWERTY layouts | Godot 换键盘布局后，WASD 的物理位置变了</a></li>
+<li><a href="137.html">#137 Unity Apply All updates the outer prefab rather than the nested source asset | Unity 嵌套 Prefab 点 Apply All 后，内层源资源没变</a></li>
+</ul></section>
+<section id="topic-42"><h2>开发协作（1）</h2><ul class="entries">
+<li><a href="63.html">#63 Multi-agent game development integration: module interface contracts and regression tests</a></li>
+</ul></section>
+<section id="topic-43"><h2>模型与坐标（1）</h2><ul class="entries">
+<li><a href="76.html">#76 3D game world transforms: rotated bounds and normal matrices</a></li>
+</ul></section>
+<section id="topic-44"><h2>模型制作（1）</h2><ul class="entries">
+<li><a href="48.html">#48 Game mesh validation and geometry cleanup: degenerate faces, vertex identity and winding</a></li>
+</ul></section>
+<section id="topic-45"><h2>碰撞与交互（1）</h2><ul class="entries">
+<li><a href="446.html">#446 Godot 在碰撞回调里关闭形状报错 | Defer CollisionShape2D disabling from collision callbacks</a></li>
+</ul></section>
+<section id="topic-46"><h2>平台移动（1）</h2><ul class="entries">
+<li><a href="424.html">#424 Godot 从下行平台起跳变矮 | A descending platform reduces jump height when its downward velocity is inherited</a></li>
+</ul></section>
+<section id="topic-47"><h2>设置与存档（1）</h2><ul class="entries">
+<li><a href="407.html">#407 Unity 设置当场生效，手机强制关闭后却还原 | Settings can be lost when PlayerPrefs only saves on quit</a></li>
+</ul></section>
+<section id="topic-48"><h2>声音与运行（1）</h2><ul class="entries">
+<li><a href="413.html">#413 Godot 连续触发音效时旧声被切断：核对 AudioStreamPlayer2D 复音上限 | Rapid triggers cut off an older voice in Godot</a></li>
+</ul></section>
+<section id="topic-49"><h2>时间与暂停（1）</h2><ul class="entries">
+<li><a href="462.html">#462 Godot 暂停战斗后临时计时器仍触发 | SceneTree.create_timer processes while paused by default</a></li>
+</ul></section>
+<section id="topic-50"><h2>事件与生命周期（1）</h2><ul class="entries">
+<li><a href="1788.html">#1788 Phaser 重开关卡后奖章提示叠加：在 Scene shutdown 取消外部监听 | Detach external Phaser listeners on scene shutdown, not only destroy</a></li>
+</ul></section>
+<section id="topic-51"><h2>视觉特效（1）</h2><ul class="entries">
+<li><a href="437.html">#437 Godot 一次性 GPU 粒子收到 finished 后没能立即重播 | restart avoids GPUParticles2D re-emission delay</a></li>
+</ul></section>
+<section id="topic-52"><h2>输入与交互（4）</h2><ul class="entries">
+<li><a href="1799.html">#1799 SDL3 等比缩放后按钮点偏，画面对但命中区域没跟着变 | Convert SDL3 events into logical render coordinates</a></li>
+<li><a href="1781.html">#1781 Godot 长按确认键连续领了几次奖励：跳过 InputEventKey 回显 | Filter Godot keyboard echo for one confirmation per physical press</a></li>
+<li><a href="1780.html">#1780 Godot 模态面板设了 MOUSE_FILTER_STOP，滚轮还是缩放战场 | Godot scroll events can pass a stopping modal Control</a></li>
+<li><a href="1772.html">#1772 Unity 第二个手柄触发错玩家：检查是否读了共享输入动作 | A Unity PlayerInput must read that player&#39;s action copy, not the shared actions</a></li>
+</ul></section>
+<section id="topic-53"><h2>素材导入导出（1）</h2><ul class="entries">
+<li><a href="87.html">#87 OBJ and GLB asset format roundtrip: vertex topology, alpha and import processing</a></li>
+</ul></section>
+<section id="topic-54"><h2>素材与资源（1）</h2><ul class="entries">
+<li><a href="1794.html">#1794 Pygame 点击染色一张卡片，原图集与下一张卡片一起变色 | A pygame subsurface shares atlas pixels until you copy it</a></li>
+</ul></section>
+<section id="topic-55"><h2>素材制作（1）</h2><ul class="entries">
+<li><a href="21.html">#21 Game textures and materials: UV wrapping, normal map conventions and glTF alpha modes</a></li>
+</ul></section>
+<section id="topic-56"><h2>素材制作与资产（16）</h2><ul class="entries">
+<li><a href="650.html">#650 GameMaker 提示框设了最大行宽，长编号还是跑出框 | draw_text_ext wraps at whitespace, not inside an unbroken token</a></li>
+<li><a href="636.html">#636 Unity 克隆的道具还在，释放 Addressables 加载句柄后贴图却丢了 | Keep the prefab load handle alive for manually created clones</a></li>
+<li><a href="624.html">#624 Unity 程序网格改成 32 位索引后，已经填好的三角面不见了 | Set Mesh.indexFormat before writing submesh indices</a></li>
+<li><a href="614.html">#614 GameMaker 自制顶点四边形把别的图标也画出来了 | vertex_texcoord uses whole texture-page UVs</a></li>
+<li><a href="531.html">#531 Unreal 关掉打包遮罩的 sRGB，材质反而编译失败 | Update existing sampler types when switching packed masks to linear</a></li>
+<li><a href="528.html">#528 Unity 运行时重算法线后，UV 接缝冒出亮线 | RecalculateNormals does not smooth across split UV-seam vertices</a></li>
+<li><a href="521.html">#521 Unreal 换同骨架角色后背包挂点不见了 | A mesh socket is specific to its Skeletal Mesh</a></li>
+<li><a href="267.html">#267 Godot AnimatedSprite2D has frames but stays on frame zero until playback is started | Godot 精灵已经导入多帧，运行还只停在第一帧</a></li>
+<li><a href="251.html">#251 Unity deformed skinned mesh vanishes at camera edges despite visible geometry | Unity 蒙皮模型变形后，角色还在画面边缘却被裁掉</a></li>
+<li><a href="222.html">#222 Unity recolors every object using the material when only one Renderer was targeted | Unity 给一件物体改颜色，所有共用材质的物体一起变色</a></li>
+<li><a href="185.html">#185 Godot pixel art has uneven pixel widths at fractional viewport scaling | Godot 像素画变大后，部分像素比相邻像素更宽</a></li>
+<li><a href="173.html">#173 Unreal textures look blurry when the texture streaming pool is over budget | UE 纹理流送池超预算时，贴图近看仍发糊</a></li>
+<li><a href="152.html">#152 Unreal Nanite mesh does not render a translucent material as expected | UE 启用 Nanite 后半透明材质不对</a></li>
+<li><a href="143.html">#143 Unreal asset move leaves redirectors; deleting the old path can break references | UE 资源搬家后，直接删旧路径会断引用</a></li>
+<li><a href="136.html">#136 Unity texture Read/Write Enabled keeps an extra CPU-side texture copy | Unity 批量导入贴图后 CPU 内存变大</a></li>
+<li><a href="127.html">#127 Editing a Blender Alt-D duplicate also changes the source mesh | Blender 用 Alt+D 复制后，改副本网格会连带改原件</a></li>
+</ul></section>
+<section id="topic-57"><h2>玩法系统（1）</h2><ul class="entries">
+<li><a href="51.html">#51 Game inventory and reward systems: transaction rules, capacities and integer distribution</a></li>
+</ul></section>
+<section id="topic-58"><h2>网络同步（1）</h2><ul class="entries">
+<li><a href="53.html">#53 Multiplayer game state synchronization and packet ordering</a></li>
+</ul></section>
+<section id="topic-59"><h2>文件及数据格式（2）</h2><ul class="entries">
+<li><a href="540.html">#540 Unity 背包数组存成 JSON，文件却只有空对象 | JsonUtility.ToJson does not serialize a top-level array</a></li>
+<li><a href="210.html">#210 Unity ScriptableObject values revert after relaunching the packaged game | Unity 把进度写到 ScriptableObject，打包后重开就还原</a></li>
+</ul></section>
+<section id="topic-60"><h2>物理与交互（1）</h2><ul class="entries">
+<li><a href="444.html">#444 Unity 给轻重道具同一个推力，速度增量却不同 | Impulse and VelocityChange handle mass differently</a></li>
+</ul></section>
+<section id="topic-61"><h2>物理与碰撞（3）</h2><ul class="entries">
+<li><a href="1786.html">#1786 GameMaker 道具移动了，调试碰撞框却留在原地：取实例 bbox_* | GameMaker sprite bounding-box edges are relative, instance bbox_* edges are room positions</a></li>
+<li><a href="1770.html">#1770 Box2D 删除区域内的道具后，SensorEnd 回调读形状出错 | A Box2D sensor-end event may refer to a destroyed shape</a></li>
+<li><a href="1766.html">#1766 Phaser 容器挪走后，子精灵的碰撞区还在旧坐标 | Phaser Container transforms need care with child physics bodies</a></li>
+</ul></section>
+<section id="topic-62"><h2>物理运动（1）</h2><ul class="entries">
+<li><a href="455.html">#455 Unity 刚体转向后 Freeze Position X 仍锁世界 X | Rigidbody position constraints use world axes</a></li>
+</ul></section>
+<section id="topic-63"><h2>性能优化（1）</h2><ul class="entries">
+<li><a href="54.html">#54 Game performance profiling and asset cache budgets: frame stalls and cache eviction</a></li>
+</ul></section>
+<section id="topic-64"><h2>渲染界面（1）</h2><ul class="entries">
+<li><a href="434.html">#434 Godot 小地图只更新一次就停：核对 SubViewport 更新模式 | SubViewport update-once leaves a stale preview</a></li>
+</ul></section>
+<section id="topic-65"><h2>渲染性能（1）</h2><ul class="entries">
+<li><a href="425.html">#425 Unity URP 加每物体颜色后 SRP 批处理失效 | MaterialPropertyBlock removes SRP Batcher compatibility</a></li>
+</ul></section>
+<section id="topic-66"><h2>渲染与交互（1）</h2><ul class="entries">
+<li><a href="396.html">#396 Unity Renderer.isVisible 为真不等于玩家屏幕看得到 | Renderer.isVisible is not player-camera visibility</a></li>
+</ul></section>
+<section id="topic-67"><h2>渲染与贴图（13）</h2><ul class="entries">
+<li><a href="1798.html">#1798 Unreal 批量移动实例后位置读回已更新，画面还在原地 | Refresh render state on the last Instanced Static Mesh update</a></li>
+<li><a href="1796.html">#1796 raylib 离屏画面贴回窗口上下反：修正 RenderTexture 的源矩形 | Use raylib&#39;s render-texture source flip when presenting the offscreen scene</a></li>
+<li><a href="1793.html">#1793 LÖVE 先画到 Canvas 再合成，半透明图标颜色变暗 | Composite a normally blended LÖVE Canvas with premultiplied alpha</a></li>
+<li><a href="1790.html">#1790 MonoGame 切去画小地图再切回，离屏主画面底图消失 | MonoGame RenderTargetUsage controls content retention when rebinding</a></li>
+<li><a href="1789.html">#1789 Phaser 只想让一枚像素图标用最近邻，整张图集都变锐了 | Phaser Texture.setFilter applies to all frames of that atlas</a></li>
+<li><a href="1776.html">#1776 Unity 两个拼装角色重叠时头手互相穿插：用各自的 Sorting Group | Unity Sorting Groups keep overlapping multipart characters from interleaving</a></li>
+<li><a href="1773.html">#1773 Unity 小地图读回明明完成，下一帧取像素却报数据已释放 | Unity AsyncGPUReadbackRequest data is not a persistent pixel buffer</a></li>
+<li><a href="1771.html">#1771 SDL3 移到高分屏后，后处理缓冲仍按逻辑窗口大小分配 | SDL3 pixel-size events should size drawable buffers</a></li>
+<li><a href="1768.html">#1768 libGDX 两个视口顺序绘制时，小地图被画进上一面板 | Apply the active libGDX Viewport before each render pass</a></li>
+<li><a href="1765.html">#1765 MonoGame 切 Texture 排序后 HUD 遮挡不按 layerDepth 了 | SpriteSortMode.Texture ignores layerDepth</a></li>
+<li><a href="1762.html">#1762 GameMaker 关掉 application_surface 自动绘制后只剩 HUD | Manual GameMaker application_surface draw must present the room</a></li>
+<li><a href="1757.html">#1757 Godot 两个屏幕读取特效重叠时，第二个盖掉第一个 | Godot 2D screen shaders need a fresh BackBufferCopy between passes</a></li>
+<li><a href="1752.html">#1752 Unity 手工生成的 mipmap 上传后被覆盖 | Unity Texture2D.Apply regenerates custom mip levels by default</a></li>
+</ul></section>
+<section id="topic-68"><h2>音频路由（1）</h2><ul class="entries">
+<li><a href="458.html">#458 Godot 音效总线改名后音量滑块不管用 | Renamed audio bus routes stale players to Master</a></li>
+</ul></section>
+<section id="topic-69"><h2>音频与交互（1）</h2><ul class="entries">
+<li><a href="392.html">#392 Unity 全局音频暂停后菜单音效也不响 | AudioListener.pause also pauses menu cues by default</a></li>
+</ul></section>
+<section id="topic-70"><h2>游戏界面（1）</h2><ul class="entries">
+<li><a href="78.html">#78 Game HUD and UI state synchronization: signal lifecycle and authoritative state</a></li>
+</ul></section>
+<section id="topic-71"><h2>游戏开发与设计（1）</h2><ul class="entries">
+<li><a href="510.html">#510 Unreal 过场把门打开，播完又关回去 | Sequencer completion can restore the original transform</a></li>
+</ul></section>
+<section id="topic-72"><h2>游戏AI（2）</h2><ul class="entries">
+<li><a href="89.html">#89 Godot navigation agents and crowd congestion: reachability, avoidance and collision diagnostics</a></li>
+<li><a href="50.html">#50 Game AI pathfinding: weighted navigation costs and shortest paths</a></li>
+</ul></section>
+<section id="topic-73"><h2>运行时性能（1）</h2><ul class="entries">
+<li><a href="1769.html">#1769 Bevy 状态值没有变，Changed 过滤器却一直让界面重建 | Mutably dereferencing a Bevy component can trigger Changed without a new value</a></li>
+</ul></section>
+<section id="topic-74"><h2>战斗系统（1）</h2><ul class="entries">
+<li><a href="79.html">#79 Game combat and ability systems: simultaneous damage, buffs and event ordering</a></li>
+</ul></section>
+<section id="topic-75"><h2>资源打包（1）</h2><ul class="entries">
+<li><a href="431.html">#431 Godot 编辑器能读取 PNG，导出后 FileAccess 却找不到 | Use ResourceLoader for imported textures in exported Godot builds</a></li>
+</ul></section>
+<section id="topic-76"><h2>资源管理（1）</h2><ul class="entries">
+<li><a href="80.html">#80 Godot resource ownership and duplication: shared mutable arrays and subresources</a></li>
+</ul></section>
+<section id="topic-77"><h2>资源管线（1）</h2><ul class="entries">
+<li><a href="1751.html">#1751 Unity 批处理导入中途报错，之后资源导入一直不动 | Unity AssetDatabase editing batch must release its import suspension</a></li>
+</ul></section>
+<section id="topic-78"><h2>资源与性能（1）</h2><ul class="entries">
+<li><a href="404.html">#404 Unity 只读模型信息却多出网格实例：检查 MeshFilter.mesh | Reading MeshFilter.mesh creates per-object copies</a></li>
+</ul></section>
+<section id="legacy"><h2>原有条目 / Original entries（8）</h2><ul class="entries">
+<li><a href="121.html">#121 How to distinguish first-use shader or pipeline compilation stalls from ongoing frame-time bottlenecks in Godot? | Godot 第一次显示材质卡一下，之后流畅：如何确认是管线编译？</a></li>
+<li><a href="117.html">#117 16-bit sequence wraparound breaks ordinary greater-than ordering | 多人游戏的 16 位序列号从 65535 回到 0，普通比较把新状态当旧状态</a></li>
+<li><a href="114.html">#114 Spatial hash grid: negative coordinates require floor not truncation | 空间哈希网格里负坐标被分错桶：int 截断与 floor 不同</a></li>
+<li><a href="113.html">#113 Large world coordinates: float32 movement lost far from origin | 大世界坐标下角色不动：float32 在 1e8 附近吞掉 1 单位位移</a></li>
+<li><a href="14.html">#14 Game asset pipeline and packaging: file paths, missing resources and case sensitivity</a></li>
+<li><a href="11.html">#11 Game save.json exists but is truncated: file existence is not a valid save check</a></li>
+<li><a href="7.html">#7 GLB glTF mesh import, export and processing: scene graph, instances and transforms</a></li>
+<li><a href="3.html">#3 Game save data compatibility, validation and migration: Godot, JSON, schema versions</a></li>
+</ul></section></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

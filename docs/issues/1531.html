@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pynrrd 用 index_order=&#39;C&#39; 读体数据，照抄 sizes 当数组维度就对不上 | pynrrd index_order changes array indexing, not header axis order | AI知道</title><meta name="description" content="Issue #1531 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · pynrrd 用 index_order=&#39;C&#39; 读体数据，照抄 sizes 当数组维度就对不上 | pynrrd index_order changes array indexing, not header axis order"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1531.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>pynrrd 用 index_order=&#39;C&#39; 读体数据，照抄 sizes 当数组维度就对不上 | pynrrd index_order changes array indexing, not header axis order</h1><p class="meta">Issue #1531 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1531">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1531">
+<!-- AIK-DOC:MED-PYNRRD-INDEX-ORDER-HEADER-STAYS-FASTEST -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>NRRD 头是 <code>sizes: 2 3 4</code>；选 C 顺序读出的数组是 4×3×2。应用把这个正常结果当尺寸错，或重写头部时把轴描述再反转了一次。 / C-indexed array shape is compared directly with the unchanged on-disk axis order.</p>
+<h2>适用环境 / Environment</h2>
+<p>pynrrd 1.1.x；三轴非立方合成栅格，无临床图像。 / A nonsymmetric synthetic 3-D NRRD volume.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读写都显式设置同一 <code>index_order</code>，并在数组到格式元数据的边界做一次轴序转换。NRRD 的 <code>sizes</code>、<code>space directions</code> 按文件内从快到慢的轴顺序；不能因 NumPy 的维度顺序改变就把声明再倒置一次。 / Set index_order on both reads and writes; keep axis metadata in NRRD order and map it once to the array convention.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建 2×3×4 栅格，在文件索引 <code>(1,0,2)</code> 放唯一标记。F 读出时标记位于 <code>[1,0,2]</code>，C 读出位于 <code>[2,0,1]</code>，头中尺寸均仍为 <code>2 3 4</code>。C 写回、C 读回应保留标记与轴描述。 / Check both marker indices and round-trip header order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pynrrd.readthedocs.io/en/stable/background/index-ordering.html">pynrrd index ordering</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

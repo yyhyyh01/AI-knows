@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes 缓存能跨容器重启，滚动更新后却全部丢失 | An emptyDir volume survives container restarts but not replacement of its Pod | AI知道</title><meta name="description" content="Issue #1137 · AI软件与工程 · 系统部署与配置 · 有文档依据，本站未实测 · Kubernetes 缓存能跨容器重启，滚动更新后却全部丢失 | An emptyDir volume survives container restarts but not replacement of its Pod"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1137.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Kubernetes 缓存能跨容器重启，滚动更新后却全部丢失 | An emptyDir volume survives container restarts but not replacement of its Pod</h1><p class="meta">Issue #1137 · AI软件与工程 · 系统部署与配置</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1137">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1137">
+<!-- AIK-DOC:ENG-K8S-EMPTYDIR-POD-LIFETIME -->
+<p>AI软件与工程 · 系统部署与配置</p>
+<h2>现象 / Symptom</h2>
+<p>Kubernetes 缓存能跨容器重启，滚动更新后却全部丢失。 / An emptyDir volume survives container restarts but not replacement of its Pod.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kubernetes 1.30+ 的 <code>emptyDir</code>，Pod 内多个容器或同一容器重启共享本地目录。 / Kubernetes 1.30+ emptyDir mounted inside a Pod.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>容器重启与创建新 Pod 是不同事件：emptyDir 属于旧 Pod，旧 Pod 被移除时不会带到新 Pod。先以 UID 区分两次动作。只用 emptyDir 做可重建暂存；若应用必须保留数据，选能跨 Pod 重挂载的存储，明确 PVC/外部存储生命周期和访问模式，不能把滚动更新当数据迁移。 / Confirm the Pod UID and give durable state an appropriate lifecycle separate from the Pod.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用已有本地镜像起一次性测试 Pod，在 emptyDir 写一行。重启其中一个容器保持 UID 不变，仍应读到该行；再创建不同 UID 的新 Pod，确认新目录是空的。如果测试持久盘对照，在保留同一独立测试 PVC 后验证重新挂载能读到精确内容。 / Record container restart counts and Pod UIDs to distinguish the two cases.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">Kubernetes Volumes：emptyDir</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

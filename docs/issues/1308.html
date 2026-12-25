@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NiBabel get_fdata 再读还是改过的值，磁盘没变 | In-place edits can change NiBabel’s get_fdata cache | AI知道</title><meta name="description" content="Issue #1308 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NiBabel get_fdata 再读还是改过的值，磁盘没变 | In-place edits can change NiBabel’s get_fdata cache"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1308.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NiBabel get_fdata 再读还是改过的值，磁盘没变 | In-place edits can change NiBabel’s get_fdata cache</h1><p class="meta">Issue #1308 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1308">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1308">
+<!-- AIK-DOC:MED-NIBABEL-GET-FDATA-CACHED-ARRAY-INPLACE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>两个合成分析步骤共享同一个图像对象，第一步在数组上原地改值，第二步以为重新 <code>get_fdata()</code> 就能读原值，结果仍然是改后的。 / Two synthetic analysis stages share one file-backed image. The second <code>get_fdata()</code> sees the first stage’s in-place change instead of reading the file anew.</p>
+<h2>适用环境 / Environment</h2>
+<p>NiBabel 5.x，用 <code>nib.load</code> 得到有 ArrayProxy 的本地 NIfTI 对象；不把缓存选项等同于内存阵列对象的复制。 / NiBabel 5.x with a file-backed ArrayProxy from <code>nib.load</code>; not a claim that flags copy in-memory array images.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 <code>get_fdata()</code> 会保留缓存引用。要可写工作数组，显式使用 <code>.copy()</code>；想避免填充空缓存则用 <code>caching=&#39;unchanged&#39;</code>，但已有缓存时该选项不保证新数组。若需读回磁盘值，应重载文件或清除代理对象缓存后再读。 / Default <code>get_fdata()</code> fills a shared array cache. Make a writable copy for edits. <code>caching=&#39;unchanged&#39;</code> avoids filling an empty cache, not returning an existing cached object. Reload or uncache a proxy image when a true disk reread is needed.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>写入首体素 7 的本地合成图再加载。默认读取后把首项改为 99，再读同一对象预期看到 99，重新加载的独立对象看到 7；改用工作副本后，基线对象和文件均应还是 7。 / For a loaded fixture starting at 7, default in-place editing should make the same object report 99 while a fresh file load reports 7. With an explicit working copy, both baseline object and file must keep 7.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nipy.org/nibabel/reference/nibabel.dataobj_images.html#nibabel.dataobj_images.DataobjImage.get_fdata">NiBabel DataobjImage.get_fdata：proxy caching</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

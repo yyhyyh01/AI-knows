@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RxNorm RRF 关系完整导入，图谱箭头却反了 | RXNREL describes the second concept or atom relative to the first | AI知道</title><meta name="description" content="Issue #1514 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · RxNorm RRF 关系完整导入，图谱箭头却反了 | RXNREL describes the second concept or atom relative to the first"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1514.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RxNorm RRF 关系完整导入，图谱箭头却反了 | RXNREL describes the second concept or atom relative to the first</h1><p class="meta">Issue #1514 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1514">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1514">
+<!-- AIK-DOC:MED-RXNORM-RXNREL-DIRECTION-SECOND-TO-FIRST -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>关系表的第一列被当作源节点，返回的两条逆向关系都带标签但图方向相反。 / A generic importer applies the file&#39;s column order as graph direction.</p>
+<h2>适用环境 / Environment</h2>
+<p>NLM RxNorm RXNREL.RRF，离线图谱数据互操作，仅合成词表条目。 / Synthetic vocabulary metadata; not a clinical equivalence or substitution decision.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按照 RXNREL 关系定义，从第二侧的概念或 atom 解析到第一侧，把 <code>REL</code> 与可选 <code>RELA</code>、<code>SAB</code> 一并保留。按 <code>STYPE1/2</code> 判断端点在哪一层，不把 atom 和 concept 混同；反向行保留自己的关系标签，不靠交换端点猜。 / Interpret the predicate from side 2 to side 1 while preserving endpoint level and source.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地两行模拟非对称关系：端点对 (101,202) 标为 <code>relation-A</code>，(202,101) 标为 <code>inverse-A</code>。预期 A 导出 202→101，逆关系导出 101→202，带各自标签。 / Assert both directions using invented IDs and predicate names.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.nlm.nih.gov/research/umls/rxnorm/docs/2018/rxnorm_doco_full_2018-1.html">NLM RxNorm technical documentation: RXNREL.RRF direction and columns</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

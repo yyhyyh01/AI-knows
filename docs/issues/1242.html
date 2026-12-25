@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h5py attach_scale 成功，坐标长度却和数据轴不一致 | HDF5 does not enforce dimension scale length | AI知道</title><meta name="description" content="Issue #1242 · AI软件与工程 · 工程数据 · 有文档依据，本站未实测 · h5py attach_scale 成功，坐标长度却和数据轴不一致 | HDF5 does not enforce dimension scale length"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1242.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>h5py attach_scale 成功，坐标长度却和数据轴不一致 | HDF5 does not enforce dimension scale length</h1><p class="meta">Issue #1242 · AI软件与工程 · 工程数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1242">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1242">
+<!-- AIK-DOC:ENG-HDF5-DIMENSION-SCALE-LENGTH-NOT-ENFORCED -->
+<p>AI软件与工程 · 工程数据</p>
+<h2>现象 / Symptom</h2>
+<p>采样矩阵写了三个时刻，但只附了两个时间戳，文件可正常重开，消费者关联第三个时刻时才出错。 / A readable HDF5 file contains three rows but only two attached coordinates.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.13，应用规定一个一维 time scale 与数据轴逐元素对应。 / An h5py 3.13 archive whose time axis has exactly one coordinate per row.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>make_scale/attach_scale 表达关联，不保证两者对应轴长度一致。写入前断言 scale.ndim == 1、len(scale) == data.shape[axis]，重开后再校验实际附着的坐标；若支持追加，数据和坐标必须一起增长。 / Check the coordinate contract on both write and read and grow the paired datasets together on append.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地建 shape=(3,2) 的数据，先把长度 2 的时间轴附在轴 0；预期 HDF5 仍可读取，但自有检查拒绝。长度 3 的时间轴通过后，还要核对每个时刻与指定行 ID 的对应。 / Distinguish file readability from coordinate integrity.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.h5py.org/en/3.13.0/high/dims.html">h5py 3.13 Dimension Scales：长度不强制一致</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

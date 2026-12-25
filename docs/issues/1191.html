@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SymPy 的平方根幂变成 Float，精确系数校验失败 | Create the exact rational before Python evaluates the division | AI知道</title><meta name="description" content="Issue #1191 · AI软件与工程 · 工程计算 · 有文档依据，本站未实测 · SymPy 的平方根幂变成 Float，精确系数校验失败 | Create the exact rational before Python evaluates the division"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1191.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SymPy 的平方根幂变成 Float，精确系数校验失败 | Create the exact rational before Python evaluates the division</h1><p class="meta">Issue #1191 · AI软件与工程 · 工程计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1191">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1191">
+<!-- AIK-DOC:ENG-SYMPY-PYTHON-DIVISION-BEFORE-SYMBOLIC-EXPONENT -->
+<p>AI软件与工程 · 工程计算</p>
+<h2>现象 / Symptom</h2>
+<p>代数标定写成 <code>x**(1/2)</code>，后面拿指数和精确的 <code>Rational(1,2)</code> 对账却不是同一种数。 / A symbolic exponent is stored as an approximate Float before exact checks begin.</p>
+<h2>适用环境 / Environment</h2>
+<p>SymPy 1.14.0 与 Python 3，幂的括号内两个运算数都是 Python <code>int</code>，希望保存精确符号值。 / SymPy 1.14.0, Python integer literals and an exact symbolic expression requirement.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Python 先计算括号内的 <code>1/2</code>，把 float 传给 SymPy。需要精确指数时用 <code>x**Rational(1,2)</code>、<code>x**(S(1)/2)</code> 或 <code>sqrt(x)</code>。这是表达式构造阶段的修法；量测本来就是近似的，不应擅自转成精确数据。 / Construct an exact rational before creating the expression; don&#39;t reclassify measured floats as exact.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用普通符号 <code>x</code>，比较由 <code>x**(1/2)</code> 和 <code>x**Rational(1,2)</code> 取出的指数，前者应是 <code>Float</code>，后者为精确 <code>Rational</code> 且等于 <code>S.Half</code>，不以打印格式作为验收。 / Assert the exponent&#39;s type and exact value rather than how the expression is printed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.sympy.org/latest/explanation/gotchas.html#python-numbers-vs-sympy-numbers">SymPy 1.14: Python numbers vs SymPy numbers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

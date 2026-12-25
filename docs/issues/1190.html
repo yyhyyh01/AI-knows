@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy 把 csr_matrix 换成 csr_array，乘积不报错但结果错了 | Use @ for matrix multiplication with SciPy sparse arrays | AI知道</title><meta name="description" content="Issue #1190 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · SciPy 把 csr_matrix 换成 csr_array，乘积不报错但结果错了 | Use @ for matrix multiplication with SciPy sparse arrays"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1190.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SciPy 把 csr_matrix 换成 csr_array，乘积不报错但结果错了 | Use @ for matrix multiplication with SciPy sparse arrays</h1><p class="meta">Issue #1190 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1190">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1190">
+<!-- AIK-DOC:ENG-SCIPY-SPARSE-ARRAY-ASTERISK-ELEMENTWISE -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>更新稀疏数据表示后，两个形状兼容的对象仍能相乘，但非对角结果悄悄消失。 / A sparse-array migration silently turns a matrix product into an elementwise product.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy 1.14.1 中 <code>csr_matrix</code> 与 <code>csr_array</code> 混用；场景为二维稀疏矩阵与二维稀疏数组，不讨论标量乘法。 / SciPy 1.14.1, two-dimensional sparse operands and no scalar multiplication.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>明确每处运算的数学需求。矩阵乘法在两种表示都写 <code>A @ B</code>；逐元素乘法用 <code>A.multiply(B)</code>，不要保留依赖旧 <code>*</code> 语义的逻辑。规模大的运算保持稀疏，不以转密集作为修复。 / Use explicit operators for product versus elementwise multiplication, keeping production data sparse.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>A=[[1,2],[0,3]]</code>、<code>B=[[4,0],[5,6]]</code>。两种表示下的 <code>@</code> 都应给 <code>[[14,12],[15,18]]</code>，而数组 <code>*</code> 是 <code>[[4,0],[0,18]]</code>；只在此 2×2 样例转为 dense 对比。 / Assert all four entries for both types and keep the array <code>*</code> output as a counterexample.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy-1.14.1/reference/sparse.html">SciPy 1.14.1 sparse arrays: multiplication semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

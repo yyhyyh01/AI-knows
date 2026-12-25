@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polars join_asof 按设备补最近校准，偶尔匹配到旧记录 | Sort both sides within each Polars as-of join group | AI知道</title><meta name="description" content="Issue #1091 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · Polars join_asof 按设备补最近校准，偶尔匹配到旧记录 | Sort both sides within each Polars as-of join group"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1091.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Polars join_asof 按设备补最近校准，偶尔匹配到旧记录 | Sort both sides within each Polars as-of join group</h1><p class="meta">Issue #1091 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1091">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1091">
+<!-- AIK-DOC:ENG-POLARS-ASOF-JOIN-GROUP-KEY-SORT -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>多台设备的校准表只有设备号排序，组内时间仍乱序。回填有时不是最近的上一条。 / Calibration rows are grouped by machine but their time keys are unsorted within a machine, so an as-of lookup cannot be trusted.</p>
+<h2>适用环境 / Environment</h2>
+<p>Polars Python 1.x，join_asof 按 machine 分组、按 t 做 backward；测试键无重复。 / Polars Python 1.x, backward as-of matching by machine and t, with unique fixture keys.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>两侧必须在各自分组内按时间键有序。显式 sort([&#39;machine&#39;,&#39;t&#39;]) 再匹配，保存左表行 ID 以便还原表现顺序；不要用 set_sorted 给未排序数据贴标。 / Sort both inputs within each machine before matching, then restore original display order with a preserved left-row ID if needed. Do not mark unsorted data as sorted.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>放入设备 A 的逆序校准 10、2 和设备 B 的 7。左表查询 A 的 8、11 与 B 的 8，按 ID 核对选中时间分别为 2、10、7；早于首条的查询须为空。 / On deliberately unordered calibration data, assert the corrected selected timestamps are 2, 10 and 7, with an unmatched query before the first calibration yielding null.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.join_asof.html">Polars：DataFrame.join_asof 的组内排序前提</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

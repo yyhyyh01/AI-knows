@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XlsxWriter 打开 constant_memory 后按列写，导出只剩第一列和末行 | XlsxWriter constant_memory can discard cells written to already flushed rows | AI知道</title><meta name="description" content="Issue #1674 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · XlsxWriter 打开 constant_memory 后按列写，导出只剩第一列和末行 | XlsxWriter constant_memory can discard cells written to already flushed rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1674.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>XlsxWriter 打开 constant_memory 后按列写，导出只剩第一列和末行 | XlsxWriter constant_memory can discard cells written to already flushed rows</h1><p class="meta">Issue #1674 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1674">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1674">
+<!-- AIK-DOC:OFFICE-XLSXWRITER-CONSTANT-MEMORY-ROW-MAJOR -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>常规模式输出完整，同一列优先循环启用节省内存选项后，前面的行缺第二列及后续列。</p>
+<p>A column-first export works in ordinary mode but loses earlier rows’ later columns in constant-memory mode.</p>
+<h2>适用环境 / Environment</h2>
+<p>XlsxWriter 3.x，<code>Workbook(..., {&#39;constant_memory&#39;: True})</code>，多行多列工作表。</p>
+<p>XlsxWriter 3.x with <code>constant_memory=True</code> and a rectangular worksheet.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>下一行启动后，写出器可能已经把上一行写走。按行号递增，每行所有列写完再推进；若上游只能按列回填，就先按行整理数据，或在内存足够时改回常规模式，不靠事后补写已经刷出的格。</p>
+<p>The writer flushes a row as it advances. Finish all columns of one row before advancing to the next. Reorganize column-first input into rows, or use ordinary mode if the workbook fits memory; do not backfill a flushed row.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>写一个 3×2 矩阵 <code>[[11,12],[21,22],[31,32]]</code>，分别用列优先、行优先两个循环写独立文件。关闭后重开逐格对比，行优先应对上六格，不能仅检查文件存在或末行完整。</p>
+<p>Export <code>[[11,12],[21,22],[31,32]]</code> in separate column-first and row-first runs, then reopen both. The row-first version must contain all six expected values at their coordinates; file existence or a correct final row is insufficient.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://xlsxwriter.readthedocs.io/working_with_memory.html">XlsxWriter: Memory/performance and sequential row writes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

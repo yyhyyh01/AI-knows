@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 目录的地址都能打开，两个接口却选错处理器 | FHIR Endpoint connectionType selects the protocol, not the URL or MIME type | AI知道</title><meta name="description" content="Issue #1572 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 目录的地址都能打开，两个接口却选错处理器 | FHIR Endpoint connectionType selects the protocol, not the URL or MIME type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1572.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 目录的地址都能打开，两个接口却选错处理器 | FHIR Endpoint connectionType selects the protocol, not the URL or MIME type</h1><p class="meta">Issue #1572 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1572">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1572">
+<!-- AIK-DOC:MED-FHIR-R4-ENDPOINT-CONNECTION-MIME -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>机构目录给出两个 HTTPS 地址。导入器只看 URL，把影像接口和 FHIR REST 接口交给同一种客户端。 / Two HTTPS endpoints are routed to the same adapter even though they speak different protocols.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 <code>Endpoint</code>，离线组织目录和回调桩；不连接真实系统。 / R4 Endpoint routing against local test stubs only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分别读取 <code>connectionType</code>（按 <code>system</code>、<code>code</code> 识别协议）、<code>payloadType</code>（文档或内容类型）和 <code>payloadMimeType</code>（具体 MIME 值）。先选对应协议处理器，再校验其载荷能力；<code>address</code> 只给目标地址。未声明 MIME 时保持未知或按该协议判断，不补一个看起来常用的值。 / Select the adapter from the connection coding, then check declared payload compatibility; an HTTPS address and a missing MIME value are not protocol evidence.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>放两个 <code>example.invalid</code> 地址的虚构记录，一个 <code>hl7-fhir-rest</code>、一个 <code>dicom-wado-rs</code>，分别接到两个模拟处理器。预期清单分两路；将其中一条 <code>payloadMimeType</code> 去掉，仍选原处理器且不自动声称支持 JSON。 / Expect the routes to remain distinct and absent media metadata to stay unconfirmed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/endpoint.html">HL7 FHIR R4 Endpoint resource fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

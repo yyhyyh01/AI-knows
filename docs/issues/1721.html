@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Slides 只想换首页日期，同名占位符却在多页一起变了 | Google Slides ReplaceAllText needs pageObjectIds for a slide-local replacement | AI知道</title><meta name="description" content="Issue #1721 · AI办公 · 演示文稿 · 有文档依据，本站未实测 · Google Slides 只想换首页日期，同名占位符却在多页一起变了 | Google Slides ReplaceAllText needs pageObjectIds for a slide-local replacement"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1721.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Google Slides 只想换首页日期，同名占位符却在多页一起变了 | Google Slides ReplaceAllText needs pageObjectIds for a slide-local replacement</h1><p class="meta">Issue #1721 · AI办公 · 演示文稿</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1721">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1721">
+<!-- AIK-DOC:OFFICE-GOOGLE-SLIDES-REPLACEALLTEXT-PAGE-SCOPE -->
+<p>AI办公 · 演示文稿</p>
+<h2>现象 / Symptom</h2>
+<p>两个幻灯片用相同占位符，脚本本来想只更新封面，正文的同名标记也一起被改掉。</p>
+<p>The cover and a detail slide share a placeholder. A replacement intended for the cover alters both.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Slides API v1 <code>ReplaceAllTextRequest</code>，用户已授权编辑该文稿中的目标页；方案验收用本地桩。</p>
+<p>Google Slides API v1 <code>ReplaceAllTextRequest</code> for an authorized target slide; the fixture uses an offline stub.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>从已读取的文稿结构确认封面页对象 ID，将 <code>pageObjectIds</code> 显式设为只包含该页的非空数组（不是元素 ID 或页序号）。读回该页与对照页，并用 <code>occurrencesChanged</code> 辅助确认数量；仅数量对不证明改在正确页。</p>
+<p>Resolve the destination slide’s page object ID from the presentation and pass a non-empty <code>pageObjectIds</code> containing that ID only. Check the target and a control page after the edit. <code>occurrencesChanged</code> is a count, not proof of placement.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造两个合成页对象 <code>cover01</code> 与 <code>detail01</code>，均包含一次 <code>{{PERIOD}}</code>。用本地模拟请求限定 <code>cover01</code>，要求只得到一次替换且 <code>detail01</code> 的标记不变；没有有效 ID 时不得退化成全局替换。</p>
+<p>Mock pages <code>cover01</code> and <code>detail01</code>, each with <code>{{PERIOD}}</code>. The restricted payload must replace exactly one cover token and leave detail unchanged. Missing target IDs must not trigger a fallback to a global replace.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request#ReplaceAllTextRequest">Google Slides v1: ReplaceAllTextRequest page filter</a></li>
+<li><a href="https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/response#ReplaceAllTextResponse">Google Slides v1: ReplaceAllTextResponse</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

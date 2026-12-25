@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Sheets API 设置 B2:D4，实际少一行或多改一列：GridRange 下标和 A1 不同 | Google Sheets GridRange uses zero-based starts and exclusive end indices | AI知道</title><meta name="description" content="Issue #1743 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · Google Sheets API 设置 B2:D4，实际少一行或多改一列：GridRange 下标和 A1 不同 | Google Sheets GridRange uses zero-based starts and exclusive end indices"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1743.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Google Sheets API 设置 B2:D4，实际少一行或多改一列：GridRange 下标和 A1 不同 | Google Sheets GridRange uses zero-based starts and exclusive end indices</h1><p class="meta">Issue #1743 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1743">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1743">
+<!-- AIK-DOC:OFFICE-GOOGLE-SHEETS-GRIDRANGE-HALF-OPEN -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>脚本把界面上的行号直接做 startRowIndex，预期的格式从下一行才开始，边界也少了或多了。</p>
+<p>Using A1 row numbers as JSON GridRange indices shifts the formatting block or excludes its final row.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Sheets API v4 的 GridRange，如 RepeatCellRequest；仅对已授权的目标工作表编辑，此处只验本地请求。</p>
+<p>Google Sheets API v4 GridRange, for example in RepeatCellRequest. Live edits require authorization; the fixture is offline.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>A1 区域两端包含，GridRange 的 start 从零起且 end 不包含。B2:D4 应为行 [1,4)、列 [1,4)。明确传正确 sheetId 和四个边界；省略边界可变成一侧无界，不用缺边界代替空区间。</p>
+<p>A1 ranges include both ends; GridRange uses zero-based, half-open offsets. Encode B2:D4 as rows [1,4), columns [1,4), with the intended sheetId. Specify all four bounds for a finite range; an absent bound does not mean empty.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 sheetId=7 的 5×5 模拟工作表，给 B2:D4 打标记。预期恰好九格改变，E4、D5、B1、A2 保留，另一个 sheetId 的同坐标不受影响。</p>
+<p>Mark B2:D4 in a 5×5 synthetic grid with sheetId 7. Exactly nine cells must change, leaving E4, D5, B1 and A2 intact, with no change on a different sheet ID.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/other#GridRange">Google Sheets v4: GridRange boundaries</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

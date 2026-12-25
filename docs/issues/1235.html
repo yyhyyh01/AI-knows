@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostgreSQL 新约束创建成功，旧错误行却没处理 | NOT VALID starts enforcement without validating existing rows | AI知道</title><meta name="description" content="Issue #1235 · AI软件与工程 · 数据库与数据工程 · 有文档依据，本站未实测 · PostgreSQL 新约束创建成功，旧错误行却没处理 | NOT VALID starts enforcement without validating existing rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1235.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PostgreSQL 新约束创建成功，旧错误行却没处理 | NOT VALID starts enforcement without validating existing rows</h1><p class="meta">Issue #1235 · AI软件与工程 · 数据库与数据工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1235">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1235">
+<!-- AIK-DOC:ENG-POSTGRES-NOT-VALID-LEGACY-ROWS-UNCHECKED -->
+<p>AI软件与工程 · 数据库与数据工程</p>
+<h2>现象 / Symptom</h2>
+<p>迁移把计量值的 CHECK 加成 NOT VALID 并成功提交，验收却发现历史负值仍在。 / A successful staged migration leaves a legacy row that violates the new check.</p>
+<h2>适用环境 / Environment</h2>
+<p>PostgreSQL 17 的普通表，考虑 CHECK 约束分期迁移；不是唯一约束，也不是生产执行。 / A staged PostgreSQL 17 CHECK migration on a scratch table.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>NOT VALID 不先扫描旧行，但会约束之后的新增或改写。查询并按业务认可的方式修正已有违规数据，再 VALIDATE CONSTRAINT，读回实际验证状态。不要只看 ALTER TABLE 成功就宣称整表符合；实库另审查锁与回滚窗口。 / Keep enforcement and historical validation separate; complete validation only after fixing known legacy violations.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时表先放 v=-2，再加 CHECK(v&gt;=0) NOT VALID。新的 -3 应拒绝，而原 -2 仍可查到，VALIDATE 首次应失败；隔离每次出错语句的事务，按合成合同把原值改成 2 再验证成功，读回 pg_constraint.convalidated=true。 / Check new-write rejection, historical failure and then validated status, in separate transactions.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/17/sql-altertable.html">PostgreSQL 17 ALTER TABLE：NOT VALID 与 VALIDATE CONSTRAINT</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

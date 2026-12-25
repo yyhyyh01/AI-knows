@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OME-Zarr 0.5 能读数组却找不到 multiscales | Read OME-Zarr 0.5 metadata under attributes.ome | AI知道</title><meta name="description" content="Issue #1384 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · OME-Zarr 0.5 能读数组却找不到 multiscales | Read OME-Zarr 0.5 metadata under attributes.ome"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1384.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>OME-Zarr 0.5 能读数组却找不到 multiscales | Read OME-Zarr 0.5 metadata under attributes.ome</h1><p class="meta">Issue #1384 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1384">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1384">
+<!-- AIK-DOC:MED-OME-ZARR-05-NAMESPACED-METADATA -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>显微栈的块文件都在，升级导出后查看器仍只找 .zattrs 或根级 multiscales，误判整张图没有金字塔。 / An older layout assumption causes an existing multiscale image to appear unregistered.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME-NGFF/OME-Zarr 0.4 和 0.5；仅合成显微栅格目录。 / Synthetic 0.4 and 0.5 metadata fixtures.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>0.4 基于 Zarr v2；0.5 基于 Zarr v3，该版 OME 元数据在组 zarr.json 的 attributes.ome 下面，且层级内的 OME 版本应一致。用相应 Zarr 读取器取正确层级的 multiscales；不支持的版本要明确报错，而不是返回空图或仅改文件名。 / Dispatch on the storage and OME versions, then locate the version-specific metadata namespace.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>配置两个本地 metadata 夹具，0.4 的组属性和 0.5 的 attributes.ome 各列出两个层级。两者应解析到各自的两条路径；0.5 故意删除 attributes.ome 时应明确报缺失。 / Accept the two valid namespaces and reject the missing-namespace control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ngff.openmicroscopy.org/0.4/index.html">OME-Zarr 0.4 on-disk layout</a></li>
+<li><a href="https://ngff.openmicroscopy.org/0.5/index.html">OME-Zarr 0.5 storage and metadata</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

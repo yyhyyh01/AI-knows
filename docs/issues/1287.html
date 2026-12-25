@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 配置标了 Must Support，没给字段也未必校验失败 | Must Support is not minimum cardinality | AI知道</title><meta name="description" content="Issue #1287 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 配置标了 Must Support，没给字段也未必校验失败 | Must Support is not minimum cardinality"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1287.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 配置标了 Must Support，没给字段也未必校验失败 | Must Support is not minimum cardinality</h1><p class="meta">Issue #1287 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1287">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1287">
+<!-- AIK-DOC:MED-FHIR-R4-MUSTSUPPORT-NOT-REQUIRED-MIN -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>导入器看到机构别名被标为 <code>mustSupport</code>，就拒绝所有没有别名的记录；但目标 profile 仍允许缺省该字段。 / An importer treats a Must Support alias as mandatory even though the applicable profile allows it to be absent.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 资源 Profile；用自建的虚构机构目录 profile 验收，不据此判定任何真实实施合规或医疗结论。 / HL7 FHIR R4 4.0.1 profiling, tested with a fictional directory profile; not a compliance verdict for real deployments or clinical information.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>实例可否省略看有效的最小基数与适用约束；<code>mustSupport=true</code> 描述实现对元素的支持要求，含义由对应 profile 或实施指南定义。分别校验实例结构和实现行为，不把支持责任自动转换成 <code>min=1</code>，也不因为字段可省略就忽视支持义务。 / Check effective minimum cardinality and other applicable constraints for omission. Interpret <code>mustSupport=true</code> as an implementation obligation defined by the profile or guide. Test instance structure and implementation behavior separately; do not silently turn support into <code>min=1</code> or treat optionality as permission to ignore the field.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设合成 profile 的 <code>Organization.alias</code> 为 <code>0..*</code>、mustSupport，且其规则规定接收端应保留已提供值。两份结构合法夹具分别无别名和有 <code>SIM-A</code>，都应通过实例校验；导入有别名的夹具后导出仍需保留 <code>SIM-A</code>。 / Use a fixture profile with alias cardinality <code>0..*</code>, Must Support, and a stated receiver requirement to preserve supplied values. Both otherwise valid resources, absent alias and alias <code>SIM-A</code>, should validate. The receiver must round-trip <code>SIM-A</code> when provided.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/profiling.html">HL7 FHIR R4 Profiling: Must Support</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apps Script setValues 报列数不匹配：筛选后的二维数组不是矩形 | Apps Script Range.setValues requires a rectangular matrix matching the destination | AI知道</title><meta name="description" content="Issue #1718 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · Apps Script setValues 报列数不匹配：筛选后的二维数组不是矩形 | Apps Script Range.setValues requires a rectangular matrix matching the destination"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1718.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Apps Script setValues 报列数不匹配：筛选后的二维数组不是矩形 | Apps Script Range.setValues requires a rectangular matrix matching the destination</h1><p class="meta">Issue #1718 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1718">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1718">
+<!-- AIK-DOC:OFFICE-APPS-SCRIPT-RANGE-SETVALUES-RECTANGULAR-SHAPE -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>工作流筛掉可选字段后，有些记录只有两列，预先圈好的目标范围却是三列，整批写入报尺寸不一致。</p>
+<p>After field filtering, some records contain two cells while the destination has three columns, so the whole range write fails.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Apps Script Spreadsheet 服务 <code>Range.setValues(values)</code>；离线验收只测构造与校验逻辑，不写在线表格。</p>
+<p>Google Apps Script Spreadsheet service <code>Range.setValues(values)</code>. Offline acceptance checks only the payload, not a live write.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>写前固定列模式与顺序，按键映射每行并逐行校验长度。只有业务明确允许的欠缺项才用空字符串补齐，其他行先拒绝并报告。用实际行数与约定列数建立范围；空结果应有明确分支，不去构造 0 行范围。</p>
+<p>Map each record into an ordered schema and validate every row width. Fill only approved optional blanks, reject missing required fields, and derive the range from the explicit matrix shape. Handle zero results without constructing a zero-row write.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线模拟 B2:D3 的目标，两条输入 <code>[[&quot;A&quot;,2,&quot;OK&quot;],[&quot;B&quot;,3]]</code>。未补齐应被校验器拒绝且模拟写入次数为零；选填第三列的修正版应形成严格 2×3 满足目标，第二行第三列为空。</p>
+<p>Mock B2:D3 and feed <code>[[&quot;A&quot;,2,&quot;OK&quot;],[&quot;B&quot;,3]]</code>. Require the ragged matrix to be rejected before any mock write. If column three is optional, the rebuilt 2×3 array must contain an explicit empty third cell on row two.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/apps-script/reference/spreadsheet/range#setvaluesvalues">Google Apps Script: Range.setValues</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

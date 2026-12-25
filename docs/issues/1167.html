@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VTK 先写平移再写缩放，模型原点却没跟着放大 | vtkTransform composition depends on PreMultiply or PostMultiply | AI知道</title><meta name="description" content="Issue #1167 · AI软件与工程 · 机械与工业仿真 · 有文档依据，本站未实测 · VTK 先写平移再写缩放，模型原点却没跟着放大 | vtkTransform composition depends on PreMultiply or PostMultiply"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1167.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>VTK 先写平移再写缩放，模型原点却没跟着放大 | vtkTransform composition depends on PreMultiply or PostMultiply</h1><p class="meta">Issue #1167 · AI软件与工程 · 机械与工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1167">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1167">
+<!-- AIK-DOC:ENG-VTK-TRANSFORM-PREPOSTMULTIPLY-ORDER -->
+<p>AI软件与工程 · 机械与工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>导出工程网格时依次调用 <code>Translate</code> 和 <code>Scale</code>，结果看起来像对坐标先缩放、再平移。 / A VTK transform assembled as Translate then Scale applies them to points in the opposite order under the default mode.</p>
+<h2>适用环境 / Environment</h2>
+<p>VTK 9.x <code>vtkTransform</code>，使用齐次列向量意义下的组合矩阵与 <code>TransformPoint</code>，非游戏引擎坐标约定。 / VTK 9.x vtkTransform, composed homogeneous transforms and TransformPoint.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 <code>PreMultiply</code> 用 <code>M=M*A</code> 追加操作，所以新操作在点上先发生。若要调用顺序等于实际作用顺序，从 identity 开始显式使用 <code>PostMultiply()</code>，或按既定矩阵约定调整调用顺序。比较已知点和最终矩阵，不用包围盒看着差不多充数。 / Choose and document the multiplication mode before appending operations; verify the point mapping rather than assuming call order.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个空变换均调用 <code>Translate(10,0,0)</code> 再 <code>Scale(2,1,1)</code>，仅改变 Pre/PostMultiply 模式。对 <code>(1,0,0)</code>，默认先缩放再平移结果应为 <code>(12,0,0)</code>；PostMultiply 应为 <code>(22,0,0)</code>，并检查其他轴不变。 / Assert x=12 versus x=22 for the same calls on two fresh transforms.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://vtk.org/doc/nightly/html/classvtkTransform.html">VTK vtkTransform::PreMultiply and PostMultiply</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

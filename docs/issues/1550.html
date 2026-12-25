@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 接口成功响应仍被旧解析器拒绝，OperationOutcome 的 success 是 R5 码 | FHIR R5 OperationOutcome success is not an allowed R4 severity | AI知道</title><meta name="description" content="Issue #1550 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 接口成功响应仍被旧解析器拒绝，OperationOutcome 的 success 是 R5 码 | FHIR R5 OperationOutcome success is not an allowed R4 severity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1550.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 接口成功响应仍被旧解析器拒绝，OperationOutcome 的 success 是 R5 码 | FHIR R5 OperationOutcome success is not an allowed R4 severity</h1><p class="meta">Issue #1550 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1550">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1550">
+<!-- AIK-DOC:MED-FHIR-OPERATIONOUTCOME-R5-SUCCESS-R4-BINDING -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>合成目录验证返回 <code>OperationOutcome</code>，传到旧版解析器被标为严重级别未知。HTTP 成功不解释字段为何被拒绝。 / An outcome from an R5 catalog validator parses as JSON but fails an R4 bound-code check.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1 与 R5 5.0.0 的系统操作结果，不含临床工作流数据。 / FHIR R4 and R5 system-operation outcomes; no clinical workflow data.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>确认两端版本后再查值集。R5 新增 <code>issue.severity=success</code>，且 <code>issue.code</code> 也有 R5 专属新增值；R4 的 severity 不接受 success。兼容层应显式识别版本并校验目标结构；对无法无损表示的结果，保留源版本与原值并报转换差异，不把成功自动改成 error，也不只替换一个字段就宣称转换完成。 / Validate against the declared release. If a gateway must cross releases, account for both required bindings and report any non-equivalent mapping rather than silently changing the outcome.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线构造 R5 的 <code>severity=success, code=success</code>，和 R4 的 <code>severity=information, code=informational</code>。各自版本应通过对应的值约束；前者直接走 R4 会被识别为不受支持，而不是被统计成操作失败。 / Test both release-specific fixtures and reject an unconverted cross-release success without reporting a false underlying failure.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/operationoutcome.html">HL7 R4 OperationOutcome</a></li>
+<li><a href="https://hl7.org/fhir/R5/operationoutcome.html">HL7 R5 OperationOutcome and release changes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

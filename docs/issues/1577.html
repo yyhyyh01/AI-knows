@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astropy 打开 FITS 没报错，不能把数据校验记成通过 | An Astropy FITS open is not a verified CHECKSUM or DATASUM | AI知道</title><meta name="description" content="Issue #1577 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · Astropy 打开 FITS 没报错，不能把数据校验记成通过 | An Astropy FITS open is not a verified CHECKSUM or DATASUM"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1577.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Astropy 打开 FITS 没报错，不能把数据校验记成通过 | An Astropy FITS open is not a verified CHECKSUM or DATASUM</h1><p class="meta">Issue #1577 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1577">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1577">
+<!-- AIK-DOC:MED-ASTROPY-FITS-CHECKSUM-OPEN-NOT-VERIFIED -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>归档脚本把 <code>fits.open()</code> 能解析当作数据完整性验收，没有查看每个 HDU 是否带校验字段或校验状态。 / A readable FITS file is recorded as integrity-checked despite no checksum check.</p>
+<h2>适用环境 / Environment</h2>
+<p>Astropy <code>astropy.io.fits</code>，本地生成的合成图像 FITS；不验证来源身份。 / Local synthetic FITS files; no authenticity claims.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>写出对照用 <code>checksum=True</code> 生成标记，读回启用 <code>fits.open(..., checksum=True)</code>，单独记录校验警告；校验失败可只产生警告，并非必须抛异常。对每个预期 HDU 区分通过、缺字段和失败，<code>verify()</code> 的格式合规也不等价于这个数据完整性检查。FITS 校验只用于发现文件损坏，不证明谁生成了文件。 / Enable verification explicitly; validate all required HDUs and keep absent and failed checks distinct.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对同一合成 <code>2×3</code> 图写两份输出，一份保存 CHECKSUM/DATASUM，另一份默认不写。预期前者校验通过，后者仍可读但记为‘无校验’，不是通过。再用模拟校验告警做负对照，验证验收不放行。 / Accept the checked fixture and ensure absent or failed checks are not labeled passed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.astropy.org/en/stable/io/fits/usage/verification.html">Astropy FITS verification options and checksums</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

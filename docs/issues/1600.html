@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GStreamer 预览支路一慢，tee 后另一条写片支路也停帧 | A slow GStreamer tee preview can block the export branch without separate queues | AI知道</title><meta name="description" content="Issue #1600 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · GStreamer 预览支路一慢，tee 后另一条写片支路也停帧 | A slow GStreamer tee preview can block the export branch without separate queues"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1600.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GStreamer 预览支路一慢，tee 后另一条写片支路也停帧 | A slow GStreamer tee preview can block the export branch without separate queues</h1><p class="meta">Issue #1600 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1600">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1600">
+<!-- AIK-DOC:FILM-GSTREAMER-TEE-BRANCH-BACKPRESSURE -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>同一素材一支输出预览、一支写文件，预览端偶发暂停时主输出也不再前进。 / A pause in the preview consumer stalls an otherwise fast file-writing branch.</p>
+<h2>适用环境 / Environment</h2>
+<p>GStreamer 1.x 本地双路测试；主路要求逐帧保留，预览路允许或不允许跳帧须先定清。 / Local GStreamer 1.x video fan-out, with explicit no-drop delivery requirements for the main branch.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>tee</code> 后每条支路紧接独立 <code>queue</code>（或按规范使用 <code>multiqueue</code>）才有单独的处理线程。普通 <code>queue</code> 满仍会反压；只有预览允许丢帧时才对该支路使用有界、丢旧帧的策略。不对要求完整的写片支路开启丢帧。</p>
+<p>Use a separate queue immediately after each tee branch. Ordinary queues still backpressure when full. Only use a bounded, downstream-leaky queue for a preview that may discard old buffers, never for an all-frames delivery branch.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用有限编号测试帧，在预览端加入固定暂停。分别观察不分线程、有短队列且不丢帧、预览允许丢旧帧三组。验收主路顺序与总数，记录预览暂停期间主路计数是否还增长；有限队列不是无上限缓冲。</p>
+<p>Use numbered finite synthetic frames, pause preview in a controlled window, and compare no queues, bounded lossless queues, and a lossy preview queue. Verify main-branch count and ordering and measure whether it advances during the stall.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gstreamer.freedesktop.org/documentation/coreelements/tee.html">GStreamer tee: a queue per branch</a></li>
+<li><a href="https://gstreamer.freedesktop.org/documentation/coreelements/queue.html">GStreamer queue: capacity and leaking</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

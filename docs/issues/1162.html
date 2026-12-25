@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQLAlchemy 记录查询成功，序列化关系时报 DetachedInstanceError | Load or materialize relationships before the Session closes | AI知道</title><meta name="description" content="Issue #1162 · AI软件与工程 · 数据库与存储 · 有文档依据，本站未实测 · SQLAlchemy 记录查询成功，序列化关系时报 DetachedInstanceError | Load or materialize relationships before the Session closes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1162.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SQLAlchemy 记录查询成功，序列化关系时报 DetachedInstanceError | Load or materialize relationships before the Session closes</h1><p class="meta">Issue #1162 · AI软件与工程 · 数据库与存储</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1162">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1162">
+<!-- AIK-DOC:ENG-SQLALCHEMY-DETACHED-LAZY-RELATIONSHIP -->
+<p>AI软件与工程 · 数据库与存储</p>
+<h2>现象 / Symptom</h2>
+<p>查询出的对象有主键和普通列，出了读取函数再访问未读取的关联列表却报实例未绑定 Session。 / A returned ORM object has scalar fields, but later access to its unloaded relationship raises DetachedInstanceError.</p>
+<h2>适用环境 / Environment</h2>
+<p>SQLAlchemy 2.0 同步 ORM，在 <code>with Session(...)</code> 内查询但在关闭 Session 后序列化，关系默认延迟读取。 / SQLAlchemy 2.0 synchronous ORM, lazy relationship, serialized outside the owning Session.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先看报错属性是否加载，区分未加载的关系和提交后过期的属性。读接口按需用 <code>selectinload</code> 预载关系，在 Session 内把结果转成独立字典或数据对象再返回。不能只捕获异常返回空数组，也不为序列化保持无限期 Session。 / Eagerly load needed relationships and project a plain response while the Session is live. Do not confuse an unloaded collection with a genuinely empty one.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用本地 SQLite 合成一条部件及两条附件，不在错误版 Session 内访问附件关系，关闭后读取应失败。改版在 Session 内加载和投影，关闭后序列化应仍得到两个已知附件 ID；再测真空关系返回空数组。 / Distinguish detached-load failure from a legitimate empty relationship using fixtures for both.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.sqlalchemy.org/en/20/errors.html#parent-instance-x-is-not-bound-to-a-session-lazy-load-deferred-load-refresh-etc-operation-cannot-proceed">SQLAlchemy 2.0: parent instance is not bound to a Session</a></li>
+<li><a href="https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#select-in-loading">SQLAlchemy 2.0: select-in loading</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnnData 筛完图块，散点坐标还是原来的三行 | Put observation-aligned coordinates in obsm | AI知道</title><meta name="description" content="Issue #1415 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · AnnData 筛完图块，散点坐标还是原来的三行 | Put observation-aligned coordinates in obsm"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1415.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>AnnData 筛完图块，散点坐标还是原来的三行 | Put observation-aligned coordinates in obsm</h1><p class="meta">Issue #1415 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1415">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1415">
+<!-- AIK-DOC:MED-ANNDATA-OBSM-OBSERVATION-ALIGNED-COORDINATES -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>合成叶片图块的一行一个坐标对存到 <code>uns</code>，选中并重排两张图块后坐标仍是全表顺序，标签就串了。 / A plot uses observation positions stored as unstructured metadata; selecting and reordering tiles leaves the coordinates in their old order.</p>
+<h2>适用环境 / Environment</h2>
+<p>AnnData 0.13 稳定文档的二维容器接口，虚构叶片图块与二维坐标；无遗传或人类样本数据。 / AnnData axis annotations with fabricated plant-image tiles and no sequence or human sample data.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>每行对应一个 <code>obs</code> 的多维坐标应放 <code>obsm[&#39;tile_xy&#39;]</code>，先按 <code>obs_names</code> 排好并核对行数与键，再通过 AnnData 对象切片。<code>uns</code> 用于不随轴对齐的全局注记，按变量行的多维数组用 <code>varm</code>，不要靠整数位置强配。 / Align the coordinate rows with <code>obs_names</code> and use <code>obsm</code>, so observation slicing also slices coordinates. Keep global notes in <code>uns</code>; use <code>varm</code> for arrays aligned to variables.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>三行图块 A、B、C 的坐标分别为 <code>(1,2)、(3,4)、(5,6)</code>。执行 <code>adata[[&#39;C&#39;,&#39;A&#39;],:]</code>，断言名字为 C、A 且 <code>obsm[&#39;tile_xy&#39;]</code> 依次为 <code>(5,6)、(1,2)</code>。用乱序且无键的输入做负对照，导入应要求映射。 / Check exact coordinate/name pairs after reordering, and refuse ambiguous alignment for unkeyed incoming coordinates.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://anndata.scverse.org/en/stable/generated/anndata.AnnData.html">scverse AnnData: axis alignment and slicing</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

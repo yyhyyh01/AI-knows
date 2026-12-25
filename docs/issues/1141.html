@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CadQuery 装配板孔设在工作平面 (0,0)，生成后却没在偏置端面中心 | CadQuery workplane defaults to the projected prior origin, not the selected face center | AI知道</title><meta name="description" content="Issue #1141 · AI软件与工程 · 机械与电气设计 · 有文档依据，本站未实测 · CadQuery 装配板孔设在工作平面 (0,0)，生成后却没在偏置端面中心 | CadQuery workplane defaults to the projected prior origin, not the selected face center"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1141.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CadQuery 装配板孔设在工作平面 (0,0)，生成后却没在偏置端面中心 | CadQuery workplane defaults to the projected prior origin, not the selected face center</h1><p class="meta">Issue #1141 · AI软件与工程 · 机械与电气设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1141">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1141">
+<!-- AIK-DOC:ENG-CADQUERY-PROJECTED-WORKPLANE-ORIGIN -->
+<p>AI软件与工程 · 机械与电气设计</p>
+<h2>现象 / Symptom</h2>
+<p>CadQuery 装配板孔设在工作平面 (0,0)，生成后却没在偏置端面中心。 / CadQuery workplane defaults to the projected prior origin, not the selected face center.</p>
+<h2>适用环境 / Environment</h2>
+<p>CadQuery 2.x，类参考文档中支持 <code>Workplane.workplane(centerOption=...)</code>，选中一张平面端面。 / CadQuery 2.x with the documented Workplane.workplane center options on a planar face.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 <code>ProjectedOrigin</code> 是在选中的端面平面上投影原点，投影值不必等于该端面中心。若设计定义孔在均匀平面端面的面积中心，用 <code>centerOption=&#39;CenterOfMass&#39;</code>；若有明确装配基准或要求包围盒中心，应保留该基准或选择对应选项，而不是一律把坐标改到质心。 / Select the origin that matches the drawing datum instead of assuming default workplane zero means face center.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用二维轮廓在固定 XY 平面建立一块实体，使平面端面中心 (20,10) 而原工作面原点为 (0,0)。检查默认投影坐标与端面中心不同；改用 <code>CenterOfMass</code> 后，测孔轴在该平面的 XY 投影应在设定公差内等于 (20,10)。 / Check face-center and hole-axis coordinates on a synthetic offset plate.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cadquery.readthedocs.io/en/latest/classreference.html#cadquery.Workplane.workplane">CadQuery Workplane.workplane class reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

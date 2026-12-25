@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChEBI 主名搜得到，同义词索引却空，下载的是 CORE 或 LITE | ChEBI CORE and LITE are not substitutes for FULL in a synonym index | AI知道</title><meta name="description" content="Issue #1571 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · ChEBI 主名搜得到，同义词索引却空，下载的是 CORE 或 LITE | ChEBI CORE and LITE are not substitutes for FULL in a synonym index"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1571.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ChEBI 主名搜得到，同义词索引却空，下载的是 CORE 或 LITE | ChEBI CORE and LITE are not substitutes for FULL in a synonym index</h1><p class="meta">Issue #1571 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1571">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1571">
+<!-- AIK-DOC:MED-CHEBI-ONTOLOGY-VARIANT-SYNONYM-INDEX -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>化学词表导入主名和关系都正常，把同义词作为搜索键后却找不到，重跑导入也没有新条目。 / Primary labels import, but a synonym index stays empty after loading a reduced ChEBI ontology.</p>
+<h2>适用环境 / Environment</h2>
+<p>EMBL-EBI ChEBI ontology，固定发布版本；离线合成词表变体，不查询或建议危化品。 / ChEBI ontology versioned import; local synthetic terminology only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>给输入清单记录版本和 FULL/CORE/LITE 变体。FULL 含同义词，CORE 去掉同义词和人工整理交叉引用，LITE 主要是名称标识与关系。需要别名检索时选能提供该字段的 FULL，在 reduced 产物缺字段时提示索引不完整；别把变体缺字段说成某个化学记录没有别名。 / Treat the ontology variant as an input contract. Use the full variant for synonym indexing or explicitly report the missing capability of a reduced artifact.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造同一编号的两套词表：FULL 含合成主名 A 和别名 B，CORE 仅保留主名。验收 B 只在 FULL 索引命中；CORE 导入显示别名未提供，不把记录结论写成“没有别名”。 / Verify variant-specific search behavior and distinguish an unavailable field from a confirmed empty one.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.ebi.ac.uk/chebi/downloads">EMBL-EBI ChEBI FULL, CORE, and LITE variants</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

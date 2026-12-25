@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go WalkDir 忽略一个 .tmp，结果同目录的 .csv 也少了 | SkipDir on a file skips the rest of its directory | AI知道</title><meta name="description" content="Issue #1149 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · Go WalkDir 忽略一个 .tmp，结果同目录的 .csv 也少了 | SkipDir on a file skips the rest of its directory"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1149.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Go WalkDir 忽略一个 .tmp，结果同目录的 .csv 也少了 | SkipDir on a file skips the rest of its directory</h1><p class="meta">Issue #1149 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1149">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1149">
+<!-- AIK-DOC:ENG-GO-WALKDIR-SKIPDIR-ON-FILE-SKIPS-SIBLINGS -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>遍历工程目录收集 CSV，回调对临时文件返回 <code>filepath.SkipDir</code> 后，部分 CSV 被悄悄漏掉。 / A WalkDir filter returns SkipDir for a temporary file, dropping later CSV siblings.</p>
+<h2>适用环境 / Environment</h2>
+<p>Go 1.16+ <code>filepath.WalkDir</code> / <code>fs.WalkDirFunc</code>，本地目录，按遍历回调选取文件。 / Go 1.16 or later, a local directory and filepath.WalkDir callback.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先处理回调传入的 <code>err</code>，再检查 <code>d.IsDir()</code>。仅当确实要剪掉整个子目录时返回 <code>SkipDir</code>；在不需要的普通文件上返回 <code>nil</code> 并且不收录路径。对非目录返回 <code>SkipDir</code> 跳过的是它所在的目录余下部分。 / Return nil for a rejected leaf and reserve SkipDir for intentional directory pruning. Check traversal errors before using the entry.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时根目录下放 <code>group/a.tmp</code>、<code>group/b.csv</code> 和 <code>keep.csv</code>。误用版会跳过后续 <code>group/b.csv</code>；修正后收录两个 CSV 且不含临时文件。目录剪枝对照单独对 <code>group</code> 返回 SkipDir，应只收录 <code>keep.csv</code>。 / Check leaf filtering and directory pruning separately against the same synthetic tree.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pkg.go.dev/io/fs#WalkDirFunc">Go fs.WalkDirFunc return values</a></li>
+<li><a href="https://pkg.go.dev/path/filepath#WalkDir">Go filepath.WalkDir traversal order</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

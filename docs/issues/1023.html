@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiCad 两个子图写了同名标签，导出网表还是两条网 | KiCad local labels do not connect across schematic sheets | AI知道</title><meta name="description" content="Issue #1023 · AI软件与工程 · 机械与电气工程 · 有文档依据，本站未实测 · KiCad 两个子图写了同名标签，导出网表还是两条网 | KiCad local labels do not connect across schematic sheets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1023.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>KiCad 两个子图写了同名标签，导出网表还是两条网 | KiCad local labels do not connect across schematic sheets</h1><p class="meta">Issue #1023 · AI软件与工程 · 机械与电气工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1023">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1023">
+<!-- AIK-DOC:ENG-KICAD-LOCAL-LABEL-CROSS-SHEET -->
+<p>AI软件与工程 · 机械与电气工程</p>
+<h2>现象 / Symptom</h2>
+<p>根图下的两个子图都把一个测试引脚标成 <code>DEMO_SIG</code>，图上名字一样，但是网表中没有连到同一组。 / Two sibling sheets use the same label text but their pins are on different nets.</p>
+<h2>适用环境 / Environment</h2>
+<p>KiCad 9.0，两份不同子图文件，不含全局标签或隐藏电源引脚。 / KiCad 9.0 with two different child sheets and no global or hidden power connection.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Local Label 的电气作用域是所在图纸。若连线应经过父图接口，就把各子图的该信号改为 Hierarchical Label，在父图为两张子图导入匹配的 sheet pin，再实际连线。只有希望所有图都共享同一网络时才用 Global Label。 / Expose matching hierarchical pins and wire them in the parent; use global labels only when global scope is intentional.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>每张子图放一个测试引脚，先用同名 Local Label 导出网表，确认二者未出现在同一网络的节点列表。换成层次接口并在父图连线后重导，两引脚应同网；第三张未接父图接口的同名本地网仍独立。 / Verify pin-to-net membership before and after connecting the hierarchical interfaces, not just displayed label text.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html">KiCad 9 原理图手册：跨图纸连接</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

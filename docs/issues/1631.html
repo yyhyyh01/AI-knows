@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kdenlive 同一轨两个镜头接缝做不出叠化：用 Mix，而不是跨轨合成 | Kdenlive same-track cuts need a Mix, not a cross-track composition | AI知道</title><meta name="description" content="Issue #1631 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · Kdenlive 同一轨两个镜头接缝做不出叠化：用 Mix，而不是跨轨合成 | Kdenlive same-track cuts need a Mix, not a cross-track composition"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1631.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Kdenlive 同一轨两个镜头接缝做不出叠化：用 Mix，而不是跨轨合成 | Kdenlive same-track cuts need a Mix, not a cross-track composition</h1><p class="meta">Issue #1631 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1631">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1631">
+<!-- AIK-DOC:FILM-KDENLIVE-MIX-SAME-TRACK-EDIT -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>两个镜头已经放在同一轨且首尾相接，拖跨轨转场后还是硬切，或转场跟下面的轨不对。 / Two shots meet on one track, but adding a cross-track composition does not dissolve between those neighbors.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kdenlive 桌面版，当前版本有 Mix（Same-track Transition）；两个镜头源文件在剪辑点两侧都有余帧。 / Kdenlive with same-track Mix support, using adjacent clips with sufficient source handles.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在两段的接缝双击添加 Mix（也可按 U 后检查落在哪个接缝）。用普通叠化时选相应 Mix，保留剪辑点周围实际源帧；跨轨覆盖才用 Composition。若显示不能应用，先检查源出点后和源入点前有没有够用的余帧。</p>
+<p>Double-click the join to add a Mix, or use U and verify which join it chose. Keep real source handles around the edit and select the intended simple dissolve. Use a Composition when the overlap is between tracks instead.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>同一轨放红、蓝两个无声片段，每段源素材多留一秒。只做这一处叠化：起始一侧为红、结束一侧为蓝、中部同时有红蓝贡献；在另一轨放不透明绿测试层确认转场没意外选到它。</p>
+<p>Use red and blue silent clips on one track with a second of spare source frames. In a simple dissolve, the result is red before the mix, blue after it, and contains both contributions in the middle, without bringing in a hidden green test track.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kdenlive.org/en/compositing/transitions/mixes.html">Kdenlive Manual: Mixes / Same-track Transitions</a></li>
+<li><a href="https://docs.kdenlive.org/en/compositing/transitions.html">Kdenlive Manual: Transitions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

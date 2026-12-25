@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmsh 网格点数正确，按 tag-1 取坐标却越界 | Sparse mesh tags are identifiers, not array offsets | AI知道</title><meta name="description" content="Issue #1264 · AI软件与工程 · 机械与电气设计 · 有文档依据，本站未实测 · Gmsh 网格点数正确，按 tag-1 取坐标却越界 | Sparse mesh tags are identifiers, not array offsets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1264.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gmsh 网格点数正确，按 tag-1 取坐标却越界 | Sparse mesh tags are identifiers, not array offsets</h1><p class="meta">Issue #1264 · AI软件与工程 · 机械与电气设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1264">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1264">
+<!-- AIK-DOC:ENG-GMSH-SPARSE-NODE-TAGS-NOT-ARRAY-INDEX -->
+<p>AI软件与工程 · 机械与电气设计</p>
+<h2>现象 / Symptom</h2>
+<p>导入 MSH 后节点数正确，连通性也有值，但用 <code>nodeTag-1</code> 索引坐标数组时越界或拼出错位单元。 / The mesh has the expected node count, yet indexing coordinates with <code>nodeTag-1</code> fails or produces the wrong element.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gmsh API 和 MSH 4.1，节点标签可能不连续、不排序；处理自己造的离线表面网格。 / Gmsh APIs and MSH 4.1, using a synthetic surface mesh whose node tags need not be contiguous or ordered.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>getNodes()</code> 返回标签和同序 XYZ 三元组，<code>getElements()</code> 的连通性引用标签，不是该数组下标。建立 tag→行号映射，对缺失引用或重复的节点定义显式报错；转成下游的稠密索引时保留原标签映射，别排序一边丢掉另一边的对应关系。 / Pair each <code>getNodes()</code> tag with the corresponding XYZ triple, then resolve connectivity tags through that mapping. Reject duplicate node definitions or unresolved references. When producing dense indices, preserve the original mapping rather than sorting coordinates and tags independently.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成标签 10、50、80 的一阶三角形，坐标放在 (0,0)、(1,0)、(0,1)。预期按 tag-1 的负例越界；显式映射三点均命中且面积为 0.5，重排读取顺序也不变。另加未知 tag 的坏连通性，必须报错。 / Build a linear triangle with tags 10, 50 and 80 and known area 0.5. Direct indexing must fail the fixture; mapping preserves the element and area even with reordered node records. A connectivity reference to an unknown tag must be rejected.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gmsh.info/doc/texinfo/gmsh.html">Gmsh：MSH format 与 mesh API</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

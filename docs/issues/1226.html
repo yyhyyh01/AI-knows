@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go 事务已开始，里面调用 db.QueryRowContext 却等到超时 | The only pooled connection is held by the transaction | AI知道</title><meta name="description" content="Issue #1226 · AI软件与工程 · 数据库与数据工程 · 有文档依据，本站未实测 · Go 事务已开始，里面调用 db.QueryRowContext 却等到超时 | The only pooled connection is held by the transaction"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1226.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Go 事务已开始，里面调用 db.QueryRowContext 却等到超时 | The only pooled connection is held by the transaction</h1><p class="meta">Issue #1226 · AI软件与工程 · 数据库与数据工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1226">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1226">
+<!-- AIK-DOC:ENG-GO-SQL-POOL-ONE-CONNECTION-OUTSIDE-TX -->
+<p>AI软件与工程 · 数据库与数据工程</p>
+<h2>现象 / Symptom</h2>
+<p>给批处理连接池限为一个连接后，事务里的辅助查询只在连接宽松时正常。 / A helper called inside a transaction stalls at a one-connection pool limit.</p>
+<h2>适用环境 / Environment</h2>
+<p>Go 1.23+ database/sql，支持事务与上下文取消的本地驱动，SetMaxOpenConns(1)，查询经由同一个 sql.DB。 / A local database/sql driver with bounded connection pooling and context support.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>事务占用一个连接，db.QueryRowContext 在事务外请求另一个，不能随事务一起看到未提交记录，也可能一直等。需要同一原子操作的查询调用 tx.QueryRowContext；把 tx 或窄查询接口传给辅助函数，最后 Commit，错误时 Rollback。扩大池不是事务一致性修复。 / Route operations participating in the transaction through sql.Tx rather than trying to enlarge the pool.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时数据库先建表，开始事务插入 id=4，不提交。固定短上下文对照 db.QueryRowContext(...).Scan 应因等连接失败；用仍有效的独立上下文调用 tx.QueryRowContext 应读到 4。回滚后在事务外确认 id=4 不存在。 / Check the deadline, visibility inside the transaction, and rollback separately.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://go.dev/doc/database/manage-connections#setting-the-maximum-number-of-open-connections">Go：连接池上限与等待</a></li>
+<li><a href="https://go.dev/doc/database/execute-transactions#best-practices">Go：执行事务与不要混用 DB 方法</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

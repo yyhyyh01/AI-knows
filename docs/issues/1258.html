@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySQL 拼接工件编号列表，查询成功但末尾被截掉 | GROUP_CONCAT is capped by a byte limit | AI知道</title><meta name="description" content="Issue #1258 · AI软件与工程 · 数据库与存储 · 有文档依据，本站未实测 · MySQL 拼接工件编号列表，查询成功但末尾被截掉 | GROUP_CONCAT is capped by a byte limit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1258.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>MySQL 拼接工件编号列表，查询成功但末尾被截掉 | GROUP_CONCAT is capped by a byte limit</h1><p class="meta">Issue #1258 · AI软件与工程 · 数据库与存储</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1258">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1258">
+<!-- AIK-DOC:ENG-MYSQL-GROUP-CONCAT-BYTE-LIMIT-TRUNCATES -->
+<p>AI软件与工程 · 数据库与存储</p>
+<h2>现象 / Symptom</h2>
+<p>导出报告里的计数显示有多条工件，<code>GROUP_CONCAT</code> 按分隔符拼出的字段却少了编号或以半个编号结尾。 / An export reports multiple items, but its concatenated ID list is incomplete or ends partway through a token.</p>
+<h2>适用环境 / Environment</h2>
+<p>MySQL 8.4，直接读 <code>GROUP_CONCAT</code> 的字符串，字段只用于内部展示或工程报表。 / MySQL 8.4 reading <code>GROUP_CONCAT</code> for an engineering report or internal display.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查当前连接的 <code>@@session.group_concat_max_len</code>、字节长度和查询警告，别只凭 SQL 成功判断完整。已知小列表可在专用会话设足够的有限 cap，并留意 <code>max_allowed_packet</code>；需要完整且可能很长时，查询带稳定顺序的明细行，在消费者端流式组装，而不是提高全局上限。 / Inspect the session cap, output byte length and warnings. For bounded lists use an adequate session-only cap subject to <code>max_allowed_packet</code>. For potentially large complete exports, select ordered rows and assemble them at the consumer rather than raising a server-wide limit.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时库用三个 4 字节 ASCII 编号 <code>AB01</code>、<code>AB02</code>、<code>AB03</code>，有序拼接长度应是 14 字节。会话 cap 为 8 时断言不完整；cap 为 64 时对照完整结果 <code>AB01,AB02,AB03</code>。检查总记录仍为 3，并在查询完立即查看警告。 / In a scratch session concatenate three ordered four-byte ASCII IDs. An 8-byte cap must yield incomplete text, while a 64-byte cap yields <code>AB01,AB02,AB03</code> (14 bytes). Confirm the row count remains three and inspect warnings immediately after the aggregate.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_group-concat">MySQL 8.4：GROUP_CONCAT 报文和长度限制</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

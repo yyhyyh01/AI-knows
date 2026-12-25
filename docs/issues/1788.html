@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phaser 重开关卡后奖章提示叠加：在 Scene shutdown 取消外部监听 | Detach external Phaser listeners on scene shutdown, not only destroy | AI知道</title><meta name="description" content="Issue #1788 · AI游戏 · 事件与生命周期 · 有文档依据，本站未实测 · Phaser 重开关卡后奖章提示叠加：在 Scene shutdown 取消外部监听 | Detach external Phaser listeners on scene shutdown, not only destroy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1788.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Phaser 重开关卡后奖章提示叠加：在 Scene shutdown 取消外部监听 | Detach external Phaser listeners on scene shutdown, not only destroy</h1><p class="meta">Issue #1788 · AI游戏 · 事件与生命周期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1788">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1788">
+<!-- AIK-DOC:GAME-PHASER-SCENE-RESTART-EXTERNAL-LISTENER -->
+<p>AI游戏 · 事件与生命周期</p>
+<h2>现象 / Symptom</h2>
+<p>每次 create 都订阅一次全局事件，关卡重启后一个假奖章消息触发多次 HUD 更新。</p>
+<p>Each create subscribes to a global emitter, so one medal event updates the HUD multiple times after scene restarts.</p>
+<h2>适用环境 / Environment</h2>
+<p>Phaser 3.90.0；Scene 会停止后重启，业务事件发射器比场景运行周期更长。</p>
+<p>Phaser 3.90.0, with a scene that stops and restarts and an emitter that outlives one run.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>shutdown 结束本次运行，不等同永久 destroy。对在 create 注册到持久 emitter 的监听，存下 handler 和上下文，在场景 shutdown 清理时按同一事件名、引用和上下文注销；下一次运行再注册。不要清空该发射器上其他场景的监听。</p>
+<p>Shutdown ends one active run without permanently destroying the scene. Save the original handler and context and unsubscribe that exact handler from the persistent emitter on shutdown. Resubscribe on the next run; do not clear unrelated listeners.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在离线场景循环重启三次，每次运行后从持久发射器发一个合成事件，要求活跃场景每次只更新一次；场景停运期间发事件不得更新，另一场景的独立监听不能被清除。</p>
+<p>Restart the offline scene three times, emitting one synthetic event after each start. Require one update per active run, no update while stopped, and no loss of an unrelated listener on the same emitter.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.phaser.io/api-documentation/3.90.0/class/scenes-systems#shutdown">Phaser 3.90.0：Scene Systems shutdown</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

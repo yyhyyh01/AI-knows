@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dplyr left_join 把两条没有设备编号的记录也连上了 | Use na_matches = never when missing dplyr keys must not match | AI知道</title><meta name="description" content="Issue #1116 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · dplyr left_join 把两条没有设备编号的记录也连上了 | Use na_matches = never when missing dplyr keys must not match"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1116.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>dplyr left_join 把两条没有设备编号的记录也连上了 | Use na_matches = never when missing dplyr keys must not match</h1><p class="meta">Issue #1116 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1116">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1116">
+<!-- AIK-DOC:ENG-DPLYR-LEFT-JOIN-NA-MATCHES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>两张工程清单都有空的设备编号。合并后，无编号测量行被分配到参考表里的另一条无编号记录。 / A measurement with no device ID unexpectedly receives metadata from another unidentified row.</p>
+<h2>适用环境 / Environment</h2>
+<p>R 4.x、dplyr 1.1.x，本地 data.frame 或 tibble；匹配规则规定缺失 ID 不参与关联。 / R 4.x with dplyr 1.1.x on local data frames; missing IDs are not valid matches.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>本地 dplyr 连表默认允许 NA 与 NA 匹配。给 left_join 指定明确 join key 和 na_matches = &#39;never&#39;，并在事后将缺 ID 的数据作为缺口单独计数。标识是空字符串等占位符时，应按输入合同先归一，不可指望 NA 选项自动识别。 / Set explicit keys and na_matches = &#39;never&#39; when missing keys represent unknown identities; normalize agreed missing tokens before the join.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>左表含 A 和 NA，右表含 A→OK 与 NA→UNASSIGNED。默认合并应把 UNASSIGNED 带给 NA 行；改后该行仍保留但右侧字段为 NA，A 仍映射为 OK；核对输出始终为 2 行。 / Verify the row with a real ID still joins, the missing-key row remains unmatched, and the row count stays unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">dplyr：Mutating joins · na_matches</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

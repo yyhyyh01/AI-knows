@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h5py 对 dataset 连续索引赋值，文件重开还是旧值 | A chained h5py assignment only edits the in-memory slice | AI知道</title><meta name="description" content="Issue #1038 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · h5py 对 dataset 连续索引赋值，文件重开还是旧值 | A chained h5py assignment only edits the in-memory slice"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1038.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>h5py 对 dataset 连续索引赋值，文件重开还是旧值 | A chained h5py assignment only edits the in-memory slice</h1><p class="meta">Issue #1038 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1038">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1038">
+<!-- AIK-DOC:ENG-H5PY-DOUBLE-INDEX-WRITE-TEMPORARY-ARRAY -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>写 <code>dset[row][col] = value</code> 没报错，但重新打开 HDF5 后该格没更新，程序误把该数据写入判成成功。 / A chained index assignment completes without changing the stored dataset.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.14，二维 HDF5 Dataset，文件以可写方式打开，按单个坐标修改。 / h5py 3.14, a writable two-dimensional dataset and one scalar update.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>第一次索引把行读成普通 NumPy 数组，第二次索引修改的是该数组；需用 <code>dset[row, col] = value</code> 让赋值直接访问 Dataset。若必须在内存编辑整行，应把编辑后的行写回，且不要覆盖其他写入者的更新。 / Use a single dataset selection or deliberately write the modified slice back.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>创建 <code>(2,3)</code> 的全零整型测试文件。先只对 <code>(1,2)</code> 做链式写入 17、关闭重开，应仍为 0；然后合并索引写 17、关闭重开，应为 17，另外5个格仍应是0。 / Reopen the file for both arms and verify the target and unchanged cells.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.h5py.org/en/3.14.0/high/dataset.html#multiple-indexing">h5py 3.14：Multiple indexing</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

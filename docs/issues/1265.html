@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiCad 贴片 CSV 整块偏移，板上相对间距却是对的 | Position export may use page origin rather than drill/place origin | AI知道</title><meta name="description" content="Issue #1265 · AI软件与工程 · 机械与电气设计 · 有文档依据，本站未实测 · KiCad 贴片 CSV 整块偏移，板上相对间距却是对的 | Position export may use page origin rather than drill/place origin"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1265.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>KiCad 贴片 CSV 整块偏移，板上相对间距却是对的 | Position export may use page origin rather than drill/place origin</h1><p class="meta">Issue #1265 · AI软件与工程 · 机械与电气设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1265">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1265">
+<!-- AIK-DOC:ENG-KICAD-POS-CSV-DRILL-PLACE-ORIGIN-OFFSET -->
+<p>AI软件与工程 · 机械与电气设计</p>
+<h2>现象 / Symptom</h2>
+<p>器件行数、单位和器件之间的间距正确，但导出的坐标整块偏了，和校对用的板上基准点对不齐。 / Placement rows and component spacing are correct but the full coordinate set is translated from the board datum used for review.</p>
+<h2>适用环境 / Environment</h2>
+<p>KiCad 9 PCB Editor 的 Component Placement CSV，上层器件、同单位、同一坐标轴约定。 / KiCad 9 PCB Editor component-placement CSV, comparing top-side parts in consistent units and axis conventions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确认用于导出的基准，不把网格零点和制造零点当同一个。在编辑器设置 Drill/Place File Origin，再在这份位置文件输出中勾选 Use drill/place file origin，确认配套输出的原点约定相同。若现象不是同一平移，还要另查单位、镜像和转角，不手工给整表硬减一个猜的偏移。 / Check the export datum: grid, page and drill/place origins are separate. Set the drill/place datum and enable it for the placement output when that is the agreed datum. Separately check units, mirroring and rotation if the mismatch is not uniform translation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>只建一块离线练习板，两个上层封装加一个基准标记；以不同于页面原点的位置设钻孔/贴装原点。分别导出两份 CSV，换算到同轴向后两个器件的平移应相同、相对距离不变；正确选项下落在基准上的封装应是 (0,0)。不送生产。 / On a disposable board place two top-side footprints and set an off-page datum at one anchor. Export both origin choices. After accounting for axis conventions, the translations must agree for both rows, interfootprint spacing must stay fixed, and the datum anchor must export as (0,0) in the selected mode.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#component-placement-files">KiCad 9：Component placement files / file origin</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

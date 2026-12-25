@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vegan 给两块样地算 Shannon，却输出三个值 | Set vegan diversity MARGIN for transposed site-by-species tables | AI知道</title><meta name="description" content="Issue #1469 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · vegan 给两块样地算 Shannon，却输出三个值 | Set vegan diversity MARGIN for transposed site-by-species tables"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1469.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>vegan 给两块样地算 Shannon，却输出三个值 | Set vegan diversity MARGIN for transposed site-by-species tables</h1><p class="meta">Issue #1469 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1469">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1469">
+<!-- AIK-DOC:MED-VEGAN-DIVERSITY-SITE-MARGIN -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>导入时把植物物种做成行、样地做成列，<code>diversity()</code> 默认沿行计算，结果和样地索引不匹配。 / The diversity calculation runs on the species dimension rather than the site dimension.</p>
+<h2>适用环境 / Environment</h2>
+<p>R vegan 的 <code>diversity(index=&quot;shannon&quot;)</code>；两块虚构样地和三个虚构植物类群。 / Offline plant-count matrix and vegan diversity, not pathogen or genetic analysis.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在入口明确矩阵轴含义：样地是行则用 <code>MARGIN=1</code>；样地已在列则用 <code>MARGIN=2</code> 或先统一转置成样地为行。输出不只核数量，还要和样地名逐一对齐，不能仅把结果改名。 / Select the margin representing sample sites and retain site identifiers alongside the resulting diversity vector.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>样地 A 计数 <code>[3,0,0]</code>，B 为 <code>[2,2,0]</code>。将两组放到列，用 <code>MARGIN=2</code>，应得到对应 A 的 0、B 的 ln(2)；结果只有两个，且与未转置按行计算一致。 / Compare the transpose-aware result against an explicit site-by-species control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://vegandevs.github.io/vegan/reference/diversity.html">vegan diversity reference: MARGIN and Shannon formula</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

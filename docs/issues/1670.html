@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GStreamer pngenc 批量抽帧只输出第一张：snapshot 在首帧后发 EOS | GStreamer pngenc snapshot ends a PNG-sequence export after its first frame | AI知道</title><meta name="description" content="Issue #1670 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · GStreamer pngenc 批量抽帧只输出第一张：snapshot 在首帧后发 EOS | GStreamer pngenc snapshot ends a PNG-sequence export after its first frame"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1670.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GStreamer pngenc 批量抽帧只输出第一张：snapshot 在首帧后发 EOS | GStreamer pngenc snapshot ends a PNG-sequence export after its first frame</h1><p class="meta">Issue #1670 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1670">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1670">
+<!-- AIK-DOC:FILM-GSTREAMER-PNGENC-SNAPSHOT-PREMATURE-EOS -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>输入的多个视频帧都可预览，接 pngenc 和流水号输出后只有第一张 PNG，未看到解码错误。</p>
+<p>Input frames decode, but a numbered PNG export finishes with just the first file and no decode error.</p>
+<h2>适用环境 / Environment</h2>
+<p>GStreamer 1.x，pngenc 后跟 multifilesink，管线从旧的单张快照预设改为序列。</p>
+<p>GStreamer 1.x pngenc into multifilesink with a preset inherited from a single-image capture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>pngenc 的 snapshot=true 在编码一张图后就发 EOS。改为 snapshot=false，用含流水号的 location 并由上游决定何时结束。单张截图确需自动终止时才保留 snapshot；名字必须与当前作业隔离，旧文件不能当成本轮输出。</p>
+<p>Set snapshot=false for an image sequence because snapshot=true ends the stream after one encoded frame. Use a numbered destination and let the source determine EOS. Keep snapshot mode for intentionally single-frame work and use clean output locations.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>使用含红绿蓝三帧的本地输入。分别在两个空目录运行 snapshot=true 和 false，其余相同。文件数应为 1 和 3，后一份按编号解码要读到红绿蓝顺序，不能仅以运行返回成功作验收。</p>
+<p>Send three local red, green and blue frames through two fresh destinations. The snapshot control should write one file and the sequence run three; reopen the latter to verify the colors and order.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gstreamer.freedesktop.org/documentation/png/pngenc.html#pngenc:snapshot">GStreamer pngenc: snapshot and end-of-stream</a></li>
+<li><a href="https://gstreamer.freedesktop.org/documentation/multifile/multifilesink.html">GStreamer multifilesink: numbered file location</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

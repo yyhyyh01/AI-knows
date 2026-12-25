@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 引用了机构的历史版本，查看旧记录却显示新名称 | Resolve an _history reference without falling back to the latest resource | AI知道</title><meta name="description" content="Issue #1472 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 引用了机构的历史版本，查看旧记录却显示新名称 | Resolve an _history reference without falling back to the latest resource"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1472.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 引用了机构的历史版本，查看旧记录却显示新名称 | Resolve an _history reference without falling back to the latest resource</h1><p class="meta">Issue #1472 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1472">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1472">
+<!-- AIK-DOC:MED-FHIR-REFERENCE-VREAD-CACHE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>查看旧的目录变更记录，里面指向 <code>Organization/demo/_history/1</code>，界面却显示稍后改过的新名称。 / A historical directory reference is resolved to the current organization name.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 (4.0.1) <code>Reference.reference</code> 与 REST <code>vread</code>；本地目录缓存与两版虚构机构。 / R4 literal resource reference resolution with two synthetic server versions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把路径中的 <code>/_history/{vid}</code> 当引用的一部分。带版本的引用按原服务器、资源类型、逻辑 ID、版本联合查缓存；服务支持时走 <code>vread</code>。该版本缺失或不可取时返回未解析，而不是无声回退到当前对象。这里的 <code>vid</code> 是服务器资源修订号，不是术语制品的业务版本。 / Preserve the revision in the cache key and call version-specific read when supported; leave an unavailable revision unresolved.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设旧版名称 <code>Room A</code>、新版 <code>Room B</code>。分别解析带 <code>/_history/1</code> 与不带版本的引用，预期得到 A 与 B；移掉旧版后只能出现明确缺失，不得返回 B。 / Assert both cache entries and a distinct missing-version outcome in the stub.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/references.html#literal">FHIR R4: literal references</a></li>
+<li><a href="https://hl7.org/fhir/R4/http.html#vread">FHIR R4: vread</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

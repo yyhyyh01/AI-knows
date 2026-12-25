@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pypdf 改了 /Title，PDF 属性或索引器仍显示旧标题 | pypdf document information and XMP titles must be checked separately | AI知道</title><meta name="description" content="Issue #1696 · AI办公 · PDF与文档自动化 · 有文档依据，本站未实测 · pypdf 改了 /Title，PDF 属性或索引器仍显示旧标题 | pypdf document information and XMP titles must be checked separately"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1696.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>pypdf 改了 /Title，PDF 属性或索引器仍显示旧标题 | pypdf document information and XMP titles must be checked separately</h1><p class="meta">Issue #1696 · AI办公 · PDF与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1696">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1696">
+<!-- AIK-DOC:OFFICE-PYPDF-TITLE-INFO-VS-XMP-CHANNELS -->
+<p>AI办公 · PDF与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>脚本写入 <code>/Title</code> 后自己的检查通过，另一个从 XMP 读标题的工具仍拿到旧标题。</p>
+<p>A script updates the PDF Info title successfully, but a consumer that reads XMP still sees the previous value.</p>
+<h2>适用环境 / Environment</h2>
+<p>pypdf 7.x，项目需要两个标题元数据来源一致，只处理用户授权的输出副本。</p>
+<p>pypdf 7.x with an explicit contract to keep the two title channels consistent, on an authorized output copy.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>reader.metadata</code> 和 <code>reader.xmp_metadata</code> 返回不同的元数据结构。按交付协议同时更新 Info 的 <code>/Title</code> 与 XMP <code>dc_title</code> 的适用语言键；保留其他语言键和字段，不把一次写入当自动同步。不同阅读器优先级不同，不猜它实际读哪一处。</p>
+<p>Read Info and XMP separately. If both are part of the contract, align <code>/Title</code> and the relevant XMP <code>dc_title</code> language entries without erasing unrelated metadata. Do not assume a particular consumer’s precedence.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>先造一页 PDF，同时写 <code>/Title=Old</code> 与 XMP <code>x-default=Old</code>。仅更新 Info 的负例重开应只改前者；在修正版同时更新给定的 XMP 键后，要求两处均为 <code>Report A</code>。</p>
+<p>Create a scratch one-page PDF with an Old title in both Info and XMP x-default. Reopen an Info-only update and check that the XMP control still says Old, then update both channels in a separate output and require <code>Report A</code> in both.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pypdf.readthedocs.io/en/stable/user/metadata.html">pypdf: regular and XMP metadata readers/writers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

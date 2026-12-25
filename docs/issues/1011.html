@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node 批处理的子进程输出截断，中文字符数明明没超 | execFile maxBuffer counts bytes, not characters | AI知道</title><meta name="description" content="Issue #1011 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Node 批处理的子进程输出截断，中文字符数明明没超 | execFile maxBuffer counts bytes, not characters"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1011.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Node 批处理的子进程输出截断，中文字符数明明没超 | execFile maxBuffer counts bytes, not characters</h1><p class="meta">Issue #1011 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1011">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1011">
+<!-- AIK-DOC:ENG-NODE-EXECFILE-BYTE-LIMIT-TRUNCATES-OUTPUT -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>小样本正常，大一点或含多字节字符时回调有错误，输出末尾缺失。 / A buffered child run fails or truncates output even though the character count looks small.</p>
+<h2>适用环境 / Environment</h2>
+<p>Node.js 22 LTS，<code>child_process.execFile</code> 收集 stdout/stderr，UTF-8 文本；只启动自己写的本地测试程序。 / Node.js 22, buffered execFile output from a local fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>maxBuffer</code> 按 stdout 或 stderr 的字节计。如果预期输出有明确上限，可设与该上限匹配的限制并把错误当失败；无固定上限时，用 <code>spawn</code> 分流消费两条输出，等流结束和进程退出后验收。不要把截断的输出当完整结果。 / Bound small buffered output, or drain streams and verify completion for larger runs.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地子进程只写 512 个 <code>字</code> 字符（UTF-8 为 1,536 字节，不带换行）。<code>maxBuffer: 1024</code> 预期报错；设为 2,048 时应成功，<code>Buffer.byteLength(stdout, &#39;utf8&#39;)</code> 恰为 1,536，内容与夹具一致。 / Compare failure and byte-exact success with two explicit limits.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nodejs.org/download/release/latest-jod/docs/api/child_process.html#maxbuffer-and-unicode">Node.js 22：maxBuffer 与 Unicode</a></li>
+<li><a href="https://nodejs.org/download/release/latest-jod/docs/api/child_process.html#child_processexecfilefile-args-options-callback">Node.js 22：execFile</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

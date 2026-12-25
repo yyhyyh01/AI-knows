@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sheets API 取 Data 工作表却读成同名命名范围 | Sheets unquoted A1 notation can resolve to a named range instead of a sheet | AI知道</title><meta name="description" content="Issue #1685 · AI办公 · 表格接口 · 有文档依据，本站未实测 · Sheets API 取 Data 工作表却读成同名命名范围 | Sheets unquoted A1 notation can resolve to a named range instead of a sheet"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1685.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Sheets API 取 Data 工作表却读成同名命名范围 | Sheets unquoted A1 notation can resolve to a named range instead of a sheet</h1><p class="meta">Issue #1685 · AI办公 · 表格接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1685">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1685">
+<!-- AIK-DOC:OFFICE-SHEETS-A1-SHEET-NAMED-RANGE-SHADOW -->
+<p>AI办公 · 表格接口</p>
+<h2>现象 / Symptom</h2>
+<p>工作簿里早有 Data 工作表，新建同名命名范围后，接口传 <code>Data</code> 返回另外一块数据且没有报错。</p>
+<p>A values read for <code>Data</code> returns a different block after someone defines a named range with the same name as the tab.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Sheets API v4，应用用 A1 形式指定输入区，用户可创建命名范围。</p>
+<p>Google Sheets API v4 with A1 input scopes in a workbook that permits named ranges.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>未加引号的单名称有歧义。生成含明确工作表和单元格的 A1 字符串，例如 <code>&#39;Data&#39;!A1:B2</code>，也可在命名治理上避免和命名范围重名。若确实希望读取命名范围，保持单独参数，不混用两种引用。</p>
+<p>Generate an explicit quoted tab and cell span when the destination is a worksheet, such as <code>&#39;Data&#39;!A1:B2</code>. Keep named-range lookup a separate input type and avoid collisions where practical.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线准备 Data!A1 的样本值 <code>SHEET</code>、Summary!A1 的样本值 <code>NAMED</code>，命名范围 Data 指向 Summary!A1。合同样本分别返回 <code>NAMED</code>（<code>Data</code>）与 <code>SHEET</code>（<code>&#39;Data&#39;!A1</code>）；回归检查发出的请求区间和取回标记。</p>
+<p>Mock Data!A1=<code>SHEET</code> and Summary!A1=<code>NAMED</code>, with a named range Data pointing to Summary!A1. Verify <code>Data</code> resolves to the named fixture while the explicit <code>&#39;Data&#39;!A1</code> request selects the sheet fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/sheets/api/guides/concepts">Google Sheets API concepts: A1 notation and name collisions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

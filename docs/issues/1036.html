@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyVista 给 ImageData 填单元值，数组长度明明对却报错 | ImageData dimensions count points, not cells | AI知道</title><meta name="description" content="Issue #1036 · AI软件与工程 · 工业与化工仿真 · 有文档依据，本站未实测 · PyVista 给 ImageData 填单元值，数组长度明明对却报错 | ImageData dimensions count points, not cells"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1036.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PyVista 给 ImageData 填单元值，数组长度明明对却报错 | ImageData dimensions count points, not cells</h1><p class="meta">Issue #1036 · AI软件与工程 · 工业与化工仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1036">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1036">
+<!-- AIK-DOC:ENG-PYVISTA-IMAGEDATA-DIMENSIONS-CELL-DATA -->
+<p>AI软件与工程 · 工业与化工仿真</p>
+<h2>现象 / Symptom</h2>
+<p>用 <code>(nx,ny,nz)</code> 个单元的三维数组创建 <code>ImageData</code>，把数组 shape 直接当 <code>dimensions</code>，赋给 <code>cell_data</code> 时长度不匹配。 / The source array has one value per cell, but the grid was constructed with the same number of points on each axis.</p>
+<h2>适用环境 / Environment</h2>
+<p>PyVista 0.49.x，三维均匀规则网格，原数组轴顺序是 X、Y、Z，数据是体单元值。 / PyVista 0.49.x, volumetric cell-centered data on a regular XYZ grid.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>dimensions</code> 定义的是顶点数量。此三维场用 <code>np.array(values.shape) + 1</code> 建网格，并按 VTK 的 X 最快顺序 <code>values.flatten(order=&#39;F&#39;)</code> 写入 <code>cell_data</code>。如果数据本来位于网格节点，才用不加 1 的尺寸与 <code>point_data</code>。 / Build point dimensions from the desired cell counts, and keep point- and cell-associated arrays separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>(2,3,1)</code> 的单元数组、原点0、间距1，输出网格应有 <code>(3,4,2)</code> 个点维度、24 个点、6 个单元。数值令 <code>v[i,j,k]=i+10*j+100*k</code>，核对 <code>(1.5,0.5,0.5)</code> 的单元值为 1，不能只把长度调到通过。 / Assert topology and an asymmetric cell-center mapping.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.pyvista.org/examples/00-load/create_uniform_grid.html">PyVista：Creating a Uniform Grid</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

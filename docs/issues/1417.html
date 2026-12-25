@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RDKit 纯 SMILES 列多了尾部字段，仍返回分子 | Set parseName and allowCXSMILES for a strict plain-SMILES field | AI知道</title><meta name="description" content="Issue #1417 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · RDKit 纯 SMILES 列多了尾部字段，仍返回分子 | Set parseName and allowCXSMILES for a strict plain-SMILES field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1417.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RDKit 纯 SMILES 列多了尾部字段，仍返回分子 | Set parseName and allowCXSMILES for a strict plain-SMILES field</h1><p class="meta">Issue #1417 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1417">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1417">
+<!-- AIK-DOC:MED-RDKIT-SMILES-STRICT-NAME-CX-PARSER -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>输入契约要求一格只放纯 SMILES，数据错列把后面的文字拼了进去；默认解析仍返回分子，因而验证器误判整格合规。 / A plain-SMILES field gets trailing text from a shifted input column. The default parser can consume it as a name instead of failing the field check.</p>
+<h2>适用环境 / Environment</h2>
+<p>RDKit 2026.09 文档中的 Python <code>Chem.SmilesParserParams</code>；仅解析水的表格占位结构，不做制备、推断配方或实物实验。 / RDKit Python parsing, with a harmless water token used solely as a format fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>只在输入规范明确不支持名称或 CXSMILES 扩展时，构建 <code>SmilesParserParams</code> 同时设 <code>parseName=False</code> 与 <code>allowCXSMILES=False</code>，把解析失败作为格式错误处理。若字段实际允许 CX 扩展或名称，另设带对应语义的入口，不用严格模式删合法内容。 / Disable both optional parsers only for a plain-SMILES field contract. Keep separate validated input paths for formats that actually allow a name or CXSMILES.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>O</code> 和 <code>O stray-column</code> 两格：默认入口可能接受第二格并读成 <code>_Name</code>，严格入口应接受前者、拒绝后者，并给第二格保留行定位。 / The plain token must still parse; the trailing-text row must be rejected by the strict importer and reported at its input row.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rdkit.org/docs/RDKit_Book.html#reading-molecule-names">RDKit Book: reading molecule names and optional CXSMILES parsing</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

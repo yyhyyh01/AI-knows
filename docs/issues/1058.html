@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java Stream.toList 能返回数据，后续 add 却抛 UnsupportedOperationException | Java Stream.toList returns an unmodifiable list | AI知道</title><meta name="description" content="Issue #1058 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Java Stream.toList 能返回数据，后续 add 却抛 UnsupportedOperationException | Java Stream.toList returns an unmodifiable list"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1058.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Java Stream.toList 能返回数据，后续 add 却抛 UnsupportedOperationException | Java Stream.toList returns an unmodifiable list</h1><p class="meta">Issue #1058 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1058">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1058">
+<!-- AIK-DOC:ENG-JAVA-STREAM-TOLIST-UNMODIFIABLE -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>把流水线输出交给需要加元素的步骤，读取正常，第一次 <code>add</code> 才失败。 / Reading the collector output succeeds, but appending an item fails at runtime.</p>
+<h2>适用环境 / Environment</h2>
+<p>JDK 21，<code>java.util.stream.Stream.toList()</code>，下游确实拥有修改列表的职责。 / JDK 21, <code>Stream.toList()</code> with an intentionally mutable downstream collection.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>该返回列表不可修改；若调用方需要结构可变的列表，显式 <code>new ArrayList&lt;&gt;(stream.toList())</code>，或用 <code>Collectors.toCollection(ArrayList::new)</code> 一次构造。只读路径继续使用原结果；这不意味着元素本身深度不可变。 / Materialize an explicit mutable list only where the caller needs it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两项合成数据各建一条流。只读 <code>.toList()</code> 上的 <code>add</code> 应抛指定异常；可变列表追加第三项后，应保持原先的前两项顺序及第三项内容。 / Check mutation behavior and encounter order without depending on a particular implementation class.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#toList()">Java SE 21：Stream.toList</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

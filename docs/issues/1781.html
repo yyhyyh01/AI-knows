@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 长按确认键连续领了几次奖励：跳过 InputEventKey 回显 | Filter Godot keyboard echo for one confirmation per physical press | AI知道</title><meta name="description" content="Issue #1781 · AI游戏 · 输入与交互 · 有文档依据，本站未实测 · Godot 长按确认键连续领了几次奖励：跳过 InputEventKey 回显 | Filter Godot keyboard echo for one confirmation per physical press"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1781.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Godot 长按确认键连续领了几次奖励：跳过 InputEventKey 回显 | Filter Godot keyboard echo for one confirmation per physical press</h1><p class="meta">Issue #1781 · AI游戏 · 输入与交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1781">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1781">
+<!-- AIK-DOC:GAME-GODOT-KEYBOARD-ECHO-CONFIRM -->
+<p>AI游戏 · 输入与交互</p>
+<h2>现象 / Symptom</h2>
+<p>在手写键盘事件处理里只判断按下，长按 Enter 会重复提交本应每次按压一次的菜单动作。</p>
+<p>A custom key handler checks only for a press, so holding Enter repeatedly submits an action meant to fire once per press.</p>
+<h2>适用环境 / Environment</h2>
+<p>Godot 4.4 InputEventKey，直接处理键盘事件的自定义菜单或交互逻辑。</p>
+<p>Godot 4.4 InputEventKey in a custom keyboard-driven menu or interaction handler.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>只接受目标键的按下事件，过滤 is_echo()；抬起事件不执行确认动作。连续移动若需要定时重复，可用游戏自己的重复策略，不依赖操作系统的键盘重复速度。对不使用键盘的设备另按其输入事件处理。</p>
+<p>Accept the intended key&#39;s pressed event only when is_echo() is false. Ignore releases for confirmation. If movement should repeat, implement its repeat cadence separately rather than depending on operating-system keyboard repeat.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>注入按下、两次带 echo 的按下、抬起、再按下一次。要求确认计数为 2，换一个无关键不增加。选一条需要持续的导航动作作对照，确认它不被一次性确认规则误伤。</p>
+<p>Inject one press, two echoed presses, release, then another press. Require exactly two confirmations and none for an unrelated key. Include a continuous-navigation control to ensure the one-shot filter is not applied to that behavior.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.4/classes/class_inputeventkey.html#class-inputeventkey-property-echo">Godot 4.4：InputEventKey.echo</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

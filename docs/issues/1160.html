@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>find 能找到有空格的文件，交给 xargs 后却被拆成两个参数 | Preserve literal paths with find -print0 and xargs -0 | AI知道</title><meta name="description" content="Issue #1160 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · find 能找到有空格的文件，交给 xargs 后却被拆成两个参数 | Preserve literal paths with find -print0 and xargs -0"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1160.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>find 能找到有空格的文件，交给 xargs 后却被拆成两个参数 | Preserve literal paths with find -print0 and xargs -0</h1><p class="meta">Issue #1160 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1160">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1160">
+<!-- AIK-DOC:ENG-GNU-XARGS-WHITESPACE-BREAKS-FILE-ARGUMENTS -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>临时目录里的文件名在遍历输出中看着完整，批处理却报两个不存在的文件。 / A filename is intact in find output but becomes two arguments in the receiving command.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU findutils 4.x 的 <code>find</code> / <code>xargs</code>，本地文件名可含空格或换行，下游按 argv 接收文件。 / GNU findutils 4.x with filesystem paths passed as literal argument-vector entries.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 <code>xargs</code> 按空白解析并处理引号；仅把外层命令加引号不能解决列表分隔。把两端成对改为 <code>find … -print0 | xargs -0 …</code>，或在不需要中间管道时用 <code>find … -exec command {} +</code>。下游要逐项处理参数，不能再拼成供 shell 解释的命令行。 / Use NUL delimiters on both sides or pass the paths directly with find -exec. Do not turn the resulting argv back into shell text.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时目录创 <code>part A.txt</code> 和含一个真实换行的 <code>part\nB.txt</code>；下游只读打印 argv 的 JSON 表示，不删除或搬动文件。修正后应得到恰好两个和实际路径逐字匹配的参数（路径前缀一致），而不是按显示行数计数。 / Check exact argument values with a read-only argv dumper, including the embedded newline case.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://man7.org/linux/man-pages/man1/xargs.1.html">GNU findutils xargs manual (upstream man page)</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

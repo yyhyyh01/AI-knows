@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg cropdetect 在全幅镜头之后检测不到窄画幅黑边 | FFmpeg cropdetect keeps a previous full-frame result when reset_count is zero | AI知道</title><meta name="description" content="Issue #1647 · AI影视 · 视频后期 · 有文档依据，本站未实测 · FFmpeg cropdetect 在全幅镜头之后检测不到窄画幅黑边 | FFmpeg cropdetect keeps a previous full-frame result when reset_count is zero"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1647.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg cropdetect 在全幅镜头之后检测不到窄画幅黑边 | FFmpeg cropdetect keeps a previous full-frame result when reset_count is zero</h1><p class="meta">Issue #1647 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1647">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1647">
+<!-- AIK-DOC:FILM-FFMPEG-CROPDETECT-RESET-LARGEST-AREA -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>先输入一段满画幅镜头，后面素材明明上下有黑边，cropdetect 连续分析却仍建议全幅。</p>
+<p>A full-frame shot leaves cropdetect reporting full height in a later letterboxed shot.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg 8.x，cropdetect 的黑边检测模式，素材是已经按相同尺寸拼接的无声画面。</p>
+<p>FFmpeg 8.x cropdetect in black-border mode on silent shots sharing one raster size.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认 reset_count=0 不重置此前检测到的最大区域。需要每镜头单独建议时，在确定的切点分别运行 cropdetect；只有必须连续扫描时才按镜头长度设计重置窗口。保留去掉黑边之前的原件，避免拿逐帧波动的结果做成动态裁切。</p>
+<p>A zero reset_count retains the largest region across the scan. Analyze known shots independently for shot-specific crop candidates. If a continuous scan is mandatory, choose reset windows to suit shot lengths. Do not turn unstable detections into a moving crop without review.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 160×96 白底段和一个同尺寸、上下各 16 像素黑边的白色段，每段至少 10 帧。设 round=2，读取每段起始跳帧之后的 w/h/y；分开分析时应分别得到 h=96 和 h=64、y=16。连续默认扫描在第二段仍报全高，不应误认为黑边为空。</p>
+<p>Analyze two ≥10-frame 160×96 cards, one white edge to edge and one white with 16-pixel black bars above and below. With round=2, compare steady detections of height 96 versus height 64 at y=16 when scanned separately, against the retained full height in the default continuous scan.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#cropdetect">FFmpeg filter reference: cropdetect, skip, reset_count</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

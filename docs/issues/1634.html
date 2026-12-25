@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GStreamer 合成画面后成片变成 60 fps：角标支路也参与 compositor 帧率协商 | GStreamer compositor can choose the fastest input cadence instead of the main plate rate | AI知道</title><meta name="description" content="Issue #1634 · AI影视 · 编码交付 · 有文档依据，本站未实测 · GStreamer 合成画面后成片变成 60 fps：角标支路也参与 compositor 帧率协商 | GStreamer compositor can choose the fastest input cadence instead of the main plate rate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1634.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GStreamer 合成画面后成片变成 60 fps：角标支路也参与 compositor 帧率协商 | GStreamer compositor can choose the fastest input cadence instead of the main plate rate</h1><p class="meta">Issue #1634 · AI影视 · 编码交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1634">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1634">
+<!-- AIK-DOC:FILM-GSTREAMER-COMPOSITOR-HIGHEST-RATE-DELIVERY -->
+<p>AI影视 · 编码交付</p>
+<h2>现象 / Symptom</h2>
+<p>24 fps 正片加一个 60 fps 动效角标，合成后下游拿到 60 fps，虽然正片本身没改。 / Adding a 60-fps motion overlay changes the default output cadence of a 24-fps master.</p>
+<h2>适用环境 / Environment</h2>
+<p>GStreamer 1.x，compositor 合成两个本地 raw video 输入，下游未明确固定输出帧率。 / GStreamer 1.x compositor with two local raw-video inputs and no downstream delivery-rate constraint.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>未限定输出时，compositor 会考虑所有有效输入的能力，最快一路可成为输出速率，不把主片当唯一基准。先决定交付是 24 fps 还是保留 60 fps。需要 24 fps 时，在合成后用 videorate 和下游 24/1 caps 显式控制输出；提前统一各路速率也可减少无用的上游处理，但要验收角标时刻。</p>
+<p>The unconstrained compositor can follow the fastest active input. For a 24-fps deliverable, apply videorate plus a 24/1 constraint after the mix, or normalize inputs deliberately. Inspect the overlay timing after conversion instead of merely changing a file tag.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用同样时长的 24 fps 底片和 60 fps 方块动效，输入不含音频。记录有无整定两种图的输出 caps 和中间一秒的实际 PTS；修正版相邻帧差约 1/24 秒，且方块的出现和消失不偏出一个交付帧。</p>
+<p>Mix equal-duration silent 24- and 60-fps synthetic plates. Compare negotiated caps and timestamps inside the output. The corrected stream should have roughly 1/24-second frame intervals and preserve overlay boundaries to within one delivery frame.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gstreamer.freedesktop.org/documentation/compositor/">GStreamer compositor: output dimensions and fastest input frame rate</a></li>
+<li><a href="https://gstreamer.freedesktop.org/documentation/videorate/">GStreamer videorate: converting timestamp cadence</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

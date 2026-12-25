@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemmi 斜晶胞的 (1,0,0) 间距比 a 小，不是单位换错 | Use the oblique unit-cell metric for Gemmi d-spacing instead of an edge length | AI知道</title><meta name="description" content="Issue #1569 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · Gemmi 斜晶胞的 (1,0,0) 间距比 a 小，不是单位换错 | Use the oblique unit-cell metric for Gemmi d-spacing instead of an edge length"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1569.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Gemmi 斜晶胞的 (1,0,0) 间距比 a 小，不是单位换错 | Use the oblique unit-cell metric for Gemmi d-spacing instead of an edge length</h1><p class="meta">Issue #1569 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1569">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1569">
+<!-- AIK-DOC:MED-GEMMI-D-SPACING-OBLIQUE-CELL-NOT-EDGE -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>用非直角合成晶胞做几何验收，按直角公式计算得到 4 Å，Gemmi 对同一 (1,0,0) 报 3.464 Å。 / A synthetic oblique cell yields a plane spacing different from the corresponding direct-cell edge.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gemmi 0.7.x，晶胞几何和 hkl 元数据，不涉及真实结构或实验条件。 / Gemmi 0.7.x; purely geometric synthetic cell and hkl metadata.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>直角胞可以用简化边长公式，斜胞的倒易度量还依赖角度，不能把 a 当同方向的 d。保留六个晶胞参数，用 <code>UnitCell.calculate_d(hkl)</code>；若对照存的是 <code>calculate_1_d2</code>，单位和数义也不同。过滤零指数三元组，不把它当作普通反射。 / Use the full unit-cell metric and distinguish d from inverse squared d. Treat the orthogonal shortcut as a special case.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两组仅 γ 不同，a=4、b=5、c=6 Å，α=β=90°。对 (1,0,0)，γ=90° 的 d 应接近 4 Å，γ=60° 应接近 3.4641 Å；用 10⁻⁴ Å 容差检查，并验证非零 hkl 的 <code>1/d²</code> 与另一个接口一致。 / Verify the orthogonal and oblique controls against their distinct geometric expectations.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gemmi.readthedocs.io/en/stable/cell.html">Gemmi unit-cell geometry and calculate_d</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

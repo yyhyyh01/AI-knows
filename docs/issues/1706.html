@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LibreOffice 命令行要求导出第 2–3 页，PDF 还是整份 | LibreOffice Writer PDF CLI exports every page unless PageRange reaches the filter | AI知道</title><meta name="description" content="Issue #1706 · AI办公 · 文档转换 · 有文档依据，本站未实测 · LibreOffice 命令行要求导出第 2–3 页，PDF 还是整份 | LibreOffice Writer PDF CLI exports every page unless PageRange reaches the filter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1706.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>LibreOffice 命令行要求导出第 2–3 页，PDF 还是整份 | LibreOffice Writer PDF CLI exports every page unless PageRange reaches the filter</h1><p class="meta">Issue #1706 · AI办公 · 文档转换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1706">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1706">
+<!-- AIK-DOC:OFFICE-LIBREOFFICE-WRITER-PDF-CLI-PAGERANGE -->
+<p>AI办公 · 文档转换</p>
+<h2>现象 / Symptom</h2>
+<p>同一份报告在图形界面只导出选定页没问题，后台 <code>soffice --convert-to pdf</code> 却把全册交给后续步骤。</p>
+<p>Writer’s interactive range export works, but a background <code>soffice --convert-to pdf</code> job returns the entire packet.</p>
+<h2>适用环境 / Environment</h2>
+<p>LibreOffice 26.8 官方帮助文档线，Writer PDF 导出；示例引号用于 POSIX shell。Windows 的参数转义不同。</p>
+<p>LibreOffice 26.8 documentation baseline for Writer PDF export. The example uses POSIX shell quoting; Windows quoting differs.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>将范围作为 <code>writer_pdf_Export</code> 的字符串属性传入，并让过滤器与整段 JSON 始终同属一个参数：<code>&#39;pdf:writer_pdf_Export:{&quot;PageRange&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;value&quot;:&quot;2-3&quot;}}&#39;</code>。用 CLI 时别依赖上次 UI 的选择；脚本调用也可直接传参数数组，避免二次解析。</p>
+<p>Pass <code>PageRange</code> as the string filter property on <code>writer_pdf_Export</code>. Keep the filter and JSON in one argument; with an argv-based runner pass the argument value without shell quoting. Do not assume a prior UI range applies to a headless invocation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时目录生成四页空白测试文档，每页放不同标签 <code>PAGE A</code> 至 <code>PAGE D</code>。默认导出预期四页；导出 2–3 后必须正好两页且只能提取到 B、C 的标签。检查实际页标签，不能只检查进程退出。</p>
+<p>Build a scratch document with pages labelled <code>PAGE A</code> through <code>PAGE D</code>. Compare a four-page default export with the requested range; the latter must have exactly two pages, with labels B and C only.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.libreoffice.org/latest/en-US/text/shared/guide/pdf_params.html">LibreOffice Help: PDF filter parameters and PageRange</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

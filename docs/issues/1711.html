@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-pptx 遇到模板主题色时读 font.color.rgb 报 AttributeError | python-pptx theme colors are scheme references, not explicit RGB values | AI知道</title><meta name="description" content="Issue #1711 · AI办公 · 演示文稿 · 有文档依据，本站未实测 · python-pptx 遇到模板主题色时读 font.color.rgb 报 AttributeError | python-pptx theme colors are scheme references, not explicit RGB values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1711.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-pptx 遇到模板主题色时读 font.color.rgb 报 AttributeError | python-pptx theme colors are scheme references, not explicit RGB values</h1><p class="meta">Issue #1711 · AI办公 · 演示文稿</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1711">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1711">
+<!-- AIK-DOC:OFFICE-PYTHON-PPTX-THEME-COLOR-RGB-ATTRIBUTEERROR -->
+<p>AI办公 · 演示文稿</p>
+<h2>现象 / Symptom</h2>
+<p>相同的品牌色看起来一样，脚本读取某个文本运行的 <code>.font.color.rgb</code> 却报错；手工填 RGB 的另一份模板可以读。</p>
+<p>A color audit can read one template with explicit RGB, but <code>.font.color.rgb</code> fails on a run that uses a theme color.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-pptx 1.0.0，PPTX 文本颜色需保留可编辑主题语义，或明确另做渲染色报告。</p>
+<p>python-pptx 1.0.0 on PPTX runs where color may be an explicit value, a theme reference or inherited.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按 <code>.color.type</code> 分支；RGB 才直接读 <code>.rgb</code>，SCHEME 记录 <code>.theme_color</code> 和 <code>.brightness</code>，<code>None</code> 则记录未在该层定义。若一定要得到实际显示色，应通过主题和继承链解析并验证，而不是给非 RGB 一律填黑色。</p>
+<p>Branch on <code>color.type</code>. Read <code>.rgb</code> for RGB, record the theme slot and brightness for SCHEME, and preserve an unset value as inherited/unspecified. A rendered RGB value needs explicit theme and inheritance resolution; do not silently substitute black.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为合成 PPTX 的三段文字分别写固定 RGB、Accent 1 加亮度调整、不设置颜色。要求导出三个不同类型；主题项仍保存 Accent 1 和亮度，未设置项不被改成固定颜色。</p>
+<p>Create three runs: explicit RGB, Accent 1 with an adjustment, and no direct setting. Require separate audit records, with the theme slot and brightness intact and no fixed color invented for the third run.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-pptx.readthedocs.io/en/latest/api/dml.html">python-pptx: ColorFormat type, rgb and theme_color</a></li>
+<li><a href="https://python-pptx.readthedocs.io/en/latest/_modules/pptx/dml/color.html">python-pptx: ColorFormat source for unsupported rgb access</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

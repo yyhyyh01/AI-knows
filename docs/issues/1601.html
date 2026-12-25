@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GStreamer 单张片头图变视频后一直写，imagefreeze 不会按张数自动结束 | GStreamer imagefreeze has no default frame limit for a still-image slate | AI知道</title><meta name="description" content="Issue #1601 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · GStreamer 单张片头图变视频后一直写，imagefreeze 不会按张数自动结束 | GStreamer imagefreeze has no default frame limit for a still-image slate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1601.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GStreamer 单张片头图变视频后一直写，imagefreeze 不会按张数自动结束 | GStreamer imagefreeze has no default frame limit for a still-image slate</h1><p class="meta">Issue #1601 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1601">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1601">
+<!-- AIK-DOC:FILM-GSTREAMER-IMAGEFREEZE-NUM-BUFFERS-EOS -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>给成片加一秒片头，输入只有一张图，输出却没在一秒处收尾。 / A single still was expected to yield a one-second slate, but the filter continues emitting frames.</p>
+<h2>适用环境 / Environment</h2>
+<p>GStreamer 1.x <code>imagefreeze</code>，离线、无声、无其它终止机制的测试片头，显式协商输出帧率。 / GStreamer 1.x <code>imagefreeze</code> in an offline silent slate pipeline, with explicit output frame rate and no other stop policy.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>输出长度由 <code>imagefreeze</code> 的缓冲数、分段或下游结束条件决定，不由输入文件的张数决定。固定帧数片头可显式设置协商帧率与 <code>num-buffers</code>；<code>-1</code> 不设帧数上限。先确认交付帧数，再从时间目标换算。</p>
+<p>The still does not determine duration. Negotiate an output frame rate and configure <code>num-buffers</code> for a fixed frame count. The default <code>-1</code> does not impose a buffer limit, so use an explicit end condition.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给单个合成画面协商 24/1 fps 并设 <code>num-buffers=24</code>，在 sink 按缓冲计数并等 EOS。验收 24 帧内容相同，时间戳间隔约为 1/24 秒；无限组只在有超时的本地验收中观察是否超过 24 帧。</p>
+<p>Negotiate 24 fps from one synthetic graphic and set a 24-buffer limit. Count 24 identical frames, check roughly 1/24-second spacing, and require EOS. Keep the unlimited comparison bounded by a local timeout.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gstreamer.freedesktop.org/documentation/imagefreeze/index.html">GStreamer imagefreeze: rate and num-buffers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

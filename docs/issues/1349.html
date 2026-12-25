@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 清理空字段时把 Organization.active=false 也删了 | Keep false distinct from an absent FHIR active flag | AI知道</title><meta name="description" content="Issue #1349 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 清理空字段时把 Organization.active=false 也删了 | Keep false distinct from an absent FHIR active flag"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1349.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 清理空字段时把 Organization.active=false 也删了 | Keep false distinct from an absent FHIR active flag</h1><p class="meta">Issue #1349 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1349">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1349">
+<!-- AIK-DOC:MED-FHIR-R4-ORGANIZATION-ACTIVE-FALSE-OMIT -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>目录导出器用真假值来筛空字段，机构明确停用的状态重读后变成了没填。 / A serializer drops an explicit inactive state when it filters values by truthiness.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 的 <code>Organization</code> JSON；只处理虚构目录。 / R4 Organization JSON with fictional directory entries.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>active</code> 是可选布尔值，JSON 里的 <code>false</code> 是值，不是空字段。只在字段确实缺失且没有对应元素元数据时省略；用布尔序列化，不把字符串 <code>&#39;false&#39;</code> 当结果，也不强行给缺失填值。 / Serialize by presence and type, not truthiness. Preserve boolean false and, when present, primitive extension metadata; leave missing state distinguishable.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线往返三条假记录：<code>active=true</code>、<code>active=false</code>、未给 <code>active</code>。重读应分别是真、假、字段缺失；断言第二项是 JSON 布尔值，不是字符串。 / Require three distinct round-trip states and a boolean, never a string, for the false case.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/json.html#primitive">HL7 FHIR R4 JSON primitive types</a></li>
+<li><a href="https://hl7.org/fhir/R4/organization.html">HL7 FHIR R4 Organization structure</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

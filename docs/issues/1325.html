@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR $validate 返回 200，却把无效目录条目标成通过 | Inspect OperationOutcome, not just the HTTP status | AI知道</title><meta name="description" content="Issue #1325 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR $validate 返回 200，却把无效目录条目标成通过 | Inspect OperationOutcome, not just the HTTP status"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1325.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR $validate 返回 200，却把无效目录条目标成通过 | Inspect OperationOutcome, not just the HTTP status</h1><p class="meta">Issue #1325 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1325">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1325">
+<!-- AIK-DOC:MED-FHIR-VALIDATE-HTTP200-OUTCOME -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>校验工序用 HTTP 200 判定虚构场地格式合法，但响应体 <code>OperationOutcome.issue</code> 实际含 <code>error</code>。 / A directory QA stage marks an item valid from HTTP 200 even though the returned OperationOutcome has an error.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1 的 Resource <code>$validate</code>；使用离线模拟响应。 / FHIR R4 Resource $validate, using a local response fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>HTTP 200 只说明校验操作跑完。解析 <code>OperationOutcome.issue[].severity</code>：<code>fatal</code> 或 <code>error</code> 判校验失败，<code>warning</code> 留给项目策略；HTTP 请求失败或无可解析结果属于校验状态未知。通过不代表之后写入一定会成功。 / A 200 is not a validation verdict. Treat fatal/error issues as invalid, evaluate warnings by policy, and classify transport or unreadable responses as undetermined. Validation does not guarantee a later write succeeds.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 200+warning、200+error、503+无结果三组，确认分别进入带警告的结果、拒绝、未完成校验，后两种都不得给出通过标记。 / Replay 200 with warning, 200 with error, and 503 without a result. The latter two must never be marked as passed.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/operation-resource-validate.html">HL7 FHIR R4：Resource $validate 的返回格式与状态</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

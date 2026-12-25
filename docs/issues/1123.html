@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNU Make 输出目录只多了一个无关文件，所有对象又全量重编 | Use an order-only prerequisite for a GNU Make build directory | AI知道</title><meta name="description" content="Issue #1123 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · GNU Make 输出目录只多了一个无关文件，所有对象又全量重编 | Use an order-only prerequisite for a GNU Make build directory"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1123.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GNU Make 输出目录只多了一个无关文件，所有对象又全量重编 | Use an order-only prerequisite for a GNU Make build directory</h1><p class="meta">Issue #1123 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1123">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1123">
+<!-- AIK-DOC:ENG-MAKE-ORDER-ONLY-OUTPUT-DIRECTORY -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>GNU Make 输出目录只多了一个无关文件，所有对象又全量重编。 / Use an order-only prerequisite for a GNU Make build directory.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU Make 4.x；目标对象文件写进启动时可能不存在的构建子目录。 / GNU Make 4.x with generated outputs placed under a directory created by Make.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>普通前置条件既保证执行顺序，也参与基于时间的重建判断；在目录加入无关文件，目录修改时间比已有目标新时易误触发。只把输出目录放到 <code>|</code> 右边，例如 <code>build/a.o: a.c | build</code>；源文件、真正的头文件依赖留在左边，目录规则仍负责按需创建。 / Keep real content dependencies normal, and make directory creation order-only.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用本地文本复制规则代替编译器：新目录不存在时第一次能生成 <code>build/out</code>；等文件系统时间戳能区分后，在输出目录新增无关文件，第二次 Make 不执行复制；随后真的修改源文件，应只重新生成目标。 / Assert initial directory creation, no rebuild for an unrelated directory entry, and rebuild after input changes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.gnu.org/software/make/manual/html_node/Prerequisite-Types.html">GNU Make 手册：Types of Prerequisites</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

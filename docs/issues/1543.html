@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemmi 读取 CIF 文件成功，sole_block 却报错或只取第一块漏样本 | Handle multi-block CIF deliberately instead of assuming sole_block | AI知道</title><meta name="description" content="Issue #1543 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · Gemmi 读取 CIF 文件成功，sole_block 却报错或只取第一块漏样本 | Handle multi-block CIF deliberately instead of assuming sole_block"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1543.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Gemmi 读取 CIF 文件成功，sole_block 却报错或只取第一块漏样本 | Handle multi-block CIF deliberately instead of assuming sole_block</h1><p class="meta">Issue #1543 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1543">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1543">
+<!-- AIK-DOC:MED-GEMMI-CIF-MULTIBLOCK-SOLE-BLOCK-CONTRACT -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>两份材料标定信息保存在同一个 CIF 文档中；<code>sole_block()</code> 拒绝，开发者换成 <code>doc[0]</code> 后又静默丢了后半。 / The parser succeeded; a caller’s single-block assumption fails on a valid multi-block file.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gemmi 0.7.x <code>gemmi.cif.Document</code>；只用带虚构编号和晶胞标尺的 CIF 文本。 / Synthetic structural metadata, no material manufacture or biological data.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>如果输入契约要求恰一块，保留 <code>sole_block()</code> 及明确错误。如果允许多样本，从文档枚举块并按 <code>block.name</code> 建索引，或用明确块名取值；不要替换成无条件的首项访问。 / Enforce single-block scope only where required. Otherwise iterate or select by block name and keep block identity.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>data_demo_a</code>、<code>data_demo_b</code> 两块，<code>_cell_length_a</code> 分别为 4.0、7.0。多块路径应得到两个命名值，按名取 b 应为 7.0；单块路径要清楚拒绝这份双块输入。 / Check both accepted record keys plus an expected incompatible-mode error.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gemmi.readthedocs.io/en/latest/cif.html#document">Gemmi CIF Document, block names and sole_block</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

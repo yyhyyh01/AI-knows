@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR Provenance 图的来源与产物反了，按新目录条目找不到导入记录 | Keep FHIR Provenance targets separate from source entities | AI知道</title><meta name="description" content="Issue #1526 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR Provenance 图的来源与产物反了，按新目录条目找不到导入记录 | Keep FHIR Provenance targets separate from source entities"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1526.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR Provenance 图的来源与产物反了，按新目录条目找不到导入记录 | Keep FHIR Provenance targets separate from source entities</h1><p class="meta">Issue #1526 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1526">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1526">
+<!-- AIK-DOC:MED-FHIR-R4-PROVENANCE-OUTPUT-INPUT-EDGE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>目录导入器把输入说明文件写入 <code>target</code>，把产出的 <code>Organization</code> 写入 <code>entity</code>；反查新目录的来源时，图里没有正确的入边。 / Provenance ingestion reverses the input and output of a directory import.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 最终存储的 <code>Provenance</code> 记录；只用合成目录和占位文件。 / Persisted provenance for a mock directory conversion.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把产出的资源放到 <code>target[]</code>（有可靠版本时保留版本引用）；已保存的原始材料用 <code>entity[].what</code> 并保留角色信息。源没有留存时标为不可追溯，不伪造引用。不要把这个最终记录规则当成 <code>X-Provenance</code> 请求头规则。 / Use target for converted outputs and entity.what for recorded inputs. Treat the request-header form and the stored resource separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给合成输入 <code>DocumentReference/input</code> 和输出 <code>Organization/demo/_history/2</code> 建一条转换记录，查询输出应只返回这条记录和输入引用；输出另一个版本不能被误标为同一对象。 / Require the output node to resolve the original input with its stored version context.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/provenance.html">HL7 FHIR R4 Provenance: import and transform</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

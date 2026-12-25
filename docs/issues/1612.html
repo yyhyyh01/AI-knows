@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender Set Alpha 套遮罩后原来的半透明边缘反而更实，检查模式是不是 Replace Alpha | Blender Set Alpha Replace Alpha discards existing coverage instead of multiplying by the mask | AI知道</title><meta name="description" content="Issue #1612 · AI影视 · 视频后期 · 有文档依据，本站未实测 · Blender Set Alpha 套遮罩后原来的半透明边缘反而更实，检查模式是不是 Replace Alpha | Blender Set Alpha Replace Alpha discards existing coverage instead of multiplying by the mask"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1612.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Blender Set Alpha 套遮罩后原来的半透明边缘反而更实，检查模式是不是 Replace Alpha | Blender Set Alpha Replace Alpha discards existing coverage instead of multiplying by the mask</h1><p class="meta">Issue #1612 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1612">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1612">
+<!-- AIK-DOC:FILM-BLENDER-SET-ALPHA-APPLY-MASK-VS-REPLACE -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>已有透明边缘的片头图叠第二个遮罩后，原本比较淡的区域变得更实，或原透明处重新有 Alpha。 / A second matte increases opacity at an existing feathered edge because it replaces rather than gates coverage.</p>
+<h2>适用环境 / Environment</h2>
+<p>Blender 4.3 合成器 Set Alpha 节点，输入图已带透明度，希望新遮罩只能减少覆盖。 / Blender 4.3 compositor Set Alpha, with pre-existing alpha that the new mask must only restrict.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>选择 <code>Apply Mask</code> 让 RGBA 受新遮罩乘积约束；<code>Replace Alpha</code> 是将外接通道当作新 Alpha，只有要有意替换旧遮罩时才用。两种输出的 Alpha 表示不同，继续合成时和下游的输入约定对齐。</p>
+<p>Choose Apply Mask to multiply coverage. Replace Alpha substitutes the new channel and is appropriate only when the old mask is intentionally discarded. Check the downstream alpha representation separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成输入 Alpha 0.5 与固定遮罩 0.5，在节点输出读 Alpha，不从显示颜色猜。乘法组预期 0.25，替换组 0.5；另验输入 Alpha 0 的像素在乘法组仍为 0。</p>
+<p>Read the node&#39;s alpha for input alpha 0.5 and mask 0.5. Expect 0.25 with Apply Mask and 0.5 with Replace Alpha. A zero-coverage control should remain zero in the multiply path.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.3/compositing/types/color/set_alpha.html">Blender 4.3 Set Alpha node modes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

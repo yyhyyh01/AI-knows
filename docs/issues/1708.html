@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-docx 更换字体后英文字变了，中文仍沿用原来的字形 | python-docx Font.name changes Latin font slots, not an explicit East Asian font | AI知道</title><meta name="description" content="Issue #1708 · AI办公 · Word与文档自动化 · 有文档依据，本站未实测 · python-docx 更换字体后英文字变了，中文仍沿用原来的字形 | python-docx Font.name changes Latin font slots, not an explicit East Asian font"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1708.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-docx 更换字体后英文字变了，中文仍沿用原来的字形 | python-docx Font.name changes Latin font slots, not an explicit East Asian font</h1><p class="meta">Issue #1708 · AI办公 · Word与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1708">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1708">
+<!-- AIK-DOC:OFFICE-PYTHON-DOCX-EASTASIA-RFONT-UNCHANGED -->
+<p>AI办公 · Word与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>报告中同一段 <code>Report 报告</code> 的拉丁字母跟着换了样式，两个汉字却仍采用原中文字体。</p>
+<p>In a mixed <code>Report 报告</code> run, a font update changes the Latin letters while the CJK characters still use the former face.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-docx 1.2.0 / DOCX，模板或目标文字存在单独的东亚字体设置；只用有权使用的字体。</p>
+<p>python-docx 1.2.0 on DOCX whose template or run has a separate East Asian font setting. Use fonts you are authorized to use.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>Font.name</code> 的赋值设置 <code>w:ascii</code> 与 <code>w:hAnsi</code>，不自动设置 <code>w:eastAsia</code>。优先在模板或目标样式里分别配置中英文；若处理现有直设文字，检查该文字的 <code>w:rPr/w:rFonts</code> 及样式继承，按需要在目标副本显式维护 <code>w:eastAsia</code>，保留其他字体和主题字段。</p>
+<p><code>Font.name</code> writes the Latin-oriented slots, not <code>w:eastAsia</code>. Prefer a template/style with a separately specified CJK font. For directly formatted text, inspect run properties and inherited styles and update the East Asian setting only where required, preserving other attributes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用自造混排段落分别设已安装的拉丁和中文字体，负例只设 Font.name。解包查负例的东亚槽未变；修正版只在目标文字改成已选 CJK 字体，重开核对文本、非目标样式和字体槽，必要时再用同一台机器查看。</p>
+<p>Use a scratch mixed-language paragraph with distinct installed Latin and CJK faces. Inspect OOXML before and after a Font.name-only control, then verify only the intended East Asian slot changed in the corrected copy; compare text and unrelated styles as well.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-docx.readthedocs.io/en/latest/dev/analysis/features/text/font.html">python-docx: typeface slots and Font.name</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

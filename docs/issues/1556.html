@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多文件 OME-TIFF 每张 IFD 都能读，按文件名拼却交换了两层 | Resolve multi-file OME-TIFF TiffData references by UUID and IFD | AI知道</title><meta name="description" content="Issue #1556 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · 多文件 OME-TIFF 每张 IFD 都能读，按文件名拼却交换了两层 | Resolve multi-file OME-TIFF TiffData references by UUID and IFD"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1556.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>多文件 OME-TIFF 每张 IFD 都能读，按文件名拼却交换了两层 | Resolve multi-file OME-TIFF TiffData references by UUID and IFD</h1><p class="meta">Issue #1556 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1556">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1556">
+<!-- AIK-DOC:MED-OME-TIFF-MULTIFILE-UUID-IFD-RESOLUTION -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>两张人造显微层分存各自的 OME-TIFF，文件名排序和实际 Z 顺序相反；导入后像素没丢却在错误层。 / Both files decode, but sorting filenames swaps the two Z planes of a multi-file OME-TIFF series.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME-TIFF 多文件规范；本地两份合成微图，不涉及样本隐私。 / Multi-file OME-TIFF; two local synthetic images.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 <code>TiffData</code> 的平面索引和 IFD 索引，并通过其中的 UUID 对应各文件根 <code>&lt;OME UUID&gt;</code>。<code>FileName</code> 存在时是定位线索，仍核对文件 UUID；缺时从获得授权的输入集合建立 UUID 索引，遇缺件或重复 UUID 报错，不按排序猜。 / Resolve the declared file identity first, then the IFD and plane indices. Reject unresolved or conflicting identities rather than falling back to alphabetical order.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成对照里 <code>plane9.ome.tif</code> 的 IFD 0 为 Z0 值 17，<code>plane1.ome.tif</code> 的 IFD 0 为 Z1 值 29；以两个不同根 UUID 指向。验收 [17,29]，交换输入顺序不变；去掉一个文件应明确报告缺失层。 / Read the same mapped plane values in either input order and detect a missing referenced file.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openmicroscopy.org/ome-model/5.5.2/ome-tiff/specification.html#multi-file-ome-tiff">OME-TIFF multi-file specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

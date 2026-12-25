@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Europe PMC 同一个外部编号出现两次，按 id 入库时后一篇覆盖前一篇 | Key Europe PMC citation records by source and external ID | AI知道</title><meta name="description" content="Issue #1541 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · Europe PMC 同一个外部编号出现两次，按 id 入库时后一篇覆盖前一篇 | Key Europe PMC citation records by source and external ID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1541.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Europe PMC 同一个外部编号出现两次，按 id 入库时后一篇覆盖前一篇 | Key Europe PMC citation records by source and external ID</h1><p class="meta">Issue #1541 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1541">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1541">
+<!-- AIK-DOC:MED-EUROPEPMC-CROSS-SOURCE-EXTERNAL-ID -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>文献导入器把 <code>id</code> 直接当数据库主键，来自不同来源的同号记录覆盖了彼此。 / A numeric-looking identifier is treated as globally unique across source databases.</p>
+<h2>适用环境 / Environment</h2>
+<p>EMBL-EBI Europe PMC 书目搜索记录及其来源字段；纯本地模拟回复。 / Fake literature records shaped like Europe PMC result entries.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>将 <code>(source,id)</code> 一起用作来源记录标识，原样保留 ID 字符串。DOI/PMCID 之类是另外的识别或汇合字段，不要用它们猜错来源；需要合并时走另有依据的关联步骤。 / Preserve the source qualified record key, and keep cross-source matching separate from ingestion.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 <code>source=MED,id=42</code> 与 <code>source=AGR,id=42</code> 两条不同标题的纯模拟结果。期望建两条记录、按组合键各能读回；同组合键重复导入只更新同一条。 / Demonstrate no collision across namespaces and an idempotent re-import within one.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.europepmc.org/RestfulWebService">EMBL-EBI Europe PMC REST ID lists include ID and source</a></li>
+<li><a href="https://dev.europepmc.org/docs/EBI_Europe_PMC_Web_Service_40_Reference.pdf#page=43">EMBL-EBI Europe PMC reference: EXT_ID and source</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

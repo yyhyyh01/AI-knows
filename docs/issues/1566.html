@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>植物目录去掉 cf. 后把待确认记录合成确定物种 | Preserve Darwin Core identificationQualifier independently of the taxon label | AI知道</title><meta name="description" content="Issue #1566 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · 植物目录去掉 cf. 后把待确认记录合成确定物种 | Preserve Darwin Core identificationQualifier independently of the taxon label"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1566.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>植物目录去掉 cf. 后把待确认记录合成确定物种 | Preserve Darwin Core identificationQualifier independently of the taxon label</h1><p class="meta">Issue #1566 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1566">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1566">
+<!-- AIK-DOC:MED-DARWIN-CORE-IDENTIFICATION-QUALIFIER-NOT-NAME -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>离线植物观察导入把 <code>cf.</code> 混在名称里，去掉前缀后直接标成确定鉴定；两个原有不同确定性的条目被合并。 / Removing an identification qualifier during plant-name normalization makes a tentative record appear certain.</p>
+<h2>适用环境 / Environment</h2>
+<p>TDWG Darwin Core <code>identificationQualifier</code>；合成植物观察表，不含真实点位或样本。 / TDWG Darwin Core plant-observation metadata; fabricated records with no locations.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把原始鉴定文字留档，规范名称与 <code>identificationQualifier</code> 分字段处理。<code>cf.</code>、<code>aff.</code> 等描述的是鉴定方的疑问，不是物种名称的一部分，也不应被名字归一化抹掉。筛选确定记录时用明确的数据规则并保留有疑问记录，不能把字段缺失解释成已核验。 / Keep the normalized name, verbatim identification, and qualifier separate. Local confidence filters must not convert tentative or missing source metadata into a verified identification.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用同一合成名称的两条记录，一条有 <code>cf.</code>，另一条显式标注来源为已复核；两条进入同一个名称桶，但只有后者计入该项目的“已复核”统计，且原始标记可读回。 / Verify shared name lookup while preserving independent evidence and qualifier values.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dwc.tdwg.org/terms/#dwc:identificationQualifier">TDWG Darwin Core identificationQualifier</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git 能列出当前版本标签，git describe 生成版本号却用了旧标签 | git describe considers annotated tags by default, not lightweight ones | AI知道</title><meta name="description" content="Issue #1059 · AI软件与工程 · 版本控制与协作 · 有文档依据，本站未实测 · Git 能列出当前版本标签，git describe 生成版本号却用了旧标签 | git describe considers annotated tags by default, not lightweight ones"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1059.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Git 能列出当前版本标签，git describe 生成版本号却用了旧标签 | git describe considers annotated tags by default, not lightweight ones</h1><p class="meta">Issue #1059 · AI软件与工程 · 版本控制与协作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1059">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1059">
+<!-- AIK-DOC:ENG-GIT-DESCRIBE-DEFAULT-IGNORES-LIGHTWEIGHT-TAG -->
+<p>AI软件与工程 · 版本控制与协作</p>
+<h2>现象 / Symptom</h2>
+<p>发布脚本能看见 HEAD 的标签，却生成带旧标签的包版本，或在精确匹配模式下失败。 / A version script sees a tag at HEAD, but describe ignores it or reports an older release.</p>
+<h2>适用环境 / Environment</h2>
+<p>Git 2.51，历史与标签已完整取到本地；HEAD 的新标签是 lightweight，非浅克隆问题。 / Git 2.51 with available history and refs; the new tag is lightweight.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>明确发布策略：如果只承认有注释的标签，就按既有发布规范创建 annotated tag；如果轻量标签也有效，则调用 <code>git describe --tags</code>。要求提交正好被标记时再加 <code>--exact-match</code>，避免自动回退到祖先。 / Decide which tag types count for releases, and use exact matching when describing an ancestor would be wrong.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时仓库为首提交加 annotated <code>v1.0.0</code>，给下一提交加 lightweight <code>v1.1.0</code>。默认 <code>git describe --exact-match HEAD</code> 应失败；加 <code>--tags</code> 后应准确输出 <code>v1.1.0</code>。保留两次退出码，避免拿有输出当成功。 / Compare exact-match status and version text in a two-commit fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://git-scm.com/docs/git-describe">Git：git describe 的标签选择规则</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

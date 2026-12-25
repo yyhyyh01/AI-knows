@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM JSON 没有 Value，不代表图像数据为空 | Distinguish BulkDataURI from missing DICOM JSON data | AI知道</title><meta name="description" content="Issue #1403 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM JSON 没有 Value，不代表图像数据为空 | Distinguish BulkDataURI from missing DICOM JSON data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1403.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM JSON 没有 Value，不代表图像数据为空 | Distinguish BulkDataURI from missing DICOM JSON data</h1><p class="meta">Issue #1403 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1403">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1403">
+<!-- AIK-DOC:MED-DICOM-JSON-BULKDATAURI-NOT-EMPTY -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>导入器只检查 <code>Value</code>，把通过 <code>BulkDataURI</code> 或 <code>InlineBinary</code> 表示的二进制属性写成空字节。 / An importer only looks for <code>Value</code>, replacing binary attributes carried as <code>BulkDataURI</code> or <code>InlineBinary</code> with empty bytes.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.18 F.2.2，离线解析合成 DICOM JSON；示例 URI 不联网，不读真实影像。 / DICOM JSON attribute-object decoding with synthetic bytes and a local mock resolver only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按 <code>vr</code> 与合法值分支解释对象。<code>InlineBinary</code> 是内嵌 Base64，<code>BulkDataURI</code> 是指向值的引用而非 Base64，既没授权的来源也没解析结果时保留未取回状态。没有任何值成员与仍有外部引用是两个状态；不自动打开输入提供的 URI。 / Decode permitted inline binary, retain a bulk reference until an authorized resolver supplies bytes, and distinguish a pending reference from an attribute without a value member. Never auto-open an input-supplied URI.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对合成 <code>7FE00010</code>、<code>vr=OB</code> 比较 <code>InlineBinary=&#39;AQI=&#39;</code>、映射到相同两字节的本地虚构 <code>BulkDataURI</code>、仅 <code>vr</code> 三种。前两种最终字节为 <code>[1,2]</code>，第三种保留无值；去掉 mock 映射时引用必须仍可区分。 / Require byte equality for the inline and locally resolved forms, an explicit no-value state for the third, and a pending state for an unresolved reference.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part18/sect_F.2.2.html">DICOM PS3.18: DICOM JSON object structure</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

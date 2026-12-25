@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RO-Crate 的 JSON 读进来了，实验包却显示零附件 | Follow the RO-Crate metadata descriptor&#39;s about link to the Root Data Entity | AI知道</title><meta name="description" content="Issue #1496 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · RO-Crate 的 JSON 读进来了，实验包却显示零附件 | Follow the RO-Crate metadata descriptor&#39;s about link to the Root Data Entity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1496.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RO-Crate 的 JSON 读进来了，实验包却显示零附件 | Follow the RO-Crate metadata descriptor&#39;s about link to the Root Data Entity</h1><p class="meta">Issue #1496 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1496">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1496">
+<!-- AIK-DOC:MED-ROCRATE-METADATA-DESCRIPTOR-VS-ROOT -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>导入器把 <code>ro-crate-metadata.json</code> 这个 <code>CreativeWork</code> 当实验数据集根节点，继而在错的节点找不到 <code>hasPart</code>。 / The self-describing metadata file is not the crate&#39;s dataset root.</p>
+<h2>适用环境 / Environment</h2>
+<p>RO-Crate 1.1 JSON-LD，合成离线压缩包；只检查清单，不执行其中引用。 / An offline crate graph with synthetic filenames.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先按 <code>@id</code> 建图索引，定位元数据描述节点，再解析它的 <code>about</code> 指向的 Root Data Entity（常用 <code>./</code>）；从这个 Dataset 读取数据引用。不要猜 <code>@graph</code> 第一项，缺根或引用断开应作为清单错误。 / Resolve the descriptor-to-root link before treating a graph node as the dataset.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设一个 descriptor 指 <code>about={&#39;@id&#39;:&#39;./&#39;}</code>；Dataset 指向 <code>signals.csv</code>。把三个节点反转排序，预期仍找到唯一数据文件；删掉 <code>./</code> 节点应报根缺失而不是成功导入零附件。 / Check order invariance and distinguish a broken link from an empty crate.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.researchobject.org/ro-crate/specification/1.1/root-data-entity.html">RO-Crate 1.1: root dataset and metadata descriptor</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

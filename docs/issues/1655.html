@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Effects 角标跟踪未对齐：被跟踪层的 Position 不一定是合成坐标 | After Effects target.position is in parent space for a parented layer | AI知道</title><meta name="description" content="Issue #1655 · AI影视 · 视频后期 · 有文档依据，本站未实测 · After Effects 角标跟踪未对齐：被跟踪层的 Position 不一定是合成坐标 | After Effects target.position is in parent space for a parented layer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1655.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>After Effects 角标跟踪未对齐：被跟踪层的 Position 不一定是合成坐标 | After Effects target.position is in parent space for a parented layer</h1><p class="meta">Issue #1655 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1655">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1655">
+<!-- AIK-DOC:FILM-AE-LAYER-TOCOMP-PARENTED-TARGET -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>直接让独立角标读取跟踪层 Position，不加父级时正常，给跟踪层绑到 Null 后角标偏开。</p>
+<p>A separate callout tracks a layer correctly until the target is parented to a Null.</p>
+<h2>适用环境 / Environment</h2>
+<p>After Effects 桌面版，同一合成中有 2D 目标和未设父级的 2D 角标。</p>
+<p>After Effects desktop with a 2D target and an unparented 2D callout in the same composition.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>目标有父级时，Position 是父层空间。角标需要目标锚点在合成中的位置，用 target.toComp(target.anchorPoint)；输出端若也有父级，要先换到输出的父空间再赋 Position。不要把普通点当方向向量处理。</p>
+<p>Read target.toComp(target.anchorPoint) for an actual composition-space point. A target&#39;s raw Position is parent-relative when parented. If the callout also has a parent, convert the composition point into that parent&#39;s coordinates before assigning Position.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>画一个无旋转的 Null，把 Null 锚点处设在合成坐标 (80,20)，在其局部锚点右下 (15,5) 放目标。角标应落到合成 (95,25)。随后仅把 Null 右移 20 像素，角标应同步变为 (115,25)，原始 target.position 值不应变化。</p>
+<p>Set an unrotated Null&#39;s anchor location to (80,20) in the comp and place the target (15,5) from the Null anchor. Check callout at (95,25), then move only the Null by +20 x and check (115,25); raw target.position is unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://helpx.adobe.com/after-effects/desktop/work-with-expressions/expression-language-reference/expression-language-reference.html">Adobe Expression Language Reference: Position and layer space transforms</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

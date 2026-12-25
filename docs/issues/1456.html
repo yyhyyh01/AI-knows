@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOMDIR 能读目录但找不到图，Referenced File ID 被当成一个文件名 | Resolve DICOMDIR Referenced File ID as ordered components | AI知道</title><meta name="description" content="Issue #1456 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOMDIR 能读目录但找不到图，Referenced File ID 被当成一个文件名 | Resolve DICOMDIR Referenced File ID as ordered components"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1456.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOMDIR 能读目录但找不到图，Referenced File ID 被当成一个文件名 | Resolve DICOMDIR Referenced File ID as ordered components</h1><p class="meta">Issue #1456 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1456">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1456">
+<!-- AIK-DOC:MED-DICOMDIR-REFERENCED-FILEID-COMPONENTS -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>目录项给了两段 File ID，导入器只按最后一段找文件。两个子目录有同名文件时会读错。 / A basename-only lookup loses the File-set hierarchy.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3/PS3.10 文件集导入，离线合成目录和占位文件；不导入真实影像。 / Synthetic local File-set directory and fixture files only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按 <code>(0004,1500)</code> 的多值顺序，把每个组件交给媒体文件系统，用当前 File-set 根定位，不能按 UID、文件名后缀或末尾组件猜文件。没有引用的目录项不生成伪路径；找不到目标单独报错，不回退到同名对象。 / Resolve the complete ordered File ID in its own File-set; never substitute a matching basename from a different directory.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在假文件集放 <code>SET_A/IMG00001</code> 与 <code>SET_B/IMG00001</code>，内容标记分别为 A、B。两条目录记录都应解析到各自标记；删去 A 目标只应得到 A 缺失，不读 B。 / Read both expected markers and require an explicit missing result rather than a cross-directory fallback.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_F.3.2.2.html">DICOM PS3.3 Directory Information Module</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part10/sect_8.2.html">DICOM PS3.10 File IDs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

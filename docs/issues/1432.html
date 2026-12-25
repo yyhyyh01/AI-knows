@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OME-XML 通道颜色是负数却被当成无效 | Channel Color is signed 32-bit RGBA, not ARGB | AI知道</title><meta name="description" content="Issue #1432 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · OME-XML 通道颜色是负数却被当成无效 | Channel Color is signed 32-bit RGBA, not ARGB"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1432.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>OME-XML 通道颜色是负数却被当成无效 | Channel Color is signed 32-bit RGBA, not ARGB</h1><p class="meta">Issue #1432 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1432">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1432">
+<!-- AIK-DOC:MED-OME-XML-COLOR-SIGNED-RGBA -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>显微预览把 OME <code>Channel@Color</code> 当非负 RGB 整数过滤，或将最高字节当 alpha，导致白色/红色通道看不见或顺序错。 / An importer discards negative channel colors or reads an RGBA word as ARGB.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME-XML 2016-06 Channel Color 元数据；与原始显微像素强度无关。 / Synthetic display metadata only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按有符号 32 位数读取，恢复对应的 32 位位模式，再从高位到低位拆为 R、G、B、A。序列化时按该 schema 约束写有符号十进制。只改显示配色，不改图像样本值。 / Decode the signed text into its 32-bit RGBA word, and use signed decimal on output.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地元数据中 <code>-1</code> 应还原不透明白 (255,255,255,255)；<code>-16776961</code> 即 <code>0xFF0000FF</code>，应为不透明红 (255,0,0,255)。往返后颜色分量匹配且像素数组不变。 / Assert both color tuples and unchanged synthetic pixels.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/ome/ome-model/blob/master/specification/src/main/resources/released-schema/2016-06/ome.xsd">OME-XML 2016-06 schema: Channel Color and Color type</a></li>
+<li><a href="https://downloads.openmicroscopy.org/ome-files-cpp/0.1.0/docs/5/ome-xml/api/html/classome_1_1xml_1_1model_1_1primitives_1_1Color.html">OME Files Color primitive: RGBA and signed external representation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

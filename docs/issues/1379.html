@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 预览自动对比度被边框拉低 | Exclude DICOM padding in the stored-value domain | AI知道</title><meta name="description" content="Issue #1379 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 预览自动对比度被边框拉低 | Exclude DICOM padding in the stored-value domain"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1379.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 预览自动对比度被边框拉低 | Exclude DICOM padding in the stored-value domain</h1><p class="meta">Issue #1379 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1379">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1379">
+<!-- AIK-DOC:MED-DICOM-STORED-PIXEL-PADDING-INTERVAL -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成灰度图被零值及邻近填充值围住，预览统计把边框也算进去；做线性变换后才拿原 padding 值筛，又筛不掉。 / Frame borders distort the preview range, and masking the original sentinel after rescaling misses them.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 C.7.5.1.1.2，合成 MONOCHROME2 矩形栅格与线性映射。 / A synthetic MONOCHROME2 raster, not a clinical viewing workflow.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在原始存储像素域建立 padding 掩码；只有 Padding Value 时匹配单值，有 Range Limit 时匹配包含两端的范围。对非填充点求预览统计，再按需要应用变换；不要从背景外观猜测 padding，也不要把字节对齐填充与像素填充混同。 / Build a stored-value mask first and exclude only the explicitly declared padding from preview statistics.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>存储值 [-8,-7,-6,10,20]，声明 padding -8 至 -6，并对有效像素做 y=2x+5。预期正好排除三项，剩下有效显示域 [25,45]，包含边界 -8 和 -6 的两个对照都通过。 / Require exactly three excluded values and a 25–45 preview range.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.5.html">DICOM PS3.3 C.7.5.1.1.2 Pixel Padding Value and Range Limit</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

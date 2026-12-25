@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go 接口返回 202 后，后台导出立刻报 context canceled | A request context ends with ServeHTTP, not with the accepted job | AI知道</title><meta name="description" content="Issue #1248 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Go 接口返回 202 后，后台导出立刻报 context canceled | A request context ends with ServeHTTP, not with the accepted job"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1248.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Go 接口返回 202 后，后台导出立刻报 context canceled | A request context ends with ServeHTTP, not with the accepted job</h1><p class="meta">Issue #1248 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1248">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1248">
+<!-- AIK-DOC:ENG-GO-HTTP-REQUEST-CONTEXT-END-ACCEPTED-JOB -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>本地导出服务回了 202，独立队列里的生成任务刚开始就被取消；同步处理同一份输入却能完成。 / A local export handler returns 202, but the queued builder immediately sees cancellation. Running the same input synchronously works.</p>
+<h2>适用环境 / Environment</h2>
+<p>Go <code>net/http</code>，以 Go 1.22+ 为参考；只针对故意在 HTTP 请求结束之后仍应继续的已接收任务。 / Go 1.22+ <code>net/http</code>; applies to an accepted job intentionally independent of the HTTP request after acknowledgement.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查入队对象是否持有 <code>r.Context()</code>。该上下文会随 ServeHTTP 返回或连接取消而结束。同步验证、排队仍受请求取消控制；成功接收后，仅传任务所需的普通数据和标识，由受管 worker 用服务生命周期加任务超时的上下文运行。限制队列容量并处理关闭，不用一个永不取消的上下文替代所有截止期限。 / Inspect the queued job for <code>r.Context()</code>: it is cancelled when ServeHTTP returns or the client cancels. Keep request-scoped validation and enqueueing cancellable. After acceptance, pass plain job data and an identifier; let a managed worker derive its context from service shutdown and a per-job deadline. Bound and drain or cancel the queue explicitly.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>httptest.NewServer</code>、内存队列和通道栅栏，不连外部服务。确认客户端读到 202 并观察请求上下文结束后才放行 worker：旧分支因取消不写标记，新分支写一次标记；再取消服务上下文，断言另一个被阻塞的任务在测试截止前退出。 / Use <code>httptest.NewServer</code>, an in-memory queue, and a channel barrier. Release the worker only once the client has a 202 and the request context has ended. The request-bound control writes no marker; the job-bound variant writes one. Cancel the service context in a separate blocked fixture and assert exit before the test deadline.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pkg.go.dev/net/http#Request.Context">Go net/http：Request.Context</a></li>
+<li><a href="https://pkg.go.dev/context#WithTimeout">Go context：WithTimeout</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

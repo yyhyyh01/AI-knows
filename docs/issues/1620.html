@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 字卡每帧一设 width 就清空，宽度没变也会重置画笔状态 | Assigning canvas.width again clears the overlay bitmap and resets the 2D context | AI知道</title><meta name="description" content="Issue #1620 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · Canvas 字卡每帧一设 width 就清空，宽度没变也会重置画笔状态 | Assigning canvas.width again clears the overlay bitmap and resets the 2D context"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1620.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Canvas 字卡每帧一设 width 就清空，宽度没变也会重置画笔状态 | Assigning canvas.width again clears the overlay bitmap and resets the 2D context</h1><p class="meta">Issue #1620 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1620">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1620">
+<!-- AIK-DOC:FILM-CANVAS-WIDTH-SAME-VALUE-RESETS-OVERLAY -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>做分辨率自适应的字卡逐帧渲染，每次布局更新都写画布宽度，之后旧标记和混合模式突然没了。 / An overlay renderer reassigns the backing width on every layout tick and loses pixels and blend state even when the value is unchanged.</p>
+<h2>适用环境 / Environment</h2>
+<p>支持 Canvas 2D 的浏览器，本地合成像素，无自定义第三方素材。 / A browser with Canvas 2D and locally generated graphics.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先比对目标像素尺寸，只在尺寸真的变更时重设画布；真正重设后重新配置缩放、颜色和混合方式，再按场景数据重画。仅改 CSS 展示尺寸不是改 backing bitmap，交付须单独验收像素尺寸和图案。</p>
+<p>Guard backing-store assignments so unchanged dimensions do not reset the context. On a real change, restore required drawing settings and redraw from scene data. CSS layout size and the output pixel grid are separate checks.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>先在 32×16 画布画一个不透明色块，把 <code>globalAlpha</code> 设为 0.5，再分别执行无条件等值赋值和守卫式赋值。无条件组的测试像素应清空且 <code>globalAlpha</code> 回到 1；守卫组保留原像素及 0.5。</p>
+<p>On a 32×16 canvas draw an opaque patch, then set <code>globalAlpha</code> to 0.5. Compare unconditional same-width assignment with a guard. Check the pixel and alpha state after each, and recheck after a genuine resize plus redraw.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/width">MDN HTMLCanvasElement.width: assigning resets the context</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/canvas.html#the-canvas-element">WHATWG HTML canvas specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

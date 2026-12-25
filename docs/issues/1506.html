@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VTK 分块图像重叠错位，GetOrigin 不是这一块的首个点 | vtkImageData origin is at index zero, not at the minimum extent | AI知道</title><meta name="description" content="Issue #1506 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · VTK 分块图像重叠错位，GetOrigin 不是这一块的首个点 | vtkImageData origin is at index zero, not at the minimum extent"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1506.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>VTK 分块图像重叠错位，GetOrigin 不是这一块的首个点 | vtkImageData origin is at index zero, not at the minimum extent</h1><p class="meta">Issue #1506 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1506">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1506">
+<!-- AIK-DOC:MED-VTK-IMAGEDATA-NONZERO-EXTENT-PHYSICAL-ORIGIN -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>读取保留全局索引的小块时，绘图把 origin 当块左下首点，拼起来偏了一段。 / A nonzero-start image tile is placed at the origin rather than its indexed position.</p>
+<h2>适用环境 / Environment</h2>
+<p>VTK 9.6 的 vtkImageData，合成分块网格；验收使用单位方向矩阵。 / A synthetic image tile with identity direction.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>取 <code>GetExtent()</code> 的三个起始索引，用 <code>TransformIndexToPhysicalPoint</code> 变成空间坐标；不要把 extent 归零后照抄 origin。若导出新零起始网格，应重算该网格原点并保留 spacing、方向。 / Convert the actual minimum extent to physical space; if reindexing, anchor the new origin there.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>设 X extent 10..12、origin X=100、spacing X=2，预期首末点 X=120、124；重排成 extent 0..2 后，原点改为 120 才保留物理位置。 / Verify coordinates rather than validating only voxel counts.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://vtk.org/doc/nightly/release/9.6/html/classvtkImageData.html">VTK vtkImageData: GetOrigin, GetExtent and TransformIndexToPhysicalPoint</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

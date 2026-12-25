@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openFDA 标签导入按 openfda 字段筛选，记录少了一截 | Treat harmonized fields as optional enrichment | AI知道</title><meta name="description" content="Issue #1346 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · openFDA 标签导入按 openfda 字段筛选，记录少了一截 | Treat harmonized fields as optional enrichment"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1346.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>openFDA 标签导入按 openfda 字段筛选，记录少了一截 | Treat harmonized fields as optional enrichment</h1><p class="meta">Issue #1346 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1346">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1346">
+<!-- AIK-DOC:MED-OPENFDA-HARMONIZATION-MISSING-RECORD -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>ETL 把缺少 <code>openfda</code> 子对象的目录记录丢弃，报告却误写成没有对应公开记录。 / An ingest drops entries without a harmonized openfda section and mistakes unavailable enrichment for a missing source record.</p>
+<h2>适用环境 / Environment</h2>
+<p>openFDA Drug Label API 的元数据兼容性；仅离线 JSON 夹具，不能用于药物比对或决策。 / openFDA drug label metadata, with offline JSON fixtures and no clinical or medication use.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>保存来源记录，<code>openfda</code> 子对象和其字段作为可空补充。报告明确区分原始记录数、可用对照字段数、未匹配数。按协调字段查到的范围不是全集；没有经过验证的键时不做猜测匹配。 / Retain source records and track enrichment coverage separately. Queries on harmonized fields return a subset; do not invent joins for unmatched items.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在本地夹具中放两条记录，一条含 <code>openfda.brand_name</code> 的虚构值，另一条完全无 <code>openfda</code>。导入应保留 2 条，总结显示 1 条有该字段、1 条未知；未知项不得被报告成不存在。 / Keep both records, show one enriched and one unknown, and never turn unknown enrichment into absence.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://open.fda.gov/apis/openfda-fields/">openFDA：Harmonization 与缺字段覆盖范围</a></li>
+<li><a href="https://open.fda.gov/apis/drug/label/">openFDA：Drug Label API</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

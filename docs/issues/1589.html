@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kdenlive 镜头已挪到新位置，剪辑标记却还停在旧时间码 | Use clip markers for source events and timeline markers for fixed edit positions | AI知道</title><meta name="description" content="Issue #1589 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · Kdenlive 镜头已挪到新位置，剪辑标记却还停在旧时间码 | Use clip markers for source events and timeline markers for fixed edit positions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1589.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Kdenlive 镜头已挪到新位置，剪辑标记却还停在旧时间码 | Use clip markers for source events and timeline markers for fixed edit positions</h1><p class="meta">Issue #1589 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1589">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1589">
+<!-- AIK-DOC:FILM-KDENLIVE-CLIP-MARKERS-VS-TIMELINE -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>在时间尺给镜头内的闪白做了标记，普通挪动镜头后标记不跟走，复查不再对上原画面。 / A sequence-level marker was used for an event whose position belongs to the clip.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kdenlive 文档中的 Markers 与 Timeline Markers（旧称 Guides），普通移动剪辑，不使用会移动标记的批量工具。 / Clip markers versus timeline markers in a synthetic project.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>要绑在源画面上的事件，在素材或 Clip Monitor 建 clip marker；要绑在全片时码上的章节则建 timeline marker。相同素材被重复使用时，剪辑标记是同源的；只有其中一个实例需要的备注，别误改全部同源标记。 / Choose the kind of marker by the coordinate system that owns the event.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在合成黑片内第 10 帧放白闪，素材进入时间线第 40 帧时两种标记都在第 50 帧。普通移动该片 20 帧后，clip marker 应随白闪到第 70 帧，固定 timeline marker 留在 50。 / Verify source synchronization and the unchanged fixed reference separately.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kdenlive.org/en/cutting_and_assembling/markers.html">Kdenlive Markers</a></li>
+<li><a href="https://docs.kdenlive.org/en/cutting_and_assembling/guides.html">Kdenlive Timeline Markers / Guides</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

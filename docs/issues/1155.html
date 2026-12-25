@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradle SNAPSHOT 已重发，构建仍拿到上版 JAR | Gradle can reuse a cached changing module until expiry | AI知道</title><meta name="description" content="Issue #1155 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · Gradle SNAPSHOT 已重发，构建仍拿到上版 JAR | Gradle can reuse a cached changing module until expiry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1155.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gradle SNAPSHOT 已重发，构建仍拿到上版 JAR | Gradle can reuse a cached changing module until expiry</h1><p class="meta">Issue #1155 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1155">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1155">
+<!-- AIK-DOC:ENG-GRADLE-SNAPSHOT-CHANGING-MODULE-CACHE -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>同一快照坐标在测试制品库已换内容，Gradle 未报错，却继续把旧实现放进运行 classpath。 / A republished snapshot still resolves to an older JAR from the dependency cache.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gradle JVM 项目，使用 Maven 仓库解析 <code>-SNAPSHOT</code>，默认 changing-module 保留时间且未显式刷新。 / Gradle JVM dependency resolution from a Maven repository, with a changing snapshot and the default cache policy.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确认实际依赖坐标与仓库一致、构建没有启用 <code>--offline</code>，并直接标记读到的 JAR。用 <code>--refresh-dependencies</code> 重新解析以验证新制品，不把它理解为每个文件都强制重下。只有快照开发场景考虑针对性调整 <code>cacheChangingModulesFor</code>；正式发布用新的不可变版本坐标。 / Check the resolved artifact and offline mode, then refresh resolution. Scope any shorter changing-module TTL to development and use immutable coordinates for releases.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用仅本机可达的临时 Maven 仓库、相同隔离 Gradle 缓存和本机已有 Gradle。让有效快照元数据先指向版本 A，再指向内容不同的 B；在默认缓存窗口对照读取已解析 JAR 的标记，刷新后断言标记为 B。不能访问本地测试库时不要改远端。 / Change both the synthetic snapshot metadata and artifact. Compare resolved contents rather than assuming a download occurred.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.gradle.org/current/userguide/dependency_caching.html">Gradle: changing dependencies and refreshing dependencies</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

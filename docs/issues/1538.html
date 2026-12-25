@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JATS 导成网页后同一张图和公式都出现了两遍 | Render one supported representation per JATS alternatives group | AI知道</title><meta name="description" content="Issue #1538 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · JATS 导成网页后同一张图和公式都出现了两遍 | Render one supported representation per JATS alternatives group"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1538.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>JATS 导成网页后同一张图和公式都出现了两遍 | Render one supported representation per JATS alternatives group</h1><p class="meta">Issue #1538 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1538">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1538">
+<!-- AIK-DOC:MED-JATS-ALTERNATIVES-SINGLE-REPRESENTATION -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>资料转换器逐个输出 <code>alternatives</code> 的孩子，把同一图的 SVG 和 PNG 都显示出来，公式的备用文本也变成第二条公式。 / A renderer mistakes equivalent representations for separate exhibits.</p>
+<h2>适用环境 / Environment</h2>
+<p>NISO JATS Journal Publishing Tag Library 1.4；合成的网页预览器和本地图标。 / Fictional JATS documents with placeholder graphics only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把 <code>alternatives</code> 当一个逻辑对象。按输出端能力选一种主表示，保留其余作为回退与来源元数据；一旦已经选择并成功渲染，别把同组其他版本也作为独立对象输出。 / Keep representation choices and fallbacks under one object, and render exactly one supported variant.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为合成图准备 <code>&lt;alternatives&gt;</code> 内的 <code>a.svg</code> 与 <code>a.png</code> 两个占位来源。允许 SVG 的结果只渲染一项且选 SVG；仅支持 PNG 的结果也只渲染一项且选 PNG，图号不变。 / Assert representation selection and one rendered object using both viewers.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/alternatives.html">NLM JATS 1.4 alternatives element</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

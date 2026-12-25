@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mzML Base64 解码成功，数组却平白多了一倍元素 | Use each binary data array’s float precision CV term | AI知道</title><meta name="description" content="Issue #1296 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · mzML Base64 解码成功，数组却平白多了一倍元素 | Use each binary data array’s float precision CV term"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1296.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>mzML Base64 解码成功，数组却平白多了一倍元素 | Use each binary data array’s float precision CV term</h1><p class="meta">Issue #1296 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1296">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1296">
+<!-- AIK-DOC:MED-MZML-BINARY-ARRAY-FLOAT-PRECISION-CV -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>合成仪器导出的一组数组能转成字节，但一个数组读出的元素数比声明脉冲样点多一倍，数值也不对。 / A synthetic instrument export decodes to bytes, but interpreting one array doubles its declared sample count and gives incorrect values.</p>
+<h2>适用环境 / Environment</h2>
+<p>HUPO-PSI mzML 1.1，离线合成数据，只演示未压缩 <code>no compression</code> 的 32 位和 64 位浮点；需要其他编码时另由支持该算法的读取器处理。 / HUPO-PSI mzML 1.1 synthetic data, limited to uncompressed 32-bit and 64-bit float arrays. Other encodings need an appropriate decoder.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分别查看每个 <code>binaryDataArray</code> 的 CV 参数，动手前确认无压缩；<code>MS:1000521</code> 与 <code>MS:1000523</code> 分别规定小端 32 位、64 位浮点。Base64 解出字节后按对应宽度解析，并检查元素数等于该数组适用的声明长度。未知编码应报不支持，不默认套第一数组的类型。 / Read the CV terms on each binary data array, and confirm no compression for this path. <code>MS:1000521</code> and <code>MS:1000523</code> designate little-endian 32-bit and 64-bit float values. Decode Base64, then apply the declared width and check the applicable array-length metadata. Report unsupported encodings; do not reuse the first array’s type for all others.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 2 元素的 64 位数组 <code>[1.5,2.5]</code> 与 32 位数组 <code>[3.5,4.5]</code>，Base64 解包后字节数分别 16、8。正确路径应各得 2 个值，故意用 32 位解前者应被样点数量检查拦住；不运行任何仪器。 / Use a 64-bit <code>[1.5,2.5]</code> fixture and a 32-bit <code>[3.5,4.5]</code> fixture. After Base64 decode they contain 16 and 8 bytes, respectively. Require two exact samples each; intentionally treating the first as 32-bit must fail the declared-count check. No instrument is run.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/HUPO-PSI/psi-ms-CV/blob/master/psi-ms.obo">HUPO-PSI Mass Spectrometry Controlled Vocabulary</a></li>
+<li><a href="https://github.com/HUPO-PSI/mzML/tree/master/examples">HUPO-PSI mzML reference examples</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

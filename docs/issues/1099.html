@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git worktree add 同一分支时报 already checked out | Use a detached Git worktree when only inspecting a commit | AI知道</title><meta name="description" content="Issue #1099 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Git worktree add 同一分支时报 already checked out | Use a detached Git worktree when only inspecting a commit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1099.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Git worktree add 同一分支时报 already checked out | Use a detached Git worktree when only inspecting a commit</h1><p class="meta">Issue #1099 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1099">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1099">
+<!-- AIK-DOC:ENG-GIT-WORKTREE-SAME-BRANCH-DETACHED -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>想在另一个目录运行构建或查看同一分支的一份副本，git worktree add 因为该分支已被使用而拒绝。 / A second checkout for inspection or a build is rejected because the branch is already checked out.</p>
+<h2>适用环境 / Environment</h2>
+<p>Git 2.48 或更新；至少一个工作树已经检出该本地分支。 / Git 2.48 or later; the local branch is checked out in another worktree.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先用 git worktree list 找到已占用分支及路径。只需要观察同一提交时，用 git worktree add --detach &lt;新目录&gt; &lt;分支&gt;；新目录要单独提交时，从该提交新建一个独立分支。保留既有工作树，不用 --force 改写此约束。 / List worktrees. Use a detached worktree for inspecting a commit, or a separate branch for independent commits; leave the existing checkout intact.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时单提交仓库中记录主工作树的符号分支和提交号。直接用同名分支建第二棵工作树应失败；改用 --detach 后，两棵树的 rev-parse HEAD 应一致，新树不应有符号 HEAD，主树仍指向原分支。 / Verify the refused extra branch checkout and then confirm that the detached checkout shares the same commit without changing the main checkout.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://git-scm.com/docs/git-worktree">Git：git-worktree add、list 及 --detach</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

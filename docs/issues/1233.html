@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes 镜像改成 latest，imagePullPolicy 还在 IfNotPresent | A tag update does not re-default the existing pull policy | AI知道</title><meta name="description" content="Issue #1233 · AI软件与工程 · 构建与部署 · 有文档依据，本站未实测 · Kubernetes 镜像改成 latest，imagePullPolicy 还在 IfNotPresent | A tag update does not re-default the existing pull policy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1233.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Kubernetes 镜像改成 latest，imagePullPolicy 还在 IfNotPresent | A tag update does not re-default the existing pull policy</h1><p class="meta">Issue #1233 · AI软件与工程 · 构建与部署</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1233">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1233">
+<!-- AIK-DOC:ENG-KUBERNETES-IMAGE-PULL-POLICY-DOES-NOT-REDEFAULT -->
+<p>AI软件与工程 · 构建与部署</p>
+<h2>现象 / Symptom</h2>
+<p>Deployment 最初用明确版本，后来只改 image 标签，团队却误以为策略会自动变成 Always。 / Updating an existing Deployment to :latest leaves its original pull policy in place.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kubernetes apps/v1 Deployment，把 imagePullPolicy 留给创建时默认，再在原对象上仅更新 image。 / A Deployment whose pull policy was initially defaulted by the API server.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>imagePullPolicy 已保存，不随标签变化重新默认。想要确定版本时优先使用命名版本或 digest，想按既有约定每次启动检查映像时在容器模板显式设所需策略。分别核对模版策略与实际运行镜像 ID，不把更新对象当成下载结果。 / Set the policy explicitly and independently verify image identity if running containers are involved.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在一次性本地集群创建 replicas=0 的 Deployment，使用 example.invalid/demo:1，读回 IfNotPresent。只把 tag 改为 latest，预期策略仍相同；显式设 Always 后读回策略变更。副本为零，不触发镜像下载。 / Verify server-side stored values with no pulled containers.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy">Kubernetes 镜像拉取策略：创建时默认</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

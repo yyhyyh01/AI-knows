@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy solve_ivp 成功结束，却漏了两次阈值穿越 | An adaptive solver step can skip two event crossings | AI知道</title><meta name="description" content="Issue #1037 · AI软件与工程 · 工业与化工仿真 · 有文档依据，本站未实测 · SciPy solve_ivp 成功结束，却漏了两次阈值穿越 | An adaptive solver step can skip two event crossings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1037.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SciPy solve_ivp 成功结束，却漏了两次阈值穿越 | An adaptive solver step can skip two event crossings</h1><p class="meta">Issue #1037 · AI软件与工程 · 工业与化工仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1037">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1037">
+<!-- AIK-DOC:ENG-SCIPY-SOLVE-IVP-MULTIPLE-EVENTS-ONE-STEP -->
+<p>AI软件与工程 · 工业与化工仿真</p>
+<h2>现象 / Symptom</h2>
+<p>采样曲线表明一个阈值进出各一次，但 <code>solve_ivp</code> 的 <code>t_events</code> 为空；把 <code>t_eval</code> 输出采样点加密仍漏。 / The solution looks plausible while event detection misses both crossings.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy 1.15.3，RK45，连续标量事件函数，非终止事件，两个过零点之间存在可估计的最短间隔。 / SciPy 1.15.3 RK45 with a continuous non-terminal event.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>事件检测看内部积分步两端是否变号；一个步里过零两次，端点可能同号。<code>t_eval</code> 是输出采样网格，不是积分步上限。对这类事件按所需分辨率设 <code>max_step</code>，必要时分段，并用理论值或细步对照核对事件数、方向和时刻；切触不变号不在这个修法的保证范围。 / Bound internal steps or subdivide using known event scales, then verify crossings; denser output alone doesn&#39;t do it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <code>dy/dt=0</code>，<code>y0=[0]</code>，<code>t_span=(0,1)</code>，事件为 <code>(t-0.25)*(t-0.75)</code>。对照 <code>first_step=1,max_step=1</code> 同号端点可能漏检；再设 <code>first_step=0.1,max_step=0.1</code>，应有 0.25、0.75 附近两个事件，且不靠 <code>t_eval</code>。 / Compare event counts and times on a fixture with two known roots.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.integrate.solve_ivp.html">SciPy 1.15.3：solve_ivp events、max_step 与 t_eval</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

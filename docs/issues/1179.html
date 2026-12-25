@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docker 构建产物在上一阶段能读到，COPY --from 却说找不到 | COPY --from reads paths from the source stage root | AI知道</title><meta name="description" content="Issue #1179 · AI软件与工程 · 系统部署与容器 · 有文档依据，本站未实测 · Docker 构建产物在上一阶段能读到，COPY --from 却说找不到 | COPY --from reads paths from the source stage root"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1179.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Docker 构建产物在上一阶段能读到，COPY --from 却说找不到 | COPY --from reads paths from the source stage root</h1><p class="meta">Issue #1179 · AI软件与工程 · 系统部署与容器</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1179">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1179">
+<!-- AIK-DOC:ENG-DOCKER-COPY-FROM-STAGE-ROOT -->
+<p>AI软件与工程 · 系统部署与容器</p>
+<h2>现象 / Symptom</h2>
+<p>构建阶段在 <code>WORKDIR /build</code> 里写出 <code>out/stamp.txt</code>，下一阶段 <code>COPY --from=builder out/stamp.txt …</code> 找不到文件。 / A file created relative to <code>WORKDIR</code> is missing when copied from the builder.</p>
+<h2>适用环境 / Environment</h2>
+<p>Docker/BuildKit 多阶段 Dockerfile，<code>builder</code> 已正确命名，确认构建步骤确实成功写文件。 / Multi-stage Dockerfile with a named builder stage and a successfully produced file.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>源路径以指定阶段的文件系统根为基准，不继承构建阶段的 <code>WORKDIR</code>。将源明确写为 <code>COPY --from=builder /build/out/stamp.txt /stamp.txt</code>；如果依然失败，核对产物确实在该命名阶段，而不是更晚阶段或宿主机。 / Make the source stage path explicit from <code>/</code>; neither the host nor the builder&#39;s working directory determines it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用一份已缓存的本地基础镜像和两阶段测试 Dockerfile：在 <code>/build/out/stamp.txt</code> 写 <code>fixture-42</code>，确保根目录没 <code>/out/stamp.txt</code>。末阶段加入只读断言，确认修改后 <code>/stamp.txt</code> 内容精确匹配；保留不带 <code>/build</code> 的失败对照。 / Verify file bytes in the final stage and keep the wrong source path as a control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.docker.com/reference/dockerfile/#copy---from">Dockerfile reference: copying from a named stage</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

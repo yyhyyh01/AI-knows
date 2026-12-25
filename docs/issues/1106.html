@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>.NET FileSystemWatcher 收到 Error 后，文件索引仍漏掉改动 | Reconcile the file index after a FileSystemWatcher overflow | AI知道</title><meta name="description" content="Issue #1106 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · .NET FileSystemWatcher 收到 Error 后，文件索引仍漏掉改动 | Reconcile the file index after a FileSystemWatcher overflow"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1106.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>.NET FileSystemWatcher 收到 Error 后，文件索引仍漏掉改动 | Reconcile the file index after a FileSystemWatcher overflow</h1><p class="meta">Issue #1106 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1106">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1106">
+<!-- AIK-DOC:ENG-DOTNET-FILEWATCHER-OVERFLOW-RESCAN -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>监听服务平时能跟上文件变更，某次批量写入后 Error 报内部缓冲溢出，随后数字对不上。 / The incremental file index is stale after a burst of changes and a watcher-buffer error.</p>
+<h2>适用环境 / Environment</h2>
+<p>.NET 9，FileSystemWatcher 监控本地工作目录并用事件更新索引。 / .NET 9 with FileSystemWatcher driving a local directory index.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>溢出后不能假定收齐了变更事件。错误回调应标记快照过期并触发可重试的目录对账；扫完再公布新索引，并处理扫描期间到达的事件。若监听已停止，先恢复监听再重新对账。缩短事件回调开销有帮助，但不能当作不丢事件的保证。 / After overflow, mark the index stale, perform a retryable rescan, and account for changes during the scan. Restore a stopped watcher as needed; don&#39;t assume buffering guarantees delivery.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用临时目录与可注入的监听适配层：初始化只存在 a.txt，然后新增 b.txt、删 a.txt，不投递文件变更但投递溢出信号。要求对账后的集合只有 b.txt；再验证第二次相同通知不会产生重复；验收的是恢复逻辑，非实测耗尽系统缓冲。 / Inject an overflow instead of trying to exhaust the OS buffer; check that an idempotent rescan converges to the directory contents.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.io.filesystemwatcher.error?view=net-9.0">Microsoft Learn：FileSystemWatcher.Error（.NET 9）</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

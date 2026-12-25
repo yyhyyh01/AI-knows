@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 路径摄影机不跟 Evaluation Time 走：开启 Fixed Position 后要改 Offset Factor | Blender Follow Path in Fixed Position mode ignores the curve&#39;s Evaluation Time | AI知道</title><meta name="description" content="Issue #1629 · AI影视 · 动画制作 · 有文档依据，本站未实测 · Blender 路径摄影机不跟 Evaluation Time 走：开启 Fixed Position 后要改 Offset Factor | Blender Follow Path in Fixed Position mode ignores the curve&#39;s Evaluation Time"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1629.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Blender 路径摄影机不跟 Evaluation Time 走：开启 Fixed Position 后要改 Offset Factor | Blender Follow Path in Fixed Position mode ignores the curve&#39;s Evaluation Time</h1><p class="meta">Issue #1629 · AI影视 · 动画制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1629">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1629">
+<!-- AIK-DOC:FILM-BLENDER-FOLLOW-PATH-FIXED-POSITION-KEYFRAMES -->
+<p>AI影视 · 动画制作</p>
+<h2>现象 / Symptom</h2>
+<p>摄影机一直停在轨道中段，曲线 Evaluation Time 曲线明明能看到数值变化。 / A camera stays partway along its rail while the curve&#39;s Evaluation Time is visibly animated.</p>
+<h2>适用环境 / Environment</h2>
+<p>Blender 5.2 LTS；使用 Follow Path 约束的相机或物体，且该约束打开 Fixed Position。 / Blender 5.2 LTS with a camera or object constrained by Follow Path and Fixed Position enabled.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>固定位置模式用 Offset Factor（0 到 1）定轨道位置，与曲线的 Evaluation Time 无关。要让每台相机有自己的行程，在约束上给 Offset Factor 设关键帧；若要由曲线统一驱动则关闭 Fixed Position，检查曲线的时间动画与 Offset 帧偏移。两种控制不要误当叠加。</p>
+<p>Fixed Position takes its progress from the constraint&#39;s Offset Factor, independent of the curve&#39;s Evaluation Time. Animate the factor for per-camera motion. If the curve must drive motion, disable Fixed Position and verify its Evaluation Time animation and the frame Offset.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>仅一条无父级的直线曲线和一个零位置的相机。固定模式 Factor=0.5，单独改变 Evaluation Time，比较帧 1 和 20 的相机位置应相同；再给 Factor 在两帧分别设 0 和 1，位置应分别落在曲线两端。</p>
+<p>Create a straight curve and an unparented, zero-offset camera. Animate only Evaluation Time with Factor fixed at 0.5 and compare positions at frames 1 and 20. Then key the factor at 0 and 1; those frames must reach opposite endpoints.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/5.2/animation/constraints/relationship/follow_path.html">Blender 5.2 LTS Manual: Follow Path Offset and Offset Factor</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

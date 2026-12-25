@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 目录多一个编号放前面验不过，挪到末尾却通过 | FHIR R4 openAtEnd allows unmatched identifiers only after ordered slices | AI知道</title><meta name="description" content="Issue #1547 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 目录多一个编号放前面验不过，挪到末尾却通过 | FHIR R4 openAtEnd allows unmatched identifiers only after ordered slices"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1547.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 目录多一个编号放前面验不过，挪到末尾却通过 | FHIR R4 openAtEnd allows unmatched identifiers only after ordered slices</h1><p class="meta">Issue #1547 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1547">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1547">
+<!-- AIK-DOC:MED-FHIR-R4-SLICING-OPEN-AT-END -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>同一个机构目录条目有标准编号和本地编号。前者已在 profile 命名，后者有效却不匹配任何已命名切片；两条编号交换位置以后，验证结果变了。 / The same valid extra identifier passes at the end of a list but fails before the defined slice.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1；针对合成 Organization.identifier 的本地 profile 校验。 / FHIR R4 4.0.1; local profile validation for synthetic Organization identifiers.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>看 <code>ElementDefinition.slicing.rules</code> 和 <code>ordered</code>，不要看到 open 字样就当成随处允许。<code>openAtEnd</code> 要求有序切片；合法但未匹配的条目只能在已匹配切片之后。<code>open</code> 允许额外条目出现在任意位置，<code>closed</code> 不允许额外条目；三者都不放宽切片判别或基数。若不是 profile 的维护方，不要为通过验证擅自改规则。 / Read the declared slicing rule together with ordering and slice cardinality. In openAtEnd profiles, place otherwise valid unmatched entries after the defined slices; do not interpret the rule as open or change the agreed profile to suppress an error.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为 A 系统编号定义必填切片，用 B 系统编号作未匹配项。用相同条目分别构造 [A,B] 和 [B,A]：目标为有序 <code>openAtEnd</code> 时前者应通过该切片检查，后者应报位置违规；再验证缺 A 仍不通过。 / Use two fixtures with the same identifiers in reverse order. Check both the unexpected position and the required named slice.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/valueset-resource-slicing-rules.html">HL7 R4 SlicingRules</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Slides API 只想移动图标，原先的旋转和缩放却都没了 | Google Slides ABSOLUTE transform replaces rotation and scale when used as a translation delta | AI知道</title><meta name="description" content="Issue #1744 · AI办公 · 演示文稿 · 有文档依据，本站未实测 · Google Slides API 只想移动图标，原先的旋转和缩放却都没了 | Google Slides ABSOLUTE transform replaces rotation and scale when used as a translation delta"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1744.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Google Slides API 只想移动图标，原先的旋转和缩放却都没了 | Google Slides ABSOLUTE transform replaces rotation and scale when used as a translation delta</h1><p class="meta">Issue #1744 · AI办公 · 演示文稿</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1744">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1744">
+<!-- AIK-DOC:OFFICE-GOOGLE-SLIDES-RELATIVE-TRANSLATE-PRESERVE-ROTATION -->
+<p>AI办公 · 演示文稿</p>
+<h2>现象 / Symptom</h2>
+<p>一个旋转图标拿到新位置后恢复了正向和原始比例，脚本本来只想加一点水平位移。</p>
+<p>A rotated icon snaps upright and loses its scaling after a script meant only to translate it.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Slides API v1 UpdatePageElementTransformRequest，页上非分组元素；验收不依赖调用账户。</p>
+<p>Google Slides API v1 UpdatePageElementTransformRequest on an ungrouped element. The check runs without an account.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>ABSOLUTE 会替代整个矩阵。做页坐标平移时，用 RELATIVE 传线性部分为单位矩阵的位移矩阵，或读取已有矩阵后仅更新平移量再整体 ABSOLUTE 写回，明确单位。分组元素要先处理父坐标变换，不能照套。</p>
+<p>ABSOLUTE replaces the whole matrix. For a page-space delta, compose a RELATIVE translation with identity linear terms, or read and update the complete existing matrix and then use ABSOLUTE. Use consistent units; grouped objects require parent-coordinate handling.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在模拟矩阵中，初始线性部分为 [[0,-2],[2,0]]、平移 (40,50)。对 X 加 12 后预期线性部分原样、平移 (52,50)。对照用纯平移矩阵 ABSOLUTE 时会丢线性部分的原值。</p>
+<p>Use a synthetic transform with linear block [[0,-2],[2,0]] and translation (40,50). A +12 X translation must yield (52,50) with the same linear block. Applying the delta as ABSOLUTE is the failing control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/slides/api/guides/transform">Google Slides: affine transform composition</a></li>
+<li><a href="https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request#UpdatePageElementTransformRequest">Google Slides v1: page element transform request</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

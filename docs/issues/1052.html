@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avro 把计数器从 int 升级到 long，旧读取器连小数值记录也拒绝 | Avro promotion from writer int to reader long does not work in reverse | AI知道</title><meta name="description" content="Issue #1052 · AI软件与工程 · 数据库与数据工程 · 有文档依据，本站未实测 · Avro 把计数器从 int 升级到 long，旧读取器连小数值记录也拒绝 | Avro promotion from writer int to reader long does not work in reverse"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1052.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Avro 把计数器从 int 升级到 long，旧读取器连小数值记录也拒绝 | Avro promotion from writer int to reader long does not work in reverse</h1><p class="meta">Issue #1052 · AI软件与工程 · 数据库与数据工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1052">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1052">
+<!-- AIK-DOC:ENG-AVRO-SCHEMA-RESOLUTION-INT-TO-LONG-NOT-REVERSE -->
+<p>AI软件与工程 · 数据库与数据工程</p>
+<h2>现象 / Symptom</h2>
+<p>生产端升级字段后，旧消费者读不到新记录，明明失败样本的值仍只有 42。 / An old consumer rejects the new record even when the value still fits in 32 bits.</p>
+<h2>适用环境 / Environment</h2>
+<p>Apache Avro 1.12.x，同名 record 和字段，非 union，保留真实 writer schema。 / Apache Avro 1.12.x, matching record and field names, no unions, actual writer schema available.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>解析依据写/读两边的 schema 类型，不看某一条值是否装得下。<code>int</code> 写端可被 <code>long</code> 读端提升，但反向不成立。同一升级链先让读取器支持 <code>long</code>，再切写端；若不能同时升级，需单独做兼容交付，不伪造旧 writer schema。 / Upgrade readers first; a declaration of <code>long</code> cannot be narrowed merely because one record holds a small value.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为同名 <code>Sample.count</code> 构造 <code>int</code> 和 <code>long</code> 两份 schema。用真实写 schema 读回：旧写→新读应得到 42，新写→旧读应拒绝同样的 42；新写→新读再验证 3,000,000,000，可识别无意截断。 / Test both upgrade directions, then check a value outside the 32-bit range with matching new schemas.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://avro.apache.org/docs/1.12.0/specification/#schema-resolution">Apache Avro 1.12：Schema Resolution</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JCAMP-DX 字段读全了，谱图读数仍差三个数量级 | Apply the stored XYDATA factors once, not to already physical headers | AI知道</title><meta name="description" content="Issue #1519 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · JCAMP-DX 字段读全了，谱图读数仍差三个数量级 | Apply the stored XYDATA factors once, not to already physical headers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1519.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>JCAMP-DX 字段读全了，谱图读数仍差三个数量级 | Apply the stored XYDATA factors once, not to already physical headers</h1><p class="meta">Issue #1519 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1519">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1519">
+<!-- AIK-DOC:MED-JCAMP-DX-XYDATA-FACTORS-ONCE -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>谱数据导入把存储编码里的 Y 值当坐标值，另一分支连物理标尺头也重复乘了因子。 / A parser confuses packed values with calibrated axis metadata.</p>
+<h2>适用环境 / Environment</h2>
+<p>JCAMP-DX（原始 IR 文本规范 §6.2.5）；只测试手写的两点数据样本。 / A two-point synthetic file, not a real chemical measurement.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>从记录类型和压缩方式判断如何拆 <code>XYDATA</code>，再把其中编码的 X 锚点和 Y 读数分别按 <code>XFACTOR</code>、<code>YFACTOR</code> 转为实际值。<code>FIRSTX</code>、<code>LASTX</code> 等实际值头用来核对，不再次缩放；若输入阅读器已返回实际坐标也不再乘。 / Apply the factors at the raw-array boundary and use the physical headers as checks.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <code>X++(Y..Y)</code> 行保存 X 锚点 200、Y 为 1030、950；设 XFACTOR=0.5、YFACTOR=0.001、FIRSTX=100、LASTX=101、NPOINTS=2。预期 X 是 <code>[100,101]</code>、Y 是 <code>[1.03,0.95]</code>，并与头一致；浮点解码用绝对容差 1e-12 比较。 / Verify both factors and detect a second application to FIRSTX.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://old.iupac.org/jcamp/protocols/dxir01.pdf">JCAMP-DX original standard §6.2.5: XFACTOR and YFACTOR</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

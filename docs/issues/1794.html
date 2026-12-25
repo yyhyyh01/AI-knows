@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pygame 点击染色一张卡片，原图集与下一张卡片一起变色 | A pygame subsurface shares atlas pixels until you copy it | AI知道</title><meta name="description" content="Issue #1794 · AI游戏 · 素材与资源 · 有文档依据，本站未实测 · Pygame 点击染色一张卡片，原图集与下一张卡片一起变色 | A pygame subsurface shares atlas pixels until you copy it"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1794.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Pygame 点击染色一张卡片，原图集与下一张卡片一起变色 | A pygame subsurface shares atlas pixels until you copy it</h1><p class="meta">Issue #1794 · AI游戏 · 素材与资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1794">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1794">
+<!-- AIK-DOC:GAME-PYGAME-SUBSURFACE-SHARES-ATLAS-PIXELS -->
+<p>AI游戏 · 素材与资源</p>
+<h2>现象 / Symptom</h2>
+<p>从 atlas 切出一小块做选中染色，原始 atlas 对应位置也变色，之后新建的同类卡片直接带了旧高亮。</p>
+<p>Tinting a cropped atlas tile also changes the source atlas, so later cards created from it already carry the highlight.</p>
+<h2>适用环境 / Environment</h2>
+<p>pygame 2.6，Surface.subsurface 创建区域视图，再通过 fill 或像素修改做独立皮肤。</p>
+<p>pygame 2.6, cutting an atlas region with Surface.subsurface and modifying its pixels for a private skin.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>subsurface 是共享像素的子视图，只有裁剪/元数据等部分属性独立。需要改颜色时先对裁片调用 copy 再写；仅绘制原样区域仍可使用共享视图。按所需组合缓存衍生贴图，避免每帧重复复制。</p>
+<p>subsurface creates a shared pixel view, although some surface properties are separate. Make a copy before changing pixels; keep a view for draw-only access to the original atlas. Cache derived skins as appropriate instead of copying every frame.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>填一张 8×4 合成 atlas，两半使用已知不同颜色。对左半副本写绿色，要求副本改变而 atlas 两半读回颜色都不变；在独立的对照 atlas 上故意写共享视图，应改变原像素。</p>
+<p>Fill the halves of an 8×4 synthetic atlas with known colors. Recolor a copy of the left tile green; require the copy to change while both atlas halves retain their original colors. Mutating a shared view of a separate control atlas should alter the parent.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.pygame.org/docs/ref/surface.html#pygame.Surface.subsurface">pygame 2.6：Surface.subsurface 和 copy</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

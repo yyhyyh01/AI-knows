@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NumPy broadcast_to 得到目标形状，原地校准却报 assignment destination is read-only | A broadcast_to view is not a writable per-row copy | AI知道</title><meta name="description" content="Issue #1219 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · NumPy broadcast_to 得到目标形状，原地校准却报 assignment destination is read-only | A broadcast_to view is not a writable per-row copy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1219.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>NumPy broadcast_to 得到目标形状，原地校准却报 assignment destination is read-only | A broadcast_to view is not a writable per-row copy</h1><p class="meta">Issue #1219 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1219">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1219">
+<!-- AIK-DOC:ENG-NUMPY-BROADCAST-TO-READONLY-ALIASES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>把一个基线向量广播成多行，准备只改第一行系数，却不能原地赋值。 / Broadcasting gives the requested shape, but the resulting view is read-only.</p>
+<h2>适用环境 / Environment</h2>
+<p>NumPy 1.20 或 2.x <code>broadcast_to</code>；需要为每个样本做独立修改。 / A NumPy broadcasted template that needs independent writable values.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>广播视图的不同位置可能指向同一个内存位置。需要每行修改时显式 <code>.copy()</code> 后再赋值，或用产生新数组的计算；不应强行打开广播视图写权限。 / Materialize an independent array for mutation; keep the view for read-only reuse.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把 <code>np.array([2,4,7])</code> 广播到 <code>(2,3)</code>，先核对广播视图不可写；复制后改 <code>[0,0]</code> 为9，检查第一行 <code>[9,4,7]</code>、第二行及原数组仍为 <code>[2,4,7]</code>。 / Check that the modified row changes without changing either the other row or its source.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://numpy.org/doc/stable/reference/generated/numpy.broadcast_to.html">NumPy broadcast_to：返回只读视图与内存共享</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

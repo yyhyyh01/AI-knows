@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JATS 表格转数组后，rowspan 跨过的下一行全向左错一列 | Track occupied columns when expanding JATS table spans | AI知道</title><meta name="description" content="Issue #1462 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · JATS 表格转数组后，rowspan 跨过的下一行全向左错一列 | Track occupied columns when expanding JATS table spans"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1462.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>JATS 表格转数组后，rowspan 跨过的下一行全向左错一列 | Track occupied columns when expanding JATS table spans</h1><p class="meta">Issue #1462 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1462">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1462">
+<!-- AIK-DOC:MED-JATS14-TABLE-SPAN-OCCUPIED-COLUMNS -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>表格导出器逐行列举 <code>td</code>，没记上行跨下来的格子；列标题和读数对不上。 / A row-wise list of cell elements is not the logical column layout when cells span rows or columns.</p>
+<h2>适用环境 / Environment</h2>
+<p>NISO JATS Journal Publishing 1.4，XHTML 风格表模型，仅自造小表。 / Synthetic JATS table markup, not downloaded article content.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>重建格子坐标时为 <code>rowspan</code> 预留后续行被占用的列，为 <code>colspan</code> 保留当前行多列的覆盖范围；新单元从未被占的位置放入。保留占位到原单元的映射，不把跨格复制成多条独立数据。 / Use an occupancy grid and maintain the origin of spanning cells; their covered coordinates are not additional measurements.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>第一行第一个格 A <code>rowspan=2</code>，第二格 B <code>colspan=2</code>；第二行有 C、D。展开应为 <code>[A,B,B]</code> 与 <code>[A,C,D]</code>，B 的两列和 A 的两行分别指向同一个源格。 / Check logical coordinates and verify that four original cells remain four records.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://jats.nlm.nih.gov/publishing/tag-library/1.4/attribute/rowspan.html">NLM JATS 1.4 rowspan</a></li>
+<li><a href="https://jats.nlm.nih.gov/publishing/tag-library/1.4/attribute/colspan.html">NLM JATS 1.4 colspan</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

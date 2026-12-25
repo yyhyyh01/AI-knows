@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pytest 已知缺陷用例其实转绿了，CI 却没提醒移除 xfail | Non-strict xfail lets XPASS pass the suite | AI知道</title><meta name="description" content="Issue #1270 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · pytest 已知缺陷用例其实转绿了，CI 却没提醒移除 xfail | Non-strict xfail lets XPASS pass the suite"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1270.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>pytest 已知缺陷用例其实转绿了，CI 却没提醒移除 xfail | Non-strict xfail lets XPASS pass the suite</h1><p class="meta">Issue #1270 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1270">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1270">
+<!-- AIK-DOC:ENG-PYTEST-XPASS-DOES-NOT-FAIL-NONSTRICT -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>测试标了 <code>xfail</code> 后，某次修复已经让断言成立，CI 仍退出 0，缺陷豁免继续留在仓库。 / A previously expected failure now passes, but the suite still exits zero and the exemption stays unnoticed.</p>
+<h2>适用环境 / Environment</h2>
+<p>pytest 7–9，运行会真正执行断言的 <code>@pytest.mark.xfail</code> 用例，不使用 <code>run=False</code>。 / pytest 7–9 with an executed <code>@pytest.mark.xfail</code> test, not a <code>run=False</code> exemption.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>看报告里是 XFAIL、XPASS 还是普通 PASS。默认非严格的 XPASS 不会令整套测试失败。对希望修好即提醒清理的已知问题，用 <code>@pytest.mark.xfail(strict=True, reason=&#39;...&#39;)</code>；遇到 XPASS 时核实条件和真实断言，确认修复后删豁免，别直接扩大忽略。 / Distinguish expected failure, unexpected pass and ordinary pass. Mark tracked exemptions <code>strict=True</code> when an unexpected pass should force review. Check the assertion and applicable condition at XPASS, then remove a resolved exemption rather than broadening it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时单测先制造预期失败，严格模式应报 XFAIL。把输入换成满足断言的值，非严格版 XPASS 可退出 0，严格版应退出非零。审完移除标记后，同一输入应成为普通 PASS。 / Use a disposable test with a failing fixture first: strict mode reports XFAIL. Switch to a passing fixture: non-strict XPASS can exit zero, strict XPASS must exit nonzero. Once confirmed, remove the mark and assert an ordinary PASS.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.pytest.org/en/stable/how-to/skipping.html#strict-parameter">pytest：strict xfail</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust 生产线程都退出了，接收循环还不结束 | A retained mpsc Sender clone prevents channel EOF | AI知道</title><meta name="description" content="Issue #1150 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Rust 生产线程都退出了，接收循环还不结束 | A retained mpsc Sender clone prevents channel EOF"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1150.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Rust 生产线程都退出了，接收循环还不结束 | A retained mpsc Sender clone prevents channel EOF</h1><p class="meta">Issue #1150 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1150">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1150">
+<!-- AIK-DOC:ENG-RUST-MPSC-SENDER-CLONE-KEEPS-RECV-OPEN -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>所有任务都有结果，<code>Receiver</code> 后续还是一直等。线程日志显示负责发送的工人已退出。 / A result loop keeps waiting even after its worker threads have exited.</p>
+<h2>适用环境 / Environment</h2>
+<p>Rust 标准库 <code>std::sync::mpsc::channel</code>，用发送端生命周期定义批次结束。 / Rust std::sync::mpsc channel with completion signaled by sender lifetime.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查找未移交给工人的原始 <code>Sender</code> 及管理器里保留的克隆。只要有一个发送端存活，队列临时为空就不等于断开。设定发送端归属：主线程分发克隆后放弃自己不再用的发送端，工作者退出时释放各自的副本；先接收余下缓存消息，再把断开当结束。多批长期通道应另定结束协议，不靠短暂没收到消息。 / Drop all unused sender handles and drain queued results before treating disconnection as completion. A temporary empty queue is not EOF.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对合成整数 <code>7</code>，用克隆发送后释放该克隆，先收 <code>7</code>；仍保留原始 <code>Sender</code> 时，<code>recv_timeout</code> 应为 <code>Timeout</code>。显式释放原始端后，同一个接收端应为 <code>Disconnected</code> 而非再等。 / Compare Timeout with a live, idle sender against Disconnected after the final handle is dropped.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.rust-lang.org/std/sync/mpsc/struct.Receiver.html#method.recv">Rust Receiver::recv and recv_timeout</a></li>
+<li><a href="https://doc.rust-lang.org/std/sync/mpsc/struct.Sender.html">Rust Sender</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

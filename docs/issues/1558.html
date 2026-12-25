@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NiBabel 的切片轴明明是 0，代码却把它当成未填写改成第 2 轴 | Distinguish NIfTI slice axis zero from unset dim_info in NiBabel | AI知道</title><meta name="description" content="Issue #1558 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NiBabel 的切片轴明明是 0，代码却把它当成未填写改成第 2 轴 | Distinguish NIfTI slice axis zero from unset dim_info in NiBabel"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1558.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NiBabel 的切片轴明明是 0，代码却把它当成未填写改成第 2 轴 | Distinguish NIfTI slice axis zero from unset dim_info in NiBabel</h1><p class="meta">Issue #1558 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1558">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1558">
+<!-- AIK-DOC:MED-NIFTI-DIM-INFO-ZERO-AXIS-NOT-UNSET -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>非立方人造体数据导出时，自定义解析器写 <code>slice_axis or 2</code>，使明确记录的首轴被换成最后一轴。 / A valid zero-based slice axis is replaced by a default when used in a truthiness test.</p>
+<h2>适用环境 / Environment</h2>
+<p>NIfTI-1、NiBabel 5.x；读取合成图像头部。 / NIfTI-1 and NiBabel 5.x; synthetic image headers only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>get_dim_info()</code> 依次返回频率、相位、切片编码轴，各轴可为 0、1、2 或 None。只对 <code>is None</code> 进未指定分支，并把任何项目默认值单独标作推断；不要根据数组尺寸、存储连续性或坐标显示猜一个文件声明。 / Treat only None as unspecified. Preserve 0 as an explicit array axis, and distinguish an application fallback from source metadata.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用形状 (2,3,5) 的两个合成头，一个 <code>set_dim_info(freq=1, phase=2, slice=0)</code>，一个 <code>slice=None</code>。首个验收应选择轴0有2片；后一个报告切片轴未指定。 / Test that a chosen axis of 0 is retained while an otherwise identical unset header remains unknown.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nipy.org/nibabel/reference/nibabel.nifti1.html#nibabel.nifti1.Nifti1Header.get_dim_info">NiBabel Nifti1Header.get_dim_info</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

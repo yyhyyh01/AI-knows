@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SimpleITK 放大整数掩码后多出原图没有的编号 | Use nearest-neighbor interpolation for categorical label IDs | AI知道</title><meta name="description" content="Issue #1330 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · SimpleITK 放大整数掩码后多出原图没有的编号 | Use nearest-neighbor interpolation for categorical label IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1330.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SimpleITK 放大整数掩码后多出原图没有的编号 | Use nearest-neighbor interpolation for categorical label IDs</h1><p class="meta">Issue #1330 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1330">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1330">
+<!-- AIK-DOC:MED-SITK-LABEL-RESAMPLE-NEAREST -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>两种颜色编号的掩码缩放后，在交界上出现新编号；渲染层误把这个数当作第三类。 / Resampling a two-label mask introduces a new numeric value at the border, which the viewer interprets as a third class.</p>
+<h2>适用环境 / Environment</h2>
+<p>SimpleITK 2.x <code>ResampleImageFilter</code>，输入为合成分类掩码，不用于分割或解读真实影像。 / SimpleITK 2.x with a synthetic categorical mask only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把这个数组当类别而不是连续强度，单独设置 <code>SetInterpolator(sitk.sitkNearestNeighbor)</code>；按目标网格设原点、间距和方向，域外填充值另设为约定背景。连续灰度图可走独立插值分支。 / Use nearest neighbor for labels, set the target grid explicitly, and specify the background used outside the source. Keep interpolation of continuous intensities a separate operation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用相邻值 0 与 2 的合成图，输出网格在两点的正中采样。线性对照应出现 1；最近邻结果只能来自原标签集合及已声明的背景，且不得含 1。不要求正中平局偏向某一类。 / Sample the midpoint: the linear control yields 1, while nearest-neighbor output must contain no novel label and no 1.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://simpleitk.readthedocs.io/en/master/fundamentalConcepts.html#resampling">SimpleITK：Resampling 与分类掩码插值</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

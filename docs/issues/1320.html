@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnnData 筛了特征后 raw.X 列数没变，按位置取值串列 | A variable slice does not filter AnnData.raw | AI知道</title><meta name="description" content="Issue #1320 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · AnnData 筛了特征后 raw.X 列数没变，按位置取值串列 | A variable slice does not filter AnnData.raw"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1320.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>AnnData 筛了特征后 raw.X 列数没变，按位置取值串列 | A variable slice does not filter AnnData.raw</h1><p class="meta">Issue #1320 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1320">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1320">
+<!-- AIK-DOC:MED-ANNDATA-RAW-VAR-SLICE-NOT-ALIGNED -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>选择两列做图后，脚本按当前位置访问 <code>raw.X</code>，结果第二列数值属于已经筛掉的编号。 / A plotting script chooses two features then indexes raw.X by the new positions, taking a value from a feature that was filtered out.</p>
+<h2>适用环境 / Environment</h2>
+<p>AnnData 0.12 系列 <code>.raw</code> ，只用无生物序列或个人数据的合成矩阵。 / AnnData 0.12-series <code>raw</code> with a synthetic numeric matrix and no sequences or personal data.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>.raw</code> 记录设置时的矩阵和变量元数据；按 obs 行切片时它对应裁行，按 vars 切片时不会一起裁列。读取时用 <code>subset.raw[:, feature_name].X</code> 等基于唯一名字的方式重新对齐，别假定它和当前 <code>subset.X</code> 列位置相同。 / Raw shares observation slicing but retains its original variable axis. Align requested features by unique names in the raw variable metadata; do not pass positions from the current variable axis to <code>raw.X</code>.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两行三列，列名 A/B/C，第二行值 <code>[10,20,30]</code>，设置 <code>raw=adata.copy()</code> 后取第二行和 A/C。预期当前矩阵两列、raw 仍三列，按名字从 raw 取 C 得 30 而不是按当前列位置取得的 20。 / After saving raw, slice to the second row and features A/C. Expect two current features, three raw features on that row, and raw C=30 by name, not 20 by current position.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://anndata.scverse.org/en/stable/generated/anndata.AnnData.raw.html">AnnData API：AnnData.raw slicing behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

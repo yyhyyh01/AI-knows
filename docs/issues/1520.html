@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnnData 外连接稀疏样地特征，没测过的格被统计成零 | Sparse outer concat can turn unmeasured features into padding zeros | AI知道</title><meta name="description" content="Issue #1520 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · AnnData 外连接稀疏样地特征，没测过的格被统计成零 | Sparse outer concat can turn unmeasured features into padding zeros"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1520.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>AnnData 外连接稀疏样地特征，没测过的格被统计成零 | Sparse outer concat can turn unmeasured features into padding zeros</h1><p class="meta">Issue #1520 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1520">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1520">
+<!-- AIK-DOC:MED-ANNDATA-OUTER-CONCAT-SPARSE-NOT-MEASURED -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>两个批次测的列不同，合并后的稀疏矩阵里零既代表原始读数也代表原来没有该列。 / A summary can miscount padding as a measured zero.</p>
+<h2>适用环境 / Environment</h2>
+<p>AnnData concat，稀疏 X、<code>axis=&#39;obs&#39;</code>、<code>join=&#39;outer&#39;</code>，任意合成的生态样地特征编号。 / Synthetic environmental feature tables only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>拼接前保留每批次有哪些变量，拼接后以 batch 和变量索引保留覆盖信息。官方默认稀疏补零、稠密补缺失；共享特征对照可改用 <code>join=&#39;inner&#39;</code>，若保留并集则先按已测覆盖筛再算分母。不要把补零当采样存在。 / Keep a batch-by-feature availability mask, or use an inner join for explicitly shared features.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>A 只含 <code>common=0</code>；B 含 <code>common=3</code> 和 <code>onlyB=7</code>。稀疏并集里 A 的两个数字均为 0，但只有 common 应参与已测统计；<code>onlyB</code> 的已测分母为 1，报告值为 7。 / Demonstrate distinct coverage for two numerically equal zeros.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://anndata.scverse.org/en/0.13.x/generated/anndata.concat.html">AnnData concat docs: join and default fill_value by storage type</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

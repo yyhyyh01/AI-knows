@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>napari 显示三列的灰度体，最后一轴却消失了 | Pass rgb=False when a scalar volume happens to be three or four columns wide | AI知道</title><meta name="description" content="Issue #1480 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · napari 显示三列的灰度体，最后一轴却消失了 | Pass rgb=False when a scalar volume happens to be three or four columns wide"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1480.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>napari 显示三列的灰度体，最后一轴却消失了 | Pass rgb=False when a scalar volume happens to be three or four columns wide</h1><p class="meta">Issue #1480 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1480">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1480">
+<!-- AIK-DOC:MED-NAPARI-SCALAR-WIDTH-INFERRED-COLOR -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>同一个灰度查看器处理宽 5 的样图正常，裁成宽 3 后却变成伪 RGB，坐标轴少了一维。 / An RGB inference treats a three-column scalar volume as color channels.</p>
+<h2>适用环境 / Environment</h2>
+<p>napari <code>Viewer.add_image</code>（具有文档所述 RGB 自动推断的版本） 的 <code>rgb</code> 参数；只用合成窄栅格，独立于多尺度渲染。 / A small scalar image array in a single napari Image layer.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>由文件/上游轴元数据决定是否为颜色；确认每个元素是单标量且最后一轴是空间时显式传 <code>rgb=False</code>。若是真 RGB 像素，最后一轴才作颜色分量并显式标 <code>rgb=True</code>。不要为绕推断给原图硬塞补列。 / Override inference based on declared axes, not a coincidental size of 3 or 4.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 <code>(5,8,3)</code> 灰度体，设置末列唯一标记；验收 <code>rgb=False</code> 层的空间维数为 3，标记仍可选中。再用同形状的真彩对照，<code>rgb=True</code> 时只有 2 个空间维。 / Verify layer interpretation and marker location, not just screenshot appearance.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://napari.org/stable/howtos/layers/image.html">napari Image layer: rgb control</a></li>
+<li><a href="https://napari.org/stable/api/napari.layers.Image.html">napari Image API: RGB inference and luminance override</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matplotlib 播放时移动图形盖住了前景边框，调低 zorder 仍不管用 | Matplotlib blit draws animated artists over cached static foreground artists | AI知道</title><meta name="description" content="Issue #1619 · AI影视 · 动画制作 · 有文档依据，本站未实测 · Matplotlib 播放时移动图形盖住了前景边框，调低 zorder 仍不管用 | Matplotlib blit draws animated artists over cached static foreground artists"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1619.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Matplotlib 播放时移动图形盖住了前景边框，调低 zorder 仍不管用 | Matplotlib blit draws animated artists over cached static foreground artists</h1><p class="meta">Issue #1619 · AI影视 · 动画制作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1619">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1619">
+<!-- AIK-DOC:FILM-MATPLOTLIB-BLIT-STATIC-FOREGROUND-ZORDER -->
+<p>AI影视 · 动画制作</p>
+<h2>现象 / Symptom</h2>
+<p>要给影片生成动效预览，移动条一过前景框就把框盖住，静态图和帧顺序却正确。 / An animated graphic covers a static mask or frame in the live preview despite the intended stacking order.</p>
+<h2>适用环境 / Environment</h2>
+<p>Matplotlib 3.x <code>FuncAnimation</code>，后端支持 blit，前景是静态 Artist，移动图形是每帧重绘的 Artist。 / Matplotlib 3.x on a blit-capable interactive backend, with static and separately animated artists.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>blit=True</code> 时，参与重绘的对象内部按层级排，但它们仍整体画在已缓存的静态内容上。优先用 <code>blit=False</code> 做正确性对照；必须加速时，把前景遮挡也纳入每帧更新返回的 Artist，并同步初始化与验证。</p>
+<p>Blitting composites the animated artists over the cached background. Disable it for a full-redraw control; if blitting is essential, include the foreground occluder in the redrawn artist set and validate the preview again.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用红色移动块穿过黑色前景带，取重叠处的窗内像素。全重绘或同批重绘前景的结果应始终保留黑色带；同时检查不重叠区红块仍可见。不用离线 <code>save</code> 的结果替代交互对照。</p>
+<p>Move a red block behind a black foreground bar and inspect an overlap pixel in the live preview. Full redraw or a jointly redrawn foreground should preserve the bar while leaving the rest of the block visible.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.FuncAnimation.html">Matplotlib FuncAnimation: blit behavior and zorder</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

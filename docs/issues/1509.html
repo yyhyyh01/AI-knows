@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeXus 读出来都是二维数组，预览却画了误差层 | Resolve NXdata signal and axis datasets from group metadata | AI知道</title><meta name="description" content="Issue #1509 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · NeXus 读出来都是二维数组，预览却画了误差层 | Resolve NXdata signal and axis datasets from group metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1509.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NeXus 读出来都是二维数组，预览却画了误差层 | Resolve NXdata signal and axis datasets from group metadata</h1><p class="meta">Issue #1509 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1509">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1509">
+<!-- AIK-DOC:MED-NEXUS-NXDATA-DECLARED-SIGNAL-AND-AXES -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>查看器拿组里的第一个二维 Dataset 当主数据，另一个导出顺序就显示成误差图。 / A file-order assumption selects the wrong plottable dataset.</p>
+<h2>适用环境 / Environment</h2>
+<p>NeXus v2026.01/HDF5 的现代 NXdata group attributes；合成读数和坐标。 / A mock NXdata group, not connected to an instrument.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取组的 <code>signal</code> 找主 Dataset；按 <code>axes</code> 给默认维度坐标，再看对应 <code>AXISNAME_indices</code> 在场时指明哪些维度。不要按数据集迭代顺序或等长猜。现代属性缺失的文件应明确走支持的旧版分支或提示不可判定。 / Use the declared signal and axis associations; legacy files need an explicit legacy path.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>组内有大小同为 2×3 的 <code>errors</code> 与 <code>intensity</code>，signal 指向后者，axes 声明 <code>row_mm,col_mm</code>，轴索引分别 0、1。变换写入次序仍读 intensity，并把三个列坐标用于轴 1。 / Confirm the same signal and dimension labels across two serializations.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://manual.nexusformat.org/classes/base_classes/NXdata.html">NeXus Manual: NXdata signal, axes and axis-index attributes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

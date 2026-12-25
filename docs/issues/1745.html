@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICS 改期一场周会后旧会没消失：RECURRENCE-ID 要指原开始时间 | iCalendar RECURRENCE-ID identifies the original occurrence, not its moved DTSTART | AI知道</title><meta name="description" content="Issue #1745 · AI办公 · 日历与排程 · 有文档依据，本站未实测 · ICS 改期一场周会后旧会没消失：RECURRENCE-ID 要指原开始时间 | iCalendar RECURRENCE-ID identifies the original occurrence, not its moved DTSTART"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1745.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>ICS 改期一场周会后旧会没消失：RECURRENCE-ID 要指原开始时间 | iCalendar RECURRENCE-ID identifies the original occurrence, not its moved DTSTART</h1><p class="meta">Issue #1745 · AI办公 · 日历与排程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1745">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1745">
+<!-- AIK-DOC:OFFICE-ICALENDAR-RECURRENCE-ID-ORIGINAL-START -->
+<p>AI办公 · 日历与排程</p>
+<h2>现象 / Symptom</h2>
+<p>仅把周会第二次挪到周二，导入测试日历后周一旧会议还在，周二又多出一场。</p>
+<p>Moving one recurring occurrence leaves the original in the calendar and adds an unwanted second event.</p>
+<h2>适用环境 / Environment</h2>
+<p>iCalendar RFC 5545 的 VEVENT 周重复单次例外；合成示例均用 UTC，不发送邀请。</p>
+<p>RFC 5545 VEVENT with a one-occurrence exception to a weekly series, using local UTC fixtures and no invitations.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>例外要沿用系列 UID，RECURRENCE-ID 写被替换的那次原 DTSTART，新的开始时间写例外组件自己的 DTSTART。日期或时间的值类型要和系列匹配；不要另造 UID，也不把新时刻当例外键。</p>
+<p>Keep the series UID. Set RECURRENCE-ID to the occurrence’s original start and put the moved time in the exception’s DTSTART. Keep the value type consistent with the series and do not use the new start as the exception key.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 UTC 系列从 20260601T090000Z 开始，每周一次共三次。第二次用 RECURRENCE-ID:20260608T090000Z，新 DTSTART:20260609T133000Z。离线展开预期仅 6 月 1、9、15 三次，9 日为 13:30Z，8 日无额外项。</p>
+<p>Create a three-count weekly UTC series starting 20260601T090000Z. Override 20260608T090000Z with a new DTSTART of 20260609T133000Z. Offline expansion should contain only June 1, 9 and 15, with the moved item at 13:30Z and no June 8 duplicate.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.4.4">RFC 5545 §3.8.4.4: RECURRENCE-ID on rescheduled instances</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

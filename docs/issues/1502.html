@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HL7 MLLP 一条消息拆成两次读，接收器先弹了解析失败 | Frame MLLP messages across partial TCP reads | AI知道</title><meta name="description" content="Issue #1502 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · HL7 MLLP 一条消息拆成两次读，接收器先弹了解析失败 | Frame MLLP messages across partial TCP reads"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1502.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>HL7 MLLP 一条消息拆成两次读，接收器先弹了解析失败 | Frame MLLP messages across partial TCP reads</h1><p class="meta">Issue #1502 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1502">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1502">
+<!-- AIK-DOC:MED-HL7-MLLP-STREAM-FRAME-BOUNDARIES -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>接收器把每次读到的字节当一条完整消息，遇到拆包或两条连在一起就丢一截。 / Message delivery depends on how the receive buffer happens to split.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 v2 ER7 over MLLP，Apache Camel 4.18.x 的 MLLP codec 或等效接收端；用虚拟字节流。 / An in-memory stream fixture, not a network probe.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>不能用 TCP 读块或消息正文里的 CR 当边界。把字节喂给 MLLP codec，在 <code>0x0B</code> 后缓存，直到 <code>0x1C 0x0D</code> 完整出现才交给 HL7 解析；继续处理余下帧。连接结束而末帧未终止时标截断，不上报完整。 / Buffer across receive calls using the framing bytes, not the segment separator.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两条合成多段负载依次封帧；在首条结束字节和 CR 之间切输入，且第二条与 CR 同一次到达。预期先返回零条，接着各交付一次；移掉末尾终止符不得交付该不完整帧。 / Verify split delimiters and coalesced messages.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.eu/refactored/transport01mllp.html">HL7 Europe MLLP block format</a></li>
+<li><a href="https://camel.apache.org/components/4.18.x/dataformats/hl7-dataformat.html">Apache Camel 4.18 HL7 MLLP codec and framing bytes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

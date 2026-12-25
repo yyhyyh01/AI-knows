@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ffprobe 列表写了 height,width，交付程序却把宽高读反 | Parse ffprobe show_entries output by field name, not requested column order | AI知道</title><meta name="description" content="Issue #1586 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · ffprobe 列表写了 height,width，交付程序却把宽高读反 | Parse ffprobe show_entries output by field name, not requested column order"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1586.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>ffprobe 列表写了 height,width，交付程序却把宽高读反 | Parse ffprobe show_entries output by field name, not requested column order</h1><p class="meta">Issue #1586 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1586">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1586">
+<!-- AIK-DOC:FILM-FFPROBE-SHOW-ENTRIES-PARSE-NAMED -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>批量验收将 <code>-show_entries</code> 后的字段顺序当作 CSV 列契约。选同样的字段换一下写法，脚本读到的画幅方向就可能错。 / A positional parser assumes the requested order controls output order.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg 配套 <code>ffprobe</code>，选择单个视频流；源为离线自制棋盘或色块。 / A portable probe of one synthetic video stream.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>-show_entries</code> 选择字段，不保证按写入顺序吐出。使用 <code>-select_streams v:0 -show_entries stream=width,height -of json</code> 后按键名读宽高；先验证选择的流和字段确实存在。若必须输出 CSV，先按键读取，再由自己的导出器明确排列。 / Treat the probe as named metadata; apply the agreed CSV order in the reporting code.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对 320×180 小片查询 <code>stream=width,height</code> 和 <code>stream=height,width</code>。两份 JSON 按键解析均应得到 width=320、height=180；缺宽或高的模拟结果应报待验，而不是默认方形。 / Verify both orders and a missing-field case.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffprobe.html">ffprobe -show_entries and output writers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

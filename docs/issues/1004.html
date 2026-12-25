@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docker build 已传 --build-arg，RUN 里仍是空 | Redeclare global ARG in the stage that needs it | AI知道</title><meta name="description" content="Issue #1004 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · Docker build 已传 --build-arg，RUN 里仍是空 | Redeclare global ARG in the stage that needs it"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1004.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Docker build 已传 --build-arg，RUN 里仍是空 | Redeclare global ARG in the stage that needs it</h1><p class="meta">Issue #1004 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1004">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1004">
+<!-- AIK-DOC:ENG-DOCKERFILE-GLOBAL-ARG-STAGE-SCOPE -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>构建命令传入 <code>APP_MODE=demo</code>，阶段里生成的模式文件却没有值。 / The image builds, but a generated mode file is empty despite the supplied build argument.</p>
+<h2>适用环境 / Environment</h2>
+<p>Docker Engine 27+、BuildKit，<code>ARG APP_MODE</code> 写在首个 <code>FROM</code> 前，目标阶段的 <code>RUN</code> 依赖其值。 / BuildKit Dockerfile with a pre-FROM build argument consumed in a stage shell.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>全局 <code>ARG</code> 不自动进入阶段作用域。在实际消费它的 <code>FROM</code> 后加入 <code>ARG APP_MODE</code>，后续 <code>RUN</code> 才能读取。基于该阶段的子阶段可以继承，无关的 <code>FROM</code> 需各自声明。这里是普通构建参数，不用它传机密。 / Consume the argument in the relevant stage; unrelated stages are separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用本地已有且带 shell 的基础镜像做两次只写合成标记文件的构建：固定输入 <code>demo</code>，先无阶段声明再加阶段声明。用临时容器读出文件，分别确认空值和 <code>demo</code>；再传 <code>alt</code> 验证不是写死默认值。 / Read back the baked file for the missing declaration and two distinct supplied values.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.docker.com/build/building/variables/#scoping">Docker Build：参数作用域</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

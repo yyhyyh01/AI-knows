@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM FRACTIONAL SEG 数值 50 读成 0.196，实为忽略声明上限 | Normalize fractional SEG by Maximum Fractional Value | AI知道</title><meta name="description" content="Issue #1353 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM FRACTIONAL SEG 数值 50 读成 0.196，实为忽略声明上限 | Normalize fractional SEG by Maximum Fractional Value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1353.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM FRACTIONAL SEG 数值 50 读成 0.196，实为忽略声明上限 | Normalize fractional SEG by Maximum Fractional Value</h1><p class="meta">Issue #1353 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1353">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1353">
+<!-- AIK-DOC:MED-DICOM-SEG-FRACTIONAL-DECLARED-MAX -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>离线体模图层查看器见到 8 位样本就除以 255，导致声明的满幅值 100 也不能显示为 1。 / A phantom overlay divides every 8-bit fractional sample by 255 even when the data declares a different maximum.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 2026e，合成 Segmentation Type=FRACTIONAL；不解释真实影像。 / Synthetic DICOM SEG data only, restricted to FRACTIONAL segments.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查 <code>Segmentation Type (0062,0001)</code>，读取 <code>Maximum Fractional Value (0062,000E)</code> 和 <code>Segmentation Fractional Type (0062,0010)</code>。分母用声明值，不用编码范围；保留 fractional 类型。无有效上限或样本超范围时报不一致，不直接裁剪或套到二值、标签图。 / Scale fractional data by its declared maximum, retain the subtype, and reject inconsistent metadata instead of normalizing all segmentation types alike.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>OCCUPANCY</code>、声明最大 100 的合成网格 <code>[0,50,100]</code>，验收 <code>[0,0.5,1]</code>；额外样本 101 应判校验失败。 / The proposed fixture should yield 0, 0.5, and 1, while a value above the declared maximum is flagged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.20.2.3.html">DICOM PS3.3 C.8.20.2.3 fractional segmentation semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

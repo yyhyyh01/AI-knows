@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust Vec::with_capacity 已分配空间，下标写入仍越界 | Vec capacity does not create initialized elements | AI知道</title><meta name="description" content="Issue #1200 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Rust Vec::with_capacity 已分配空间，下标写入仍越界 | Vec capacity does not create initialized elements"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1200.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Rust Vec::with_capacity 已分配空间，下标写入仍越界 | Vec capacity does not create initialized elements</h1><p class="meta">Issue #1200 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1200">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1200">
+<!-- AIK-DOC:ENG-RUST-VEC-CAPACITY-NOT-INITIALIZED-LENGTH -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>批处理先预留 <code>n</code> 个槽，然后给 <code>v[0]</code> 赋值，却报索引越界。 / Indexing into reserved capacity panics because there is no element at that index.</p>
+<h2>适用环境 / Environment</h2>
+<p>Rust stable 标准库 <code>Vec&lt;T&gt;</code>；新建向量还未调用 <code>push</code>、<code>resize</code> 等改变长度的操作。 / A newly allocated Rust vector with capacity but no initialized elements.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>连续追加使用 <code>Vec::with_capacity(n)</code> 加 <code>push</code>；确实需要按已有索引覆盖时，先创建 <code>n</code> 个合法初值，例如 <code>vec![0_u32; n]</code>。不要把容量当作元素数量。 / Append with push, or initialize the required length before indexed writes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>n=3</code> 断言预留后的 <code>len()==0</code> 且 <code>get(0).is_none()</code>；初始化向量后把索引1设为7，必须得到 <code>[0,7,0]</code>。另对追加路线写入 <code>3,5,7</code>，验证 <code>len()==3</code> 及次序。 / Verify initialized length and values; allocation capacity alone is not a test.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.rust-lang.org/std/vec/struct.Vec.html#method.with_capacity">Rust std::vec::Vec：capacity、len 和 with_capacity</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bio-Formats RGB 有三个样本通道，按三张图读越界 | Count RGB planes with getEffectiveSizeC | AI知道</title><meta name="description" content="Issue #1407 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · Bio-Formats RGB 有三个样本通道，按三张图读越界 | Count RGB planes with getEffectiveSizeC"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1407.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Bio-Formats RGB 有三个样本通道，按三张图读越界 | Count RGB planes with getEffectiveSizeC</h1><p class="meta">Issue #1407 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1407">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1407">
+<!-- AIK-DOC:MED-BIOFORMATS-RGB-EFFECTIVE-CHANNEL-PLANE-COUNT -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>RGB 显微预览按 <code>sizeC * sizeZ * sizeT</code> 遍历平面，RGB 三个分量实际在同一平面里，后半段 <code>openBytes</code> 越界。 / An RGB stack reader loops through component channels as if each were an independently addressable plane.</p>
+<h2>适用环境 / Environment</h2>
+<p>OME Bio-Formats 8.5.0 <code>IFormatReader</code>，固定同一 series 和 reader wrapper；用合成的彩色条纹栈。 / Bio-Formats 8.5.0 and a synthetic multiframe RGB stack in a single selected series.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 <code>getEffectiveSizeC()</code>、<code>getSizeZ()</code>、<code>getSizeT()</code> 取可寻址平面数，并与 <code>getImageCount()</code> 交叉核对。用 <code>getIndex(z,c,t)</code> 找当前 series 的 plane；<code>getRGBChannelCount()</code> 描述平面内颜色样本数，像素字节布局按 reader 的 interleaved 状态解读，不再把样本数乘进循环。 / Use effective C to enumerate planes and the reader&#39;s index mapping for coordinates. Handle RGB sample count and layout inside each plane, separately from plane count.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为一个合成 stack 约定 <code>sizeZ=2,sizeT=2,sizeC=3,effectiveC=1,RGBChannelCount=3</code>。要求只读 4 个独立平面；每个像素仍有三个颜色样本。再用三个分离灰阶通道的对照，3×2×2 才应为 12 个平面。 / Require four addressable RGB planes with three samples per pixel, versus twelve planes for a three-channel non-RGB fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://javadoc.scijava.org/ome/formats-api/8.5.0/loci/formats/IFormatReader.html">OME Bio-Formats 8.5.0 IFormatReader: getEffectiveSizeC, getIndex and channel methods</a></li>
+<li><a href="https://bio-formats.readthedocs.io/en/stable/developers/file-reader.html">OME Bio-Formats reader guide</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

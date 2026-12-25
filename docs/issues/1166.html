@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rasterio 重采样后分区栅格出现从没定义过的类别 | Bilinear interpolation can invent categorical raster codes | AI知道</title><meta name="description" content="Issue #1166 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · Rasterio 重采样后分区栅格出现从没定义过的类别 | Bilinear interpolation can invent categorical raster codes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1166.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Rasterio 重采样后分区栅格出现从没定义过的类别 | Bilinear interpolation can invent categorical raster codes</h1><p class="meta">Issue #1166 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1166">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1166">
+<!-- AIK-DOC:ENG-RASTERIO-BILINEAR-CREATES-UNKNOWN-CATEGORY-CODES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>土地类或分区编号只有 1 和 5，改网格大小后却生成了两者之间的数值。 / A zone-code raster with categories 1 and 5 gains values between them after a grid resize.</p>
+<h2>适用环境 / Environment</h2>
+<p>Rasterio 1.4.x，<code>read(out_shape=..., resampling=...)</code> 调整二维类别栅格的像素网格；数值是类别 ID 而非连续测量。 / Rasterio 1.4 with read(out_shape=..., resampling=...), where integer-like values are category identifiers.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>双线性插值适合部分连续变量，不该把类别 ID 作混合值。要求保持源类别时显式选 <code>Resampling.nearest</code>，单独传递或核对 nodata/掩码，写出时按新网格计算变换。若任务规定降采样要代表区域多数类，需另选并测试该业务规则，不能从最近邻推断多数。 / Use nearest-neighbor for code preservation, handle masks deliberately, and validate a separate aggregation policy if needed.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建无 nodata、无 overview 的 2×2 float32 合成网格 <code>[[1,5],[1,5]]</code>，读成 4×4。双线性负对照应至少出现一个集合 <code>{1,5}</code> 之外的值；最近邻结果只含 1、5，且每行应为 <code>[1,1,5,5]</code>。 / Use the exact four-column class layout and allowed-code set as acceptance, not just the output dimensions.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://rasterio.readthedocs.io/en/stable/topics/resampling.html">Rasterio resampling guide</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

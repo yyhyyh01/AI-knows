@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RDKit 大结构导出成功，旧读取器却报 MolBlock 版本未知 | Validate the emitted V2000/V3000 format, not just the extension | AI知道</title><meta name="description" content="Issue #1518 · AI医疗与科学 · 化学计算 · 有文档依据，本站未实测 · RDKit 大结构导出成功，旧读取器却报 MolBlock 版本未知 | Validate the emitted V2000/V3000 format, not just the extension"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1518.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RDKit 大结构导出成功，旧读取器却报 MolBlock 版本未知 | Validate the emitted V2000/V3000 format, not just the extension</h1><p class="meta">Issue #1518 · AI医疗与科学 · 化学计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1518">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1518">
+<!-- AIK-DOC:MED-RDKIT-MOLBLOCK-AUTOV3000-EXPORT-DIALECT -->
+<p>AI医疗与科学 · 化学计算</p>
+<h2>现象 / Symptom</h2>
+<p>下游只实现 V2000，导出器依赖 <code>.mol</code> 扩展名判断兼容。同一接口输出 V3000 后，文件写入成功却无法读。 / The file name does not guarantee the MDL MolBlock dialect.</p>
+<h2>适用环境 / Environment</h2>
+<p>RDKit 2026.09 API 的 MolToMolBlock/MolToMolFile，使用虚构或极小结构图做格式回环。 / A local serialization boundary, not chemical synthesis.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>记录接收端支持的版本，检查实际产物。常用 MolBlock 接口在超过 999 原子或键时可能自动用 V3000，<code>forceV3000=True</code> 可显式要求。接收端只支持 V2000 就在交付前拒绝不能编码的图，不许只改头或截掉原子；能读 V3000 时才选用。 / Negotiate the dialect and check the serialized block before calling an export compatible.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对同一个两节点合成图分别写默认和强制 V3000，检查版本标志。然后把严格 V2000 的读取器替身接到两者，要求能明确区分支持与不支持，而不是对两份都报写入成功就结束。 / Gate the exported data on downstream parser capability.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://rdkit.org/docs/source/rdkit.Chem.rdmolfiles.html#rdkit.Chem.rdmolfiles.MolToMolBlock">RDKit rdmolfiles: MolToMolBlock and forceV3000</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

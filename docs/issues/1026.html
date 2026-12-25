@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmsh 网格生成时有两片区域，导出 MSH 后少一片 | Untagged elements can disappear from a Gmsh mesh export | AI知道</title><meta name="description" content="Issue #1026 · AI软件与工程 · 工业与化工仿真 · 有文档依据，本站未实测 · Gmsh 网格生成时有两片区域，导出 MSH 后少一片 | Untagged elements can disappear from a Gmsh mesh export"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1026.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gmsh 网格生成时有两片区域，导出 MSH 后少一片 | Untagged elements can disappear from a Gmsh mesh export</h1><p class="meta">Issue #1026 · AI软件与工程 · 工业与化工仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1026">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1026">
+<!-- AIK-DOC:ENG-GMSH-PHYSICAL-GROUPS-UNASSIGNED-MESH-OUTPUT -->
+<p>AI软件与工程 · 工业与化工仿真</p>
+<h2>现象 / Symptom</h2>
+<p>两个表面都生成了二维网格，只对其中一个定义了 Physical Surface，导出的 MSH 被求解器读成只有一片。 / Two surfaces are meshed, but only the surface in a physical group survives export.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gmsh 5.0 Python API，原生 MSH 4.2，两个彼此分离的合成矩形。 / Gmsh 5.0, native MSH 4.2, two disjoint synthetic surfaces.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>已有物理组时，默认只写入属于至少一个物理组的单元。若要把两片作为独立材料域交给下游，给每片安排对应的二维物理组，并单独标出所需边界。仅为检查全网格可用 <code>Mesh.SaveAll</code>，但不要拿这个选项替代下游需要的分组；MSH2 开该选项可能丢物理组定义。 / Tag all required domains and boundaries explicitly; saving all elements does not replace usable region tags.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>记录导出前两片各自的二维单元数。在只给一片建组时导出并重开，未入组片的二维单元应缺失；给第二片建组重新导出，两片单元数及物理组 ID 都要读回对上。 / Compare per-region element counts and group IDs in a fresh mesh reader before and after tagging.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gmsh.info/doc/texinfo/gmsh.html#Elementary-entities-vs_002e-physical-groups">Gmsh 5 手册：元素实体与物理组</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

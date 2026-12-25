@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Godot 模态面板设了 MOUSE_FILTER_STOP，滚轮还是缩放战场 | Godot scroll events can pass a stopping modal Control | AI知道</title><meta name="description" content="Issue #1780 · AI游戏 · 输入与交互 · 有文档依据，本站未实测 · Godot 模态面板设了 MOUSE_FILTER_STOP，滚轮还是缩放战场 | Godot scroll events can pass a stopping modal Control"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1780.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Godot 模态面板设了 MOUSE_FILTER_STOP，滚轮还是缩放战场 | Godot scroll events can pass a stopping modal Control</h1><p class="meta">Issue #1780 · AI游戏 · 输入与交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1780">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1780">
+<!-- AIK-DOC:GAME-GODOT-MODAL-SCROLL-PASSES-STOP -->
+<p>AI游戏 · 输入与交互</p>
+<h2>现象 / Symptom</h2>
+<p>设置挡住点击的模态界面以后，滚轮经过菜单边缘仍触发战场镜头缩放，且普通点击已经被正确挡住。</p>
+<p>A modal blocks clicks, yet rolling the wheel near the menu edge still zooms the world camera.</p>
+<h2>适用环境 / Environment</h2>
+<p>Godot 4.4 Control，世界滚轮逻辑通过 _unhandled_input；界面内存在可滚动列表。</p>
+<p>Godot 4.4 Control, with camera wheel input in _unhandled_input and a scrollable list in the modal.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查最外层接收事件的模态 Control：mouse_force_pass_scroll_events 默认允许滚轮上传，即便 mouse_filter 为 STOP。需要把滚轮截在界面内时，在边界 Control 关闭这个选项并确保它实际覆盖输入区域；内部 ScrollContainer 保留正常滚动。若镜头在 _input 阶段消费事件，要把路由问题单独修正。</p>
+<p>The modal&#39;s boundary Control may forward wheel events even with MOUSE_FILTER_STOP because mouse_force_pass_scroll_events is enabled by default. Disable forwarding at the covering modal boundary, leaving the list&#39;s own scrolling intact. A camera already handling the event in _input needs a separate routing change.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>分别在弹窗空白区、列表中、关闭弹窗后发送一次人工合成滚轮事件。要求前两种镜头缩放次数为 0，列表有可滚空间时能移动，关闭弹窗后镜头才响应。</p>
+<p>Send a synthetic wheel event in the modal padding, inside the list, and after closing it. Require no camera zoom for the first two, list motion when content can scroll, and a camera response only after dismissal.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.godotengine.org/en/4.4/classes/class_control.html#class-control-property-mouse-force-pass-scroll-events">Godot 4.4：mouse_force_pass_scroll_events</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

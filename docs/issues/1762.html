@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GameMaker 关掉 application_surface 自动绘制后只剩 HUD | Manual GameMaker application_surface draw must present the room | AI知道</title><meta name="description" content="Issue #1762 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · GameMaker 关掉 application_surface 自动绘制后只剩 HUD | Manual GameMaker application_surface draw must present the room"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1762.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>GameMaker 关掉 application_surface 自动绘制后只剩 HUD | Manual GameMaker application_surface draw must present the room</h1><p class="meta">Issue #1762 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1762">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1762">
+<!-- AIK-DOC:GAME-GM-APPLICATION-SURFACE-AUTODRAW -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>为加全屏后期，调用 application_surface_draw_enable(false) 后，Draw GUI 的按钮还在，但房间画面变成空白。</p>
+<p>After disabling automatic application-surface drawing for a fullscreen effect, the Draw GUI controls remain visible but the room is blank.</p>
+<h2>适用环境 / Environment</h2>
+<p>GameMaker GML，默认房间渲染到 application_surface，使用自定义最终绘制路径。</p>
+<p>GameMaker GML where normal room drawing targets application_surface and a custom presentation pass is added.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>禁止自动显示不等于已把场景贴回屏幕。先重新开启自动绘制作对照；若确实要自己接管，在目标输出阶段明确绘制已有的 application_surface，再绘制 HUD。若要和默认路径一样用替换而非混合的结果，在这一步局部关闭 alpha 混合，随后恢复原 GPU 状态。</p>
+<p>Disabling automatic presentation does not present the scene by itself. Re-enable it as a control. For a real manual pipeline, draw the existing application_surface to the output before drawing the HUD. Where matching default unblended presentation is required, disable blending only for that draw and restore it afterwards.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做一个纯色房间和不同颜色的 HUD 标签。对照自动呈现；关闭自动、未补呈现时检查只有 HUD；补回手动画面后，房间中心像素应和自动版本一致，标签仍覆盖其上。</p>
+<p>Use a solid-color room and a contrasting HUD label. Capture default presentation, then the automatic-off version without a present pass. After adding the manual draw, require a room-center pixel matching the default and the HUD still on top.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/application_surface_draw_enable.htm">GameMaker：application_surface_draw_enable 与 alpha 混合</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

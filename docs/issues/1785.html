@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UE UMG 在宽屏或窄窗时右下角提示出界：改相对锚点 | Use a bottom-right UMG Canvas anchor rather than a fixed absolute placement | AI知道</title><meta name="description" content="Issue #1785 · AI游戏 · 界面与状态 · 有文档依据，本站未实测 · UE UMG 在宽屏或窄窗时右下角提示出界：改相对锚点 | Use a bottom-right UMG Canvas anchor rather than a fixed absolute placement"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1785.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>UE UMG 在宽屏或窄窗时右下角提示出界：改相对锚点 | Use a bottom-right UMG Canvas anchor rather than a fixed absolute placement</h1><p class="meta">Issue #1785 · AI游戏 · 界面与状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1785">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1785">
+<!-- AIK-DOC:GAME-UE-UMG-CANVAS-CORNER-ANCHOR -->
+<p>AI游戏 · 界面与状态</p>
+<h2>现象 / Symptom</h2>
+<p>右下角提示按某一设计分辨率录入绝对坐标。改变窗口比例后，提示留在旧位置或出了可见区。</p>
+<p>A corner hint placed by absolute coordinates in the design resolution drifts or falls outside the screen at a different aspect ratio.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unreal Engine 5.9 UMG Canvas Panel，元素需要相对父画布右下角靠齐。</p>
+<p>Unreal Engine 5.9 UMG Canvas Panel, with one widget pinned to its parent canvas&#39;s bottom-right corner.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把该 Canvas Slot 的最小和最大锚点都设在右下角 (1,1)，让控件以右下角对齐，偏移用内缩量而非旧屏幕坐标。若用拉伸锚点，Offsets 的用途不同，不能原样沿用。验证在布局后的画布单位里测边距，别把 DPI 换算混进计算。</p>
+<p>Use coincident min and max anchors at (1,1), a matching bottom-right alignment, and an inset from that point instead of old screen coordinates. Stretch anchors give offsets a different role. Verify the gap in laid-out canvas units rather than accidentally mixing in DPI conversion.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>预览两个不同长宽比，例如 1280×720 与 1024×768。要求固定尺寸的假提示在两种画布下都离右边和底边各约 24 个布局单位，且自身完整可见；左上锚点加旧绝对坐标作为对照。</p>
+<p>Preview two aspect ratios, such as 1280×720 and 1024×768. A fixed-size dummy hint must remain fully visible with approximately 24 canvas-unit right and bottom margins. Compare with a top-left anchor and design-resolution offsets.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-anchors-in-unreal-engine-ui">Epic：UMG Canvas 锚点和偏移</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

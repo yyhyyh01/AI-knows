@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenCV 合成层偏移方向相反：检查 warpAffine 的矩阵方向 | OpenCV warpAffine shifts in the opposite direction when a forward matrix is marked inverse | AI知道</title><meta name="description" content="Issue #1659 · AI影视 · 视频后期 · 有文档依据，本站未实测 · OpenCV 合成层偏移方向相反：检查 warpAffine 的矩阵方向 | OpenCV warpAffine shifts in the opposite direction when a forward matrix is marked inverse"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1659.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenCV 合成层偏移方向相反：检查 warpAffine 的矩阵方向 | OpenCV warpAffine shifts in the opposite direction when a forward matrix is marked inverse</h1><p class="meta">Issue #1659 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1659">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1659">
+<!-- AIK-DOC:FILM-OPENCV-WARPAFFINE-INVERSEMAP-TRANSLATION-SIGN -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>标定数据要求图形向右移，但给 warpAffine 的平移项为正时，输出反而向左。</p>
+<p>Feeding a positive x translation for a plate move shifts the visible marker left.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenCV 4.x，局部合成用 warpAffine 和已知的 2×3 仿射矩阵。</p>
+<p>OpenCV 4.x compositing with warpAffine and a known 2×3 affine matrix.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>区分「源到目标」和「目标采样源」。正常传前向矩阵且不要加 WARP_INVERSE_MAP，OpenCV 会替你求逆采样；只在已传逆矩阵时设置该标志。别同时在上游求逆、又当成前向矩阵。</p>
+<p>Pass a source-to-destination matrix without WARP_INVERSE_MAP, or pass a destination-to-source matrix with the flag. Mixing the matrix direction and the flag applies the wrong sampling map.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 8×8 黑底灰度样本的 (3,4) 放白点。用最近邻、常量黑边测试 x 平移 +2 的前向矩阵：应得到 (5,4)。只额外打开 WARP_INVERSE_MAP 的错配对照会落在 (1,4)；给定真正的逆矩阵再开标志，应回到 (5,4)。</p>
+<p>Use an 8×8 black image with a white dot at (3,4). For a +2 x forward matrix with nearest-neighbor sampling and a black border, expect (5,4). Setting the inverse flag on that same matrix instead yields (1,4); a proper inverse matrix with that flag must give (5,4).</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html">OpenCV Geometric Image Transformations: warpAffine inverse-map flag</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

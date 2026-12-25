@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNU tar 创建包时排除规则写在目录后，临时文件还是进包了 | GNU tar --exclude ordering matters during archive creation | AI知道</title><meta name="description" content="Issue #1087 · AI软件与工程 · 构建与测试 · 有文档依据，本站未实测 · GNU tar 创建包时排除规则写在目录后，临时文件还是进包了 | GNU tar --exclude ordering matters during archive creation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1087.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GNU tar 创建包时排除规则写在目录后，临时文件还是进包了 | GNU tar --exclude ordering matters during archive creation</h1><p class="meta">Issue #1087 · AI软件与工程 · 构建与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1087">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1087">
+<!-- AIK-DOC:ENG-GNU-TAR-EXCLUDE-POSITION-IN-CREATE -->
+<p>AI软件与工程 · 构建与测试</p>
+<h2>现象 / Symptom</h2>
+<p>归档命令写了 --exclude，但先列输入目录；命令警告排除没效，输出包仍可能留在磁盘。 / An exclude pattern placed after an input produces a diagnostic, and an archive can still exist afterward.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU tar 1.35，创建归档模式；BSD tar 行为需另外核实。 / GNU tar 1.35 in create mode; do not assume the same behavior in BSD tar.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>此模式下 --exclude 是位置相关选项；把排除规则写在要应用的输入目录前。打包脚本同时检查 tar 退出状态和条目清单，不能以 tar 文件存在当成功。 / Put the exclude option before the affected operand and inspect the archive member list as well as the exit status.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时目录准备 sample/keep.txt 和 sample/scratch.tmp，输出归档放在 sample 外。分别在 sample 前后给 --exclude=&#39;*.tmp&#39;；正确命令应成功，清单保留 keep 且不含 scratch。 / Package a synthetic directory with one wanted and one unwanted file. Verify the corrected order returns success and only the wanted member is present.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.gnu.org/software/tar/manual/tar.pdf#page=56">GNU tar 1.35 手册：位置敏感选项与 --exclude</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

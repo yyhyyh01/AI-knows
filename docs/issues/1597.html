@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 同一个滤镜输出标签映射到两个文件，第二个输出报找不到或已使用 | FFmpeg cannot map the same labeled filter output twice: split before two encodes | AI知道</title><meta name="description" content="Issue #1597 · AI影视 · 编码交付 · 有文档依据，本站未实测 · FFmpeg 同一个滤镜输出标签映射到两个文件，第二个输出报找不到或已使用 | FFmpeg cannot map the same labeled filter output twice: split before two encodes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1597.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg 同一个滤镜输出标签映射到两个文件，第二个输出报找不到或已使用 | FFmpeg cannot map the same labeled filter output twice: split before two encodes</h1><p class="meta">Issue #1597 · AI影视 · 编码交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1597">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1597">
+<!-- AIK-DOC:FILM-FFMPEG-FILTER-PAD-MAP-ONCE -->
+<p>AI影视 · 编码交付</p>
+<h2>现象 / Symptom</h2>
+<p>同一个画面处理结果要分别交付母版和预览版，两次映射同名滤镜输出时整个命令失败。 / A master and a preview need independent encodes; mapping the same label to both outputs makes the command fail.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg CLI，有 <code>-filter_complex</code> 和两套独立输出设置；验收只用无声测试画面。 / FFmpeg CLI with a labeled complex-filtergraph output and two local video-only deliverables.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>有标签的复合滤镜输出只能映射一次。把共享滤镜放在 <code>split</code> 前，给两支输出不同的标签，每个文件仅映射对应的一支，再独立设编码参数。这不是 tee 容器的自动选流问题；两套不同编码不能靠重复映射一个图出口。</p>
+<p>A labeled graph output is single-use. Put the shared processing before <code>split</code>, label both branches, and map each label once. Apply encoder settings separately to the two outputs; this is not automatic stream selection in the tee muxer.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 8 帧无声测试画面，统一加一处可见的画面处理。先对照重复映射，再按两标签输出。分别解码两个文件，验收各 8 帧，首尾都有处理标记，两路编码设置符合预定规格。</p>
+<p>Use eight silent test frames and apply the same visible transform upstream. Compare a repeated-label map with a split graph; decode both outputs and check eight frames, the transform on first and last frames, and the two intended encoding settings.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg.html#Complex-filtergraphs">FFmpeg manual: stream selection and complex filtergraphs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

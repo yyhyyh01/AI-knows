@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicalTrials.gov 城市和地区分开筛，根本不存在的研究地点也命中 | Use ClinicalTrials.gov nested Location search for same-site field constraints | AI知道</title><meta name="description" content="Issue #1564 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · ClinicalTrials.gov 城市和地区分开筛，根本不存在的研究地点也命中 | Use ClinicalTrials.gov nested Location search for same-site field constraints"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1564.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ClinicalTrials.gov 城市和地区分开筛，根本不存在的研究地点也命中 | Use ClinicalTrials.gov nested Location search for same-site field constraints</h1><p class="meta">Issue #1564 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1564">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1564">
+<!-- AIK-DOC:MED-CLINICALTRIALSGOV-NESTED-LOCATION-SAME-ROW -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>目录校验只要求研究中存在目标城市和目标地区，结果分别位于两个站点的字段被拼成了一家机构。 / A study-level conjunction yields a location that exists in neither of the individual site records.</p>
+<h2>适用环境 / Environment</h2>
+<p>ClinicalTrials.gov API v2 字段与检索结构；仅用合成研究目录测试，不作就医或研究入组判断。 / ClinicalTrials.gov v2 search syntax with a synthetic site directory; no participation decisions.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把同一站点的条件放在同一 <code>SEARCH[Location](...)</code> 范围内，例如用 <code>AREA[LocationCity]</code> 和 <code>AREA[LocationState]</code> 联合约束。若做本地筛选，逐个 <code>locations</code> 对象同时判定所有字段，而不是把不同对象汇总后再与条件集合比较。 / Scope same-site constraints to one nested Location. In a local importer, evaluate the conjunction inside one location object rather than over separate flattened lists.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造一个研究有 [城市A, 地区Y] 和 [城市B, 地区X]，另一个有 [城市A, 地区X]。对城市A+地区X 作离线断言，只可命中第二个研究，也不得输出第一个研究的拼接地址。 / In the fixture, a false cross-site match must be rejected and the exact matching site must be retained.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure">ClinicalTrials.gov study data structure and nested Location search</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

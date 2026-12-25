@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender 自制雾遮罩在景深边缘闪烁：别直接用 Z Pass 当渐变雾量 | Blender Mist pass is a cleaner compositing mask than Z at depth-of-field edges | AI知道</title><meta name="description" content="Issue #1627 · AI影视 · 视频后期 · 有文档依据，本站未实测 · Blender 自制雾遮罩在景深边缘闪烁：别直接用 Z Pass 当渐变雾量 | Blender Mist pass is a cleaner compositing mask than Z at depth-of-field edges"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1627.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Blender 自制雾遮罩在景深边缘闪烁：别直接用 Z Pass 当渐变雾量 | Blender Mist pass is a cleaner compositing mask than Z at depth-of-field edges</h1><p class="meta">Issue #1627 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1627">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1627">
+<!-- AIK-DOC:FILM-BLENDER-MIST-INSTEAD-OF-Z-DOF -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>Beauty 有柔和景深，但以 Z 深度直接混雾后前后景交界出现硬边，轻微推镜时边缘还闪。 / A motion or depth-of-field composite has soft beauty edges but noisy edges in a fog mask derived directly from Z.</p>
+<h2>适用环境 / Environment</h2>
+<p>Blender 4.5 LTS 的 Cycles；有 View Layer Passes 与 World Mist Pass 设置。 / Blender 4.5 LTS with Cycles View Layer passes and the World Mist Pass settings.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Z 记录可见表面距离，不抗锯齿；Mist 是按 World 的 Start、Depth、Falloff 映射到 0–1 的雾遮罩。启用 Mist，用它做这种合成混合因子，同时保留 Z 作原始距离数据。Mist 不应作为带场景单位的深度交付。</p>
+<p>Z is a non-antialiased visible-surface distance pass. Enable Mist and set its Start, Depth and Falloff, then use the normalized Mist pass as the blend factor. Keep Z separately if downstream needs scene-distance values; Mist is not a metric depth output.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两片纯色板分别放在雾起点以内和起点加深度以外，开启景深，用线性衰减。比较数帧边缘，检查两块板内部的 Mist 值接近 0/1，边界的蒙版不再只随 Z 单样本跳变；把两通道单独留档，不能仅比较 Beauty。</p>
+<p>Render silent near/far cards, one before Start and one beyond Start plus Depth, with depth of field and linear falloff. Probe plane interiors for Mist near 0 and 1 and compare edge masks across neighboring frames rather than comparing only the beauty image.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.5/render/layers/passes.html">Blender 4.5 LTS Manual: data passes Z and Mist</a></li>
+<li><a href="https://docs.blender.org/manual/en/4.5/render/cycles/world_settings.html#mist-pass">Blender 4.5 LTS Manual: World Mist Pass</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

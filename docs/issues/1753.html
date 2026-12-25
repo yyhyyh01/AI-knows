@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 编辑器工具改 Prefab 实例后无法撤销，重开也没保留 | Record undo and prefab overrides for direct instance edits | AI知道</title><meta name="description" content="Issue #1753 · AI游戏 · 编辑器工具 · 有文档依据，本站未实测 · Unity 编辑器工具改 Prefab 实例后无法撤销，重开也没保留 | Record undo and prefab overrides for direct instance edits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1753.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unity 编辑器工具改 Prefab 实例后无法撤销，重开也没保留 | Record undo and prefab overrides for direct instance edits</h1><p class="meta">Issue #1753 · AI游戏 · 编辑器工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1753">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1753">
+<!-- AIK-DOC:GAME-UNITY-PREFAB-INSTANCE-EDIT-UNDO-OVERRIDE -->
+<p>AI游戏 · 编辑器工具</p>
+<h2>现象 / Symptom</h2>
+<p>编辑器按钮修改场景中的 Prefab 实例位置，画面立刻变化，但 Undo 不回退；重开场景发现实例改动也没保留。</p>
+<p>A custom editor button moves a prefab instance in the scene. The move appears immediately, but Undo does not restore the value or the instance override is absent after reopening.</p>
+<h2>适用环境 / Environment</h2>
+<p>Unity 6.0 编辑器，使用直接属性赋值修改已有 Prefab 实例上的组件，非修改 Prefab 源资源。</p>
+<p>Unity 6.0 editor, direct property assignment on an existing prefab-instance component, not editing the prefab asset.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>要支持撤销，在赋值前对实际目标调用 Undo.RecordObject；直接修改 Prefab 实例后再调用 PrefabUtility.RecordPrefabInstancePropertyModifications，最后按正常流程保存场景。不要以单独 SetDirty 代替撤销与覆盖记录；能走 SerializedObject/SerializedProperty 时优先用其编辑流程。</p>
+<p>Record undo on the actual object before assignment. For a direct prefab-instance edit, record the instance property modifications after assignment, then save the scene normally. SetDirty alone does not supply undo and prefab override tracking; prefer SerializedObject/SerializedProperty where appropriate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时场景中的实例 X 从 0 改为 2，Undo 回 0，Redo 回 2；保存重开要求实例 X=2、同源资产默认 X=0。只看编辑器即时值不算通过。</p>
+<p>Move one test instance from X=0 to X=2. Require undo to restore 0 and redo to restore 2. After saving and reopening, the instance must remain at 2 while the prefab asset default remains 0.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/EditorUtility.SetDirty.html">Unity 6.0：SetDirty 与撤销说明</a></li>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/PrefabUtility.RecordPrefabInstancePropertyModifications.html">Unity 6.0：记录 Prefab 实例属性修改</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

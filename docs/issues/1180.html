@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes PVC 一直 Pending：给 Pod 写死 nodeName 后本地卷不绑定 | Let the scheduler handle WaitForFirstConsumer binding | AI知道</title><meta name="description" content="Issue #1180 · AI软件与工程 · 系统部署与容器 · 有文档依据，本站未实测 · Kubernetes PVC 一直 Pending：给 Pod 写死 nodeName 后本地卷不绑定 | Let the scheduler handle WaitForFirstConsumer binding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1180.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Kubernetes PVC 一直 Pending：给 Pod 写死 nodeName 后本地卷不绑定 | Let the scheduler handle WaitForFirstConsumer binding</h1><p class="meta">Issue #1180 · AI软件与工程 · 系统部署与容器</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1180">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1180">
+<!-- AIK-DOC:ENG-KUBERNETES-WAITFORFIRSTCONSUMER-NODENAME-PVC -->
+<p>AI软件与工程 · 系统部署与容器</p>
+<h2>现象 / Symptom</h2>
+<p>Pod 明明指定了正确的节点；StorageClass 要等第一个使用者，PVC 却不选卷。 / A pinned Pod leaves the topology-aware claim Pending despite an eligible node and volume.</p>
+<h2>适用环境 / Environment</h2>
+<p>Kubernetes 1.32+，<code>volumeBindingMode: WaitForFirstConsumer</code>，已有匹配的本地 PV 或支持这种绑定方式的 provisioner；Pod 设置了 <code>spec.nodeName</code>。 / A delayed-binding class and a Pod whose nodeName bypasses normal scheduling.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在 <code>kubectl describe pvc</code> 与 Pod <code>spec</code> 核对绑定模式和是否绕过调度器。去掉 <code>nodeName</code>，若确有节点限制，改用与实际节点一致的 <code>nodeSelector</code>（如 <code>kubernetes.io/hostname</code>）或亲和性，使调度器可一起求解 Pod 与卷约束。选不到仍要检查 PV 的类、容量、访问模式与拓扑。 / Express node constraints through scheduling rather than preassigning the node.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对可离线运行的隔离测试集群，准备同类、同容量、节点亲和性正确的合成本地卷；用独立的 PVC 比较 <code>nodeName</code> 和 <code>nodeSelector</code> 两份工作负载。先静态核对两组值，再验前者仍未绑定、后者 PVC 为 <code>Bound</code> 且 Pod 分到该节点；没有匹配卷时不将结果归因于此。 / Compare equivalent disposable manifests, checking actual claim binding and selected node.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode">Kubernetes StorageClass: volume binding mode and nodeName</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Docs API 在表情后圈错一个字：范围按 UTF-16 计数 | Google Docs ranges count UTF-16 code units, so emoji can shift code-point offsets | AI知道</title><meta name="description" content="Issue #1686 · AI办公 · 文档接口 · 有文档依据，本站未实测 · Google Docs API 在表情后圈错一个字：范围按 UTF-16 计数 | Google Docs ranges count UTF-16 code units, so emoji can shift code-point offsets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1686.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Google Docs API 在表情后圈错一个字：范围按 UTF-16 计数 | Google Docs ranges count UTF-16 code units, so emoji can shift code-point offsets</h1><p class="meta">Issue #1686 · AI办公 · 文档接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1686">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1686">
+<!-- AIK-DOC:OFFICE-DOCS-UTF16-EMOJI-RANGE-OFFSET -->
+<p>AI办公 · 文档接口</p>
+<h2>现象 / Symptom</h2>
+<p>报告生成器按字符串的字符数构造文本样式范围，普通文字正常，一碰到段落里的表情就圈错字或范围不合法。</p>
+<p>Styled ranges generated from code-point positions drift when a paragraph contains an emoji outside the BMP.</p>
+<h2>适用环境 / Environment</h2>
+<p>Google Docs API v1，段落读回有 <code>startIndex</code>，本地处理语言以 Unicode 码点计数。</p>
+<p>Google Docs API v1; offsets are generated from a returned paragraph start index in a runtime that counts code points.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>段落内偏移按 UTF-16 码元计，非 BMP 字符占两个。先确定目标标签页和段落所在的文档部分，再用目标前缀的 UTF-16 长度加服务端给的起始索引。检查句界与替代对边界，不能在表情中间切开。</p>
+<p>Add the prefix length in UTF-16 code units to the server’s start index for the correct tab and segment. Confirm both endpoints fall on character boundaries; never split a surrogate pair.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线段落样本为 <code>A😀B</code>，起始 index=1。只给 B 设样式时，范围应为 <code>[4,5)</code>；按码点算出来的 <code>[3,4)</code> 落到代理对中。用生成的 JSON 做断言，不写入在线文档。</p>
+<p>With an offline <code>A😀B</code> paragraph starting at index 1, require <code>[4,5)</code> for B’s style range. A code-point range <code>[3,4)</code> starts inside the surrogate pair. Check the generated JSON without touching a live document.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/docs/api/concepts/structure">Google Docs: Document segment offsets and UTF-16 lengths</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

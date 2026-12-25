@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ninja 生成头内容没变，下游仍重新构建 | restat only suppresses downstream work if outputs keep their timestamps | AI知道</title><meta name="description" content="Issue #1246 · AI软件与工程 · 构建与部署 · 有文档依据，本站未实测 · Ninja 生成头内容没变，下游仍重新构建 | restat only suppresses downstream work if outputs keep their timestamps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1246.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Ninja 生成头内容没变，下游仍重新构建 | restat only suppresses downstream work if outputs keep their timestamps</h1><p class="meta">Issue #1246 · AI软件与工程 · 构建与部署</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1246">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1246">
+<!-- AIK-DOC:ENG-NINJA-RESTAT-OUTPUT-MTIME-DOWNSTREAM -->
+<p>AI软件与工程 · 构建与部署</p>
+<h2>现象 / Symptom</h2>
+<p>上游说明文件变过但导出的头内容未变，生成器每次重写文件并刷新 mtime，耗时的下游仍跟着执行。 / A generated header with identical bytes is rewritten, triggering avoidable downstream rebuilds.</p>
+<h2>适用环境 / Environment</h2>
+<p>Ninja 1.x 的本地 build.ninja，生成命令声明了真实输入、输出，下游依赖该文件。 / A local Ninja DAG with declared generator inputs and a downstream dependent output.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>生成器先比较内容，只有变化才替换输出；规则设置 restat=1 允许 Ninja 重读 mtime，未变才可能收回已排队的下游动作。它不会比较内容；不能在内容真的变时故意恢复旧 mtime。 / Combine copy-if-different generation with restat and preserve modification times only for identical outputs.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用可忽略注释的生成夹具，初次构建记录两个动作。只改注释并确认输入 mtime 改变，生成器应执行而下游不执行，输出 mtime 不变；改有效值后，两动作都应执行且下游读到新值。 / Verify the action log and output bytes in both controls.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ninja-build.org/manual.html#ref_rule">Ninja 手册：restat 规则变量</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

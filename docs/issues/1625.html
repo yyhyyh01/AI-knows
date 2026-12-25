@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Effects 蒙版层挖了孔，Set Matte 还是按完整色块抠：检查引用的渲染阶段 | After Effects Set Matte can read the unmasked source instead of Masks or Effects &amp; Masks | AI知道</title><meta name="description" content="Issue #1625 · AI影视 · 视频后期 · 有文档依据，本站未实测 · After Effects 蒙版层挖了孔，Set Matte 还是按完整色块抠：检查引用的渲染阶段 | After Effects Set Matte can read the unmasked source instead of Masks or Effects &amp; Masks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1625.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>After Effects 蒙版层挖了孔，Set Matte 还是按完整色块抠：检查引用的渲染阶段 | After Effects Set Matte can read the unmasked source instead of Masks or Effects &amp; Masks</h1><p class="meta">Issue #1625 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1625">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1625">
+<!-- AIK-DOC:FILM-AE-SET-MATTE-INPUT-MASKS-STAGE -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>给遮罩源画了一个窄蒙版，但被抠层仍显示整个矩形；预览遮罩源时明明只剩窄条。 / The matte source previews as a narrow strip, but Set Matte reveals the whole fill layer.</p>
+<h2>适用环境 / Environment</h2>
+<p>After Effects 桌面版，效果的图层输入控件有 Source、Masks 和 Effects &amp; Masks 选项；以输入层只提供 Alpha 为例。 / After Effects desktop where the effect&#39;s layer-input menu offers Source, Masks and Effects &amp; Masks, using an alpha matte.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在 Set Matte 的输入图层选择器旁，把 Source 改成 Masks 以读取应用蒙版之后的数据。遮罩还依赖源图层的效果时再选 Effects &amp; Masks。不要把这个开关当作目标图层的蒙版模式；它选择的是输入来自哪个渲染阶段。</p>
+<p>Change the layer-input parameter from Source to Masks to read the masked input. Use Effects &amp; Masks when effects on the matte source also form part of the alpha. This selects the input stage, not a mask mode on the destination layer.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个同尺寸的 64×64 合成色层，遮罩源只在左 16 列保留 Alpha。被抠层以该层 Alpha 为依据，对照 Source 和 Masks；逐像素检查 x=8 保留、x=32 透明，只有 Masks 分支应满足这两个条件。</p>
+<p>Use two equal-size 64×64 solid layers. Restrict the matte source to its left 16 columns with a hard mask, and compare Source and Masks using its alpha. At the same row, the corrected destination must be opaque at x=8 and transparent at x=32.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://helpx.adobe.com/after-effects/desktop/work-with-compositions/precomposing-and-nesting/precomposing-nesting-pre-rendering.html">Adobe After Effects Help: effects can include masks and effects of other layers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

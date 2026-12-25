@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 线程池任务提交下一步后卡住 | A Python worker can starve its own pool by waiting on a child future | AI知道</title><meta name="description" content="Issue #1147 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Python 线程池任务提交下一步后卡住 | A Python worker can starve its own pool by waiting on a child future"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1147.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Python 线程池任务提交下一步后卡住 | A Python worker can starve its own pool by waiting on a child future</h1><p class="meta">Issue #1147 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1147">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1147">
+<!-- AIK-DOC:ENG-PYTHON-THREADPOOL-WORKER-WAITS-ON-SAME-POOL -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>同批零件的外层任务进了线程池，但它内部再提交一个校验任务并调用 <code>result()</code>，日志从此停在等校验。 / A batch worker submits validation to the same pool and then stalls while awaiting its future.</p>
+<h2>适用环境 / Environment</h2>
+<p>CPython 3.12 <code>concurrent.futures.ThreadPoolExecutor</code>，固定大小线程池；外层任务同步等待同池的排队任务。 / CPython 3.12, a fixed-size ThreadPoolExecutor, with a synchronous dependency on work queued in the same pool.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对照线程转储和任务日志：如果所有工作线程都在等尚未开始的同池任务，那不是子任务慢，而是没有空线程能启动它。让池外协调者取回第一阶段结果，再安排第二阶段；若第二步只是普通短函数，可由同一任务直接调用。不把增加线程数当作消除依赖的修复。 / Move blocking orchestration outside the pool, or call a short dependent function directly in the worker. Extra workers only change when starvation happens.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在本地用 <code>max_workers=1</code>，令外层任务提交一个立刻返回 <code>7</code> 的子任务，再 <code>result(timeout=1)</code>；错误版应得到超时，且子任务直到外层退出后才能运行。改版由池外等两阶段，校验值应为 <code>7</code>，记录两阶段分别开始和结束。 / Use a bounded local negative control, then assert that the orchestrated stages both complete and produce 7.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.python.org/3.12/library/concurrent.futures.html#threadpoolexecutor">Python 3.12 ThreadPoolExecutor</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

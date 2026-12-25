@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h5py 开启 scaleoffset 后，读回的 NaN 或无穷不再可靠 | HDF5 scale-offset does not preserve special floating-point values | AI知道</title><meta name="description" content="Issue #1217 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · h5py 开启 scaleoffset 后，读回的 NaN 或无穷不再可靠 | HDF5 scale-offset does not preserve special floating-point values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1217.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>h5py 开启 scaleoffset 后，读回的 NaN 或无穷不再可靠 | HDF5 scale-offset does not preserve special floating-point values</h1><p class="meta">Issue #1217 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1217">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1217">
+<!-- AIK-DOC:ENG-H5PY-SCALEOFFSET-SPECIAL-FLOAT-NAN-INF -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>原测量阵列明确用 <code>NaN</code> 标识缺测，重新打开带量化过滤的文件后，缺测掩码不能再信。 / Missing and overflow markers can be lost after scale-offset filtering.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.x，HDF5 浮点数据集，规格要求保留 <code>NaN</code>、<code>+Inf</code> 和 <code>-Inf</code> 的位置和类别。 / Float HDF5 datasets whose special-value classes are meaningful.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>不要对要保留这些标记的数据集用 <code>scaleoffset</code>。若只需减少体积，优先选无量化的无损压缩，例如 <code>compression=&#39;gzip&#39;</code>，保持相同浮点 dtype；更改之前先读回新格式再验证类别遮罩。 / Use a lossless filter without scale-offset and keep the declared floating-point type.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 float64 数据 <code>[1.25, NaN, +Inf, -Inf, 3.5]</code> 写入临时文件、关闭再重新打开。对修正格式分别比较 <code>isnan</code>、<code>isposinf</code>、<code>isneginf</code> 三种掩码，并要求有限值保持精确；旧量化格式不能假设会稳定变成某个具体值。 / Assert each special-value mask, plus exact equality of the finite values.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.h5py.org/en/stable/high/dataset.html#scale-offset-filter">h5py Datasets：Scale-Offset filter 警告</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

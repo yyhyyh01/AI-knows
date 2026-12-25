@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HL7 v2 两条 ACK 都到了，发送队列却一直不完成 | Correlate acknowledgments using MSA-2 rather than the ACK message&#39;s MSH-10 | AI知道</title><meta name="description" content="Issue #1475 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · HL7 v2 两条 ACK 都到了，发送队列却一直不完成 | Correlate acknowledgments using MSA-2 rather than the ACK message&#39;s MSH-10"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1475.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>HL7 v2 两条 ACK 都到了，发送队列却一直不完成 | Correlate acknowledgments using MSA-2 rather than the ACK message&#39;s MSH-10</h1><p class="meta">Issue #1475 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1475">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1475">
+<!-- AIK-DOC:MED-HL7V251-ACK-MSA2-ORIGINAL-CONTROL-ID -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>收到了两个虚构目录消息的 ACK，发送队列仍把它们记为超时，因为 ACK 自己的 <code>MSH-10</code> 在等待表里找不到。 / The ACK&#39;s own control ID fails to match the original outbound message.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 v2.5.1 ACK 的 <code>MSH-10</code>、<code>MSA-1</code>、<code>MSA-2</code>；仅本地消息夹具。 / Offline HL7 v2.5.1 messages and acknowledgment bookkeeping.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>等待表使用发送消息的 <code>MSH-10</code>；收到后以 <code>MSA-2</code> 查找它。ACK 的 <code>MSH-10</code> 仍是本条响应的标识，不用来匹配原请求。匹配身份后按所用确认模式处理 <code>MSA-1</code>，不要把找到匹配当作业务成功。 / Correlate on the echoed request ID, then interpret the acknowledgment code separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个请求 ID 用 <code>Q01/Q02</code>，两个响应自己的 ID 用 <code>A02/A01</code>，颠倒到达顺序。模拟一条 <code>MSA-2=Q02</code> 接受、一条 <code>MSA-2=Q01</code> 错误；必须分别更新 Q02、Q01 的正确状态，未知回显不得清除待处理项。 / Assert reordering, separate ACK IDs, and no accidental match on an unknown echo.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.hl7.eu/HL7v2x/v251/std251/ch02.html">HL7 v2.5.1 Chapter 2: acknowledgment and control ID</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 的 Excel.CurrentWorkbook 找不到明明存在的工作表 | Excel.CurrentWorkbook does not list plain worksheets | AI知道</title><meta name="description" content="Issue #1748 · AI办公 · 数据导入 · 有文档依据，本站未实测 · Power Query 的 Excel.CurrentWorkbook 找不到明明存在的工作表 | Excel.CurrentWorkbook does not list plain worksheets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1748.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 的 Excel.CurrentWorkbook 找不到明明存在的工作表 | Excel.CurrentWorkbook does not list plain worksheets</h1><p class="meta">Issue #1748 · AI办公 · 数据导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1748">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1748">
+<!-- AIK-DOC:OFFICE-POWERQUERY-CURRENTWORKBOOK-PLAIN-SHEET -->
+<p>AI办公 · 数据导入</p>
+<h2>现象 / Symptom</h2>
+<p>Excel 里看得到 Input 工作表，查询却找不到 Name=Input；工作表上只有普通单元格，并没有同名表对象。</p>
+<p>The Input worksheet is visible in Excel, but an Excel.CurrentWorkbook lookup for Name=Input fails. The worksheet has ordinary cells, not an input table of that name.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel 内置的 Power Query M，使用 Excel.CurrentWorkbook 读取当前工作簿。</p>
+<p>Power Query M in Excel using Excel.CurrentWorkbook against the host workbook.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>这个函数枚举表格、命名区域和支持的动态数组，不列工作表。把输入区转成 Excel 表格并取唯一对象名 tbl_input，再按名称取 Content。需要读取磁盘上另一份工作簿的工作表时，才改用 Excel.Workbook 并明确挑选 Sheet 项；不要混用这些名称。</p>
+<p>Excel.CurrentWorkbook lists tables, named ranges and supported dynamic arrays, not sheets. Convert the input range into a named Excel table such as tbl_input, then select its Content by object name. For sheets in a separate workbook file, use Excel.Workbook and explicitly select a Sheet item.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>建空白 Input 和两行合成台账。修改前不以标签名查出 Input；把两行做成 tbl_input 后刷新，结果恰好两行、列标题一致；将标签改名不应破坏基于表名的查询。</p>
+<p>Create an Input tab with two synthetic ledger rows. The tab name is not an object lookup before conversion. After creating tbl_input, refresh and require exactly two correctly headed rows; renaming the tab must not break the table-name lookup.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/excel-currentworkbook">Microsoft Learn：Excel.CurrentWorkbook</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/excel-workbook">Microsoft Learn：Excel.Workbook</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

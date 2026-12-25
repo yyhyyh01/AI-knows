@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy loadmat 遇到 MAT v7.3 即使文件完好也打不开 | Route HDF5-backed MAT v7.3 to a compatible reader | AI知道</title><meta name="description" content="Issue #1336 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · SciPy loadmat 遇到 MAT v7.3 即使文件完好也打不开 | Route HDF5-backed MAT v7.3 to a compatible reader"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1336.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SciPy loadmat 遇到 MAT v7.3 即使文件完好也打不开 | Route HDF5-backed MAT v7.3 to a compatible reader</h1><p class="meta">Issue #1336 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1336">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1336">
+<!-- AIK-DOC:MED-SCIPY-LOADMAT-V73-HDF5-ROUTING -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>仪器模拟导出文件都叫 <code>.mat</code>，一部分能读，v7.3 的合成矩阵文件却被当前加载器拒绝。 / A lab import treats all .mat files alike, but rejects valid v7.3 fixtures.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy <code>scipy.io.loadmat</code> 的格式支持范围；hdf5storage 0.2.x 可作为离线 v7.3 读写器。 / SciPy’s MAT reader versus offline hdf5storage 0.2.x for v7.3 fixtures.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取前确定格式版本。SciPy 支持旧版到 7.2；确认是基于 HDF5 的 MAT v7.3 时，改用有 MATLAB 元数据解释的加载器，如 <code>hdf5storage.loadmat</code>。不能只改扩展名，也不要把任意 HDF5 表误判成 MAT；单纯读取 HDF5 dataset 不保证 MATLAB 轴和类型已经还原。 / Identify the real format and route v7.3 through a MATLAB-aware HDF5 reader. Renaming a file or treating arbitrary HDF5 as MAT does not convert it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把同一个含 <code>A=[[1,2,3],[4,5,6]]</code> 的合成记录分别写成旧版 MAT 和 v7.3；旧版用 SciPy，v7.3 用兼容读器，均要求变量 A 名称、2×3 形状和次序完全一致。保留 SciPy 不接 v7.3 的负对照。 / Use the two synthetic containers for the same matrix. Check name, shape and coefficient order after reading with the appropriate readers.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.loadmat.html">SciPy loadmat：支持版本与 HDF5 限制</a></li>
+<li><a href="https://hdf5storage.readthedocs.io/en/stable/introduction.html">hdf5storage：MAT v7.3 compatibility</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

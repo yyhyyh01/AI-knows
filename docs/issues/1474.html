@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 按 2030-06 筛目录审计记录，月中数据被当成不相等 | FHIR date search compares precision ranges, not equal timestamp strings | AI知道</title><meta name="description" content="Issue #1474 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 按 2030-06 筛目录审计记录，月中数据被当成不相等 | FHIR date search compares precision ranges, not equal timestamp strings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1474.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 按 2030-06 筛目录审计记录，月中数据被当成不相等 | FHIR date search compares precision ranges, not equal timestamp strings</h1><p class="meta">Issue #1474 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1474">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1474">
+<!-- AIK-DOC:MED-FHIR-DATE-SEARCH-EQ-PRECISION-RANGE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>一条 6 月 15 日目录变更日志确定存在，离线搜索索引却用 <code>2030-06</code> 查不到。 / The local search index compares a month query to a full instant as if they were strings.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 (4.0.1) <code>date</code> 类型搜索参数与 <code>eq</code> 前缀；示例是 UTC 下的虚构目录审计时钟。 / R4 date matching in a UTC-only synthetic directory audit.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查询字面量的精度决定检索范围；默认 <code>eq</code> 要求查询范围覆盖目标值的范围。索引层明确时区并按 FHIR 日期精度构造范围；不能把年月修补成该月 1 日午夜再做点等值。原值与检索范围分别保存。 / Translate month precision into the appropriate range and use containment for <code>eq</code>, keeping original literals separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 UTC 模拟索引放 <code>2030-06-01T00:00:00Z</code>、<code>2030-06-15T12:00:00Z</code> 和 <code>2030-07-01T00:00:00Z</code> 三条变更记录。<code>eq2030-06</code> 应找到前两条而非第三条；<code>eq2030-06-15</code> 应只找到月中一条。 / Assert both ranges and the first instant of July as an excluded boundary.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/search.html#prefix">FHIR R4 search: prefixes and date search</a></li>
+<li><a href="https://hl7.org/fhir/R4/search.html#date">FHIR R4: date search</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

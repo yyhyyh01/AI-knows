@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 刷新旧月份报列不存在：可选列缺失却用了严格选列 | Power Query Table.SelectColumns can keep an absent optional column as null | AI知道</title><meta name="description" content="Issue #1681 · AI办公 · Power Query · 有文档依据，本站未实测 · Power Query 刷新旧月份报列不存在：可选列缺失却用了严格选列 | Power Query Table.SelectColumns can keep an absent optional column as null"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1681.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 刷新旧月份报列不存在：可选列缺失却用了严格选列 | Power Query Table.SelectColumns can keep an absent optional column as null</h1><p class="meta">Issue #1681 · AI办公 · Power Query</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1681">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1681">
+<!-- AIK-DOC:OFFICE-POWERQUERY-SELECTCOLUMNS-OPTIONAL-MISSINGFIELD -->
+<p>AI办公 · Power Query</p>
+<h2>现象 / Symptom</h2>
+<p>同一报表的新月份有备注列，旧月份没有；只选固定报表列的步骤在旧月刷新失败。</p>
+<p>A projection refreshes for newer files, but fails on an older file without a newly introduced optional column.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel Power Query 或 Power BI Desktop 的 M；有明确区分必填和可选的本地文件结构。</p>
+<p>Excel Power Query or Power BI Desktop M with an explicit required/optional input schema.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先用 <code>Table.HasColumns</code> 等检查必填列，缺必填就给出结构错误。只有明确可选项可用 <code>Table.SelectColumns</code> 的 <code>MissingField.UseNull</code> 补占位，再按导出约定设置类型。不要把所有字段丢失都静默变成 null。</p>
+<p>Validate required fields first and stop on a schema failure. For truly optional fields, <code>MissingField.UseNull</code> can preserve the exact projection and column order; apply the agreed output types afterward.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地造月表 <code>ID,Amount</code> 和 <code>ID,Amount,Note</code>。缺 Note 的文件应保留 ID 和 Amount 原值并输出末列 null；再造缺 Amount 的负例，要求明确错误而不是发布空金额。</p>
+<p>Use local fixtures with <code>ID,Amount</code> and <code>ID,Amount,Note</code>. The first must retain ID and Amount and add a final null Note. A third fixture lacking required Amount must fail with a schema error.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-selectcolumns">Microsoft Learn: Table.SelectColumns 的缺列处理</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-hascolumns">Microsoft Learn: Table.HasColumns</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

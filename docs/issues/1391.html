@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>scikit-image 输入先转 float，img_as_float 后像素还在 0 到 255 | Normalize known image ranges before making a plain float cast | AI知道</title><meta name="description" content="Issue #1391 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · scikit-image 输入先转 float，img_as_float 后像素还在 0 到 255 | Normalize known image ranges before making a plain float cast"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1391.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>scikit-image 输入先转 float，img_as_float 后像素还在 0 到 255 | Normalize known image ranges before making a plain float cast</h1><p class="meta">Issue #1391 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1391">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1391">
+<!-- AIK-DOC:MED-SKIMAGE-IMG-AS-FLOAT-KEEPS-FLOAT-RANGE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成栅格预览把 uint8 先用 astype 转成 float 后再调用 img_as_float，后续要求 0–1 的环节看到的是 0–255。 / Float conversion succeeded, but the preview stage still receives byte-scale values.</p>
+<h2>适用环境 / Environment</h2>
+<p>scikit-image 0.26 Image data types, numpy uint8 或普通 float32；不用于临床图像解释。 / Synthetic display intensities, not calibrated clinical values.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>img_as_float 对整数输入按其类型转换尺度，但不会自动重缩放已经是浮点的值。预览要归到 0–1 时，从原始 uint8 直接转换；若只剩浮点，先确认其固定来源范围，再显式映射，而不是用每张图的 min/max 改变跨图比较。量纲有意义的测量另存原值。 / Convert the original integer array or apply a declared float range explicitly.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>输入 uint8 [0,64,255]，直接转换应为 [0,64/255,1]；对它先 astype(float32) 再转换的对照应仍是 [0,64,255]。以固定映射修正后两路在 1e-6 容差内一致。 / Compare known scale factors rather than the displayed brightness.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://scikit-image.org/docs/stable/user_guide/data_types.html">scikit-image image dtype and float range behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

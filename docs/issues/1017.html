@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQLite 表有外键，换一条连接却能写入孤儿记录 | Enable foreign_keys on each connection before transactions | AI知道</title><meta name="description" content="Issue #1017 · AI软件与工程 · 数据库与数据工程 · 有文档依据，本站未实测 · SQLite 表有外键，换一条连接却能写入孤儿记录 | Enable foreign_keys on each connection before transactions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1017.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SQLite 表有外键，换一条连接却能写入孤儿记录 | Enable foreign_keys on each connection before transactions</h1><p class="meta">Issue #1017 · AI软件与工程 · 数据库与数据工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1017">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1017">
+<!-- AIK-DOC:ENG-SQLITE-FOREIGN-KEY-PRAGMA-PER-CONNECTION -->
+<p>AI软件与工程 · 数据库与数据工程</p>
+<h2>现象 / Symptom</h2>
+<p>建表时有 <code>REFERENCES</code>，迁移连接能拒绝无父记录的写入，应用连接却悄悄接受。 / Migrator rejects an orphan but a different connection accepts it.</p>
+<h2>适用环境 / Environment</h2>
+<p>SQLite 3.46，编译包含外键功能；本地一次性文件数据库，有两个新连接，无生产数据。 / SQLite 3.46 with FK support, two connections to a disposable local database.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 <code>PRAGMA foreign_keys</code> 看当前连接的实际值，不依赖编译默认。每条新连接都要在事务开始前执行 <code>PRAGMA foreign_keys=ON</code>，并读回 <code>1</code>；连接池要在建立底层连接时设。事务中切换该 pragma 不会生效。已有数据是否干净另用 <code>PRAGMA foreign_key_check</code>。 / Set and verify enforcement during connection initialization, not in an open transaction.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成父子两表。故障对照把第二条连接显式设为 OFF，孤儿写入可被接受，随后在临时事务回滚；两条连接都设 ON 后都应拒绝孤儿，并接受有对应父键的记录。 / Verify valid and invalid inserts on both independent connections.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://sqlite.org/foreignkeys.html#fk_enable">SQLite：启用外键支持</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python zip 对齐零件编号和数量，最后一行悄悄丢了 | zip truncates parallel inputs unless strict mode checks their lengths | AI知道</title><meta name="description" content="Issue #1074 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Python zip 对齐零件编号和数量，最后一行悄悄丢了 | zip truncates parallel inputs unless strict mode checks their lengths"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1074.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Python zip 对齐零件编号和数量，最后一行悄悄丢了 | zip truncates parallel inputs unless strict mode checks their lengths</h1><p class="meta">Issue #1074 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1074">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1074">
+<!-- AIK-DOC:ENG-PYTHON-ZIP-STRICT-SILENT-ROW-LOSS -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>一份导入队列有三个零件编号，另一份只有两条数量。没有异常，但只输出两条记录。 / A malformed parts import has three IDs and two counts; the output silently has two records.</p>
+<h2>适用环境 / Environment</h2>
+<p>Python 3.10 及以上，两个输入必须一一对应；不适用于业务有意截到较短输入。 / Python 3.10+ when corresponding items are required; not for intentionally truncated pairing.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 zip(ids, counts, strict=True)。zip 是惰性的，必须消费到发现断档才会抛错；不要边遍历边提交不可撤销的输出。先校验并暂存，或把整批输出写入可回滚事务。 / Use strict pairing and validate to exhaustion before committing output, because earlier pairs may already have been yielded when a size mismatch raises.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两条输入等长时应精确配成两对；将其中一条加到三项时应触发 ValueError，且最终文件、记录数或事务状态不应出现半批输出。 / Verify exact pairs on equal-length inputs. On a 3-versus-2 fixture, assert ValueError and no partially committed output.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.python.org/3.13/builtins/functions.html#zip">Python 3.13：内置 zip 与 strict 参数</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

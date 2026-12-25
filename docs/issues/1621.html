@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 动效视觉上对了，getImageData 仍在旧坐标取样：它读的是画布像素 | Canvas getImageData does not apply the drawing transform when sampling pixels | AI知道</title><meta name="description" content="Issue #1621 · AI影视 · 视频后期 · 有文档依据，本站未实测 · Canvas 动效视觉上对了，getImageData 仍在旧坐标取样：它读的是画布像素 | Canvas getImageData does not apply the drawing transform when sampling pixels"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1621.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Canvas 动效视觉上对了，getImageData 仍在旧坐标取样：它读的是画布像素 | Canvas getImageData does not apply the drawing transform when sampling pixels</h1><p class="meta">Issue #1621 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1621">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1621">
+<!-- AIK-DOC:FILM-CANVAS-GETIMAGEDATA-IGNORES-TRANSFORM -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>预览元素已随画布缩放或平移，自动取色和去边程序在未偏移的位置读到了底色。 / The motion graphic appears at the right transformed position, but the pixel probe reads its original logical coordinate.</p>
+<h2>适用环境 / Environment</h2>
+<p>支持 Canvas 2D 的浏览器，画布只画自制矩形，绘制时使用缩放或平移。 / Browser Canvas 2D with only locally drawn shapes and a drawing-space scale or translation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>getImageData()</code> 以底层画布像素为单位，不经过绘制矩阵。用和绘制同一变换显式算出目标像素位置，再进行读取。矩形涉及旋转时先算四角并另定包围盒或裁切策略，不能只转换左上角。</p>
+<p>Read using backing-canvas coordinates, not logical draw coordinates. Transform the sample location explicitly. A rotated crop needs a checked corner or bounding policy, not only a transformed top-left corner.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在透明 32×16 画布仅设 x=8 的平移，然后从逻辑 <code>(1,1)</code> 画一个 3×3 红块。验收读取 <code>(2,2)</code> 的 Alpha 为 0，读取变换后 <code>(10,2)</code> 为红且不透明。</p>
+<p>Translate drawing by eight pixels, then draw a 3×3 red square at logical (1,1). The backing-canvas sample at (2,2) should be transparent and the translated sample at (10,2) opaque red.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData">MDN getImageData: backing pixels and transform behavior</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/canvas.html#pixel-manipulation">WHATWG HTML canvas pixel manipulation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

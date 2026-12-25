@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 像素正常，中文系列描述却乱码 | Decode the LO text using Specific Character Set | AI知道</title><meta name="description" content="Issue #1289 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 像素正常，中文系列描述却乱码 | Decode the LO text using Specific Character Set"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1289.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 像素正常，中文系列描述却乱码 | Decode the LO text using Specific Character Set</h1><p class="meta">Issue #1289 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1289">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1289">
+<!-- AIK-DOC:MED-DICOM-CHARSET-TAG-LO-UTF8 -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>本地合成图像的矩阵能打开，<code>Series Description</code> 却显示替换字符或乱码。 / The synthetic image matrix opens correctly, but the series description is rendered as garbled text.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3/PS3.5/PS3.6，使用不含个人资料的 <code>Series Description (0008,103E)</code>，其 VR 是 LO。 / DICOM PS3.3, PS3.5 and PS3.6; synthetic, non-identifying <code>Series Description (0008,103E)</code>, whose VR is LO.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>LO 文本须结合 <code>Specific Character Set (0008,0005)</code> 解码。<code>ISO_IR 192</code> 指 UTF-8，缺标签不能按本机语言自动断定为 UTF-8。合成文件由己方写入时保持实际字节和字符集标记一致；对来源未知、不匹配的文件标出异常，不静默替换或改写原件。 / Decode LO text according to Specific Character Set. <code>ISO_IR 192</code> denotes UTF-8; a missing tag does not justify using the host locale or assuming UTF-8. Keep bytes and declared encoding aligned when writing synthetic files. Report inconsistencies rather than silently replacing characters or changing the original.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造一个 LO 写入 <code>测试栅格</code> 且标为 <code>ISO_IR 192</code> 的离线样本，读取要逐字相同；另用无字符集标记的 ASCII <code>Test grid</code> 作正常对照，以及缺标记的非 ASCII 夹具作失败对照。比较文本字段，不涉及像素解释。 / Require exact <code>测试栅格</code> on a UTF-8 fixture declaring <code>ISO_IR 192</code>. Unmarked ASCII <code>Test grid</code> is a positive control; unmarked non-ASCII bytes should be flagged as inconsistent. Check only metadata text.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/DICOM/current/output/chtml/part03/sect_C.12.html">DICOM PS3.3 §C.12.1.1.2 Specific Character Set</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_6.html">DICOM PS3.6 Data Element Registry</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

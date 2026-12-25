@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Microsoft Graph 导出本周排程只见会议系列，没见本周每一场 | Microsoft Graph list events returns series masters; use calendarView for dated instances | AI知道</title><meta name="description" content="Issue #1746 · AI办公 · 日历与排程 · 有文档依据，本站未实测 · Microsoft Graph 导出本周排程只见会议系列，没见本周每一场 | Microsoft Graph list events returns series masters; use calendarView for dated instances"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1746.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Microsoft Graph 导出本周排程只见会议系列，没见本周每一场 | Microsoft Graph list events returns series masters; use calendarView for dated instances</h1><p class="meta">Issue #1746 · AI办公 · 日历与排程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1746">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1746">
+<!-- AIK-DOC:OFFICE-MSGRAPH-CALENDARVIEW-EXPAND-RECURRENCE -->
+<p>AI办公 · 日历与排程</p>
+<h2>现象 / Symptom</h2>
+<p>周排程导出识别出重复会议系列，但不知道这周实际哪几天出现，也漏了临时改期的一场。</p>
+<p>A weekly schedule export finds a recurring series master but misses the actual occurrences and a rescheduled instance in the requested week.</p>
+<h2>适用环境 / Environment</h2>
+<p>Microsoft Graph v1.0，只读、已授权的日历；样本使用模拟响应，不访问任何真实账户。</p>
+<p>Microsoft Graph v1.0 for an authorized read-only calendar. The fixture uses mock responses without accessing an account.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用带明确起止偏移的 calendarView 查询目标时段，不从 /events 返回的 series master 直接生成周报。把返回的普通事件、重复发生项和例外按实例处理；按服务给出的 nextLink 翻完这一窗口，避免把第一页当完整名单。</p>
+<p>Read calendarView for the stated start and end offsets instead of treating /events series masters as dated entries. Use returned occurrences, exceptions and single events, following the service’s nextLink until the window is complete.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 /events 有一条系列主记录；为同一虚构周模拟两页 calendarView，分别有一次普通发生项，以及一次改期例外与一场独立会议。周报必须有三条实例，改期保留新时间，主记录不单独占一行。</p>
+<p>Mock a series master from /events and two calendarView pages for one test week: a regular occurrence, a moved exception and an independent meeting. Require three scheduled instances, the new time for the exception and no separate master row.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/calendar-list-events?view=graph-rest-1.0">Microsoft Graph v1.0: list events and series masters</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/calendar-list-calendarview?view=graph-rest-1.0">Microsoft Graph v1.0: calendarView instances and paging</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

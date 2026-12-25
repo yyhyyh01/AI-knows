@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darwin Core 未填 occurrenceStatus，被导入器当成没观察到 | Keep unknown status out of ecological non-detection counts | AI知道</title><meta name="description" content="Issue #1369 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · Darwin Core 未填 occurrenceStatus，被导入器当成没观察到 | Keep unknown status out of ecological non-detection counts"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1369.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Darwin Core 未填 occurrenceStatus，被导入器当成没观察到 | Keep unknown status out of ecological non-detection counts</h1><p class="meta">Issue #1369 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1369">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1369">
+<!-- AIK-DOC:MED-DARWINCORE-OCCURRENCESTATUS-UNKNOWN-NOT-NEGATIVE -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>几个虚构观测事件漏填 <code>occurrenceStatus</code>，报表把缺失全部当成未检测，导致否定计数偏高。 / Blank event statuses inflate a non-detection count after an importer applies a negative default.</p>
+<h2>适用环境 / Environment</h2>
+<p>TDWG 当前 Darwin Core Quick Reference <code>occurrenceStatus</code>（词表采用 <code>detected</code> / <code>notDetected</code> 的数据集）；只用虚构观测记录。 / Current Darwin Core Quick Reference and a fixture profile using detected / notDetected.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>字段记录报告的观察状态，缺失不构成没观察到的声明。按数据集明确词表映射，保留原词，未知标单独状态；只统计明示的 <code>notDetected</code>。旧词表若用别名，先确认映射条件，不全局猜。 / Count explicit non-detections only, preserve unknowns, and make any legacy vocabulary mapping profile-specific.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>三个合成事件分别标 <code>detected</code>、<code>notDetected</code> 和空串。汇总三类应各为 1；空值不加入否定组。 / Require one detection, one reported non-detection and one unknown.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dwc.tdwg.org/terms/#dwc:occurrenceStatus">TDWG Darwin Core occurrenceStatus</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

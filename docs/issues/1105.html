@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java BigDecimal 的 1.20 和 1.2 数值一样，equals 却返回 false | BigDecimal equality includes scale when comparing engineering decimals | AI知道</title><meta name="description" content="Issue #1105 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Java BigDecimal 的 1.20 和 1.2 数值一样，equals 却返回 false | BigDecimal equality includes scale when comparing engineering decimals"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1105.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Java BigDecimal 的 1.20 和 1.2 数值一样，equals 却返回 false | BigDecimal equality includes scale when comparing engineering decimals</h1><p class="meta">Issue #1105 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1105">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1105">
+<!-- AIK-DOC:ENG-JAVA-BIGDECIMAL-SCALE-EQUALITY -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>导入两套零件尺寸后，同一个数值因不同的小数位数被判成不同规格。 / Numerically identical dimension readings compare unequal after being imported with different numbers of decimal places.</p>
+<h2>适用环境 / Environment</h2>
+<p>JDK 21，输入已经转换为同一单位，BigDecimal 由十进制字符串构造。 / JDK 21; readings in the same unit, parsed from decimal strings into BigDecimal.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>BigDecimal.equals 比较数值和 scale。如果只想比较数值，用 compareTo(other) == 0；若用作哈希键且精度位数不具业务意义，应按同一规则先正规化所有插入与查找的键（例如 stripTrailingZeros）。如小数位代表明确的测量精度，另外保留原始表示，不能无条件去掉。 / Use compareTo for numeric equality, and normalize keys consistently only when scale is not business information; preserve source precision separately when necessary.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对 &quot;1.20&quot; 与 &quot;1.2&quot;、&quot;1.21&quot; 构造三个 BigDecimal。不改变原值的前提下，预期第一对 equals 为 false、compareTo 为 0；第二对 compareTo 不为 0。若涉及哈希检索，再核对正规化后能查到第一个键且不会合并不同数值。 / Check numerical comparison, representation inequality, and normalized lookup with a different-valued control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html">Java 21：BigDecimal、compareTo、equals</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RxNorm 导入 RXNCONSO 后别名只剩一条，RXCUI 被误当唯一行键 | Use RXAUI as the RxNorm atom row key and RXCUI as the concept group | AI知道</title><meta name="description" content="Issue #1581 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · RxNorm 导入 RXNCONSO 后别名只剩一条，RXCUI 被误当唯一行键 | Use RXAUI as the RxNorm atom row key and RXCUI as the concept group"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1581.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>RxNorm 导入 RXNCONSO 后别名只剩一条，RXCUI 被误当唯一行键 | Use RXAUI as the RxNorm atom row key and RXCUI as the concept group</h1><p class="meta">Issue #1581 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1581">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1581">
+<!-- AIK-DOC:MED-RXNORM-RXNCONSO-ATOM-KEY -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>同一词表概念在两个来源有两行，导入器按 RXCUI 更新，第二行盖掉第一行的来源和词形。 / An upsert keyed only by concept ID replaces another atom in the same concept.</p>
+<h2>适用环境 / Environment</h2>
+<p>NLM RxNorm RRF 下载快照，<code>RXNCONSO.RRF</code> 文本导入；只造词表数据，不给用药建议。 / Local term-index ingest for a pinned RxNorm release.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在一次发布快照内用 <code>RXAUI</code> 保存原子行，并保留 <code>SAB</code>、<code>TTY</code>、来源代码与词形；另用 <code>RXCUI</code> 构造概念到原子的一对多索引。比较不同发布版时把快照标签带上；只输出概念时再按概念汇总。 / Model atom identity separately from concept membership, preserving source provenance.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>同一个虚构 RXCUI 造两个不同 RXAUI、两个 SAB，再添另一概念作对照。预期三条 atom、两个概念，第一概念按两个来源均可查；重复导入同一快照不产生第四条。 / Verify both alias retention and idempotent ingest.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.nlm.nih.gov/research/umls/rxnorm/overview.html">NLM RxNorm Overview, RXNCONSO atom identifiers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

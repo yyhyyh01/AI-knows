@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>h5py 把采样数据集缩短再扩回去，末尾被填充值覆盖 | Shrinking an HDF5 dataset discards the clipped region | AI知道</title><meta name="description" content="Issue #1115 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · h5py 把采样数据集缩短再扩回去，末尾被填充值覆盖 | Shrinking an HDF5 dataset discards the clipped region"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1115.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>h5py 把采样数据集缩短再扩回去，末尾被填充值覆盖 | Shrinking an HDF5 dataset discards the clipped region</h1><p class="meta">Issue #1115 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1115">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1115">
+<!-- AIK-DOC:ENG-H5PY-RESIZE-SHRINK-DISCARDS-SAMPLES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>用 resize 临时裁掉部分采样，试图恢复原长度时，截掉的样本并没有回来。 / The length returns, but samples clipped by a shrink operation are gone.</p>
+<h2>适用环境 / Environment</h2>
+<p>h5py 3.x；分块且可 resize 的本地 HDF5 数据集，预设 fillvalue。 / h5py 3.x; a local chunked, resizable HDF5 dataset with a defined fill value.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>resize 缩小任一轴会丢弃该轴范围外数据，不是暂时隐藏。只需缩短分析窗口时读切片或记录有效长度；确实需要转换时先保留原文件、另写输出。重新扩容的填充值不能当原始测量。 / Slice or use a valid-length field for a shorter view. For an actual truncation preserve the original first; regrowth does not restore old samples.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>创建 shape=(4,)、maxshape=(None,) 的数据集，写入 [11,22,33,44]，填充值 -1。在测试副本上缩为 2 再扩为 4，关闭重开并断言 [11,22,-1,-1]；保留原件对照，切片读前两项后再读全量仍为原四项。 / Verify permanent loss in a scratch copy and unchanged values in a slicing-only control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.h5py.org/en/stable/high/dataset.html#resizable-datasets">h5py：Datasets · Resizable datasets</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

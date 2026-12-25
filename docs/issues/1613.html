@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender Beauty 边缘平滑，Object Index 做的物体遮罩却有锯齿 | Blender Object Index masks are not anti-aliased; use a Cryptomatte object pass for coverage | AI知道</title><meta name="description" content="Issue #1613 · AI影视 · 视频后期 · 有文档依据，本站未实测 · Blender Beauty 边缘平滑，Object Index 做的物体遮罩却有锯齿 | Blender Object Index masks are not anti-aliased; use a Cryptomatte object pass for coverage"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1613.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Blender Beauty 边缘平滑，Object Index 做的物体遮罩却有锯齿 | Blender Object Index masks are not anti-aliased; use a Cryptomatte object pass for coverage</h1><p class="meta">Issue #1613 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1613">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1613">
+<!-- AIK-DOC:FILM-BLENDER-OBJECT-INDEX-JAGGED-MATTE -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>合成调色的遮罩用 Object Index，正常成片有平滑边缘，单独提出某物体时却出现阶梯。 / The beauty render has smooth edges, but the object-isolation matte derived from index IDs has a staircase edge.</p>
+<h2>适用环境 / Environment</h2>
+<p>Blender 4.3 Cycles 合成，人造斜边几何体与 Object Index/Cryptomatte Object 渲染通道。 / Blender 4.3 Cycles and its compositor, using a synthetic slanted edge and per-object render passes.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>索引通道服务于离散 ID，不能指望它跟 Beauty 一样提供部分覆盖。需要匹配覆盖的合成遮罩时，启用对象 Cryptomatte 通道并重渲所需帧，在节点中选目标对象并使用 Matte 输出。不要对整数 ID 先模糊再按值选择。</p>
+<p>Treat the index pass as discrete identity, not coverage. Enable the object Cryptomatte pass and rerender the required frames, pick the object in the compositor, and use its Matte output. Do not blur the ID buffer before selection.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>制作 64×64 的斜置不透明几何体，别加实际镜头素材。比较两个遮罩中对象内部、背景及斜边彼此邻近像素。覆盖遮罩应在边缘存在 0 到 1 之间的样本，内部与外部保持 1/0；不要只看被显示变换后的缩略图。</p>
+<p>Render a 64×64 synthetic slanted shape. Probe the masks for full interior and empty background, with intermediate edge coverage in Cryptomatte. Validate numeric coverage rather than a display-transformed thumbnail.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.blender.org/manual/en/4.3/compositing/types/mask/cryptomatte.html">Blender 4.3 Cryptomatte node</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

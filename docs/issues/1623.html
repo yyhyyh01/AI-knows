@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 拼出三张缩略图拼版却保存更多 PNG：tile 输出别再做恒定帧率补帧 | FFmpeg contact-sheet export duplicates tile output when video synchronization fills gaps | AI知道</title><meta name="description" content="Issue #1623 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · FFmpeg 拼出三张缩略图拼版却保存更多 PNG：tile 输出别再做恒定帧率补帧 | FFmpeg contact-sheet export duplicates tile output when video synchronization fills gaps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1623.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg 拼出三张缩略图拼版却保存更多 PNG：tile 输出别再做恒定帧率补帧 | FFmpeg contact-sheet export duplicates tile output when video synchronization fills gaps</h1><p class="meta">Issue #1623 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1623">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1623">
+<!-- AIK-DOC:FILM-FFMPEG-TILE-PASSTHROUGH-CONTACTSHEET -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>抽图已按每四帧拼成一张，目录却有多张完全相同的 PNG，缩略图清单编号因此错位。 / An image export writes identical extra contact sheets after the expected frames were grouped four to a grid.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg CLI，支持输出选项 -fps_mode；将 tile 结果写入编号递增的 PNG 序列，不用作视频成片。 / FFmpeg CLI with per-output -fps_mode, writing numbered PNG grids rather than a video deliverable.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>tile 汇集连续输入得到少数输出画面，按固定输出节奏补齐可能重复已有拼板。对联系表这一路使用 -fps_mode passthrough，且不要为该输出来设置用于补帧的 -r 或 fps 滤镜。把时间戳连续的播放预览当另一种输出要求。</p>
+<p>A contact sheet stream has fewer real frames than its source. Use passthrough mode for the PNG output and avoid an fps filter or output frame-rate request on that branch that would refill the presentation cadence. Treat a constant-rate preview movie as a separate deliverable.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 12 张带不同编号的 16×16 无声合成帧，按 2×2 网格、不留间距且不重叠。验收只产生 3 个 32×32 文件，格内编号分别为 0–3、4–7、8–11，无重复文件；在干净目录中比较。</p>
+<p>Use twelve uniquely numbered 16×16 silent frames, a 2×2 grid with zero overlap, no margin and no padding, and a clean output directory. Expect precisely three 32×32 sheets containing labels 0–3, 4–7 and 8–11, with no repeated grids.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#tile">FFmpeg Filters: tile output and passthrough example</a></li>
+<li><a href="https://ffmpeg.org/ffmpeg.html">FFmpeg CLI: fps_mode output synchronization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

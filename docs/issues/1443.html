@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openFDA 分类计数怎么多出一堆单词 | Count whole product-type phrases with the documented .exact field | AI知道</title><meta name="description" content="Issue #1443 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · openFDA 分类计数怎么多出一堆单词 | Count whole product-type phrases with the documented .exact field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1443.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>openFDA 分类计数怎么多出一堆单词 | Count whole product-type phrases with the documented .exact field</h1><p class="meta">Issue #1443 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1443">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1443">
+<!-- AIK-DOC:MED-OPENFDA-COUNT-WHOLE-TERMS-EXACT -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>标签目录希望统计产品类型，却拿分词结果做类别图，原来的多词类型变成几条单词类别。 / A label metadata report counts word tokens instead of full product-type values.</p>
+<h2>适用环境 / Environment</h2>
+<p>openFDA drug label API 的公开元数据 <code>count</code>，使用官方示例支持的 <code>openfda.product_type.exact</code>；仅本地模拟，不做产品判断。 / Mock label metadata for reporting only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对这个已明确支持整字段计数的字段，使用 <code>count=openfda.product_type.exact</code>。不要给所有文本字段盲目加 <code>.exact</code>；按数据集文档核对字段。单独统计没有该字段的输入，也不要把响应分桶数当完整记录数。 / Use the documented exact-count field for whole labels. Missing metadata remains separate, and count buckets are not document totals.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟两个产品类型 <code>SAMPLE GROUP ONE</code>、<code>SAMPLE GROUP TWO</code>，记录数 2、1，另有一条无产品类型。报告应只生成两个完整名称的桶和一个明确缺失项，不出现 <code>SAMPLE</code> 词桶。 / Require whole-label keys and a separate missing category.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://open.fda.gov/apis/query-syntax/">openFDA query syntax: counting whole phrases with .exact</a></li>
+<li><a href="https://open.fda.gov/apis/drug/label/understanding-the-api-results/">openFDA drug label API results: product_type.exact example</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

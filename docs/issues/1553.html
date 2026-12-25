@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 两套合成图的坐标系一样，入库却被堆成一个序列 | DICOM FrameOfReferenceUID can be shared by different SeriesInstanceUIDs | AI知道</title><meta name="description" content="Issue #1553 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 两套合成图的坐标系一样，入库却被堆成一个序列 | DICOM FrameOfReferenceUID can be shared by different SeriesInstanceUIDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1553.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 两套合成图的坐标系一样，入库却被堆成一个序列 | DICOM FrameOfReferenceUID can be shared by different SeriesInstanceUIDs</h1><p class="meta">Issue #1553 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1553">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1553">
+<!-- AIK-DOC:MED-DICOM-FRAME-OF-REFERENCE-NOT-SERIES-ID -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>两组同坐标系的合成标尺图被导出成一堆，重叠位置上的两张图还被误当成重复切片。 / Two phantom series that share a coordinate frame are incorrectly stacked and deduplicated as one series.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 Frame of Reference Module；离线合成图像归档。 / DICOM PS3.3 Frame of Reference Module; offline synthetic-image import.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>FrameOfReferenceUID</code> 标识空间参考，不标识图像序列。同 Study 的多条 Series 可以共享它。先按 Study、Series UID 划分数据，用 SOP Instance UID 区分实例；把共同空间参考用作坐标关系，按各序列的平面位置等规则单独判断能否堆叠。不要因参考坐标系一样就把体素阵列直接拼接。 / Use study and series identity for grouping, instance identity for individual images, and the frame of reference for spatial context only.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造同 Study 两个不同 Series UID，各有两个 SOP Instance UID，四张同用 F 坐标参考，两套各包含 z=0、1 两个平面。结果应有两个序列、各两张、均关联 F。 / Check that equal plane positions across different series do not merge or remove distinct instances.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.4.html">DICOM PS3.3 C.7.4.1 Frame of Reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIMP 扩大图层边界后图标还是小：Layer Boundary Size 不缩放像素 | GIMP Layer Boundary Size changes the layer extent without resampling its content | AI知道</title><meta name="description" content="Issue #1669 · AI影视 · 素材处理 · 有文档依据，本站未实测 · GIMP 扩大图层边界后图标还是小：Layer Boundary Size 不缩放像素 | GIMP Layer Boundary Size changes the layer extent without resampling its content"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1669.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>GIMP 扩大图层边界后图标还是小：Layer Boundary Size 不缩放像素 | GIMP Layer Boundary Size changes the layer extent without resampling its content</h1><p class="meta">Issue #1669 · AI影视 · 素材处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1669">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1669">
+<!-- AIK-DOC:FILM-GIMP-LAYER-BOUNDARY-NOT-SCALE-CONTENT -->
+<p>AI影视 · 素材处理</p>
+<h2>现象 / Symptom</h2>
+<p>把一个小字卡的图层宽高数字改大，外框变大了，但字还是原来那么大，导出和预期不符。</p>
+<p>Increasing a title plate layer&#39;s listed width and height enlarges the bounds but leaves the glyphs at their old pixel size.</p>
+<h2>适用环境 / Environment</h2>
+<p>GIMP 3.0，本地 RGBA 图层位于更大的画布内，意图改变图层内容尺寸或补空间。</p>
+<p>GIMP 3.0 with a local RGBA layer smaller than the image canvas.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>Layer Boundary Size 只改图层内容可占用的范围和偏移，不负责缩放。需要把图标实际放大，选 Scale Layer 并检查插值；想加透明空间才扩边界。只缩放该层时不用修改整张 Image 的尺寸。</p>
+<p>Use Scale Layer to resample the actual graphic when it must grow. Use Layer Boundary Size only to add space or change layer extent and offset without scaling. Leave the full image size alone for a single-layer revision.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 120×90 透明画布放一块完全填满 20×20 图层的纯色方块，副本 A 用透明填充扩边界到 40×40，副本 B 用 Scale Layer 到 40×40。导出分别量不透明区域，应是 20×20 和 40×40，最终画布仍是 120×90。</p>
+<p>Place an opaque 20×20 square on a 120×90 transparent canvas. Enlarge layer bounds to 40×40 with transparent fill in A and scale the layer to 40×40 in B. The opaque bounds should measure 20×20 vs. 40×40; both exports remain 120×90.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.gimp.org/3.0/en/gimp-layer-resize.html">GIMP 3.0 Layer Boundary Size</a></li>
+<li><a href="https://docs.gimp.org/3.0/en/gimp-layer-scale.html">GIMP 3.0 Scale Layer</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 摘要搜索一刷新，机构详情里的别名没了 | Stop subsetted FHIR responses from overwriting full records | AI知道</title><meta name="description" content="Issue #1300 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 摘要搜索一刷新，机构详情里的别名没了 | Stop subsetted FHIR responses from overwriting full records"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1300.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 摘要搜索一刷新，机构详情里的别名没了 | Stop subsetted FHIR responses from overwriting full records</h1><p class="meta">Issue #1300 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1300">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1300">
+<!-- AIK-DOC:MED-FHIR-R4-SUBSETTED-CACHE-REPLACEMENT -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>机构详情已经缓存了完整记录；再执行只请求名称的目录查询，按 <code>id</code> 覆盖缓存后别名消失。 / A name-only directory search replaces a full cached organization and its alias vanishes from the detail view.</p>
+<h2>适用环境 / Environment</h2>
+<p>HL7 FHIR R4 4.0.1 的 <code>_summary</code> 或 <code>_elements</code> 减字段响应；合成 Organization 目录。 / HL7 FHIR R4 4.0.1 reduced responses from <code>_summary</code> or <code>_elements</code>, using fictional organization entries.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把简化查询结果与完整资源分别缓存。看到 <code>meta.tag</code> 中的 <code>SUBSETTED</code> 就标为视图数据；即使服务未按建议返回标签，也要利用原请求的缩略/投影标记保守处理。要完整显示或更新前，走完整读取；不能把缺字段解释成服务删了字段。 / Keep partial views separate from canonical records. Treat the <code>SUBSETTED</code> tag as evidence of a partial response; also retain the request’s projection state when a server omits the recommended tag. Read the full resource before using it as a full record, and never interpret omission as deletion.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>夹具先缓存 <code>id=o1</code>、<code>alias=[&quot;mock alias&quot;]</code>，再回放相同 id、只有名称的缩略结果。列表应显示新名称，完整缓存仍有别名；对缺标签的缩略响应重复同一断言。 / Seed a full <code>o1</code> fixture with an alias, then replay a same-ID reduced response with just a name. Require the list to show the name and the full cache to keep the alias, including when the reduced response lacks the tag.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/search.html#summary">HL7 FHIR R4：Summary and element filtering</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

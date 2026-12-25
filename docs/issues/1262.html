@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy 重采样后，原信号首尾没抖，插值却在边界振铃 | FFT resample assumes a periodic record | AI知道</title><meta name="description" content="Issue #1262 · AI软件与工程 · 工程计算 · 有文档依据，本站未实测 · SciPy 重采样后，原信号首尾没抖，插值却在边界振铃 | FFT resample assumes a periodic record"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1262.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SciPy 重采样后，原信号首尾没抖，插值却在边界振铃 | FFT resample assumes a periodic record</h1><p class="meta">Issue #1262 · AI软件与工程 · 工程计算</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1262">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1262">
+<!-- AIK-DOC:ENG-SCIPY-FFT-RESAMPLE-NONPERIODIC-EDGE -->
+<p>AI软件与工程 · 工程计算</p>
+<h2>现象 / Symptom</h2>
+<p>均匀采样的短台架读数从低值升到高值，FFT 加密采样后在记录两端看到原始数据没有的振荡。 / An evenly sampled finite bench trace ramps up. FFT interpolation introduces oscillation around the record boundaries.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy 1.x 且 <code>resample_poly</code> 支持 <code>padtype</code> 的版本；输入采样间隔固定，目标是有限窗口，不是周期信号。 / SciPy 1.x with the <code>resample_poly</code> padding option; samples are evenly spaced and represent a finite, nonperiodic window.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>signal.resample</code> 在频域按周期记录处理，尾高头低会在虚拟拼接处形成跳变。先检查这一假设是否符合数据，再考虑用 <code>resample_poly</code> 的低通 FIR 和有依据的边界延拓。线性端点趋势可比较 <code>padtype=&#39;line&#39;</code>；不把这种延拓当作通用修法，也不靠裁掉所有边缘宣称过关。 / <code>signal.resample</code> assumes periodicity, so unequal endpoint levels create an artificial join. For a finite record, compare polyphase resampling with justified padding, e.g. <code>padtype=&#39;line&#39;</code> for a known linear trend. Validate the edges instead of simply discarding them.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 64 点单位线性斜坡作已知真值，两条路线都加密两倍；对齐时间戳并确认 128 个输出。分别量首尾 8 点与解析直线的最大偏差，同时核中段误差；仅在候选端点更准且中段满足项目容差时采用。 / Upsample a known unit ramp from 64 to 128 uniformly spaced points. Compare max error against the analytic line over the first/last eight points and the interior separately, with matching timestamps. Accept the candidate only if boundary accuracy improves without breaking the interior tolerance.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample.html">SciPy：signal.resample</a></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html">SciPy：signal.resample_poly</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

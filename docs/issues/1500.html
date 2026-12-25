@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 楼栋和房间都被挂在同一组，楼层树没了 | Keep Location.partOf separate from managingOrganization | AI知道</title><meta name="description" content="Issue #1500 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 楼栋和房间都被挂在同一组，楼层树没了 | Keep Location.partOf separate from managingOrganization"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1500.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 楼栋和房间都被挂在同一组，楼层树没了 | Keep Location.partOf separate from managingOrganization</h1><p class="meta">Issue #1500 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1500">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1500">
+<!-- AIK-DOC:MED-FHIR-R4-LOCATION-PARTOF-VS-MANAGER -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>同一组织管理多个场地，目录用组织 ID 当地点树的上级，房间和楼栋被并列。 / A client flattens room-to-building containment into the organization chart.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4（4.0.1）Location 及 Organization 的合成目录；不含真实场地或人员。 / A fictional administrative directory.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>地点树按 <code>Location.partOf</code> 指向的 Location 建边；<code>managingOrganization</code> 保存组织归属单独显示。保留两种引用的资源类型；找不到地点上级时标记未解析，不用组织补上；导入时拒绝树遍历产生的循环。 / Build the physical containment tree from partOf and store the manager separately.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>让房间 R 的 <code>partOf</code> 指 Building A，同时 A、R、另一个 B 都由 Org X 管理。目录预期只把 R 挂 A 下，B 仍独立；移除 A 文件后 R 显示缺失上级而不是改挂 X。 / Verify distinct containment and management edges, including a missing parent.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/location-definitions.html#Location.managingOrganization">HL7 FHIR R4 Location: managingOrganization and partOf</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

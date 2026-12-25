@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TypeScript 指定 rootDir 后仍编入外头文件，报 TS6059 | rootDir constrains output layout, not the TypeScript input set | AI知道</title><meta name="description" content="Issue #1152 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · TypeScript 指定 rootDir 后仍编入外头文件，报 TS6059 | rootDir constrains output layout, not the TypeScript input set"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1152.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>TypeScript 指定 rootDir 后仍编入外头文件，报 TS6059 | rootDir constrains output layout, not the TypeScript input set</h1><p class="meta">Issue #1152 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1152">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1152">
+<!-- AIK-DOC:ENG-TYPESCRIPT-ROOTDIR-DOES-NOT-FILTER-INPUTS -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>把 <code>rootDir</code> 改成 <code>src</code> 想只编生产源码，构建仍提到根目录的脚本或 <code>src</code> 外被导入的实现。 / Setting rootDir to src does not stop the compiler from seeing a script or imported implementation outside it.</p>
+<h2>适用环境 / Environment</h2>
+<p>TypeScript 5.9 及采用同一 <code>rootDir</code> 规则的版本，显式指定 <code>rootDir</code>、<code>outDir</code> 的发射构建。 / TypeScript 5.9 emitting build with explicit rootDir and outDir.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 <code>tsc -p tsconfig.json --explainFiles</code> 查该文件因匹配 <code>include</code> 还是被 import 而进入程序。只需单独运行的工具脚本可拆到另一配置；若生产源码确实依赖外部源文件，则挪入目标源码树、建立独立引用项目，或按期望的目录布局扩大 rootDir。<code>exclude</code> 不是 import 黑名单。 / Inspect why the file is in the program. Separate tool scripts or intentionally include shared sources under the desired emit root; rootDir is not an input filter.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地造 <code>src/main.ts</code> 和根目录 <code>build-script.ts</code>，均匹配 <code>include:[&quot;**/*.ts&quot;]</code>，且 <code>rootDir:&quot;src&quot;</code>；对照应报告根目录错误。无跨目录 import 时，将生产配置改为 <code>include:[&quot;src/**/*.ts&quot;]</code>，在空输出目录构建，这次应仅新增 <code>dist/main.js</code>。再从 main 导入外部脚本，确认仅修改 include 不会隐藏这个依赖。 / Check the exact emitted paths and run the imported-file negative control separately.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.typescriptlang.org/tsconfig/rootDir.html">TypeScript TSConfig rootDir</a></li>
+<li><a href="https://www.typescriptlang.org/tsconfig/exclude.html">TypeScript TSConfig exclude</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

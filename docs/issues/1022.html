@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KiCad ERC 提示电源输入未驱动，但供电明明来自连接器 | KiCad ERC does not treat a passive connector pin as a power source | AI知道</title><meta name="description" content="Issue #1022 · AI软件与工程 · 机械与电气工程 · 有文档依据，本站未实测 · KiCad ERC 提示电源输入未驱动，但供电明明来自连接器 | KiCad ERC does not treat a passive connector pin as a power source"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1022.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>KiCad ERC 提示电源输入未驱动，但供电明明来自连接器 | KiCad ERC does not treat a passive connector pin as a power source</h1><p class="meta">Issue #1022 · AI软件与工程 · 机械与电气工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1022">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1022">
+<!-- AIK-DOC:ENG-KICAD-ERC-PASSIVE-POWER-CONNECTOR -->
+<p>AI软件与工程 · 机械与电气工程</p>
+<h2>现象 / Symptom</h2>
+<p>原理图画了外部供电连接器，电源输入脚和连接点在同一网络，ERC 仍报 <code>Input Power pin not driven by any Output Power pins</code>。 / The external supply comes through a connector, but ERC reports an undriven power input.</p>
+<h2>适用环境 / Environment</h2>
+<p>KiCad 9.0 原理图编辑器，默认 ERC 检查，连接器引脚类型为 Passive。只处理图纸建模，不接任何电源。 / KiCad 9.0, schematic-only fixture with a passive connector and default ERC.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>ERC 看的是该网有没有 Power Output 类型的引脚，Passive 连上不等于声明有电源。确认网确实由外部供电且连接正确后，在相应网络放 <code>power:PWR_FLAG</code>；旗标只是供电声明，不能作为接线、供电能力或电气安全验收。不要把 ERC 检查整体关闭。 / Add <code>PWR_FLAG</code> only on a verified externally supplied net; it tells ERC that a source exists and does not validate the actual circuit.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做一张不接实物的图，两个隔离网络都只接 Passive 和 Power Input。只在确认标作外供的第一个网络加旗标。重跑 ERC，第一网这条告警应消失，第二网仍应被报出。 / Flag just one of two isolated passive-fed test nets; rerun ERC and verify only that net loses the specific warning.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html">KiCad 9 原理图手册：PWR_FLAG</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

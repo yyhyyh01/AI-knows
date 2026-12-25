@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XlsxWriter 已设置筛选条件，XLSX 打开却仍显示全表 | XlsxWriter filter_column sets criteria but does not hide nonmatching rows | AI知道</title><meta name="description" content="Issue #1724 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · XlsxWriter 已设置筛选条件，XLSX 打开却仍显示全表 | XlsxWriter filter_column sets criteria but does not hide nonmatching rows"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1724.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>XlsxWriter 已设置筛选条件，XLSX 打开却仍显示全表 | XlsxWriter filter_column sets criteria but does not hide nonmatching rows</h1><p class="meta">Issue #1724 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1724">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1724">
+<!-- AIK-DOC:OFFICE-XLSXWRITER-AUTOFILTER-ROW-VISIBILITY -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>导出的工作表显示筛选按钮和目标条件，非目标地区的行却照样可见。</p>
+<p>The exported sheet carries the requested filter, but rows that fail the filter are still visible.</p>
+<h2>适用环境 / Environment</h2>
+<p>XlsxWriter 3.x 普通 XLSX 工作表范围，用 autofilter 与 filter_column 固化初始可见状态。</p>
+<p>XlsxWriter 3.x worksheet ranges using autofilter and filter_column to set the initial view.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>筛选规则与隐藏状态是两回事。写入规则后，用与规则一致的类型和条件判断数据，并对不匹配行调用 set_row(row_index, None, None, {&#39;hidden&#39;: True})。行号从零起，标题行不参与。隐藏不是删数据；不能向接收方披露的行根本不要写入文件。</p>
+<p>Set the filter rule and independently hide the nonmatching data rows with set_row(row_index, None, None, {&#39;hidden&#39;: True}). Use zero-based row indices and leave the header visible. Hidden rows remain in the file; omit rows entirely if recipients must not receive them.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>A1:A4 填 Region、East、West、East。筛选 East，读回 autoFilter 与行属性，只有 Excel 第 3 行 hidden；第 1、2、4 行可见。再确认 West 仍存在，以免把显示筛选误当作数据隔离。</p>
+<p>With Region/East/West/East in A1:A4, filter East. Read back the filter and row properties: only worksheet row 3 is hidden; rows 1, 2 and 4 stay visible. West must still exist as stored data.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://xlsxwriter.readthedocs.io/working_with_autofilters.html">XlsxWriter: autofilter criteria and row hiding</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

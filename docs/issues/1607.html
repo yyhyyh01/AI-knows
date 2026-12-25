@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenCV remap 用 BORDER_TRANSPARENT 后边缘是旧图，越界像素并不会被清成透明 | OpenCV remap BORDER_TRANSPARENT leaves out-of-bounds destination pixels unchanged | AI知道</title><meta name="description" content="Issue #1607 · AI影视 · 视频后期 · 有文档依据，本站未实测 · OpenCV remap 用 BORDER_TRANSPARENT 后边缘是旧图，越界像素并不会被清成透明 | OpenCV remap BORDER_TRANSPARENT leaves out-of-bounds destination pixels unchanged"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1607.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenCV remap 用 BORDER_TRANSPARENT 后边缘是旧图，越界像素并不会被清成透明 | OpenCV remap BORDER_TRANSPARENT leaves out-of-bounds destination pixels unchanged</h1><p class="meta">Issue #1607 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1607">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1607">
+<!-- AIK-DOC:FILM-OPENCV-REMAP-TRANSPARENT-KEEPS-DST -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>把变形后的画面贴到交付画布，不在源图内的采样点残留旧画面或随机边缘值。 / Out-of-bounds samples retain background pixels from an earlier target rather than becoming transparent.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenCV 4.x <code>remap</code>，独立源和目标 <code>Mat</code>，地图包含越界采样坐标。 / OpenCV 4.x <code>remap</code> with separate source and destination matrices and some out-of-range map coordinates.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>BORDER_TRANSPARENT</code> 的语义是不改目标的越界对应像素，不会自动写一个透明色。先用背景初始化目标；需要 RGBA 空白时按交付规范把四通道画布初始化为透明，再检查通道与尺寸匹配。不要原地 remap。</p>
+<p><code>BORDER_TRANSPARENT</code> skips destination writes at outliers. Prefill the destination with the desired background, or with explicit transparent RGBA for a matte plate, and avoid in-place remapping.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>先把小目标填为绿色。用最近邻令两个输出像素分别读源内红色样本与远在源外的坐标。预期第一个变红、第二个仍绿；在透明 RGBA 底图对照中第二个 Alpha 应为 0。</p>
+<p>Use nearest-neighbor maps for an in-bounds red sample and a far out-of-bounds sample. On a green target only the in-bounds pixel changes; on the transparent RGBA control the untouched pixel must retain alpha zero.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html">OpenCV remap: borderMode</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

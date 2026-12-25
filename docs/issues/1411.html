@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CF NetCDF 的旋转网格被当成真实经纬度 | Keep rotated grid axes distinct from geographic coordinates | AI知道</title><meta name="description" content="Issue #1411 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · CF NetCDF 的旋转网格被当成真实经纬度 | Keep rotated grid axes distinct from geographic coordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1411.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>CF NetCDF 的旋转网格被当成真实经纬度 | Keep rotated grid axes distinct from geographic coordinates</h1><p class="meta">Issue #1411 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1411">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1411">
+<!-- AIK-DOC:MED-CF-ROTATED-POLE-AXIS-DEGREES-NOT-GEOGRAPHIC -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>导出器给 <code>rlat</code>、<code>rlon</code> 套上 <code>degrees_north/east</code>；地图工具按单位识别轴，把实验栅格直接画到普通地理坐标。 / A rotated-grid export labels its grid axes as ordinary latitude and longitude, so a unit-based reader places data without the intended rotation.</p>
+<h2>适用环境 / Environment</h2>
+<p>CF Conventions 1.13，带 <code>rotated_latitude_longitude</code> grid mapping 的合成栅格。 / CF 1.13 metadata checks for a small artificial rotated-pole grid.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>旋转轴用 <code>units=&#39;degrees&#39;</code>，以 <code>grid_latitude</code> / <code>grid_longitude</code> 区分轴的语义，并把数据变量关联到旋转 grid mapping；若另有实际地理经纬度辅助坐标，才用相应的 <code>degrees_north/east</code>。缺映射和缺有效辅助坐标时不猜真实经纬度。 / Declare rotated axes in <code>degrees</code>, identify them with the grid standard names, and retain the mapping. Reserve geographic latitude/longitude units for the geographic auxiliary coordinates, if supplied.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个轴点、一个合法的旋转极点和一套另存的 2×2 经纬度辅助坐标。验收应只把辅助坐标认作地理经纬度，旋转轴仍作为 grid 坐标；去掉映射和辅助坐标的变体不得直接拿 rlat/rlon 定位。 / Require distinct classifications for rotated and geographic coordinates, and no geographic placement if both supporting representations are absent.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cfconventions.org/cf-conventions/release/v1.13.0/cf-conventions.html">CF Conventions 1.13: coordinate types and rotated pole grid mapping</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

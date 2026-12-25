@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FDA 包装目录导表去掉连字符，前导零再也还原不了 | Keep the FDA NDCPackageCode as segmented text | AI知道</title><meta name="description" content="Issue #1464 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · FDA 包装目录导表去掉连字符，前导零再也还原不了 | Keep the FDA NDCPackageCode as segmented text"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1464.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FDA 包装目录导表去掉连字符，前导零再也还原不了 | Keep the FDA NDCPackageCode as segmented text</h1><p class="meta">Issue #1464 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1464">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1464">
+<!-- AIK-DOC:MED-FDA-NDC-PACKAGE-STRING-SEGMENTS -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>导入表把原本带连字符的 <code>NDCPackageCode</code> 转成整数。重新导出时不但少了前导零，也不能从裸数字唯一恢复原来的段边界。 / A numeric import drops both the textual leading zeros and segment boundaries of a package identifier.</p>
+<h2>适用环境 / Environment</h2>
+<p>FDA NDC Directory 的既有分段文本文件；仅用人工合成表测试格式，不预测清单或用于配药。 / FDA package-file schema with synthetic IDs and no clinical or billing use.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在源列以文本保存三个分段及原值，保留格式/来源标记；不要用整数作为 ID，也不要假定一个位数规则适用其他来源。若要落到另一种标准，另存映射字段，不覆盖 FDA 原字段。 / Keep the exact source string and format provenance. Store any schema-specific normalization separately from the original.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成标识 <code>00123-4567-8</code> 做导入、显示、导出。预期原始串逐字符不变，分段依次为 <code>00123</code>、<code>4567</code>、<code>8</code>；若处理链只剩数字，往返检查应判失败。 / Assert byte-for-byte text equality for the known offline fixture; do not guess segment boundaries from a flattened number.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.fda.gov/drugs/drug-approvals-and-databases/ndc-package-file-definitions">FDA NDC Package File Definitions: NDCPackageCode</a></li>
+<li><a href="https://www.fda.gov/drugs/electronic-drug-registration-and-listing-system-edrls/national-drug-code-format">FDA National Drug Code Format</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

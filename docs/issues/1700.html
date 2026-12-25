@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XlsxWriter 导出到一半遇到 NAN/INF TypeError，非有限值不能直接作为 Excel 数字 | XlsxWriter write_number raises TypeError for non-finite floats by default | AI知道</title><meta name="description" content="Issue #1700 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · XlsxWriter 导出到一半遇到 NAN/INF TypeError，非有限值不能直接作为 Excel 数字 | XlsxWriter write_number raises TypeError for non-finite floats by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1700.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>XlsxWriter 导出到一半遇到 NAN/INF TypeError，非有限值不能直接作为 Excel 数字 | XlsxWriter write_number raises TypeError for non-finite floats by default</h1><p class="meta">Issue #1700 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1700">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1700">
+<!-- AIK-DOC:OFFICE-XLSXWRITER-NONFINITE-NUMBER-WRITE -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>统计导出平时正常，一个缺测样本或一次溢出就让整张报表在 <code>write_number()</code> 中报错误。</p>
+<p>A statistics export works until a missing sample or overflow reaches <code>write_number()</code> and aborts the report.</p>
+<h2>适用环境 / Environment</h2>
+<p>XlsxWriter 3.x，从计算结果写入本地 XLSX；区分缺测和异常值，不能把两者都算作 0。</p>
+<p>XlsxWriter 3.x writing computed values to a local XLSX; missing and anomalous values are not zeros.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先按接口约定分类：有限数值照常写，确认为缺测的 NaN 可写空并另存原因，异常无穷值可在写前拦截或写入明确的质量状态。仅当下游明确要 Excel 错误值时启用 <code>nan_inf_to_errors</code>，它是映射成错误，不会保留 IEEE 非有限数值。</p>
+<p>Validate before writing. Write ordinary finite values numerically, represent known missing samples as blanks with provenance if required, and surface an overflow separately. Opt into <code>nan_inf_to_errors</code> only if the consumer explicitly expects Excel errors rather than numbers.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对合成输入 <code>2.5, NaN, +Inf</code> 保留一份直接写入的失败对照。缺测可留空的修正版应重读到数值 2.5 和空值，另能查到一条缺测记录；无穷值按约定拒绝或落在异常列，不得变成零。</p>
+<p>Use <code>2.5, NaN, +Inf</code> in a scratch export. Record the negative control’s direct-write failure; require numeric 2.5 and a blank with a separate missing marker on the chosen path. A rejected or explicitly flagged overflow must never become zero.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://xlsxwriter.readthedocs.io/workbook.html">XlsxWriter: nan_inf_to_errors and numeric output</a></li>
+<li><a href="https://xlsxwriter.readthedocs.io/worksheet.html#worksheet-write-number">XlsxWriter: write_number</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

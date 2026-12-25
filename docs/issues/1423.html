@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR ValueSet 展开后多了不合条件的选项 | Intersect criteria within an include, union separate includes | AI知道</title><meta name="description" content="Issue #1423 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR ValueSet 展开后多了不合条件的选项 | Intersect criteria within an include, union separate includes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1423.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR ValueSet 展开后多了不合条件的选项 | Intersect criteria within an include, union separate includes</h1><p class="meta">Issue #1423 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1423">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1423">
+<!-- AIK-DOC:MED-FHIR-R4-VALUESET-INCLUDE-GROUP-INTERSECTION -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>术语目录把同一 <code>compose.include</code> 下的两个 <code>valueSet</code> 引用展平并合并，导致只符合其中一个条件的代码也出现在下拉框。 / A terminology catalog unions two referenced sets in one include and exposes codes that meet only one of its criteria.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1 ValueSet 展开；只用自定义合成的设备目录类别与代码，不使用临床术语。 / Synthetic equipment-catalog codes and local expansions only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>保留 <code>include</code> 的组结构。组内多个引用集合取交集，并同时应用该组声明的系统及其他选择条件；不同 <code>include</code> 组的结果再并集，最后减去适用的 <code>exclude</code> 集合。按系统与代码比较，别按显示名合并。 / Intersect criteria inside each include, union the include groups, then subtract exclusions. Compare code identity rather than display text.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>同一玩具代码系统内，集合甲为 {A,B}，乙为 {B,C}。两者放在同组应只得 {B}；改成两个独立组应得 {A,B,C}。给后者加排除 B 后应得 {A,C}。 / Assert three distinct results for grouped, separate, and excluded fixtures.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/valueset.html">HL7 FHIR R4 ValueSet: compose and expansion algorithm</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

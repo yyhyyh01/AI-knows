@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 写成 Shapefile 后，两个温度字段变短还重命名 | DBF field name limits can rename colliding Shapefile attributes | AI知道</title><meta name="description" content="Issue #1165 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · GDAL 写成 Shapefile 后，两个温度字段变短还重命名 | DBF field name limits can rename colliding Shapefile attributes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1165.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GDAL 写成 Shapefile 后，两个温度字段变短还重命名 | DBF field name limits can rename colliding Shapefile attributes</h1><p class="meta">Issue #1165 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1165">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1165">
+<!-- AIK-DOC:ENG-GDAL-SHAPEFILE-DBF-TRUNCATED-COLLIDING-FIELDS -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>导入后还看得见图形，但读取原字段名失败；两个长字段开头相似时，不只是各截短十个字母。 / Geometries survive a Shapefile export, but long field names shorten and colliding names are disambiguated.</p>
+<h2>适用环境 / Environment</h2>
+<p>GDAL 3.x ESRI Shapefile 驱动，交付依赖物理 DBF 字段名，不依赖别名或 XML sidecar。 / GDAL 3.x Shapefile/DBF exchange, where downstream reads physical field names and not sidecar aliases.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先读回实际字段定义而不是沿用源 schema。DBF 字段名有 10 字符限制，截短后碰撞时 GDAL 会另取唯一名称。必须交 Shapefile 时，导出前显式映射出短、唯一、双方已知的字段名；可以换格式时用能保留字段名的 GeoPackage，再核对读取器兼容。 / Use a deliberate short-name mapping for physical DBF fields, or preserve names in a supported format such as GeoPackage.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成一个点，属性 <code>temperature_inside=11</code>、<code>temperature_outside=22</code>。对照直接导出读取 schema，记录两个物理名称（不依赖自动后缀）。修正版明确映射 <code>temp_in</code>、<code>temp_out</code>；重新打开断言两个值分别为 11、22，且只有预期字段。 / Reopen all Shapefile components together and check the physical DBF names and distinct values.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/drivers/vector/shapefile.html">GDAL ESRI Shapefile/DBF creation limits</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

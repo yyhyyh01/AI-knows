@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust take_while 读到分隔符停下，下一段却找不到分隔符 | take_while consumes its first rejecting item | AI知道</title><meta name="description" content="Issue #1175 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Rust take_while 读到分隔符停下，下一段却找不到分隔符 | take_while consumes its first rejecting item"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1175.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Rust take_while 读到分隔符停下，下一段却找不到分隔符 | take_while consumes its first rejecting item</h1><p class="meta">Issue #1175 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1175">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1175">
+<!-- AIK-DOC:ENG-RUST-TAKE-WHILE-CONSUMES-BOUNDARY -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>自定义本地文本格式先读头部，想把边界标记留给下一个解析函数，但继续读时已经从正文开始。 / A two-stage parser loses its delimiter after collecting the header.</p>
+<h2>适用环境 / Environment</h2>
+<p>Rust 1.80+，<code>iter.by_ref().take_while(predicate)</code> 读到首个不满足条件的元素，之后复用原迭代器。 / Rust 1.80+, a consumed prefix and then continued use of the same iterator.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>判断要不要结束之前，<code>take_while</code> 已从底层取出了该元素。若下游需要看到分隔符，先把迭代器包成 <code>Peekable</code>，循环调用 <code>peek</code> 检查，只对非分隔符调用 <code>next</code> 消费；也可用 <code>next_if</code>。若边界应该被吃掉，则显式校验它是否出现，不把行数当作边界存在证明。 / Look ahead and consume only prefix items when the delimiter belongs to the next stage.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>[&#39;H&#39;,&#39;M&#39;,&#39;|&#39;,&#39;D&#39;]</code>，旧写法取完前缀后读到 <code>D</code>；修正后前缀仍为 <code>H,M</code>，下一次 <code>next()</code> 必须是 <code>|</code>，再下一次才是 <code>D</code>。另加无 <code>|</code> 的输入走明确的缺分隔符分支。 / Assert both the exact boundary item and the continuation, plus a missing-delimiter case.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.take_while">Rust Iterator::take_while</a></li>
+<li><a href="https://doc.rust-lang.org/std/iter/struct.Peekable.html#method.next_if">Rust Peekable::next_if</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

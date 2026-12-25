@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docker 停容器等满超时，应用来不及写退出标记 | Shell-form ENTRYPOINT can hide the stop signal from the app | AI知道</title><meta name="description" content="Issue #1157 · AI软件与工程 · 容器与部署 · 有文档依据，本站未实测 · Docker 停容器等满超时，应用来不及写退出标记 | Shell-form ENTRYPOINT can hide the stop signal from the app"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1157.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Docker 停容器等满超时，应用来不及写退出标记 | Shell-form ENTRYPOINT can hide the stop signal from the app</h1><p class="meta">Issue #1157 · AI软件与工程 · 容器与部署</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1157">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1157">
+<!-- AIK-DOC:ENG-DOCKER-ENTRYPOINT-SHELL-LOST-TERM -->
+<p>AI软件与工程 · 容器与部署</p>
+<h2>现象 / Symptom</h2>
+<p>同一个程序直接启动时能收 SIGTERM 并保存检查点，放进 Linux 容器后停止却常要等到强制退出。 / The app saves a checkpoint on SIGTERM outside the container but times out during docker stop inside it.</p>
+<h2>适用环境 / Environment</h2>
+<p>Docker Engine 28.x Linux 容器，默认停止信号，长跑应用由 shell-form <code>ENTRYPOINT</code> 以子进程启动。 / Docker Engine 28.x Linux container with the default stop signal and a shell-form entrypoint wrapping the long-running process.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查容器里谁是 PID 1、实际停止信号是什么。默认应把应用做成 exec-form <code>ENTRYPOINT</code>；若必须用脚本准备环境，最后 <code>exec</code> 应用来替换 shell，或使用明确负责信号转发的初始化进程。应用本身也要正确处理信号，不能只延长超时。 / Use an exec-form entrypoint or a wrapper that hands off to the app with exec. Verify the app handles the configured stop signal.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>拿已有本地镜像做临时夹具，程序明确捕获 TERM 并在本地卷写 <code>stopped</code>。让负对照的 shell 以子进程启动它且不转发信号；改版让应用直接接收 TERM。等待 ready 后再停止，改版须在停止窗口内退出并写出标记。不操作正式服务。 / Use a disposable container and verify the durable marker, not just that the stop command returned.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.docker.com/reference/dockerfile/#entrypoint">Dockerfile ENTRYPOINT shell and exec forms</a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/container/stop/">Docker container stop</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mzML 引用 scan=90 用列表下标 90 取不到 | Resolve mzML spectrum references by native id, not ordinal index | AI知道</title><meta name="description" content="Issue #1390 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · mzML 引用 scan=90 用列表下标 90 取不到 | Resolve mzML spectrum references by native id, not ordinal index"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1390.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>mzML 引用 scan=90 用列表下标 90 取不到 | Resolve mzML spectrum references by native id, not ordinal index</h1><p class="meta">Issue #1390 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1390">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1390">
+<!-- AIK-DOC:MED-MZML-SPECTRUM-ID-VS-ORDINAL -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>谱图互查时把外部记录中的 scan=90 拆成数字并当数组下标，拿到别条或报越界。 / A scan label is mistaken for the position of the spectrum in the stored list.</p>
+<h2>适用环境 / Environment</h2>
+<p>PSI mzML 1.1.x 和 Pyteomics MzML reader，仅用合成质谱 XML 条目做引用测试。 / A mock mzML list, independent of real compounds or samples.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>spectrum.index 是列表里的从零开始的序号，spectrum.id 才是文件内的原生标识，可能含多个字段。保留文件标识及完整谱图 ID，用 get_by_id 查询；跨文件索引包含源文件，别只截 scan 数字。 / Resolve by the complete native ID scoped to the input file.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成文件两个条目分别为 index=0,id=&#39;scan=40&#39; 和 index=1,id=&#39;scan=90&#39;。应按完整的 scan=90 找到第二条，并将不存在的 scan=91 明确标成未匹配，不能按邻近序号找替代。 / Require exact ID resolution and an explicit missing-reference result.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/HUPO-PSI/mzML/blob/master/schema/schema_1.1/mzML1.1.1.xsd">HUPO-PSI mzML 1.1.1 spectrum schema</a></li>
+<li><a href="https://pyteomics.readthedocs.io/en/latest/api/mzml.html">Pyteomics MzML.get_by_id</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 目录两人同时编辑，后一次保存盖掉先前修改 | Protect FHIR directory edits with a version-aware update | AI知道</title><meta name="description" content="Issue #1374 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 目录两人同时编辑，后一次保存盖掉先前修改 | Protect FHIR directory edits with a version-aware update"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1374.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 目录两人同时编辑，后一次保存盖掉先前修改 | Protect FHIR directory edits with a version-aware update</h1><p class="meta">Issue #1374 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1374">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1374">
+<!-- AIK-DOC:MED-FHIR-R4-IF-MATCH-OPTIMISTIC-UPDATE -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>两个编辑器从同一个机构目录版本打开，第二次保存整条记录时把第一次的更改覆盖了。 / A stale full-resource write overwrites the first editor’s change.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1 REST，明确支持 version-aware update 的实现；只针对合成机构目录与本地 HTTP 模拟。 / A mock R4 directory server with version-aware updates enabled.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取时保存服务端 ETag。提交针对现有资源的 PUT 时，把该标记原样放进 If-Match（例如带 W/ 和引号的值）。若服务端返回 412，应重新读取最新版本并核对冲突，不删预条件后盲重试。按实例能力声明确认支持，不假设每台服务都执行此约束。 / Use the original weak ETag as the update precondition and handle a stale version without overwriting newer data.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟两个请求都从版本 1 读起。第一个保存后返回版本 2；第二个还用 W/&quot;1&quot;，应收到 412，且存储中的版本 2 内容保持不变。 / Assert the stale save fails and the newer directory record remains unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/http.html#concurrency">HL7 FHIR R4 HTTP: contention-aware update</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

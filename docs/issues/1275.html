@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Makefile 的 ?= 没补上 CI 传来的空值 | GNU make treats an empty variable as defined | AI知道</title><meta name="description" content="Issue #1275 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · Makefile 的 ?= 没补上 CI 传来的空值 | GNU make treats an empty variable as defined"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1275.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Makefile 的 ?= 没补上 CI 传来的空值 | GNU make treats an empty variable as defined</h1><p class="meta">Issue #1275 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1275">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1275">
+<!-- AIK-DOC:ENG-MAKE-CONDITIONAL-ASSIGN-EMPTY-DEFINED -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>本地能默认用 release 构建，CI 的同一 Makefile 却把输出模式传成空串。 / The same Makefile defaults to release locally, but CI supplies an empty build mode.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU make 4.x；Makefile 用 <code>BUILD_MODE ?= release</code>，上游可能导入已定义但为空的环境变量。 / GNU make 4.x with <code>BUILD_MODE ?= release</code>; the parent process may export an empty environment variable.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>?=</code> 只补未定义的变量，并不补空串。用 <code>$(origin BUILD_MODE)</code> 和实际展开值区分环境来源、命令行来源和未设置。若空值应取默认值，改为上游不导出空值；若空值不合法，在构建入口显式报错并说明可用选项，避免把有意设置的值隐式覆盖。 / <code>?=</code> only assigns an undefined variable, not a defined empty value. Check <code>$(origin BUILD_MODE)</code> and its expanded text. If blank means use the default, omit it in CI; if it is invalid, report it explicitly rather than silently overriding intentional configuration.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线准备只输出变量来源和值的临时目标，分别用未定义、环境空串、环境 <code>debug</code> 三种输入。未定义应取 <code>release</code>；空串仍为空并触发新校验；<code>debug</code> 应保留。 / With a throwaway target that prints the origin and value, check three cases: unset produces <code>release</code>, exported empty stays empty and triggers the added validation, exported <code>debug</code> is preserved.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.gnu.org/software/make/manual/html_node/Conditional-Assignment.html">GNU make manual: Conditional Variable Assignment</a></li>
+<li><a href="https://www.gnu.org/software/make/manual/html_node/Origin-Function.html">GNU make manual: The origin Function</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

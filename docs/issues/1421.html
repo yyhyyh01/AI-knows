@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicalTrials.gov 一个研究被旧 NCT 号重复计数 | Resolve nctIdAliases to the canonical NCT record | AI知道</title><meta name="description" content="Issue #1421 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · ClinicalTrials.gov 一个研究被旧 NCT 号重复计数 | Resolve nctIdAliases to the canonical NCT record"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1421.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ClinicalTrials.gov 一个研究被旧 NCT 号重复计数 | Resolve nctIdAliases to the canonical NCT record</h1><p class="meta">Issue #1421 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1421">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1421">
+<!-- AIK-DOC:MED-CLINICALTRIALS-V2-NCTIDALIASES-NOT-NEW-STUDIES -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>目录同步器把 <code>nctIdAliases</code> 展平后与正式 <code>nctId</code> 一起开记录行，旧号查询正常，却把同一条试验统计成多条。 / A catalog expands study aliases into peer records, causing a single published study to be counted multiple times.</p>
+<h2>适用环境 / Environment</h2>
+<p>ClinicalTrials.gov API v2 Study Data Structure 的 identificationModule；仅使用虚构登记元数据，不涉及受试者与研究结果。 / Synthetic registry identity metadata only; no study interpretation, participants, or clinical outcomes.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>以 <code>identificationModule.nctId</code> 为发布记录键，<code>nctIdAliases</code> 作为旧标识的辅助查询入口，指向同一发布记录。当旧号在本地数据里指到不同目标时提示冲突，不各复制一份研究记录，也不猜测谁是现行号。 / Key the study on its published NCT ID and build an alias lookup onto that record. Flag a conflicting alias mapping instead of fabricating a new study or arbitrarily choosing a canonical record.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造一个 <code>NCT90000001</code> 及两个假别名，断言三种查询返回同一主键，聚合研究计数为 1。再造冲突映射使用同一别名，返回明确的待核对状态。示例 ID 只在本地 fixture 用。 / Require three lookup keys but one counted study, and an explicit ambiguity when a mock alias maps to multiple records.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure#NCTIdAlias">ClinicalTrials.gov Study Data Structure: NCTId and NCTIdAlias</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

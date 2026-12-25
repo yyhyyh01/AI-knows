@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dplyr 汇总后算全厂占比，每个站点却都凑成 100% | summarise can leave a grouping level that changes the next denominator | AI知道</title><meta name="description" content="Issue #1263 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · dplyr 汇总后算全厂占比，每个站点却都凑成 100% | summarise can leave a grouping level that changes the next denominator"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1263.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>dplyr 汇总后算全厂占比，每个站点却都凑成 100% | summarise can leave a grouping level that changes the next denominator</h1><p class="meta">Issue #1263 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1263">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1263">
+<!-- AIK-DOC:ENG-DPLYR-SUMMARISE-RESIDUAL-GROUP-DENOMINATOR -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>用 <code>group_by(site,line)</code> 得到每线数量，再 <code>mutate(part = n / sum(n))</code>。结果每站占比各自和为 1，而不是全数据的和为 1。 / After summarizing per site and line, a subsequent share calculation totals 100% within every site instead of 100% across the dataset.</p>
+<h2>适用环境 / Environment</h2>
+<p>dplyr 1.0+ 常规 grouped tibble；每个 <code>(site,line)</code> 返回一行，后一步想用全表分母。 / dplyr 1.0+ with a grouped tibble and one summary row per <code>(site,line)</code>; the intended denominator is global.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 <code>group_vars()</code> 核对汇总后的分组。<code>summarise()</code> 可能只去掉最后一层，保留 site；下一步的 <code>sum(n)</code> 仍按站点算。全表汇总在该处用 <code>.groups=&#39;drop&#39;</code> 或后接 <code>ungroup()</code>；需要站点指标时则显式保留分组并区分字段名。 / Inspect residual grouping with <code>group_vars()</code>. If only the last grouping level is dropped, the next aggregate remains site-local. Use <code>.groups=&#39;drop&#39;</code> or <code>ungroup()</code> for a global denominator; retain intentional site groups under a distinct metric.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两站各两线，数量分别 (1,3)、(2,4)。旧写法每站占比总和为 1；修复后应为 0.4、0.6，全表总和为 1，四行明细数量保持不变。站点占比另用显式分组校验。 / Use site-line quantities (1,3) and (2,4). The control yields site sums of 1 each; the global variant yields 0.4 and 0.6, summing to 1 overall with all four output rows preserved.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dplyr.tidyverse.org/reference/summarise.html">dplyr：summarise 的 .groups 契约</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAPI 查询数组被拼成逗号串，服务只收到一个值 | form + explode sends repeated query keys | AI知道</title><meta name="description" content="Issue #1282 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · OpenAPI 查询数组被拼成逗号串，服务只收到一个值 | form + explode sends repeated query keys"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1282.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>OpenAPI 查询数组被拼成逗号串，服务只收到一个值 | form + explode sends repeated query keys</h1><p class="meta">Issue #1282 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1282">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1282">
+<!-- AIK-DOC:ENG-OAS31-QUERY-FORM-EXPLODE-ARRAY -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>前端选两种合成部件，调用端发了 <code>part=bolt,nut</code>，服务却只识别出一个字符串。 / A caller serializes two selected items as <code>part=bolt,nut</code>, but the service receives a single item.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenAPI 3.1.1 <code>in: query</code>、<code>style: form</code> 的一维字符串数组，非嵌套对象。 / OpenAPI 3.1.1 <code>in: query</code> with <code>style: form</code> for a one-dimensional string array, not a nested object.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在接口契约里明确 <code>explode</code>：<code>form</code> 时默认 <code>true</code>，数组应为重复同名参数，而 <code>false</code> 才是一个逗号分隔值。调用端与服务端绑定同一模式；重复参数模式须保留全部值，不要先压成单值字典。 / Specify <code>explode</code> in the contract: for <code>form</code> the default is <code>true</code>, which uses repeated keys; <code>false</code> uses a comma-delimited value. Match serialization and binding, and don&#39;t collapse repeated keys in a single-value map.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>[&#39;bolt&#39;,&#39;nut&#39;]</code> 离线模拟两种显式契约。对 <code>true</code> 验收两个查询字段 <code>part=bolt&amp;part=nut</code> 和还原两元素；对 <code>false</code> 验收单字段及解码后的逗号分隔值；关闭网络，不向真实服务发请求。 / Serialize <code>[&#39;bolt&#39;,&#39;nut&#39;]</code> against both explicit contracts. With <code>true</code>, require two keys and both recovered values; with <code>false</code>, require one field with a comma-delimited decoded value. Use parsing fixtures, not a live service.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://spec.openapis.org/oas/v3.1.1.html#parameter-object">OpenAPI 3.1.1: Parameter Object and style examples</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pyteomics MGF 明明有 SCANS=42，按编号却找不到谱图 | IndexedMGF uses TITLE by default, not SCANS | AI知道</title><meta name="description" content="Issue #1365 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · Pyteomics MGF 明明有 SCANS=42，按编号却找不到谱图 | IndexedMGF uses TITLE by default, not SCANS"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1365.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Pyteomics MGF 明明有 SCANS=42，按编号却找不到谱图 | IndexedMGF uses TITLE by default, not SCANS</h1><p class="meta">Issue #1365 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1365">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1365">
+<!-- AIK-DOC:MED-PYTEOMICS-MGF-INDEX-SCANS-STRING-TITLE -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>离线文件中峰列表正常，图谱浏览器拿 <code>SCANS=42</code> 的 42 去查索引却找不到。 / A wrapper queries a scan number against an index built from MGF titles.</p>
+<h2>适用环境 / Environment</h2>
+<p>Pyteomics 5.0.2 的 <code>IndexedMGF</code>，本地虚构数值谱段；不用于样本分析或实验优化。 / Pyteomics 5.0.2 and synthetic peak-list text only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>默认索引用 <code>TITLE</code>。如果文件约定每段都有唯一的整数格式 <code>SCANS</code>，在建索引时启用 <code>index_by_scans=True</code>，按字符串 ID 查 <code>get_spectrum</code>。否则保留标题索引或报告重复/缺失扫描号；不要退到整数下标冒充扫描号。 / Choose the indexed key domain at construction, validate scan IDs, and don&#39;t confuse string-key lookup with positional indexing.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个局部合成段标题 <code>fixtureA</code>、<code>fixtureB</code>，扫描号分别 <code>42</code>、<code>81</code>，各留一对虚构数值。默认用 <code>fixtureA</code> 查到 42；按扫描号建立索引后 <code>get_spectrum(&#39;42&#39;)</code> 应返回同一段和同一数值。 / Check the two explicit lookup modes against the same fixture record.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pyteomics.readthedocs.io/en/stable/api/mgf.html">Pyteomics IndexedMGF API</a></li>
+<li><a href="https://pyteomics.readthedocs.io/en/stable/_modules/pyteomics/mgf.html">Pyteomics IndexedMGF source</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

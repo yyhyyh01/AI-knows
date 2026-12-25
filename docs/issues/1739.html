@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyMuPDF 裁区域提取 PDF 编号时末位丢了：字符框被边界切到 | PyMuPDF get_text clip excludes a glyph when its full bounding box will not fit | AI知道</title><meta name="description" content="Issue #1739 · AI办公 · PDF与文档自动化 · 有文档依据，本站未实测 · PyMuPDF 裁区域提取 PDF 编号时末位丢了：字符框被边界切到 | PyMuPDF get_text clip excludes a glyph when its full bounding box will not fit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1739.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>PyMuPDF 裁区域提取 PDF 编号时末位丢了：字符框被边界切到 | PyMuPDF get_text clip excludes a glyph when its full bounding box will not fit</h1><p class="meta">Issue #1739 · AI办公 · PDF与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1739">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1739">
+<!-- AIK-DOC:OFFICE-PYMUPDF-TEXT-CLIP-CHAR-BOUNDARY -->
+<p>AI办公 · PDF与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>阅读器中能看到完整编号，按报表格线截区域提取时，最后一个字符消失或金额少一位。</p>
+<p>The identifier is readable on the page, but a narrow extraction rectangle drops its last character.</p>
+<h2>适用环境 / Environment</h2>
+<p>PyMuPDF 2.0 文档线；普通 PDF 文字，用 Page.get_text(&#39;text&#39;, clip=...) 且不复用无关范围的 TextPage。</p>
+<p>PyMuPDF 2.0 documentation baseline on encoded text, using Page.get_text(&#39;text&#39;, clip=...) without an unrelated cached TextPage.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先在诊断页看字符 bbox，判断是字框跨边界而非缺字或 OCR。要求完整字符时，把区域边界调到能容下目标字框且不纳入邻列；若使用缓存 TextPage，创建阶段就指定同一范围，因为 get_text 调用时的 clip 不会重新裁它。</p>
+<p>Inspect per-character boxes to distinguish clipping from absent text. Adjust the region to contain the intended glyph boxes without taking the neighbor column. If reusing a TextPage, give it that rectangle when creating it; a later clip argument does not recrop it.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成页写 ID123 与相隔有空隙的邻列 NEXT，用 rawdict 找到 3 的左右界；把右边界设在 3 中间应少末位，调到完整包住 3 且早于 NEXT 后必须得到 ID123 而无 NEXT。</p>
+<p>Place ID123 and a separated NEXT on a synthetic page. Put the crop edge through the measured box of &#39;3&#39; for the failing control; include the whole box without reaching NEXT for the passing extraction.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pymupdf.readthedocs.io/en/latest/classes/page/text.html">PyMuPDF: character-level clip and TextPage behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

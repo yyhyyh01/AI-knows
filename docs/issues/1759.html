@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreal UMG 一打开 Designer 就因读取对局对象出错 | Keep game-state reads out of UMG PreConstruct preview logic | AI知道</title><meta name="description" content="Issue #1759 · AI游戏 · 界面交互 · 有文档依据，本站未实测 · Unreal UMG 一打开 Designer 就因读取对局对象出错 | Keep game-state reads out of UMG PreConstruct preview logic"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1759.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>Unreal UMG 一打开 Designer 就因读取对局对象出错 | Keep game-state reads out of UMG PreConstruct preview logic</h1><p class="meta">Issue #1759 · AI游戏 · 界面交互</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1759">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1759">
+<!-- AIK-DOC:GAME-UE-UMG-PRECONSTRUCT-EDITOR-WORLD -->
+<p>AI游戏 · 界面交互</p>
+<h2>现象 / Symptom</h2>
+<p>库存小部件在实战中能显示，打开 Widget Blueprint 的设计器时却报 GameMode 或 PlayerState 为空。</p>
+<p>An inventory widget renders when playing, but the Widget Blueprint Designer reports a null GameMode or PlayerState.</p>
+<h2>适用环境 / Environment</h2>
+<p>Epic 文档所述 UE 5.x UMG UserWidget.PreConstruct；场景包含编辑器设计预览和运行时两种调用。</p>
+<p>UE 5.x UMG UserWidget.PreConstruct on versions with the documented IsDesignTime preview entry, both Designer and runtime.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>PreConstruct 会用于设计器，也会在游戏里调用。仅用本地占位值做预览外观，按 IsDesignTime 分开设计期分支；真正库存数据由运行时控制器在数据就绪时显式传给小部件。不要把有世界依赖的逻辑放在预览公共路径。</p>
+<p>PreConstruct runs in the Designer as well as the game. Use local placeholder data for cosmetic design-time behavior and distinguish the preview with IsDesignTime. Pass real data from a runtime owner once it is ready; keep world-dependent reads out of the preview path.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>只打开合成面板设计器，要求出现占位数量、无对局对象读取或空引用；再进空白关卡，把虚构库存 8 显式传入，要求界面显示 8、不用占位值覆盖。</p>
+<p>Open the fixture widget in Designer without starting a game: require a placeholder count, no game-state lookup and no null-reference log. In an empty test level pass synthetic inventory 8 and require the widget to show 8, not overwrite it with the placeholder.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/UMG/UUserWidget/PreConstruct">Epic：UUserWidget::PreConstruct 的设计期分支与限制</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

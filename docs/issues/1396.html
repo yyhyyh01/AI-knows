@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crossref 文献缓存按发表日增量，旧文献新更正没同步 | Use Crossref index time for an index-change feed | AI知道</title><meta name="description" content="Issue #1396 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · Crossref 文献缓存按发表日增量，旧文献新更正没同步 | Use Crossref index time for an index-change feed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1396.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>Crossref 文献缓存按发表日增量，旧文献新更正没同步 | Use Crossref index time for an index-change feed</h1><p class="meta">Issue #1396 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1396">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1396">
+<!-- AIK-DOC:MED-CROSSREF-INCREMENTAL-INDEX-VS-PUBLICATION -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>研究资料库只用上一轮的发表日过滤做续拉，某篇旧文献重新进入索引后，缓存仍保留原元数据。 / A publication-date watermark misses reindexing of older articles.</p>
+<h2>适用环境 / Environment</h2>
+<p>Crossref REST works filter 契约，模拟两条纯书目记录的增量同步。 / Synthetic citation metadata and a mock API for incremental ingestion.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>若目标是摄取索引中的变化，用 from-index-date 与固定的 until-index-date 窗口，而不是 from-pub-date。过滤边界是包含的，处理窗口重叠时按 DOI 对同一记录做幂等更新，全部页确认保存后再推进已处理边界。重新索引只是同步线索，并不保证正文有改动。 / Bound an index-time window and apply repeat-safe metadata upserts.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>假记录 X 发表较早但索引时间在窗口内，Y 虽近期发表但索引时间在窗口外。模拟返回时应摄取 X 而非 Y；重放同一窗不加重复行，末页失败时不推进检查点。 / Assert correct time-field selection and a safe retry at the same boundary.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-filters/">Crossref official REST API filters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

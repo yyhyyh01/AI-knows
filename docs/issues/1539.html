@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EML 两列都含 -999，按全表缺失码替换却删掉了有效值 | Apply EML missingValueCode at the attribute level | AI知道</title><meta name="description" content="Issue #1539 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · EML 两列都含 -999，按全表缺失码替换却删掉了有效值 | Apply EML missingValueCode at the attribute level"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1539.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>EML 两列都含 -999，按全表缺失码替换却删掉了有效值 | Apply EML missingValueCode at the attribute level</h1><p class="meta">Issue #1539 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1539">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1539">
+<!-- AIK-DOC:MED-EML-ATTRIBUTE-MISSING-CODE-PER-COLUMN -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>一份合成植物样地表中，一列定义 <code>-999</code> 表示缺测，另一列把 <code>-999</code> 用作有效的有符号偏移；全表替换规则把两列同时清空。 / Applying a column-level sentinel globally removes legitimate values.</p>
+<h2>适用环境 / Environment</h2>
+<p>Ecological Metadata Language 2.2.0 属性模式；虚构植物样地数据。 / EML 2.2.0 attributes used with a toy vegetation table.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>建立各列独立的 <code>missingValueCode</code> 和 <code>codeExplanation</code> 映射，匹配字段原始 token 后再做数值换型和范围检查。保留原因，但不要把一列的缺失约定传播到其他列。 / Read each attribute’s sentinel definitions, mask before numeric validation and retain missingness reasons.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>为 <code>sensor_reading</code> 声明 <code>-999</code> 缺失，为 <code>signed_offset</code> 不声明同一代码。输入一行 <code>-999,-999</code> 后，前者是缺测，后者仍为数值 -999；再验收普通行 <code>5,7</code> 不受影响。 / Verify independent masks with identical input text in two different columns.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://eml.ecoinformatics.org/schema/eml-attribute_xsd.html">EML 2.2.0 eml-attribute: missingValueCode</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

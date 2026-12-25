@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 一位多帧第一帧正常，第二帧掩码像素错位 | Native 1-bit DICOM frames are not padded individually | AI知道</title><meta name="description" content="Issue #1305 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 一位多帧第一帧正常，第二帧掩码像素错位 | Native 1-bit DICOM frames are not padded individually"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1305.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 一位多帧第一帧正常，第二帧掩码像素错位 | Native 1-bit DICOM frames are not padded individually</h1><p class="meta">Issue #1305 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1305">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1305">
+<!-- AIK-DOC:MED-DICOM-NATIVE-MULTIFRAME-ONE-BIT-PADDING -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>本地解码器把每个 9 像素的合成帧向上取整为两个字节，导致第二帧从错误位开始读。 / A decoder rounds each nine-pixel frame up to two bytes and starts the second synthetic mask at the wrong bit.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.5 native 多帧、<code>BitsAllocated=1</code>；这里只验位流与栅格，不用封装压缩或临床片。 / DICOM PS3.5 native multi-frame data with one bit allocated, using synthetic rasters only; no encapsulated compression or clinical images.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对完整 Pixel Data 值域连续按标准解包。帧起点以 <code>frameIndex * Rows * Columns</code> 个有效位计算；仅处理整个值域末端的填充，不给单帧擅自补整字节。已有可信解码器时优先用其位解包，并核对输出帧数与形状。 / Unpack the native Pixel Data value field as one stream, with bit offset <code>frameIndex * Rows * Columns</code>. Ignore padding only at the end of the field, not between frames. If using a library decoder, assert its output frame count and shape.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>显式 VR、OB 的合成 3×3×2 帧夹具取字节 <code>51 95 01 00</code>（十六进制，末字节填充）。低位先解后，首帧应为 <code>100010101</code>，次帧 <code>010100110</code>，起点是第 9 位（零基）。 / In an Explicit VR OB 3×3×2 fixture with hex bytes <code>51 95 01 00</code>, require these two bit strings in order. The zero-based start bit of frame two is 9, not 16.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part05/chapter_8.html#sect_8.1.1">DICOM PS3.5 §8.1.1：Native multi-frame padding</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_8.2.html">DICOM PS3.5 §8.2：Native bit ordering</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg 导出多帧只剩一张 PNG，image2 的 update 把序列当成固定文件 | FFmpeg image2 update repeatedly overwrites one file instead of numbering an image sequence | AI知道</title><meta name="description" content="Issue #1587 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · FFmpeg 导出多帧只剩一张 PNG，image2 的 update 把序列当成固定文件 | FFmpeg image2 update repeatedly overwrites one file instead of numbering an image sequence"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1587.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg 导出多帧只剩一张 PNG，image2 的 update 把序列当成固定文件 | FFmpeg image2 update repeatedly overwrites one file instead of numbering an image sequence</h1><p class="meta">Issue #1587 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1587">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1587">
+<!-- AIK-DOC:FILM-FFMPEG-IMAGE2-UPDATE-OVERWRITES -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>图像文件名含 <code>%03d</code>，源也有好几帧，但只留下一张，日志没有因帧数不足退出。 / The muxer replaces the same pathname even though the filename looks like a frame pattern.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg <code>image2</code> 输出，独立本地空目录，合成无声色块帧。 / An offline silent test-pattern export into an empty directory.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查输出的 <code>-update 1</code>。它会把文件名按字面解释并反复覆写，不适合交序列；去掉此选项并使用 <code>frame-%03d.png</code>，首编号有契约时明确设置 <code>-start_number</code>。只要一张快照则 <code>-frames:v 1</code>，确实要持续更新预览时才用固定文件名和 update。 / Choose a numeric pattern for delivery, a one-frame limit for a still, and overwrite mode only for a rolling preview.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造三张内容分别为红、绿、蓝的连续帧。在两空目录分别做 <code>-update 1</code> 和编号输出，预期前者一张且内容是最后一帧，后者三张各对应原帧；校对图片可解码和顺序，不只数文件。 / Confirm count and frame identity for both delivery modes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-formats.html">FFmpeg image2 muxer, start_number and update</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

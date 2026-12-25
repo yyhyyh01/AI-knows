@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFmpeg trim 同时设 start 和 start_frame，成片还是从较早的帧开始 | Chain FFmpeg trim filters to intersect timestamp and frame constraints | AI知道</title><meta name="description" content="Issue #1585 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · FFmpeg trim 同时设 start 和 start_frame，成片还是从较早的帧开始 | Chain FFmpeg trim filters to intersect timestamp and frame constraints"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1585.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>FFmpeg trim 同时设 start 和 start_frame，成片还是从较早的帧开始 | Chain FFmpeg trim filters to intersect timestamp and frame constraints</h1><p class="meta">Issue #1585 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1585">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1585">
+<!-- AIK-DOC:FILM-FFMPEG-TRIM-MULTIPLE-START-GREEDY -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>同一个 <code>trim</code> 写入秒和帧号的起始约束，本意是两个条件都满足，实际画面却从其中较早的边界开始。 / A single trim stage applies the start tests greedily, not as an intersection.</p>
+<h2>适用环境 / Environment</h2>
+<p>FFmpeg <code>trim</code> 视频滤镜，单路合成无声画面，PTS 和输入帧号可追踪。 / One silent video stream with known input timestamps.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>同一 <code>trim</code> 内多个起点或终点的参数按其各自的贪婪行为处理。需交集时分别串联滤镜；原始帧号条件先用，时间条件后用，因为第二段的帧计数会重新从输入端算。<code>trim</code> 并不重置 PTS，交付要求归零时再在最后 <code>setpts=PTS-STARTPTS</code>。 / Separate the constraints, apply the original-frame-number filter first, and reset timestamps afterward only if required.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 2 fps 六帧，时间为 0、0.5、1、1.5、2、2.5 秒。对比 <code>trim=start_frame=2:start=1.5</code> 与 <code>trim=start_frame=2,trim=start=1.5</code>，在归零前的滤镜日志看首帧时间；预期前者为 1.0、串联为 1.5，并校对保留的帧号。 / Verify the first retained timestamp and frame contents before any timestamp reset.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://ffmpeg.org/ffmpeg-filters.html#trim">FFmpeg trim filter</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

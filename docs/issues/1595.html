@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenEXR 局部渲染片对齐失踪，读取器把 dataWindow 左上角当成全片左上角 | Align OpenEXR channel arrays using displayWindow and dataWindow offsets | AI知道</title><meta name="description" content="Issue #1595 · AI影视 · 视频后期 · 有文档依据，本站未实测 · OpenEXR 局部渲染片对齐失踪，读取器把 dataWindow 左上角当成全片左上角 | Align OpenEXR channel arrays using displayWindow and dataWindow offsets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1595.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenEXR 局部渲染片对齐失踪，读取器把 dataWindow 左上角当成全片左上角 | Align OpenEXR channel arrays using displayWindow and dataWindow offsets</h1><p class="meta">Issue #1595 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1595">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1595">
+<!-- AIK-DOC:FILM-OPENEXR-DISPLAY-DATA-WINDOW-OFFSET -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>EXR 导出的是一块区域，解码像素值正确，贴进全幅时却总挤到左上角或与其它通道错位。 / The compositor lost the data rectangle&#39;s location in absolute pixel coordinates.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenEXR 3.x 单部件常规扫描线 RGBA 合成中间文件，显示画布与数据区域分别声明。 / A synthetic single-part scanline RGBA plate.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取两个窗口的最小、最大坐标。数组覆盖 <code>dataWindow</code>，完整构图以 <code>displayWindow</code> 为准；左上放置偏移为 <code>dataWindow.min - displayWindow.min</code>，两窗口的尺寸都按包含终点算 <code>max-min+1</code>。裁剪、补透明或保留 overscan 需按交付要求，不能把负偏移简单夹成零。 / Use the headers to place the array in pixel space before padding or clipping.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>做显示区域 <code>(0,0)–(31,23)</code>、数据区域 <code>(9,5)–(12,7)</code> 的原色块。验收全幅为 32×24，4×3 有色像素出现在 x=9..12、y=5..7，策略要求透明时，其余格 Alpha=0。 / Compare the decoded output coordinates and full-frame bounds.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openexr.com/en/rb-3.1/TechnicalIntroduction.html">OpenEXR technical introduction: display and data windows</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

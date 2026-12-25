@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyMuPDF 拆 PDF 后目录有字但链接没了：目标页不在复制范围内 | PyMuPDF insert_pdf excludes internal links whose target pages are outside the copied range | AI知道</title><meta name="description" content="Issue #1716 · AI办公 · PDF与文档自动化 · 有文档依据，本站未实测 · PyMuPDF 拆 PDF 后目录有字但链接没了：目标页不在复制范围内 | PyMuPDF insert_pdf excludes internal links whose target pages are outside the copied range"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1716.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>PyMuPDF 拆 PDF 后目录有字但链接没了：目标页不在复制范围内 | PyMuPDF insert_pdf excludes internal links whose target pages are outside the copied range</h1><p class="meta">Issue #1716 · AI办公 · PDF与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1716">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1716">
+<!-- AIK-DOC:OFFICE-PYMUPDF-INSERT-PDF-DROPS-OUT-OF-RANGE-LINK -->
+<p>AI办公 · PDF与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>把报告前几页提取为单卷后，页面上目录文字仍在，但指向原报告后面章节的链接不再可点。</p>
+<p>An extracted PDF packet still shows the directory text, but links to a chapter outside the selected range are gone.</p>
+<h2>适用环境 / Environment</h2>
+<p>PyMuPDF 2.0 文档线，使用 <code>Document.insert_pdf(..., links=True)</code> 从授权副本复制连续页，链接是普通页内跳转。</p>
+<p>PyMuPDF 2.0 documentation baseline, copying a contiguous range from an authorized source with <code>links=True</code>, for normal direct page links.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先盘点源页链接和目标页。<code>links=True</code> 不会保留指向范围外的页跳转；如果那些章节也应交付，就纳入同一次复制范围；如确实要单卷，按源→输出页映射保留有效跳转，对范围外的目录明确标作未包含，不猜目标或留下错误跳转。</p>
+<p>Inventory source destinations first. <code>links=True</code> does not preserve local links to pages outside the copied range. Include the necessary target in the same copy operation or mark it omitted explicitly in a standalone packet; verify links against the source-to-output page map.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>自造三页，首页放两个普通本地链接，分别指向第二、第三页。一次复制前两页后，重开 <code>get_links()</code> 仅有指向输出第二页的一条；复制三页作正对照时两条都应可见并指向正确目标。</p>
+<p>Create three pages, with two direct GOTO links on the first to pages two and three. After copying only the first two pages, use <code>get_links()</code> on the saved file and require one link to output page two. A full-copy control must retain both correctly mapped targets.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pymupdf.readthedocs.io/en/2.0/document.html#Document.insert_pdf">PyMuPDF: Document.insert_pdf link rules</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

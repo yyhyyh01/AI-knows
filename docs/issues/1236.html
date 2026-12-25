@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Protobuf oneof 的两个字段拼进去，解析后只剩最后一个 | The last different member of a oneof wins on parse | AI知道</title><meta name="description" content="Issue #1236 · AI软件与工程 · 工程数据 · 有文档依据，本站未实测 · Protobuf oneof 的两个字段拼进去，解析后只剩最后一个 | The last different member of a oneof wins on parse"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1236.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Protobuf oneof 的两个字段拼进去，解析后只剩最后一个 | The last different member of a oneof wins on parse</h1><p class="meta">Issue #1236 · AI软件与工程 · 工程数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1236">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1236">
+<!-- AIK-DOC:ENG-PROTO3-ONEOF-LAST-FIELD-ON-PARSE -->
+<p>AI软件与工程 · 工程数据</p>
+<h2>现象 / Symptom</h2>
+<p>测试工具把批次名和样本站 ID 都填入同一组标识，接收端消息只报告其中一项。 / A receiver only sees one identifier when two different fields from one oneof were serialized.</p>
+<h2>适用环境 / Environment</h2>
+<p>Proto3 二进制，用同一套 schema 的 Python 生成类做本地数据交换检查。 / Local proto3 binary roundtrips with Python-generated messages.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>oneof 表达互斥选项；设置一个成员会清掉之前的成员，解析含多个不同成员时最后出现的生效。需要两项共存时用两个独立字段或嵌套对象，已发布格式先设计兼容迁移；若只允许选一项，生产方就拒绝供了两项的输入。 / Enforce the exclusive choice at the producer or model independent fields if both are required.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>定义 oneof key 含 batch_name 和 station_id。各构造一个消息，通过各自正常序列化再顺序连成测试字节，解析后用 WhichOneof(&#39;key&#39;) 确认只选后写成员；交换顺序应反转结果。独立字段版本的对照应读回两个值。 / Verify membership and field values in both orders and in the independent-field control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://protobuf.dev/programming-guides/proto3/#oneof">Protobuf proto3 指南：Oneof 行为</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

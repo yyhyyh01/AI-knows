@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 写入 Decimal String 超过 16 字节，值本来可以保留 | Fit DICOM DS within its per-value byte limit without chopping digits | AI知道</title><meta name="description" content="Issue #1504 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 写入 Decimal String 超过 16 字节，值本来可以保留 | Fit DICOM DS within its per-value byte limit without chopping digits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1504.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 写入 Decimal String 超过 16 字节，值本来可以保留 | Fit DICOM DS within its per-value byte limit without chopping digits</h1><p class="meta">Issue #1504 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1504">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1504">
+<!-- AIK-DOC:MED-DICOM-DS-DECIMAL-STRING-16-BYTE-OUTPUT -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>把浮点数直接格式化为长小数，DS 编码器警告；按字符串截断虽然变短，却改了原值。 / A decimal serializer exceeds DS length and naïve truncation changes the value.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.5 2025a §6.2 的 DS 值，纯离线标签格式样本。 / A nonclinical metadata serialization test.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>以 DS 允许的十进制字符渲染，每个值最多 16 字节。如果普通小数过长，先试规范化指数形式，在存储前检查合法字符、长度、解析回来的差值。项目需要无损却不能编码时明确报精度冲突，别剪尾或改 VR 来假装通过。 / Use a valid scientific-notation form only if it meets the required round-trip precision.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>输入 <code>0.000000000000001</code>，候选 <code>1E-15</code> 应不超长、十进制回读完全一致；超预算且不可无损表示的样本必须被拒绝，而不是裁成另一个数。 / Assert byte length and exact decimal equality in the exact-precision fixture.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/2025a/output/chtml/part05/sect_6.2.html">DICOM PS3.5 Table 6.2-1: DS format and 16-byte limit</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

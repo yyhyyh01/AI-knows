@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicalTrials.gov 刷新目录跨了数据更新点，API 版本没变但文件混了两批 | Check ClinicalTrials.gov dataTimestamp around a multi-page export | AI知道</title><meta name="description" content="Issue #1542 · AI医疗与科学 · 医药数据 · 有文档依据，本站未实测 · ClinicalTrials.gov 刷新目录跨了数据更新点，API 版本没变但文件混了两批 | Check ClinicalTrials.gov dataTimestamp around a multi-page export"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1542.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>ClinicalTrials.gov 刷新目录跨了数据更新点，API 版本没变但文件混了两批 | Check ClinicalTrials.gov dataTimestamp around a multi-page export</h1><p class="meta">Issue #1542 · AI医疗与科学 · 医药数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1542">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1542">
+<!-- AIK-DOC:MED-CLINICALTRIALS-V2-DATATIMESTAMP-PAGED-SNAPSHOT-GATE -->
+<p>AI医疗与科学 · 医药数据</p>
+<h2>现象 / Symptom</h2>
+<p>下载器只比较 API 版本字符串，起止响应显示同版本就把产物标为同批数据。 / An unchanged API release identifier is mistaken for a single dataset revision.</p>
+<h2>适用环境 / Environment</h2>
+<p>ClinicalTrials.gov modern API v2，模拟 <code>/api/v2/version</code> 及虚构研究目录页，只处理版本元数据。 / Local mock responses, no study interpretation or patient details.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>用 <code>/api/v2/version</code> 的 <code>dataTimestamp</code> 记录数据刷新标记，跟 API 版本分开存。在导出开始和完成时比较标记；若不同，保留为混批候选或重新拉取。两次相同只通过本地一致性检查，不宣称服务提供了原子快照。 / Track dataTimestamp separately, flag exports spanning an observed refresh and avoid claiming transactional consistency.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>同 API 版本模拟两种：起止都是 <code>t1</code>，应通过此检查；起始 <code>t1</code>、结束 <code>t2</code>，必须不标为单批完成，并记录两个标记。 / A frozen mock feed and a refreshed feed must have different acceptance outcomes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://clinicaltrials.gov/data-about-studies/api-migration">ClinicalTrials.gov API migration: Data version and API version</a></li>
+<li><a href="https://www.clinicaltrials.gov/data-about-studies/learn-about-api">ClinicalTrials.gov API: dataTimestamp refresh check</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

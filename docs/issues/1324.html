@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR 扩展同时有 valueString 和 extension，触发 ext-1 | An extension has a value or nested extensions, not both | AI知道</title><meta name="description" content="Issue #1324 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR 扩展同时有 valueString 和 extension，触发 ext-1 | An extension has a value or nested extensions, not both"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1324.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR 扩展同时有 valueString 和 extension，触发 ext-1 | An extension has a value or nested extensions, not both</h1><p class="meta">Issue #1324 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1324">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1324">
+<!-- AIK-DOC:MED-FHIR-EXT1-VALUE-OR-NESTED -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>把组合型目录属性导出后，同一扩展节点既写了 <code>valueString</code>，又保留子 <code>extension</code>，格式校验报 <code>ext-1</code>。 / A directory exporter emits both valueString and child extension on a single extension node, triggering ext-1.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4 4.0.1，桌面验证器与合成本地 StructureDefinition；不含就诊数据。 / FHIR R4 with a local validator and synthetic extension definitions only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按扩展定义选择简单或复杂结构：简单节点承载其允许的 <code>value[x]</code>；复杂父节点只放有各自 URL 的子扩展，值放在对应叶节点。不能为通过校验就删除有意义的子字段。 / Follow the declared definition: a simple node carries its permitted value[x]; a complex parent carries child extensions, with values on the appropriate leaves. Preserve meaningful fields rather than dropping them.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用同一个虚构目录字段构造三例：简单节点仅 valueString、复杂父节点仅有一条带值子扩展、混合节点同时两者。分别使用相应本地定义，前两例不触发 ext-1，第三例必须触发。 / Validate the simple and nested fixtures against their local definitions and a mixed fixture as a negative control. Only the mixed node should fail ext-1.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://hl7.org/fhir/R4/extensibility-definitions.html#Extension">HL7 FHIR R4：Extension 定义与 ext-1</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

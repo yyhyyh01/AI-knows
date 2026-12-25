@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS 查一公里内的点，ST_DWithin 却把远处也全选了 | ST_DWithin uses CRS units for geometry and metres for geography | AI知道</title><meta name="description" content="Issue #1089 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · PostGIS 查一公里内的点，ST_DWithin 却把远处也全选了 | ST_DWithin uses CRS units for geometry and metres for geography"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1089.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PostGIS 查一公里内的点，ST_DWithin 却把远处也全选了 | ST_DWithin uses CRS units for geometry and metres for geography</h1><p class="meta">Issue #1089 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1089">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1089">
+<!-- AIK-DOC:ENG-POSTGIS-DWITHIN-WGS84-DEGREES-NOT-METRES -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>WGS84 点列作为 geometry，代码把 1000 直接当作米数，筛选范围远大于预期。 / A one-kilometre filter casts no geometries and supplies 1000 against a longitude/latitude geometry column.</p>
+<h2>适用环境 / Environment</h2>
+<p>PostGIS 3.x，同为 SRID 4326 的点；查询业务指定米为单位。 / PostGIS 3.x with SRID 4326 points and an explicitly metre-based query.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>geometry 签名按空间参考坐标单位，4326 经纬度是度；geography 签名按米。对经纬度用 geography 或对双方真正重投影后在合适的米制 CRS 上计算，不靠重设 SRID 修正单位。 / Use the geography overload for WGS84 metre thresholds, or transform both operands into a suitable metric CRS. Relabeling an SRID is not a transformation.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成赤道两点经度相差 0.01°。以 geography 查询时，1000 m 须排除第二点，1200 m 须纳入；同数据的 geometry 阈值 1000 作误用对照。 / At the equator with 0.01 degrees longitude separation, assert false at 1000 m and true at 1200 m using geography. Compare the misused geometry threshold as a negative control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_DWithin.html">PostGIS：ST_DWithin 重载、单位与空间参考</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

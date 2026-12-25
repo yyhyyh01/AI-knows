@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ImageMagick 想减掉多余标签，-strip 也把交付 TIFF 的 ICC 色彩配置删没了 | ImageMagick -strip removes ICC profiles along with ordinary metadata | AI知道</title><meta name="description" content="Issue #1616 · AI影视 · 渲染与交付 · 有文档依据，本站未实测 · ImageMagick 想减掉多余标签，-strip 也把交付 TIFF 的 ICC 色彩配置删没了 | ImageMagick -strip removes ICC profiles along with ordinary metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1616.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>ImageMagick 想减掉多余标签，-strip 也把交付 TIFF 的 ICC 色彩配置删没了 | ImageMagick -strip removes ICC profiles along with ordinary metadata</h1><p class="meta">Issue #1616 · AI影视 · 渲染与交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1616">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1616">
+<!-- AIK-DOC:FILM-IMAGEMAGICK-STRIP-REMOVES-ICC -->
+<p>AI影视 · 渲染与交付</p>
+<h2>现象 / Symptom</h2>
+<p>同一张片头色块图准备去掉不相干的元数据，交付检查却发现原本要求嵌入的 ICC 不见了。 / A metadata cleanup silently removes the color profile required for a color-managed graphic deliverable.</p>
+<h2>适用环境 / Environment</h2>
+<p>ImageMagick 7 <code>magick</code>，输入和输出都用支持嵌入 ICC 的 TIFF，本例不做颜色转换。 / ImageMagick 7 with a profile-capable TIFF source and output and no intended color conversion.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>-strip</code> 不是只删说明字段，它会移除 ICC 等配置。先列出文件中的配置名，只移除交付规范要求删除的那一类，例如确认要去 EXIF 时用 <code>+profile exif</code>，再检查 ICC 是否还在。不要用未核实的配置标签替换真正的色彩转换。</p>
+<p><code>-strip</code> removes ICC and other profiles. Inspect the profile inventory, selectively remove the named unwanted profile, and validate the retained ICC on the actual output. Do not confuse retagging with color conversion.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给合成色块 TIFF 附一个可用的本地 RGB ICC 和测试 EXIF，分别做全剥离及仅移除 EXIF 的对照。回读配置清单并验证保留版的 ICC 内容与原件一致，输出样本像素未变化；不以肉眼预览代替文件检查。</p>
+<p>Use a synthetic TIFF with a local RGB ICC and test EXIF. Compare full stripping with EXIF-only removal. Reopen, verify that the required ICC and sample pixels are preserved, and check profile absence in the strip control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://imagemagick.org/command-line-options/#profile">ImageMagick command-line options: profile and strip</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

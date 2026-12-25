@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SciPy savemat 文件能打开，前导下划线变量和数字开头的结构字段却没写进去 | SciPy savemat can omit names that are invalid as MAT variables or struct fields | AI知道</title><meta name="description" content="Issue #1576 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · SciPy savemat 文件能打开，前导下划线变量和数字开头的结构字段却没写进去 | SciPy savemat can omit names that are invalid as MAT variables or struct fields"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1576.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>SciPy savemat 文件能打开，前导下划线变量和数字开头的结构字段却没写进去 | SciPy savemat can omit names that are invalid as MAT variables or struct fields</h1><p class="meta">Issue #1576 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1576">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1576">
+<!-- AIK-DOC:MED-SCIPY-SAVEMAT-INVALID-FIELD-NAME -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>数据目录导出成功，MAT 中公共读数还在，但内键 <code>_baseline</code> 或字典字段 <code>2trial</code> 找不到。 / The .mat file opens even though some dictionary keys were omitted.</p>
+<h2>适用环境 / Environment</h2>
+<p>SciPy <code>scipy.io.savemat(format=&#39;5&#39;)</code>，字典内嵌结构字段；离线合成数据归档。 / A local MAT v5 export with dictionary-backed struct fields.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>在写出前分别校验顶层变量和嵌套结构字段。官方说明顶层前导下划线键、嵌套前导下划线或数字键会被跳过；收集 <code>MatWriteWarning</code>，不要因写出返回就判完整。按明确的无碰撞命名映射重写字段，并把旧名保存在映射清单；不能只删前缀而覆盖原有同名键。 / Validate names and collisions before export, and check the reloaded field set rather than only checking file existence.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>字典里放 <code>_baseline</code>, <code>baseline</code> 及 <code>trials={&#39;2trial&#39;: 7, &#39;trial2&#39;: 9}</code>。合格输出给四个原字段四个可恢复语义，例 <code>sample_baseline</code> 和 <code>run_2trial</code>，读回可区分 7、9；无效对照查字段缺失和警告，不能当可交付文件。 / Require round-trip recovery of each intended field with no aliases overwritten.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.savemat.html">SciPy savemat dictionary key and MatWriteWarning behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

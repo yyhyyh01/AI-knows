@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenFOAM 的 p 直接导成 Pa，结果少乘了密度 | Check whether an incompressible OpenFOAM p field is kinematic pressure | AI知道</title><meta name="description" content="Issue #1169 · AI软件与工程 · 机械与工业仿真 · 有文档依据，本站未实测 · OpenFOAM 的 p 直接导成 Pa，结果少乘了密度 | Check whether an incompressible OpenFOAM p field is kinematic pressure"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1169.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>OpenFOAM 的 p 直接导成 Pa，结果少乘了密度 | Check whether an incompressible OpenFOAM p field is kinematic pressure</h1><p class="meta">Issue #1169 · AI软件与工程 · 机械与工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1169">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1169">
+<!-- AIK-DOC:ENG-OPENFOAM-INCOMPRESSIBLE-PRESSURE-KINEMATIC-UNITS -->
+<p>AI软件与工程 · 机械与工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>导出脚本按字段名把 <code>p</code> 叫 Pa，与参考压差对比却差一个常密度倍数。 / An export labels p as pascals and disagrees with a reference pressure difference by a constant density factor.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenCFD OpenFOAM v2212 <code>simpleFoam</code> 一类常密度不可压求解器，字段 <code>p</code> 的维度为 <code>[0 2 -2 0 0 0 0]</code>。不把这条应用到可压求解器、其他已转换字段或 <code>p_rgh</code>。 / OpenCFD OpenFOAM v2212 constant-density incompressible p stored in m²/s², not compressible p or p_rgh.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取字段头 <code>dimensions</code> 并核对求解器的变量定义。若它是 <code>p_k=p_s/ρ</code>，常密度下用于对比的静压差就是 <code>ρ·Δp_k</code>；然后给列生成正确单位，保留原字段及密度来源。若字段已经是 Pa，不再转换；绝对压还要另核对参考基准。 / Inspect dimensions and solver semantics, convert a kinematic difference once using the documented reference density, and keep the absolute-pressure datum separate.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线构造字段差 <code>2 m²/s²</code> 和合成密度 <code>1000 kg/m³</code>，结果应是 <code>2000 Pa</code>（<code>2 kPa</code>）。另造一个维度已经是 Pa 的输入 <code>2000 Pa</code>，导出不得再乘一次。不接真实设备或求解生产工况。 / Check a unit-labeled synthetic conversion and a guard that leaves already-normalized pressure unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://doc.openfoam.com/2212/tools/processing/solvers/algorithm-kinematic-pressure/">OpenFOAM v2212 kinematic pressure</a></li>
+<li><a href="https://api.openfoam.com/2212/simpleFoam_8C.html">OpenFOAM v2212 simpleFoam field definition</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

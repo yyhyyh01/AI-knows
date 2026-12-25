@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-docx 提取合同草稿少了一整段：修订容器中的段落不在 paragraphs | python-docx Document.paragraphs omits paragraphs wrapped in tracked changes | AI知道</title><meta name="description" content="Issue #1732 · AI办公 · 文档自动化 · 有文档依据，本站未实测 · python-docx 提取合同草稿少了一整段：修订容器中的段落不在 paragraphs | python-docx Document.paragraphs omits paragraphs wrapped in tracked changes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1732.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-docx 提取合同草稿少了一整段：修订容器中的段落不在 paragraphs | python-docx Document.paragraphs omits paragraphs wrapped in tracked changes</h1><p class="meta">Issue #1732 · AI办公 · 文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1732">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1732">
+<!-- AIK-DOC:OFFICE-PYTHON-DOCX-REVISION-WRAPPED-PARAGRAPH -->
+<p>AI办公 · 文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>Word 显示插入修订的一整段，但按 Document.paragraphs 提取审阅稿，关键段落不在文本里。</p>
+<p>Word shows a tracked insertion spanning a paragraph, but the extracted text has no such paragraph.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-docx 1.2.x；适用于已确认段落被 w:ins / w:del 等修订节点包裹的 DOCX，不是脚注或页眉漏读。</p>
+<p>python-docx 1.2.x on DOCX where a paragraph is known to be wrapped in revision markup such as w:ins or w:del; this is not a header or footnote issue.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>普通正文遍历不能代表完整审阅视图。先区分要的是最终稿还是审计稿：审计稿保留并标记修订来源；需要最终稿且已授权时，从审阅工具取得按指定决定处理的副本再提取。不要在原件自动接受修订，也不把删除段一律当正文。</p>
+<p>Do not treat ordinary paragraph iteration as a tracked-changes view. Keep attribution when producing an audit export; for final text, extract from an authorized review copy resolved with the stated decisions. Do not automatically accept changes in the original or include deleted text as final content.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成审阅文件，确认有普通段 KEPT 与修订包裹的 INSERTED。先比对 OOXML 与导出，检查有未处理修订时不能标记完整；在批准保留该新增段的合成副本中，验收两个标识均出现，源文件不变。</p>
+<p>Use a synthetic review document with a normal KEPT paragraph and a revision-wrapped INSERTED paragraph. Compare the package and export, require a coverage warning before revisions are resolved, and require both markers in a finalized test copy with the insertion accepted. Leave the original unchanged.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-docx.readthedocs.io/en/latest/api/document.html#docx.document.Document.paragraphs">python-docx 1.2: Document.paragraphs revision exclusion</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

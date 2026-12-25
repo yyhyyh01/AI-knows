@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruff 扫全项目跳过生成代码，CI 传文件名却又检查它 | Apply Ruff exclusions to explicit paths with force-exclude | AI知道</title><meta name="description" content="Issue #1119 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · Ruff 扫全项目跳过生成代码，CI 传文件名却又检查它 | Apply Ruff exclusions to explicit paths with force-exclude"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1119.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Ruff 扫全项目跳过生成代码，CI 传文件名却又检查它 | Apply Ruff exclusions to explicit paths with force-exclude</h1><p class="meta">Issue #1119 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1119">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1119">
+<!-- AIK-DOC:ENG-RUFF-EXPLICIT-PATH-FORCE-EXCLUDE -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>本地 ruff check . 不报生成文件错误；CI 把变更文件作为参数传给 Ruff 时，同一个文件却被检查。 / A generated file is excluded in the directory scan but linted when CI passes its path explicitly.</p>
+<h2>适用环境 / Environment</h2>
+<p>Ruff 0.9+；CLI 与 CI 使用同一配置，其中有适用的文件排除。 / Ruff 0.9+ with the same configuration and exclusions in both invocations.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>对比实际 CLI 参数和生效配置。Ruff 对直接传入的文件路径默认并不遵循普通排除；确需排除它们，就在 CI 启用 --force-exclude 或在对应配置启用 force-exclude。不应为压掉某个错误而扩大排除范围。 / Confirm the config and explicit arguments; enable force-exclude only for the intended exclusion policy.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时项目中，对 generated/ 配置排除。在它下面及项目源码下各放一个包含未定义变量访问的 Python 文件。对比 ruff check .、直接传 generated/ 文件、再加入 --force-exclude 的诊断；要求生成文件只在未强制排除的显式调用中报 F821，源码文件仍报 F821。 / Check the same diagnostic under recursive discovery and explicit-file selection, with a non-excluded control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.astral.sh/ruff/configuration/">Ruff：Configuring Ruff · Python file discovery</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

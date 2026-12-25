@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MonoGame 切去画小地图再切回，离屏主画面底图消失 | MonoGame RenderTargetUsage controls content retention when rebinding | AI知道</title><meta name="description" content="Issue #1790 · AI游戏 · 渲染与贴图 · 有文档依据，本站未实测 · MonoGame 切去画小地图再切回，离屏主画面底图消失 | MonoGame RenderTargetUsage controls content retention when rebinding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1790.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="game.html">AI游戏 / AI Game Development</a></nav></header><main><h1>MonoGame 切去画小地图再切回，离屏主画面底图消失 | MonoGame RenderTargetUsage controls content retention when rebinding</h1><p class="meta">Issue #1790 · AI游戏 · 渲染与贴图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1790">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1790">
+<!-- AIK-DOC:GAME-MONOGAME-RT-REBIND-CONTENT-DISCARD -->
+<p>AI游戏 · 渲染与贴图</p>
+<h2>现象 / Symptom</h2>
+<p>先把背景画入 A，再切 B 生成小地图；重新绑回 A 只画标记，发现原背景不可靠地保留。</p>
+<p>The background is drawn into target A, then the minimap into B. Rebinding A to add markers does not reliably retain the earlier background.</p>
+<h2>适用环境 / Environment</h2>
+<p>MonoGame RenderTarget2D，多次绑定同一目标的离屏多遍渲染。</p>
+<p>MonoGame RenderTarget2D with pass sequencing that binds the same offscreen target more than once.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>核对 A 创建时的 RenderTargetUsage。DiscardContents 不保证上次内容，PlatformContents 也不能作为跨后端的保留承诺。需要叠画时，选择显式 PreserveContents，或换成一次绑定内完成 A 的相关绘制、每次重画底图等不依赖保留的设计。</p>
+<p>Check the usage specified at target creation. DiscardContents does not preserve prior pixels, and PlatformContents is not a cross-backend promise. Use explicit PreserveContents when retaining those pixels is required, or group draws under a single binding or redraw the background.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>先在 A 画满绿色，再切到 B 画蓝色，重新绑 A 后只写一个红角。要求修正方案红角以外仍是绿色；连续执行两帧、交换角的位置，核目标切换和清屏不会把蓝色或陈旧红角混进结果。</p>
+<p>Fill A green, render B blue, then rebind A and draw only a red corner. Require green outside the red corner using the chosen retention or redraw strategy. Repeat with the corner moved to ensure target switching and frame clearing do not leave old red or foreign blue pixels.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.monogame.net/api/Microsoft.Xna.Framework.Graphics.RenderTargetUsage.html">MonoGame：RenderTargetUsage</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

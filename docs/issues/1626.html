@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premiere 给底片做调色，白字也变了：调整图层只应放在要影响的轨道上面 | Premiere adjustment layers grade titles when they sit above both the title and footage | AI知道</title><meta name="description" content="Issue #1626 · AI影视 · 视频后期 · 有文档依据，本站未实测 · Premiere 给底片做调色，白字也变了：调整图层只应放在要影响的轨道上面 | Premiere adjustment layers grade titles when they sit above both the title and footage"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1626.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>Premiere 给底片做调色，白字也变了：调整图层只应放在要影响的轨道上面 | Premiere adjustment layers grade titles when they sit above both the title and footage</h1><p class="meta">Issue #1626 · AI影视 · 视频后期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1626">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1626">
+<!-- AIK-DOC:FILM-PREMIERE-ADJUSTMENT-ONLY-BELOW-TITLES -->
+<p>AI影视 · 视频后期</p>
+<h2>现象 / Symptom</h2>
+<p>校正背景的色调时，原本要保持品牌色的标题也跟着变色；禁用调色后两者一起恢复。 / Grading background footage also changes the overlay title even though its own settings never changed.</p>
+<h2>适用环境 / Environment</h2>
+<p>Premiere 桌面版，时间线有背景轨、标题轨和透明调整图层；不要求修改原始素材。 / Premiere desktop with separate footage, title and transparent adjustment-layer tracks.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>调整图层对它下面的轨道生效。只调底片时让底片在 V1、调整在 V2、保色标题在 V3，并把调整片段裁到目标时间。若必须只改一个片段而无法分轨，改用该剪辑实例上的效果。</p>
+<p>An adjustment layer affects tracks beneath it. Put the footage on V1, the grade on V2 and the unaffected title on V3, and trim the grade to the intended range. Use a clip effect when only one overlapping clip should be treated and the tracks cannot be rearranged.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用绿色底片和红色标记字卡，在一段时间内给调整图层加去饱和。对照调色位于最顶和位于两轨之间；后者验收底片像素各通道接近、标记仍明显偏红；段外两处均保留基线。</p>
+<p>Apply desaturation to an adjustment layer over silent green footage with a red title marker. Compare placing the adjustment above both tracks and between them. Only the corrected stack should keep the title red while the background is neutral; both colors must remain unchanged outside the grade range.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://helpx.adobe.com/premiere/desktop/add-video-effects/apply-video-effects/create-adjustment-layers.html">Adobe Premiere Help: adjustment layers affect the tracks beneath</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

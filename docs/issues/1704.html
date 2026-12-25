@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Query 替换错误值后，合法缺测的 null 仍在：别混用错误与缺测 | Power Query Table.ReplaceErrorValues leaves ordinary null values untouched | AI知道</title><meta name="description" content="Issue #1704 · AI办公 · Power Query · 有文档依据，本站未实测 · Power Query 替换错误值后，合法缺测的 null 仍在：别混用错误与缺测 | Power Query Table.ReplaceErrorValues leaves ordinary null values untouched"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1704.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Power Query 替换错误值后，合法缺测的 null 仍在：别混用错误与缺测 | Power Query Table.ReplaceErrorValues leaves ordinary null values untouched</h1><p class="meta">Issue #1704 · AI办公 · Power Query</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1704">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1704">
+<!-- AIK-DOC:OFFICE-POWERQUERY-REPLACEERRORVALUES-PRESERVE-NULL -->
+<p>AI办公 · Power Query</p>
+<h2>现象 / Symptom</h2>
+<p>金额列在转换后有 Error 和 null。用「替换错误」后还有空值，或者后续把剩余的 null 也填成了假的金额。</p>
+<p>An import has both conversion errors and nulls. Replace Errors leaves blanks, which a later cleanup misinterprets as the same condition.</p>
+<h2>适用环境 / Environment</h2>
+<p>Excel Power Query / Power BI Desktop 的 M 查询，金额先做解析，业务明确将缺测与解析失败区分。</p>
+<p>Excel Power Query or Power BI Desktop M with a numeric field that distinguishes a missing observation from a parse failure.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>Table.ReplaceErrorValues</code> 只作用于指定列里的错误值，不填普通 <code>null</code>。保留原始字符串并在容错前记录错误状态；确要把失败值替成空时也保留状态列。对已有合法缺测另做规则，不自动把空与错误都换成 0。</p>
+<p>Treat error replacement and null handling as different operations. Preserve the source text and a parse-status flag before mapping failed cells to null; apply any missing-data rule independently. Do not invent a zero for either state.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用三行模拟：<code>12</code>、M 原生 <code>null</code>、<code>bad</code>。解析失败行先标 <code>parse_error</code>；替换错误后数值列预期为 12、null、null；但最后两行状态须分别为 missing 和 parse_error。</p>
+<p>Use <code>12</code>, M <code>null</code> and <code>bad</code> as fixture inputs. Mark the failed parse, map its error to null, and require numeric output 12/null/null with distinct <code>missing</code> and <code>parse_error</code> statuses for the last two rows.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powerquery-m/table-replaceerrorvalues">Microsoft Learn: Table.ReplaceErrorValues</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

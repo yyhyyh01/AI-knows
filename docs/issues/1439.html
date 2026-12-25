@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vegan Jaccard 给相同物种名单算出非零距离 | Choose binary Jaccard when only plant presence matters | AI知道</title><meta name="description" content="Issue #1439 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · vegan Jaccard 给相同物种名单算出非零距离 | Choose binary Jaccard when only plant presence matters"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1439.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>vegan Jaccard 给相同物种名单算出非零距离 | Choose binary Jaccard when only plant presence matters</h1><p class="meta">Issue #1439 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1439">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1439">
+<!-- AIK-DOC:MED-VEGAN-VEGDIST-JACCARD-BINARY-EXPLICIT -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>两个模拟样方都记录到相同植物类别，只是计数不同；代码里写了 <code>method=&quot;jaccard&quot;</code>，结果却不是零。 / Two synthetic plots contain the same types but different counts; the default Jaccard mode still gives nonzero dissimilarity.</p>
+<h2>适用环境 / Environment</h2>
+<p>R 包 vegan <code>vegdist</code>；仅用虚构植物样方的非负计数数据。 / Synthetic plant presence and counts only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>vegdist</code> 默认保留数量信息。研究目标若只比较出现/未出现，用 <code>binary=TRUE</code>，并在输出标明二值定义；若要比较丰度，则保留数量模式并明确其定义。不要拿未知记录填 0 来表示真实未观察到。 / Select binary mode for presence/absence and keep the quantitative mode distinct.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 [1,4,0] 与 [3,2,0] 两个样方。二值距离应为 0，默认数量模式应为 4/7；再比较 [1,4,0] 与 [1,0,3]，二值距离应为 2/3。 / Check exact distances for equal and unequal presence sets.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://vegandevs.github.io/vegan/reference/vegdist.html">vegan vegdist: binary mode and Jaccard dissimilarity definitions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

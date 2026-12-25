@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CMake 库自己能编，链接它的程序却报找不到公开头文件 | PRIVATE include paths are not inherited by CMake consumers | AI知道</title><meta name="description" content="Issue #1043 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · CMake 库自己能编，链接它的程序却报找不到公开头文件 | PRIVATE include paths are not inherited by CMake consumers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1043.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>CMake 库自己能编，链接它的程序却报找不到公开头文件 | PRIVATE include paths are not inherited by CMake consumers</h1><p class="meta">Issue #1043 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1043">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1043">
+<!-- AIK-DOC:ENG-CMAKE-PRIVATE-HEADER-PATH-NOT-PROPAGATED -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>库目标头文件编译正常，程序已经用 target_link_libraries 链接库目标，但包含公开头时仍提示文件不存在。 / A library builds, but a downstream consumer cannot find the library&#39;s public header.</p>
+<h2>适用环境 / Environment</h2>
+<p>CMake 3.31，两个同一构建树内的 C++ 目标，库提供公开头目录；不涉及已安装包。 / CMake 3.31, two in-tree targets, and a public header owned by the library.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>target_include_directories(lib PRIVATE ...)</code> 只用于 lib 编译，不进入它的使用接口。公开头目录应用 <code>PUBLIC</code>（自身及使用方都需要）或只在适合的目标中用 <code>INTERFACE</code>；库实现专用目录继续 <code>PRIVATE</code>。使用方通过库目标继承，而不是在顶层全局增加所有目录。 / Expose public headers as target usage requirements and retain private implementation paths.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 <code>include</code> 放 <code>demo.hpp</code>、在另一个目录放内部头，定义只链接库的最小 consumer。用 PRIVATE 的对照应找不到公开头，改 PUBLIC 后成功；编译命令不应包含库的内部头目录。 / Confirm the consumer builds and private include paths have not leaked.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cmake.org/cmake/help/v3.31/command/target_include_directories.html">CMake 3.31：target_include_directories scope</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

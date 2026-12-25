@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmsh 网格看起来拼上了，导出后共享边仍断开 | Coincident Gmsh mesh nodes can have different connectivity tags | AI知道</title><meta name="description" content="Issue #1092 · AI软件与工程 · 机械与工业仿真 · 有文档依据，本站未实测 · Gmsh 网格看起来拼上了，导出后共享边仍断开 | Coincident Gmsh mesh nodes can have different connectivity tags"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1092.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gmsh 网格看起来拼上了，导出后共享边仍断开 | Coincident Gmsh mesh nodes can have different connectivity tags</h1><p class="meta">Issue #1092 · AI软件与工程 · 机械与工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1092">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1092">
+<!-- AIK-DOC:ENG-GMSH-MESH-DUPLICATE-NODES-DISCONNECTED-SEAM -->
+<p>AI软件与工程 · 机械与工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>两个导入的三角面坐标贴在一起，网格检查却仍看成两个独立片。 / Adjacent imported triangles share visible coordinates but not node tags, so the topology remains disconnected.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gmsh 网格 API，离散面导入，业务确认该接缝应该是连续连接而非接触对。 / Gmsh mesh API with an imported discrete surface and an interface intended to share connectivity.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先用 getDuplicateNodes 检查重复节点，并确认分界不是刻意分开的接触面；在临时副本上限定范围去重，再查元素连通关系。不能把全局焊接当通用修法。 / Inspect duplicates and scope removeDuplicateNodes to intended welded geometry. Keep deliberately disconnected interfaces separate and recheck element connectivity.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两片各有三节点的邻接三角形，共边位置相同但编号不同。修完应仍有两元素、唯一节点数从六到四，两单元正好共享两个标签；再把另一个应分离面当保护对照。 / Build two adjacent triangles with duplicate interface coordinates. After scoped removal, expect two elements, four distinct nodes, and exactly two connectivity tags shared.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gmsh.info/doc/texinfo/gmsh.html#gmsh_002fmodel_002fmesh_002fremoveDuplicateNodes">Gmsh 参考手册：mesh.getDuplicateNodes 和 mesh.removeDuplicateNodes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQLite WAL 模式只拷贝 .db，恢复后少了已提交记录 | Copying only the SQLite database can omit committed WAL data | AI知道</title><meta name="description" content="Issue #1083 · AI软件与工程 · 数据库与迁移 · 有文档依据，本站未实测 · SQLite WAL 模式只拷贝 .db，恢复后少了已提交记录 | Copying only the SQLite database can omit committed WAL data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1083.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>SQLite WAL 模式只拷贝 .db，恢复后少了已提交记录 | Copying only the SQLite database can omit committed WAL data</h1><p class="meta">Issue #1083 · AI软件与工程 · 数据库与迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1083">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1083">
+<!-- AIK-DOC:ENG-SQLITE-WAL-COPY-LOST-COMMITTED-ROWS -->
+<p>AI软件与工程 · 数据库与迁移</p>
+<h2>现象 / Symptom</h2>
+<p>源库查询能看到新记录，单拷贝出来的备份却没有，通常源库还在使用。 / The source query sees newly committed rows, but a copy of only the .db misses them while the source is open.</p>
+<h2>适用环境 / Environment</h2>
+<p>SQLite 3.x，WAL 模式且有未 checkpoint 的已提交记录；本地合成数据库。 / SQLite 3.x in WAL mode with committed changes not yet checkpointed, using local scratch files.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>WAL 可以含有主文件尚无的记录。在线备份优先 SQLite Backup API 或受支持的 .backup；不要对活动库靠手工依次复制文件来拼接快照。备份后实际打开并核对数据。 / Use SQLite&#39;s online backup interface for a consistent snapshot; do not try to assemble an active database backup through successive file copies.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在无并发写的夹具关闭自动 checkpoint，先建立已 checkpoint 的空基线，再插入并提交且保持源连接开启。分别复制主文件和用 Backup API。读取两份并对比行与 integrity_check，只有后者应含新行。 / Keep the source connection open after a committed synthetic insert into the WAL. Verify the backup API copy contains it, unlike the main-file-only control, and run an integrity check.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.sqlite.org/wal.html">SQLite：WAL 文件与持久状态</a></li>
+<li><a href="https://www.sqlite.org/backup.html">SQLite：Online Backup API 生成一致快照</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

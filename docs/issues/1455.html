@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 图形叠加偏一格，Overlay Origin 的 0 不是首像素 | Use one-based row and column Overlay Origin in DICOM | AI知道</title><meta name="description" content="Issue #1455 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 图形叠加偏一格，Overlay Origin 的 0 不是首像素 | Use one-based row and column Overlay Origin in DICOM"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1455.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 图形叠加偏一格，Overlay Origin 的 0 不是首像素 | Use one-based row and column Overlay Origin in DICOM</h1><p class="meta">Issue #1455 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1455">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1455">
+<!-- AIK-DOC:MED-DICOM-OVERLAY-ORIGIN-ONE-BASED-CLIP -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成叠加层位图内容正确，但把 <code>(1,1)</code> 当成零基索引后整体右下错一格；把 0 限成 1 又使负方向叠加跑偏。 / The mask is decoded correctly but placed with the wrong origin.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 Overlay Plane Module，单帧合成网格及图形 overlay，不作诊断显示。 / A synthetic single-frame graphic overlay, not clinical viewing.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>属性 <code>(60xx,0050)</code> 按行、列给出 overlay 首像素位置，图像左上角是 <code>(1,1)</code>。换为零基时两轴各减 1；逐点投影后裁去图像外的像素，不要在定位前把 0 或负值改成 1。 / Convert the one-based row and column origin to zero-based coordinates, then clip the translated overlay to image bounds.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 4×4 假图上叠加带两枚对角标记的 2×2 位图。原点 <code>(1,1)</code> 时落在零基 <code>(0,0)</code>、<code>(1,1)</code>；原点 <code>(0,0)</code> 时只保留落在 <code>(0,0)</code> 的后一枚。 / Assert both pixel coordinates for the control and one surviving marker for the partly out-of-bounds case.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.9.2.html">DICOM PS3.3 Overlay Plane Module</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-pptx 给文字框 fit_text 后，大标题和小注释变成同字号 | python-pptx TextFrame.fit_text applies one font size to all runs in the frame | AI知道</title><meta name="description" content="Issue #1736 · AI办公 · 演示文稿 · 有文档依据，本站未实测 · python-pptx 给文字框 fit_text 后，大标题和小注释变成同字号 | python-pptx TextFrame.fit_text applies one font size to all runs in the frame"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1736.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-pptx 给文字框 fit_text 后，大标题和小注释变成同字号 | python-pptx TextFrame.fit_text applies one font size to all runs in the frame</h1><p class="meta">Issue #1736 · AI办公 · 演示文稿</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1736">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1736">
+<!-- AIK-DOC:OFFICE-PYTHON-PPTX-FIT-TEXT-UNIFORM-SIZE -->
+<p>AI办公 · 演示文稿</p>
+<h2>现象 / Symptom</h2>
+<p>模板在一个文字框内用两种字号区分标题和页注；调用适配文字后看起来都一样大，虽然文字没溢出。</p>
+<p>A title and note share one text frame. After fit_text, both have the same font size even though the content fits.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-pptx 1.0.x TextFrame.fit_text，使用可用的指定字体文件做度量。</p>
+<p>python-pptx 1.0.x TextFrame.fit_text, with the applicable font file available for metrics.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>fit_text 计算统一字号并写到框内文字，不是按原字号比例各自缩放。需要保留层级时，不对混合框调用该方法；可把标题、正文分到各自文本框，按设计设置各自字号上限，并用目标渲染器核查溢出。</p>
+<p>fit_text writes one best-fit size rather than proportionally scaling each run. Leave mixed-size frames out of this operation, or separate semantic levels into boxes with their own size bounds. Check overflow in the intended renderer.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用有 22pt 标题和 12pt 说明的合成框作为对照。调用 fit_text 后检查字号变统一；改为两个独立样式框后，读回仍分别是 22/12pt，再验收两段未溢出各自边界。</p>
+<p>Make a synthetic frame containing 22 pt and 12 pt runs. Use the single-frame fit as a control and inspect the uniform result. Separate the two roles, require 22/12 pt on read-back, and verify both fit their boxes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-pptx.readthedocs.io/en/latest/api/text.html">python-pptx: TextFrame.fit_text semantics</a></li>
+<li><a href="https://python-pptx.readthedocs.io/en/latest/dev/analysis/txt-fit-text.html">python-pptx: size applied at run level</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

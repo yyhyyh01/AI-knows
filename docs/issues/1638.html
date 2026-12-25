@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenTimelineIO 插入 12 帧叠化后总长多算或少算：Transition 不独占时间 | OpenTimelineIO transition handles do not add or subtract from the track duration | AI知道</title><meta name="description" content="Issue #1638 · AI影视 · 视频剪辑 · 有文档依据，本站未实测 · OpenTimelineIO 插入 12 帧叠化后总长多算或少算：Transition 不独占时间 | OpenTimelineIO transition handles do not add or subtract from the track duration"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1638.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>OpenTimelineIO 插入 12 帧叠化后总长多算或少算：Transition 不独占时间 | OpenTimelineIO transition handles do not add or subtract from the track duration</h1><p class="meta">Issue #1638 · AI影视 · 视频剪辑</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1638">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1638">
+<!-- AIK-DOC:FILM-OTIO-TRANSITION-OFFSETS-TRACK-DURATION -->
+<p>AI影视 · 视频剪辑</p>
+<h2>现象 / Symptom</h2>
+<p>计算预览时间码时把转场的 12 帧算成单独片段，字幕、片尾标记都比剪辑器晚一截；也可能误减 12 帧。 / A timeline reader adds or subtracts the dissolve as a standalone span and shifts downstream cues.</p>
+<h2>适用环境 / Environment</h2>
+<p>OpenTimelineIO，同一轨里有两个剪辑和 Transition，所有帧数用同一个速率。 / OpenTimelineIO with two clips and a Transition on a single track, represented at one frame rate.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>in_offset、out_offset 指定在剪辑接缝两侧参与混合的范围。通常应使用 Track 的时间查询，不把 Transition 当普通 Clip 再加减一次。另检查源片是否有可用余帧、目标适配器能否呈现叠化；叠化不被显示也不应改动总长。</p>
+<p>The two offsets describe the transition around the edit boundary. Query the track&#39;s timing instead of counting the transition as an extra or deducted clip. Independently verify media handles and whether the target adapter renders the blend; duration should not depend on rendering the effect.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 24 fps 创建两个 48 帧测试剪辑，源素材在接缝外预留余帧，插入 in_offset=6、out_offset=6 的叠化。预期轨长仍是 96 帧，切点 48，混合覆盖切点前后各 6 帧；在目标导入端比对段外编号和轨长。</p>
+<p>At 24 fps, create two 48-frame test edits with spare source frames and a transition offset of six frames on each side. Expect a 96-frame track, edit point 48 and blend support for six frames either side. Check out-of-transition frame labels and duration on import.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-timeline-structure.html#transitions">OpenTimelineIO Timeline Structure: transitions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

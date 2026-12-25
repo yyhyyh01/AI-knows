@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM SEG 按帧号当类别，交错排列的掩码串类 | Assign SEG frames by Referenced Segment Number | AI知道</title><meta name="description" content="Issue #1404 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM SEG 按帧号当类别，交错排列的掩码串类 | Assign SEG frames by Referenced Segment Number"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1404.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM SEG 按帧号当类别，交错排列的掩码串类 | Assign SEG frames by Referenced Segment Number</h1><p class="meta">Issue #1404 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1404">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1404">
+<!-- AIK-DOC:MED-DICOM-SEG-FRAME-SEGMENT-REFERENCE-NOT-ORDINAL -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>合成多帧 BINARY SEG 的两个类别交错存放，读取器按首帧归第一类、第二帧归第二类，和实际元数据相反。 / An importer assumes that the frame ordinal determines which segment a binary mask belongs to, so interleaved frames go to the wrong segment.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 C.8.20.3，BINARY 多帧分割格式；只验合成方块的文件映射，不用于诊断。 / Multiframe binary SEG interchange on artificial geometric masks; not a diagnostic overlay.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按帧读取 <code>Segment Identification Sequence (0062,000A)</code> 内的 <code>Referenced Segment Number (0062,000B)</code>，用它匹配 <code>Segment Sequence</code> 的 <code>Segment Number (0062,0004)</code>。仅在具体对象允许共享且确有共享项时按共享组处理；缺号或无匹配记录就报告映射错误，不按数组下标猜类别，空间定位另查帧坐标。 / Group by the identifier in the applicable functional group, resolving against the Segment Sequence. Treat a missing or unknown reference as a mapping error. Do not infer spatial position from the segment number.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>把三帧合成图的引用设为 <code>[2,1,2]</code>。索引从 0 算，类别 1 应只含帧 1，类别 2 含帧 0 和 2；将一个引用替成不存在的 9 后必须报错。 / Assert the exact frame groups and reject a nonexistent reference instead of fitting it to the next frame ordinal.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.20.3.html">DICOM PS3.3: Segmentation Macro and Referenced Segment Number</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

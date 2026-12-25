@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FHIR Attachment 校验说大小不符，4 字节附件的 Base64 有 8 个字符 | Count Attachment.size before Base64 encoding | AI知道</title><meta name="description" content="Issue #1498 · AI医疗与科学 · 医疗信息系统 · 有文档依据，本站未实测 · FHIR Attachment 校验说大小不符，4 字节附件的 Base64 有 8 个字符 | Count Attachment.size before Base64 encoding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1498.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>FHIR Attachment 校验说大小不符，4 字节附件的 Base64 有 8 个字符 | Count Attachment.size before Base64 encoding</h1><p class="meta">Issue #1498 · AI医疗与科学 · 医疗信息系统</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1498">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1498">
+<!-- AIK-DOC:MED-FHIR-R4-ATTACHMENT-SIZE-DECODED-BYTES -->
+<p>AI医疗与科学 · 医疗信息系统</p>
+<h2>现象 / Symptom</h2>
+<p>附件正文能解码，导入器却按 Base64 文本长度判断资料不完整。 / A valid file is flagged as truncated because the importer measured its Base64 representation.</p>
+<h2>适用环境 / Environment</h2>
+<p>FHIR R4（4.0.1）Attachment；只用本地合成文档字节。 / A synthetic attachment in a local fixture.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>严格解码 <code>Attachment.data</code> 后，以二进制内容的字节数核对可选的 <code>size</code>。没有 <code>size</code> 表示未声明，不是零；只有 <code>url</code> 的记录在未授权读取实际内容前记为“长度未核”，不能拿 URL 长度代替，也不要为校验自动下载。 / Compare the declared size against decoded bytes; defer size verification when the bytes are not available.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>fixture 设 <code>contentType=&#39;text/plain&#39;</code>、<code>data=&#39;YWJjZA==&#39;</code>、<code>size=4</code>，预期通过；改成 <code>size=8</code> 应报长度冲突；移除 size 只记录未声明，不误报内容为空。 / Distinguish a byte mismatch, valid size and absent declaration.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.hl7.org/fhir/R4/datatypes-definitions.html#Attachment.size">HL7 FHIR R4 Attachment.size: pre-encoding byte count</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostgreSQL 临时表刚创建，下一条 INSERT 就报 relation does not exist | ON COMMIT DROP and autocommit can drop it immediately | AI知道</title><meta name="description" content="Issue #1256 · AI软件与工程 · 数据库与存储 · 有文档依据，本站未实测 · PostgreSQL 临时表刚创建，下一条 INSERT 就报 relation does not exist | ON COMMIT DROP and autocommit can drop it immediately"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1256.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PostgreSQL 临时表刚创建，下一条 INSERT 就报 relation does not exist | ON COMMIT DROP and autocommit can drop it immediately</h1><p class="meta">Issue #1256 · AI软件与工程 · 数据库与存储</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1256">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1256">
+<!-- AIK-DOC:ENG-POSTGRES-TEMP-ON-COMMIT-DROP-AUTOCOMMIT -->
+<p>AI软件与工程 · 数据库与存储</p>
+<h2>现象 / Symptom</h2>
+<p>批处理客户端显示 <code>CREATE TEMP TABLE ... ON COMMIT DROP</code> 成功，同一连接马上插入却找不到临时关系。 / A client successfully creates <code>TEMP TABLE ... ON COMMIT DROP</code> but the next insert on the same connection cannot find it.</p>
+<h2>适用环境 / Environment</h2>
+<p>PostgreSQL 15–19，常见自动提交客户端；需要同一临时表内先写后读的单批流程。 / PostgreSQL 15–19 in an autocommit client, staging and consuming data in one logical batch.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确认确是同一个后端连接，再看客户端是不是每条语句提交。<code>ON COMMIT DROP</code> 在创建语句所在事务结束时删表。保留自动清理时，把建表、装载、验证和消费放同一显式事务、同一连接；若需要跨事务，则明确不同的存续策略和连接归属，不让池随机换连接。 / Confirm the backend session first, then check per-statement commit behavior. <code>ON COMMIT DROP</code> drops the table at transaction end. Put create, load, validation and consumption inside one explicit transaction on one connection. For cross-transaction staging, choose a different lifetime and keep the session pinned.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地空数据库，在 autocommit 下单独建表，下一语句应报关系不存在。新用例从 BEGIN 到 COMMIT 中间插入 2 个已知值并查回；提交后 <code>to_regclass(&#39;pg_temp.stage_demo&#39;)</code> 应为 NULL，证明用完才清理。 / On a scratch instance, create the table in autocommit and confirm the next statement cannot find it. In an explicit transaction insert and read two known values. After commit, check <code>to_regclass(&#39;pg_temp.stage_demo&#39;)</code> is null.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/sql-createtable.html">PostgreSQL：CREATE TABLE / ON COMMIT</a></li>
+<li><a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL：事务与隐式提交</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

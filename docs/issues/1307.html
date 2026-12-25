@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NiBabel 里改了 NIfTI 的 qform，img.affine 仍用旧位置 | An active sform takes precedence over qform | AI知道</title><meta name="description" content="Issue #1307 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · NiBabel 里改了 NIfTI 的 qform，img.affine 仍用旧位置 | An active sform takes precedence over qform"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1307.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>NiBabel 里改了 NIfTI 的 qform，img.affine 仍用旧位置 | An active sform takes precedence over qform</h1><p class="meta">Issue #1307 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1307">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1307">
+<!-- AIK-DOC:MED-NIBABEL-NIFTI-SFORM-QFORM-AFFINE-PRECEDENCE -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>给合成标记体更新 qform 后保存重新载入，<code>img.affine</code> 的平移还像原来，核对体素世界坐标时发现不一致。 / After a qform change and reload, a synthetic marker volume still appears at the old position via <code>img.affine</code>.</p>
+<h2>适用环境 / Environment</h2>
+<p>NiBabel 5.x，NIfTI-1 header 中存在 qform 和 sform；仅验软件坐标，不解释实际医学影像。 / NiBabel 5.x, NIfTI-1 headers with both forms present; software coordinates only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分别读取 <code>get_sform(coded=True)</code>、<code>get_qform(coded=True)</code> 和 <code>img.affine</code>。NiBabel 的最佳仿射先取非零 sform_code，再取非零 qform_code，否则回退。先明确输出要保留哪套坐标；只有目标约定要求两套同义时才同步写入相容矩阵和合适的码，不把原本有意区分的坐标空间合并。 / Inspect both coded transforms and the selected affine. NiBabel prefers a coded sform, then a coded qform, then a fallback. Choose the intended output space explicitly; synchronize both forms only when they are meant to describe that same space.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 qform 的 x 平移为 4、sform 为 20，均给非零码。重载默认原点 x 应为 20；仅在测试输出规则要求统一到 x=4 时，把两套写成一致再保存读取，要求原点 x=4 且两个码符合选定约定。 / Reload a synthetic header with x translations 4 in qform and 20 in sform; expect selected x=20. For a separate fixture declaring a common x=4 space, write agreeing compatible forms and verify the reloaded origin and codes.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nipy.org/nibabel/nifti_images.html#choosing-the-image-affine">NiBabel：Choosing the image affine</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

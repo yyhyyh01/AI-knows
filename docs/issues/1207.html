@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terraform plan 明明正常列出变更，CI 却把退出码 2 当失败 | A detailed plan exit code of 2 means a successful nonempty diff | AI知道</title><meta name="description" content="Issue #1207 · AI软件与工程 · 部署与运维 · 有文档依据，本站未实测 · Terraform plan 明明正常列出变更，CI 却把退出码 2 当失败 | A detailed plan exit code of 2 means a successful nonempty diff"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1207.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Terraform plan 明明正常列出变更，CI 却把退出码 2 当失败 | A detailed plan exit code of 2 means a successful nonempty diff</h1><p class="meta">Issue #1207 · AI软件与工程 · 部署与运维</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1207">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1207">
+<!-- AIK-DOC:ENG-TERRAFORM-PLAN-DETAILED-EXITCODE-TWO-CHANGES -->
+<p>AI软件与工程 · 部署与运维</p>
+<h2>现象 / Symptom</h2>
+<p>流水线接到退出码2后报“Terraform 坏了”，而 plan 输出看上去没有任何执行错误。 / A wrapper treats a successful plan with changes as a plan error.</p>
+<h2>适用环境 / Environment</h2>
+<p>Terraform 1.4+，CI 显式使用 <code>terraform plan -detailed-exitcode</code>；仅讨论 plan，不执行 apply。 / Terraform 1.4+ planning with detailed exit codes enabled.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>分别处理0（成功且无差异）、1（错误）和2（成功且有差异）；未识别的失败码保留失败。若组织要求无变更才合格，应把2报告为策略检查未通过，而非 Terraform 出错。直接保存命令退出码，不让后续打印或管道覆盖。 / Keep the outcome of planning separate from the policy decision about changes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在隔离目录和没有资源的最简配置（例如只含 <code>terraform { required_version = &quot;&gt;= 1.4.0&quot; }</code> 的有效配置）初始化本地环境，执行计划应返回0；加一个未应用的内置 <code>terraform_data</code> 后预期2且计划有新增；另用无效配置确认1。不要运行 apply，不接云。 / Check all three branches with local fixtures, a built-in resource, and no apply.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.hashicorp.com/terraform/cli/commands/plan#detailed-exitcode">HashiCorp terraform plan：-detailed-exitcode</a></li>
+<li><a href="https://developer.hashicorp.com/terraform/language/resources/terraform-data">HashiCorp 内置 terraform_data</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

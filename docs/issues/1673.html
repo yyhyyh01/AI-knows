@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openpyxl 复制模板页，表格数值在但图表和图片不见了 | openpyxl copy_worksheet does not clone charts or images | AI知道</title><meta name="description" content="Issue #1673 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · openpyxl 复制模板页，表格数值在但图表和图片不见了 | openpyxl copy_worksheet does not clone charts or images"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1673.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>openpyxl 复制模板页，表格数值在但图表和图片不见了 | openpyxl copy_worksheet does not clone charts or images</h1><p class="meta">Issue #1673 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1673">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1673">
+<!-- AIK-DOC:OFFICE-OPENPYXL-COPY-WORKSHEET-CHARTS-NOT-COPIED -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>用模板生成新月份页时，复制出来的数值和样式都在，图表区与标识图片却留空。</p>
+<p>A monthly sheet copied from a template keeps the cell data and styles but has no chart or logo.</p>
+<h2>适用环境 / Environment</h2>
+<p>openpyxl 3.1.x，普通读写模式，同一工作簿的 <code>Workbook.copy_worksheet()</code>。</p>
+<p>openpyxl 3.1.x, normal read/write mode, <code>Workbook.copy_worksheet()</code> within one workbook.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>该方法不是完整的工作表绘图克隆。若图表必需，复制后由获准的图表定义重建，重绑定新页的数据范围；图片从允许使用的源素材重新嵌入。要求保留复杂绘图且无法重建时，不把这份复制件当成完整交付。</p>
+<p>The method is not a drawing clone. Rebuild required charts from an approved specification with series bound to the target sheet, and reinsert permitted source images. Do not mark a copy complete if required drawings cannot be recreated.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 A1:A3 三个数字做小折线图，并加一张自制纯色图。复制后存盘，比较原页和新页的图表/图片关系；仅复制的新页不应被验收为含图。重建后要求两页各有图表和图片，新图表系列引用新页。</p>
+<p>Save and reopen a workbook containing three chart values and a synthetic color-square image. Check drawing relationships rather than just cell values. After rebuilding, each sheet should have its own chart and image, and the new chart must reference the new data sheet.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openpyxl.readthedocs.io/en/stable/tutorial.html">openpyxl: Worksheet copying and omitted drawing objects</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node 升级依赖后深层导入报 ERR_PACKAGE_PATH_NOT_EXPORTED | Use the package&#39;s published subpath exports in Node | AI知道</title><meta name="description" content="Issue #1102 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Node 升级依赖后深层导入报 ERR_PACKAGE_PATH_NOT_EXPORTED | Use the package&#39;s published subpath exports in Node"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1102.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Node 升级依赖后深层导入报 ERR_PACKAGE_PATH_NOT_EXPORTED | Use the package&#39;s published subpath exports in Node</h1><p class="meta">Issue #1102 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1102">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1102">
+<!-- AIK-DOC:ENG-NODE-PACKAGE-EXPORTS-DEEP-IMPORT -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>依赖仍已安装，入口能加载，但从包内 dist 目录导入原来的辅助函数时抛错。 / The main package imports successfully, but a former dist/ deep import now throws.</p>
+<h2>适用环境 / Environment</h2>
+<p>Node.js 22；本地依赖的 package.json 使用 exports，调用方经包名解析。 / Node.js 22 with a dependency defining package.json exports and a bare package-specifier import.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查看安装版本的 exports 与官方公开入口；文件存在不代表子路径是公开 API。改用受支持的根入口或已导出的子路径。如果维护的是自己的包，需公开子入口时在 exports 声明该接口并测兼容性；不要直接引用 node_modules 绝对路径绑死包内部结构。 / Use a documented public entry point. If you maintain the dependency and intend the subpath to be public, declare and test that export instead of reaching into private layout.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线创建一个本地测试包，exports 只公开 . 与 ./tools。确认 import &#39;test-pkg/dist/tools.js&#39; 得到这一错误、import &#39;test-pkg/tools&#39; 成功并返回预定结果，同时确认使用 bare imports 而非本地文件路径。 / Compare the rejected internal specifier and successful exported specifier using a local package with no registry access.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nodejs.org/download/release/latest-v22.x/docs/api/packages.html#subpath-exports">Node.js 22：Modules: Packages，subpath exports</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

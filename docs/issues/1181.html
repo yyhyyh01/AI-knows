@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Actions 步骤输出明明是 false，后一步还是执行了 | Compare step output text explicitly in an Actions if condition | AI知道</title><meta name="description" content="Issue #1181 · AI软件与工程 · 自动化与测试 · 有文档依据，本站未实测 · GitHub Actions 步骤输出明明是 false，后一步还是执行了 | Compare step output text explicitly in an Actions if condition"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1181.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GitHub Actions 步骤输出明明是 false，后一步还是执行了 | Compare step output text explicitly in an Actions if condition</h1><p class="meta">Issue #1181 · AI软件与工程 · 自动化与测试</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1181">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1181">
+<!-- AIK-DOC:ENG-GITHUB-ACTIONS-OUTPUT-FALSE-TRUTHY-STRING -->
+<p>AI软件与工程 · 自动化与测试</p>
+<h2>现象 / Symptom</h2>
+<p>计划步骤输出 <code>run=false</code>，条件只写 <code>${{ steps.plan.outputs.run }}</code> 时，原本要跳过的核对步骤仍被选中。 / The literal text <code>false</code> enables an incorrectly written condition.</p>
+<h2>适用环境 / Environment</h2>
+<p>GitHub Actions 同一 job，已有 <code>id: plan</code> 的步骤把布尔意图写成一行输出，值约定为小写 <code>true</code> 或 <code>false</code>。 / Same job, ordinary step outputs encoded as canonical strings.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>steps.&lt;id&gt;.outputs.&lt;name&gt;</code> 是字符串；<code>&#39;false&#39;</code> 非空，不能直接按布尔处理。只认明确的肯定值，用 <code>if: ${{ steps.plan.outputs.run == &#39;true&#39; }}</code>；如果另用 <code>fromJSON</code>，先确保输出一定是有效 JSON 及预期的布尔类型。 / Use an explicit comparison for canonical output text, or parse only a known-valid JSON Boolean.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>离线准备 <code>true</code>、<code>false</code>、未输出三份模拟输入并审查实际 YAML，预期分支依次开、关、关；同时检查未输出不会进入需要操作的步骤。可在既有的测试工作流中用无副作用占位步骤验证选中状态，本站未触发执行。 / Check the three-case truth table using only a harmless conditional step, without launching a real operation.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/expressions">GitHub Actions expressions: comparison and truthiness</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

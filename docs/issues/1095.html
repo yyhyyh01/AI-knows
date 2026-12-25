@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray apply_ufunc 给 Dask 变量算整段特征，报 core dimension 有多个 chunks | A Dask core dimension must be handled as one chunk for xarray apply_ufunc | AI知道</title><meta name="description" content="Issue #1095 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · xarray apply_ufunc 给 Dask 变量算整段特征，报 core dimension 有多个 chunks | A Dask core dimension must be handled as one chunk for xarray apply_ufunc"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1095.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>xarray apply_ufunc 给 Dask 变量算整段特征，报 core dimension 有多个 chunks | A Dask core dimension must be handled as one chunk for xarray apply_ufunc</h1><p class="meta">Issue #1095 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1095">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1095">
+<!-- AIK-DOC:ENG-XARRAY-APPLY-UFUNC-DASK-CORE-MULTI-CHUNK -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>同一个函数对 NumPy 数组成功；换成切块变量后，声明的整段输入维度被拆成多块而报错。 / A NumPy feature function succeeds on eager inputs but fails when the declared core dimension spans multiple Dask chunks.</p>
+<h2>适用环境 / Environment</h2>
+<p>xarray 2025.03.1 + Dask，apply_ufunc(dask=&#39;parallelized&#39;) 及确需整个核心维度的函数。 / xarray 2025.03.1 with Dask-parallelized apply_ufunc and a custom function that genuinely needs a complete core dimension.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>将必要的核心维度重切成一块、其他维度继续分块，先评估内存。如果整段放不下，优先用支持分块合并的现成功能或重写归约，而不是无条件把全数据集读进内存。 / Rechunk only the core dimension when its size fits. For large reductions, use a chunk-aware operation rather than collecting the entire dataset.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个设备各四个样本，分组为 [1,2,3,4]、[5,6,7,8]，对 sample 按两格分块。合成平方和函数的旧计划须报多块，重切 sample 后须输出 30、174，并与 NumPy 对照相等。 / Check that the two-chunk core arrangement is refused and rechunking only sample yields the NumPy control values 30 and 174.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/v2025.03.1/user-guide/dask.html">xarray 2025.03.1：Dask apply_ufunc 核心维度限制</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

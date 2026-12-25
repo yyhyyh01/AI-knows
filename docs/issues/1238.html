@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmsh 背景场设了粗网格，边界小尺寸却加密了全域 | Boundary extension can override the intended interior mesh sizing | AI知道</title><meta name="description" content="Issue #1238 · AI软件与工程 · 工业仿真 · 有文档依据，本站未实测 · Gmsh 背景场设了粗网格，边界小尺寸却加密了全域 | Boundary extension can override the intended interior mesh sizing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1238.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Gmsh 背景场设了粗网格，边界小尺寸却加密了全域 | Boundary extension can override the intended interior mesh sizing</h1><p class="meta">Issue #1238 · AI软件与工程 · 工业仿真</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1238">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1238">
+<!-- AIK-DOC:ENG-GMSH-BOUNDARY-SIZE-FIELD-INTERIOR-REFINEMENT -->
+<p>AI软件与工程 · 工业仿真</p>
+<h2>现象 / Symptom</h2>
+<p>给一个合成面用了背景尺寸场，但边缘输入的非常小网格尺寸也影响大片内部，离线后处理比预计处理更多单元。 / The mesh interior remains finer than intended even though a background size field is set.</p>
+<h2>适用环境 / Environment</h2>
+<p>Gmsh 使用 t10 同类尺寸场的二维平面夹具，不需要保持曲率或点值驱动的独立约束。 / A field-driven 2D Gmsh mesh without separate structured sizing requirements.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>背景场并非唯一尺寸来源，默认可把边界尺寸扩展到内部，还可能受几何点与曲率影响。如果全域尺寸已由场负责，检查并按需禁用 Mesh.MeshSizeExtendFromBoundary、Mesh.MeshSizeFromPoints、Mesh.MeshSizeFromCurvature；不要无差别删除真正需要的细化。 / Disable competing size inputs only when the field already expresses every required refinement.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 10×10 矩形的四角给 0.1，设置恒定 1 的背景 MathEval 场。固定算法和其他参数，对照默认行为与字段独占路线：边界盒及一个连通面不变；字段独占应减少单元并提高内部三角形的中位边长。先确认最小/最大尺寸没有夹住两组。 / Compare geometry, cell count and interior edge lengths rather than expecting a fixed element count.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gmsh.info/doc/texinfo/gmsh.html#Specifying-mesh-element-sizes">Gmsh：Specifying mesh sizes 与 t10 的尺寸场示例</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

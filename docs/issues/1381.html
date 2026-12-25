@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从 DICOM 抽出的附件比原件多一个尾字节 | Honor Encapsulated Document Length before exporting bytes | AI知道</title><meta name="description" content="Issue #1381 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · 从 DICOM 抽出的附件比原件多一个尾字节 | Honor Encapsulated Document Length before exporting bytes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1381.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>从 DICOM 抽出的附件比原件多一个尾字节 | Honor Encapsulated Document Length before exporting bytes</h1><p class="meta">Issue #1381 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1381">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1381">
+<!-- AIK-DOC:MED-DICOM-ENCAPSULATED-DOCUMENT-ODD-LENGTH -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>抽取工具原样保存封装附件的整个 Value Field，原长度为奇数的附件会多出一个对齐字节。 / A byte-for-byte comparison fails because an alignment byte is exported as document content.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.3 C.24.2 Encapsulated Document Module；仅以本地虚构字节串测抽取逻辑。 / Synthetic byte fixtures for the DICOM encapsulated-document reader.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>若有 (0042,0015) Encapsulated Document Length，先验证长度与 (0042,0011) Value Field 一致或仅少一个合法填充字节，再按声明长度返回。没有长度字段时声明无法确定原奇数长度，不用 rstrip 去猜，真实内容也可能以零字节结尾。 / Use the explicit unpadded length when present; do not silently strip possible document bytes.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>抽取层喂两个均为 4 字节的合成字段：ABC 加 00、声明 3，输出 ABC；XYZ 加 00、声明 4，保留 00。省略长度时应标注原始未填充长度未知，而不是报逐字节相等。 / Distinguish padding from a genuine trailing zero.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.24.2.html">DICOM PS3.3 C.24.2 Encapsulated Document Module</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

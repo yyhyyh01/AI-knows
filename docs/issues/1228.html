@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TypeScript 可选字段写成 undefined 后，in 却说它存在 | An absent optional property differs from a present undefined value | AI知道</title><meta name="description" content="Issue #1228 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · TypeScript 可选字段写成 undefined 后，in 却说它存在 | An absent optional property differs from a present undefined value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1228.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>TypeScript 可选字段写成 undefined 后，in 却说它存在 | An absent optional property differs from a present undefined value</h1><p class="meta">Issue #1228 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1228">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1228">
+<!-- AIK-DOC:ENG-TYPESCRIPT-EXACT-OPTIONAL-UNDEFINED-PRESENCE -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>默认配置只有在字段不存在时才应继承，但补丁对象多了一个值为 undefined 的键，覆盖分支误执行。 / A settings patch contains the key with undefined even though the code uses presence to decide inheritance.</p>
+<h2>适用环境 / Environment</h2>
+<p>TypeScript 4.4+，strictNullChecks=true，使用 in 判断普通补丁对象的字段存在性。 / TypeScript with strict null checking and plain-object presence tests.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>可选属性并不表示运行时会删除键。exactOptionalPropertyTypes=true 可拒绝给不包含 undefined 的可选属性写 undefined；继承路径创建不带键的对象，或对可选键明确删除。若业务确实有显式空值，另定义清除语义并测试。 / Enforce the distinction with the compiler option and omit the key at runtime when it means inherit.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 type Patch={ mode?: &#39;fast&#39; | &#39;slow&#39; }。启用该选项后，{} 和 {mode:&#39;fast&#39;} 编译通过，{mode:undefined} 被拒；单独在 JS 确认 in 对前两种对象分别为 false 和 true，并验证继承分支。 / Verify both type checking and the runtime presence behavior.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html">TypeScript：exactOptionalPropertyTypes</a></li>
+<li><a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html#exact-optional-property-types---exactoptionalpropertytypes">TypeScript 4.4：精确可选属性的前提</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openpyxl 只改旁边的单元格，原格里局部加粗却消失 | openpyxl rich_text=False flattens mixed formatting in unchanged cells | AI知道</title><meta name="description" content="Issue #1723 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · openpyxl 只改旁边的单元格，原格里局部加粗却消失 | openpyxl rich_text=False flattens mixed formatting in unchanged cells"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1723.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>openpyxl 只改旁边的单元格，原格里局部加粗却消失 | openpyxl rich_text=False flattens mixed formatting in unchanged cells</h1><p class="meta">Issue #1723 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1723">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1723">
+<!-- AIK-DOC:OFFICE-OPENPYXL-RICH-TEXT-LOAD-ROUNDTRIP -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>备注格内只有「待核对」是粗体；脚本改了另一格，重新打开后备注文字还在，局部字形已经全一样。</p>
+<p>Only part of a note was bold. A round-trip that edited another cell retains the note text but loses its inline styling.</p>
+<h2>适用环境 / Environment</h2>
+<p>openpyxl 3.1.x 处理包含单元格富文本的 XLSX；不是整格样式或条件格式。</p>
+<p>openpyxl 3.1.x reading XLSX cell rich text; this is not whole-cell or conditional formatting.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>读取已有富文本时显式 load_workbook(path, rich_text=True)，保持 CellRichText / TextBlock，只有纯文本输出才转 str。给工作表写回 str 不能保留各片段的样式。</p>
+<p>Load the existing workbook with rich_text=True. Keep CellRichText/TextBlock values for workbook write-back; flatten to str only for text-only exports.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 A1 造普通片段 Status: 和粗体片段 Review，B1 作独立改动。输出用 rich_text=True 读回，要求完整文本不变、Review 仍是 bold 的 TextBlock、B1 更新；默认加载作为丢样式对照。</p>
+<p>Build A1 from plain &#39;Status: &#39; and a bold &#39;Review&#39; block, then edit B1. Reopen with rich_text=True and assert unchanged combined text, the bold Review block and the new B1 value. Compare with a default-load control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openpyxl.readthedocs.io/en/3.1/rich_text.html">openpyxl 3.1: loading and representing rich text</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

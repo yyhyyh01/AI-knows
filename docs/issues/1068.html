@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node Writable.write 返回 false，继续写后待处理字节越来越多 | Respect Writable backpressure instead of ignoring a false write result | AI知道</title><meta name="description" content="Issue #1068 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Node Writable.write 返回 false，继续写后待处理字节越来越多 | Respect Writable backpressure instead of ignoring a false write result"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1068.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Node Writable.write 返回 false，继续写后待处理字节越来越多 | Respect Writable backpressure instead of ignoring a false write result</h1><p class="meta">Issue #1068 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1068">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1068">
+<!-- AIK-DOC:ENG-NODE-WRITABLE-FALSE-PAUSE-UNTIL-DRAIN -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>导出程序以为 <code>write()</code> 返回值只表示是否写成功，慢输出端一来仍继续推入下一块，本地排队越来越多。 / A producer keeps admitting chunks to a slow sink after the writable asks it to pause.</p>
+<h2>适用环境 / Environment</h2>
+<p>Node.js 22 LTS，普通字节流、自定义本地 Writable，不是对象模式。 / Node.js 22 LTS, a local byte-mode Writable.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>false</code> 不代表这一块没接收；它提示生产端暂停后续写入，直至 <code>drain</code>。如果已有 Readable，优先使用 <code>pipeline</code> 托管背压和错误；手写循环还需处理错误或提前关闭。不要重发刚才那一块。 / The current chunk was accepted; wait before sending the next one, and propagate failure rather than waiting indefinitely.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用内存 Writable，<code>highWaterMark: 4</code>，让首个四字节块的写入回调由夹具控制。核对返回 false 后发块计数不再增加，放行回调收到 drain 后才开始下一块；结束时校验顺序和总字节数。 / Gate the sink callback to test pause/resume and verify nothing is duplicated.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://nodejs.org/docs/latest-v22.x/api/stream.html#writablewritechunk-encoding-callback">Node.js 22：Writable.write 及 drain</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CF NetCDF 出现 2 月 30 日，读入 Gregorian 解析器就报错 | Preserve CF 360_day time coordinates | AI知道</title><meta name="description" content="Issue #1294 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · CF NetCDF 出现 2 月 30 日，读入 Gregorian 解析器就报错 | Preserve CF 360_day time coordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1294.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>CF NetCDF 出现 2 月 30 日，读入 Gregorian 解析器就报错 | Preserve CF 360_day time coordinates</h1><p class="meta">Issue #1294 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1294">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1294">
+<!-- AIK-DOC:MED-CF-NETCDF-360-DAY-NOT-GREGORIAN -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>模型输出的时间轴在文件里合法，但导入常规日期列后报无效日期，或把月份末尾的数据悄悄挪到下月。 / A valid scientific time axis fails in a normal date parser or silently shifts late-month samples to the next month.</p>
+<h2>适用环境 / Environment</h2>
+<p>CF Conventions 1.12 标注 <code>calendar=360_day</code> 的 NetCDF 合成时间坐标；此日历用于模型数据，不是民用时间戳。 / A synthetic NetCDF time coordinate under CF Conventions 1.12 with <code>calendar=360_day</code>; a model calendar, not a civil timestamp.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>从坐标变量同时读 <code>units</code> 与 <code>calendar</code>。该日历每月 30 日，维持日历感知的表示，或保留数值与两项元数据一起处理。跨日历对照要另定映射，不把 2 月 30 日强行解释成公历日期。 / Read both units and calendar from the time coordinate. Its months each have 30 days; retain a calendar-aware representation or keep integer offsets with metadata. Cross-calendar comparison needs a deliberate mapping instead of coercing February 30 to a Gregorian date.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>时轴设 <code>days since 2001-02-28 00:00:00</code>、<code>360_day</code>、偏移 <code>[0,1,2,3]</code>。应依序得到 2 月 28、29、30 日及 3 月 1 日；按同日历再编码回偏移，必须仍为 <code>[0,1,2,3]</code>。 / Decode offsets <code>[0,1,2,3]</code> with <code>days since 2001-02-28 00:00:00</code> and <code>360_day</code>. Require February 28, 29, 30 and March 1, then re-encode to the original offsets using the same calendar.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html#calendar">CF Conventions 1.12 §4.4.2 Calendar</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

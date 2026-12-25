@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DICOM 清掉空的 Series Number 后校验才失败 | Preserve a required Type 2 element with a zero-length value | AI知道</title><meta name="description" content="Issue #1402 · AI医疗与科学 · 医学影像 · 有文档依据，本站未实测 · DICOM 清掉空的 Series Number 后校验才失败 | Preserve a required Type 2 element with a zero-length value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1402.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>DICOM 清掉空的 Series Number 后校验才失败 | Preserve a required Type 2 element with a zero-length value</h1><p class="meta">Issue #1402 · AI医疗与科学 · 医学影像</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1402">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1402">
+<!-- AIK-DOC:MED-DICOM-TYPE2-EMPTY-VALUE-NOT-MISSING-ELEMENT -->
+<p>AI医疗与科学 · 医学影像</p>
+<h2>现象 / Symptom</h2>
+<p>转换器删了值为空的 <code>Series Number</code>，输出像素没变，同一 IOD 的合成序列却由合规变成缺字段。 / An exporter removes an empty <code>Series Number</code>; the pixels survive, but conformance validation now reports a missing field.</p>
+<h2>适用环境 / Environment</h2>
+<p>DICOM PS3.5 §7.4.3、PS3.3 General Series 模块（其中 <code>(0020,0011)</code> 为 Type 2），纯合成 DICOM 数据集。 / Synthetic DICOM objects in an IOD using the General Series module and its Type 2 Series Number.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按目标 IOD 区分缺元素和存在但值长度为 0。无已知序列号时为该 Type 2 元素保留正确 VR 与空值，不删 tag，也不拿 <code>0</code> 代替未知。已知值照常写；不将这一规则推广到要求有值的 Type 1 元素。 / For this Type 2 element, preserve the tag and correct VR with an empty value when unknown. Keep a real value when supplied. Do not generalize this exception to Type 1 elements.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造三个其余字段相同的测试文件：序列号 <code>7</code>、保留 tag 且值长度为 0、完全省略 tag。目标 IOD 的这一项校验应接受前两种，第三种报告缺失；第二种不能被解析成数值 0。 / Compare known, present-empty, and absent fixtures. The first two must satisfy the element-presence check; the third must not.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_7.4.3.html">DICOM PS3.5: Type 2 required data elements</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.3.html">DICOM PS3.3: General Series Module</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

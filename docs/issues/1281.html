@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Markdown 源文分两行，网页仍连成一行 | A CommonMark soft break is not a forced HTML line break | AI知道</title><meta name="description" content="Issue #1281 · AI软件与工程 · 程序开发 · 有文档依据，本站未实测 · Markdown 源文分两行，网页仍连成一行 | A CommonMark soft break is not a forced HTML line break"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1281.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Markdown 源文分两行，网页仍连成一行 | A CommonMark soft break is not a forced HTML line break</h1><p class="meta">Issue #1281 · AI软件与工程 · 程序开发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1281">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1281">
+<!-- AIK-DOC:ENG-COMMONMARK-SOFTBREAK-NOT-HARD-BREAK -->
+<p>AI软件与工程 · 程序开发</p>
+<h2>现象 / Symptom</h2>
+<p>同一段工具说明里把两句放在两行，前端发布后却显示在同一行。 / Two lines in the same Markdown paragraph become a single visually flowing line after publishing.</p>
+<h2>适用环境 / Environment</h2>
+<p>CommonMark 0.31.2，普通段落、不在代码跨度或块 HTML 中，渲染器未开启强制软换行选项。 / CommonMark 0.31.2 in a normal paragraph outside code spans and HTML blocks, with any renderer-specific softbreak option disabled.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>普通行末是软换行，HTML 可用空格或换行符，默认浏览器显示不会强制折行。若必须在同一段里另起一行，用行尾反斜杠明确标记硬换行；若其实是两个段落，留空行。不要依赖保存时可能被清理的尾随空格。 / An ordinary newline is a soft break, and its HTML whitespace does not enforce a visual break. Use a trailing backslash for an intentional hard line break within one paragraph, or a blank line for separate paragraphs. This also avoids relying on trailing spaces your editor may strip.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>准备字段名与说明两行，分别为裸换行、行尾反斜杠和空行隔开；把渲染结果作为 DOM 比对，三组应分别表现为一段且无 <code>br</code>、一段且一个 <code>br</code>、两段且无 <code>br</code>。 / Render a two-line fixture with an ordinary break, a trailing backslash, and a blank line. Require one paragraph with zero <code>br</code>, one with exactly one <code>br</code>, and two paragraphs with zero <code>br</code>, respectively.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://spec.commonmark.org/0.31.2/#hard-line-breaks">CommonMark 0.31.2: Hard line breaks</a></li>
+<li><a href="https://spec.commonmark.org/0.31.2/#soft-line-breaks">CommonMark 0.31.2: Soft line breaks</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyMuPDF 保存 PDF 成功但标题框是空的：insert_textbox 返回了负值 | PyMuPDF insert_textbox can return a negative fit result without inserting text | AI知道</title><meta name="description" content="Issue #1715 · AI办公 · PDF与文档自动化 · 有文档依据，本站未实测 · PyMuPDF 保存 PDF 成功但标题框是空的：insert_textbox 返回了负值 | PyMuPDF insert_textbox can return a negative fit result without inserting text"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1715.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>PyMuPDF 保存 PDF 成功但标题框是空的：insert_textbox 返回了负值 | PyMuPDF insert_textbox can return a negative fit result without inserting text</h1><p class="meta">Issue #1715 · AI办公 · PDF与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1715">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1715">
+<!-- AIK-DOC:OFFICE-PYMUPDF-INSERT-TEXTBOX-NEGATIVE-RETURN -->
+<p>AI办公 · PDF与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>本地生成报表时短标题能写出，长标题有时整个不见，文件仍生成、没有异常被捕获。</p>
+<p>The report generator saves a PDF, but a long title vanishes while ordinary short titles work.</p>
+<h2>适用环境 / Environment</h2>
+<p>PyMuPDF 2.0 文档线，在本地用 <code>Page.insert_textbox</code> 写普通 PDF 文本，固定字号，不启用自动适配。</p>
+<p>PyMuPDF 2.0 documentation baseline, inserting ordinary text into a local PDF with a fixed font size and no fit override.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把返回值纳入验收：负值表示给定矩形里放不下、未插入；非负才继续。按版式约定适当增高框、减少字号但不低于已定最小值，或分段排版。切勿只检查 save() 或把溢出标题静默截断。</p>
+<p>Check the return value before saving. A negative fit signals no insertion. Enlarge the rectangle, reduce the font within a declared legibility limit, or reflow the content; do not treat file creation as successful text placement.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 12 pt 的两行合成标签分别放到足够高的框和只有 2 pt 高的框。要求窄框返回负值、重开无标签；扩大到能容纳后返回非负，重开能提取两行完整标记。</p>
+<p>Insert a two-line 12-pt fixture into a 2-pt-high box and a roomy control. Require a negative return and no extracted marker in the failed output, then a non-negative return and both complete labels after increasing the height.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://pymupdf.readthedocs.io/en/2.0/page.html#Page.insert_textbox">PyMuPDF: Page.insert_textbox</a></li>
+<li><a href="https://pymupdf.readthedocs.io/en/2.0/shape.html#Shape.insert_textbox">PyMuPDF: Shape.insert_textbox return value</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

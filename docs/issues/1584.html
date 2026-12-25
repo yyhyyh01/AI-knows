@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vegan metaMDS 输入和距离名没变，送进排序的距离却不是原始 Bray-Curtis | Disable heuristic transformations when reproducing raw Bray-Curtis distances in vegan | AI知道</title><meta name="description" content="Issue #1584 · AI医疗与科学 · 生物分析 · 有文档依据，本站未实测 · vegan metaMDS 输入和距离名没变，送进排序的距离却不是原始 Bray-Curtis | Disable heuristic transformations when reproducing raw Bray-Curtis distances in vegan"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1584.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>vegan metaMDS 输入和距离名没变，送进排序的距离却不是原始 Bray-Curtis | Disable heuristic transformations when reproducing raw Bray-Curtis distances in vegan</h1><p class="meta">Issue #1584 · AI医疗与科学 · 生物分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1584">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1584">
+<!-- AIK-DOC:MED-VEGAN-METAMDS-AUTOTRANSFORM -->
+<p>AI医疗与科学 · 生物分析</p>
+<h2>现象 / Symptom</h2>
+<p>对植物样地用同一张计数表，直接 <code>vegdist</code> 的距离向量与 metaMDS 前置步骤不同，还没开始拟合就已不一致。 / A discrepancy appears before NMDS fitting because the input was transformed.</p>
+<h2>适用环境 / Environment</h2>
+<p>R vegan，<code>metaMDS</code>/<code>metaMDSdist</code>；离线的样地×植物合成计数表。 / A synthetic site-by-taxon table, not a lab or sequencing workflow.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先确认 <code>autotransform</code>。vegan 可按计数尺度先开平方和/或做 Wisconsin 双重标准化，再算距离；若协议要求原始 Bray-Curtis，设 <code>autotransform=FALSE</code>、固定 <code>distance=&#39;bray&#39;</code>，对照时禁用额外无共享物种的距离处理。也可传已算好的 <code>dist</code>。核对前置距离，不用随机排序图的坐标证明输入相同。 / To reproduce raw distances, turn off the heuristic transformations and compare distance vectors before fitting.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用非空计数表，至少一格取 100，所有样地至少共享一个正计数列。比较 <code>metaMDSdist(tab,distance=&#39;bray&#39;,autotransform=FALSE,noshare=FALSE)</code> 与 <code>vegdist(tab,&#39;bray&#39;)</code> 的数值向量，预期在容差内一致；默认启用变换作为对照，检查日志以及所得向量。 / Compare the raw-distance contract with the heuristic mode on synthetic inputs.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://vegandevs.github.io/vegan/reference/metaMDS.html">vegan metaMDS, autotransform and metaMDSdist</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JATS xref 指向两条引用却都链接失败 | Split the rid IDREFS list before resolving local IDs | AI知道</title><meta name="description" content="Issue #1446 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · JATS xref 指向两条引用却都链接失败 | Split the rid IDREFS list before resolving local IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1446.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>JATS xref 指向两条引用却都链接失败 | Split the rid IDREFS list before resolving local IDs</h1><p class="meta">Issue #1446 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1446">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1446">
+<!-- AIK-DOC:MED-JATS14-XREF-RID-TOKENIZE-IDREFS -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>文献导入器把 <code>rid=&quot;ref1 ref2&quot;</code> 整体当一个 ID 查表，生成了一个不存在的锚点。 / A JATS importer looks up an IDREFS list as if it were a single identifier.</p>
+<h2>适用环境 / Environment</h2>
+<p>NISO JATS Journal Publishing 1.4 的文档内 <code>xref</code>；合成 XML，不获取受版权保护的论文正文。 / Local, synthetic article markup only.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>按照 <code>xref/@rid</code> 的 IDREFS 语义按 XML 空白切分，并对同一篇文档里的 <code>@id</code> 逐个解析。可用的目标正常链接，找不到的目标保留单独的诊断记录；不要把 <code>ref-type</code> 或可见文字当目标 ID。 / Resolve each ID token against the article’s local ID map and report unresolved tokens individually.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>合成一个 xref，<code>rid=&quot;ref1 ref2&quot;</code> 对两条假文献；预期按输入顺序返回两个链接。删除目标 ref2 后，ref1 正常保留，诊断只报 ref2。 / Require two destinations, then one retained link plus one missing reference.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://jats.nlm.nih.gov/publishing/tag-library/1.4/attribute/rid.html">JATS Publishing 1.4 Tag Library: rid reference attribute</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

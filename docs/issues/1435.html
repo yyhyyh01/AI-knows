@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray weighted 遇到缺权重报错，填一后均值偏了 | Missing weights need an explicit exclusion policy | AI知道</title><meta name="description" content="Issue #1435 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · xarray weighted 遇到缺权重报错，填一后均值偏了 | Missing weights need an explicit exclusion policy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1435.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>xarray weighted 遇到缺权重报错，填一后均值偏了 | Missing weights need an explicit exclusion policy</h1><p class="meta">Issue #1435 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1435">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1435">
+<!-- AIK-DOC:MED-XARRAY-WEIGHTED-NAN-WEIGHTS-EXCLUSION -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>实验汇总器在 <code>weighted</code> 遇到 NaN 权重时改填 1，原本应不参与统计的记录却贡献了完整权重。 / A weighted lab summary changes unknown weights to one just to make the reduction run.</p>
+<h2>适用环境 / Environment</h2>
+<p>xarray <code>DataArray.weighted</code>，适用于文档中权重不能含缺失值的版本；小型抽象实验数组。 / Synthetic arrays with an explicit missing-weight policy.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>将缺测权重和缺测观测值分开。在约定“缺权重就排除”的情况下，先把缺值替换为零权重，再做加权统计并记录被排除的数目。若缺值本意是未知且必须知道其权重，保留缺失、报质量错误，不用品质默认数补齐。 / Zero-fill only when the policy explicitly excludes the record; otherwise reject missing weight metadata.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>输入读数 [2,20,8]、权重 [1,NaN,3]。排除策略应得到 6.5 且记录排除一项；要求权重完整的策略应报缺失，不输出可用均值。 / Assert the exact weighted mean and separate validation failure.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/v2026.12.0/user-guide/computation.html">xarray 2026.12 user guide: Weighted array reductions</a></li>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.weighted.html">xarray DataArray.weighted API</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

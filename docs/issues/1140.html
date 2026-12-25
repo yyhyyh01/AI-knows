@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GNU sort -n 排序工程测量文本时，1e2 竟跑在 2e-3 前面 | GNU sort -n does not interpret scientific notation | AI知道</title><meta name="description" content="Issue #1140 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · GNU sort -n 排序工程测量文本时，1e2 竟跑在 2e-3 前面 | GNU sort -n does not interpret scientific notation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1140.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GNU sort -n 排序工程测量文本时，1e2 竟跑在 2e-3 前面 | GNU sort -n does not interpret scientific notation</h1><p class="meta">Issue #1140 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1140">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1140">
+<!-- AIK-DOC:ENG-COREUTILS-SORT-SCIENTIFIC-NOTATION -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>GNU sort -n 排序工程测量文本时，1e2 竟跑在 2e-3 前面。 / GNU sort -n does not interpret scientific notation.</p>
+<h2>适用环境 / Environment</h2>
+<p>GNU Coreutils 9.x；每行第一个字段是有限的十进制数，混有 e 指数。 / GNU Coreutils 9.x with finite decimal measurements written in exponent notation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>sort -n</code> 的十进制比较不读指数部分。有限普通测量值可统一语言环境后用 <code>LC_ALL=C sort -g</code>，并把非数字、NaN 等另行确认，不依赖隐式转换。需要精确保留高精度十进制等号或顺序时，先按输入规格解析为精确十进制，再排序。 / Use general numeric sort for exponent inputs or an exact decimal parser when rounding could change rank.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地三行 <code>1e2</code>、<code>2e-3</code>、<code>9e0</code>。验收 <code>LC_ALL=C sort -g</code> 的顺序必须是 <code>2e-3</code>、<code>9e0</code>、<code>1e2</code>，输出记录逐行保留原文本；对照 <code>sort -n</code> 不会给出这个数值顺序。 / Check the exact output sequence without rewriting the source strings.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/coreutils/coreutils/blob/master/doc/coreutils.texi">GNU Coreutils source manual：sort invocation</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html">GNU Coreutils sort invocation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

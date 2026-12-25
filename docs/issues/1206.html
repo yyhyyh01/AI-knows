@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PowerShell ConvertTo-Json 生成合法 JSON，深层配置却没保住 | Serialization depth can flatten nested PowerShell objects | AI知道</title><meta name="description" content="Issue #1206 · AI软件与工程 · 自动化与脚本 · 有文档依据，本站未实测 · PowerShell ConvertTo-Json 生成合法 JSON，深层配置却没保住 | Serialization depth can flatten nested PowerShell objects"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1206.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PowerShell ConvertTo-Json 生成合法 JSON，深层配置却没保住 | Serialization depth can flatten nested PowerShell objects</h1><p class="meta">Issue #1206 · AI软件与工程 · 自动化与脚本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1206">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1206">
+<!-- AIK-DOC:ENG-POWERSHELL-CONVERTTOJSON-DEPTH-NESTED-STATE -->
+<p>AI软件与工程 · 自动化与脚本</p>
+<h2>现象 / Symptom</h2>
+<p>配置导出后 <code>ConvertFrom-Json</code> 能解析，但最里面的数值字段不再可读，说明语法合法不代表信息完整。 / A valid JSON document can still lose nested structure during serialization.</p>
+<h2>适用环境 / Environment</h2>
+<p>PowerShell 7.5 <code>ConvertTo-Json</code>；按默认深度2写出包含嵌套对象的配置。 / PowerShell 7.5 and a nested object serialized at the default depth of two.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>根据公开的数据结构指定 <code>-Depth</code>，保留深度警告作诊断；在生成后重新解析并校验关键字段和类型。不要把整个运行时对象无选择地塞进更深的 JSON。 / Request a bounded depth suited to the export schema and validate the round-trip.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造临时对象 <code>job.params.geometry.size = 96</code>，令中间层均为 <code>PSCustomObject</code>。比较默认深度与 <code>-Depth 6</code>；新输出须解析为相同层级并在 <code>size</code> 位置读到数值96，不接受只含这段文字的总结字符串。 / Require that the nested numeric field, not just the JSON syntax, survives.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertto-json?view=powershell-7.5#-depth">Microsoft PowerShell ConvertTo-Json：Depth 参数</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

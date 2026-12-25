@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 改了 NoData 声明，旧缺测像素却变成有效值 | gdal_translate -a_nodata does not replace pixel values | AI知道</title><meta name="description" content="Issue #1186 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · GDAL 改了 NoData 声明，旧缺测像素却变成有效值 | gdal_translate -a_nodata does not replace pixel values"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1186.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>GDAL 改了 NoData 声明，旧缺测像素却变成有效值 | gdal_translate -a_nodata does not replace pixel values</h1><p class="meta">Issue #1186 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1186">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1186">
+<!-- AIK-DOC:ENG-GDAL-ASSIGN-NODATA-DOES-NOT-REMAP-PIXELS -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>把缺测标记从 <code>-9999</code> 改为 <code>-32768</code> 后，显示器把旧的缺测像素算进统计。 / Assigning a different NoData marker can expose the old sentinel as ordinary data.</p>
+<h2>适用环境 / Environment</h2>
+<p>GDAL 3.x <code>gdal_translate</code>，单波段 Int16 GeoTIFF，仅依赖数值型 NoData，无独立有效性掩膜。 / GDAL 3.x, a single Int16 band with a value-based NoData convention.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>-a_nodata</code> 是输出元数据赋值；如果格式交付要求新的缺测值，需要先按源 NoData 或有效性掩膜找出缺测位置，重写这些像素，再设置相同的输出标记。验证新值能被 dtype 表达且与真实数据不碰撞。 / Remap the masked samples and set matching metadata; check dtype range and collisions before export.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>[4,-9999,9]</code> 的单行临时栅格。仅改标记的对照，原始像素仍应保有 <code>-9999</code>；真正转换后重开应该看到 <code>[4,-32768,9]</code>、NoData=<code>-32768</code>，只掩掉第二格。 / Assert raw samples and the reopened validity mask, not metadata alone.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/gdal_translate.html">GDAL gdal_translate: -a_nodata</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

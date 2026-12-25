@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LibreOffice 导出 PDF/UA 仍过不了验收：原稿没有图像替代文字或文档标题 | LibreOffice PDF/UA export still requires meaningful accessibility information in the source | AI知道</title><meta name="description" content="Issue #1692 · AI办公 · PDF与文档自动化 · 有文档依据，本站未实测 · LibreOffice 导出 PDF/UA 仍过不了验收：原稿没有图像替代文字或文档标题 | LibreOffice PDF/UA export still requires meaningful accessibility information in the source"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1692.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>LibreOffice 导出 PDF/UA 仍过不了验收：原稿没有图像替代文字或文档标题 | LibreOffice PDF/UA export still requires meaningful accessibility information in the source</h1><p class="meta">Issue #1692 · AI办公 · PDF与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1692">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1692">
+<!-- AIK-DOC:OFFICE-LIBREOFFICE-PDFUA-ALT-TITLE-ACCESSIBILITY-CHECK -->
+<p>AI办公 · PDF与文档自动化</p>
+<h2>现象 / Symptom</h2>
+<p>勾上 PDF/UA 后 PDF 看起来没问题，交付检查却发现图无替代文字或文档没标题。</p>
+<p>A PDF/UA export looks correct visually, but its accessibility review finds missing image descriptions or a missing title.</p>
+<h2>适用环境 / Environment</h2>
+<p>LibreOffice Writer，带图与结构化标题的 ODT，输出给需要无障碍的 PDF 交付。</p>
+<p>LibreOffice Writer exporting an ODT with images and headings to an accessibility-targeted PDF.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>PDF/UA 会启用文档标签，但标签不能替原稿判断图的含义。先为非装饰图写恰当的替代说明、填写文档标题和语言、核对连续标题层级，再跑 Writer 的“检查辅助功能”并导出。可视效果和有标签都不是完整验收。</p>
+<p>Enable PDF/UA after adding meaningful alternatives for informative images and setting the title, language, and coherent headings. Run Writer’s accessibility check and review the rendered PDF structure and reading experience; tagging alone does not prove accessibility.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造两页 ODT：有正文、单个自制示意图，起初故意不填标题和图说明。检查器应能列出缺项。补齐后重跑检查，导出时核对标题、语言、图的替代说明和阅读顺序，始终只改临时样本。</p>
+<p>Use a two-page synthetic ODT with one informative diagram but no title or alternative. Confirm the checker identifies the omissions. Add them, rerun the check, and inspect title, language, image alternative, and reading order in the resulting scratch PDF.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_universal_accessibility.html">LibreOffice Help: PDF/UA, tagged PDF and Accessibility Check requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

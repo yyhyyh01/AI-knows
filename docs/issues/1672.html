@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openpyxl 移动单元格块后，块内公式变了，块外汇总仍引用旧址 | openpyxl move_range(translate=True) leaves references in cells outside the moved block | AI知道</title><meta name="description" content="Issue #1672 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · openpyxl 移动单元格块后，块内公式变了，块外汇总仍引用旧址 | openpyxl move_range(translate=True) leaves references in cells outside the moved block"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1672.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>openpyxl 移动单元格块后，块内公式变了，块外汇总仍引用旧址 | openpyxl move_range(translate=True) leaves references in cells outside the moved block</h1><p class="meta">Issue #1672 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1672">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1672">
+<!-- AIK-DOC:OFFICE-OPENPYXL-MOVE-RANGE-DEPENDENTS-STILL-OLD -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>移动一个计算区后，区内公式已指向新位置，原先区外引用这个区的汇总却仍读旧格，保存不报错。</p>
+<p>A relocated calculation block has updated internal formulas, but its external summary references still point at the old cells.</p>
+<h2>适用环境 / Environment</h2>
+<p>openpyxl 3.1.x，同一工作表内移动；适用于可列出全部依赖的模板。</p>
+<p>openpyxl 3.1.x moving a block within a worksheet; applies when the template’s inbound references can be inventoried.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>translate=True</code> 只转换跟着被移动的公式。先列出区外的公式和定义名称、检查目标是否已有内容；仅对确定指向移动区域的依赖按位置映射重写，不能对整本文件做字符串替换。复杂模板依赖无法列全时，停止自动移位。</p>
+<p>Translation applies to formulas inside the moved cells. Inventory inbound formulas and defined names, and check the destination for collisions. Rewrite only references known to target the moved block using the old-to-new mapping; do not use global string replacement.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在 A2 写 3、B2 写 <code>=A2*2</code>、D2 写 <code>=B2</code>。把 A2:B2 下移两行，默认翻译后的 B4 应为 <code>=A4*2</code>，D2 仍为 <code>=B2</code>；明确重写 D2 后重开工作簿，要求 D2 为 <code>=B4</code>。此验收看公式地址，不声称重算。</p>
+<p>Move a test A2:B2 block containing <code>3</code> and <code>=A2*2</code> down two rows with translation, while D2 initially contains <code>=B2</code>. Assert B4 has <code>=A4*2</code> and D2 stays <code>=B2</code> until explicitly updated. Reopen to verify D2 is then <code>=B4</code>; this verifies references, not calculation.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://openpyxl.readthedocs.io/en/stable/editing_worksheets.html#moving-ranges-of-cells">openpyxl: 移动范围与公式转换的边界 / Moving ranges and translation scope</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

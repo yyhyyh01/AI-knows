@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XlsxWriter 表头想同时加粗和上色，write_rich_string 警告后整格没写 | XlsxWriter write_rich_string ignores a cell with consecutive fragment formats | AI知道</title><meta name="description" content="Issue #1676 · AI办公 · 表格自动化 · 有文档依据，本站未实测 · XlsxWriter 表头想同时加粗和上色，write_rich_string 警告后整格没写 | XlsxWriter write_rich_string ignores a cell with consecutive fragment formats"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1676.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>XlsxWriter 表头想同时加粗和上色，write_rich_string 警告后整格没写 | XlsxWriter write_rich_string ignores a cell with consecutive fragment formats</h1><p class="meta">Issue #1676 · AI办公 · 表格自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1676">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1676">
+<!-- AIK-DOC:OFFICE-XLSXWRITER-RICH-STRING-FORMATS-WRITE-IGNORED -->
+<p>AI办公 · 表格自动化</p>
+<h2>现象 / Symptom</h2>
+<p>生成混合样式表头时，尝试给同一片文字连续传两份格式，程序继续跑完，但目标表头没有变。</p>
+<p>A styled label disappears when the exporter passes two consecutive format objects before the same text fragment.</p>
+<h2>适用环境 / Environment</h2>
+<p>XlsxWriter 3.x，使用 <code>write_rich_string</code> 写一个带局部字形的单元格。</p>
+<p>XlsxWriter 3.x <code>write_rich_string</code> for a cell containing styled text fragments.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>同一个片段只能配一个格式对象，把加粗与颜色合并到它的格式；输入中空文本段应先删掉。单纯单一格式的文本走 <code>write_string</code>。检查 <code>write_rich_string</code> 返回码，不因整个文件保存成功就吞掉 -3。</p>
+<p>Combine bold and color in one format object for the fragment, drop empty fragments before writing, and use <code>write_string</code> for single-style text. Treat the <code>write_rich_string</code> return code as a cell-level check; saving the workbook does not supersede a -3.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>尝试用片段 <code>&#39;ID &#39;</code>, bold, red, <code>&#39;0042&#39;</code> 写独立样本；该调用应报 -3。将中间合成一个粗体红色格式后应返回 0，保存重开检查完整文本 <code>ID 0042</code>，并确认仅后一个片段有两个指定属性。</p>
+<p>Write <code>[&#39;ID &#39;, bold, red, &#39;0042&#39;]</code> to a scratch cell and expect -3. With one bold-red format in place of the two, expect 0. Reopen and confirm the full label and both intended font attributes on the second fragment only.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://xlsxwriter.readthedocs.io/worksheet.html#worksheet-write-rich-string">XlsxWriter: rich string fragment rules and return values</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

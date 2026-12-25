@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shapely 修好无效面，写进 Polygon 图层却报类型不对 | Shapely make_valid may return lines or a geometry collection | AI知道</title><meta name="description" content="Issue #1079 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · Shapely 修好无效面，写进 Polygon 图层却报类型不对 | Shapely make_valid may return lines or a geometry collection"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1079.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Shapely 修好无效面，写进 Polygon 图层却报类型不对 | Shapely make_valid may return lines or a geometry collection</h1><p class="meta">Issue #1079 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1079">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1079">
+<!-- AIK-DOC:ENG-SHAPELY-MAKE-VALID-DEGENERATE-GEOMETRY-TYPE -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>导入后修复了坏面，但结果只有线，或者是含线的集合。后续面图层拒写或计算零面积。 / Geometry repair produced lines or a mixed collection rather than the polygon type the downstream layer requires.</p>
+<h2>适用环境 / Environment</h2>
+<p>Shapely 2.1.x；应用只接受非空 Polygon/MultiPolygon。structure 方法需 GEOS 3.10+。 / Shapely 2.1.x with a nonempty polygonal output contract; the structure algorithm needs GEOS 3.10+.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>修复后检查有效性、类型、是否为空，再决定写入。允许拆分时只保留多边形部件并记录降维情况；没有有效面时报告不可用，不把空几何说成修复成功。 / Validate output type, validity and emptiness. If the format allows it, extract polygonal parts deliberately; do not pass collapsed geometry as a usable surface.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一个沿同一路径折返形成零面积的闭合环，以及一个正常方形。验收前者即使修复通过有效性检查也不得写进面层，后者仍非空且面积等于预期。 / Use a collapsed ring and a valid square. Reject the former from polygon-only output even if repaired, and assert the square survives with its original area.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://shapely.readthedocs.io/en/2.1.2/reference/shapely.make_valid.html">Shapely 2.1.2：make_valid 方法与坍缩示例</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

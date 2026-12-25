@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JSON Schema 的 prefixItems 写了三项，两项数组仍通过 | Tuple position schemas do not require all positions | AI知道</title><meta name="description" content="Issue #1280 · AI软件与工程 · 工程数据与坐标 · 有文档依据，本站未实测 · JSON Schema 的 prefixItems 写了三项，两项数组仍通过 | Tuple position schemas do not require all positions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1280.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>JSON Schema 的 prefixItems 写了三项，两项数组仍通过 | Tuple position schemas do not require all positions</h1><p class="meta">Issue #1280 · AI软件与工程 · 工程数据与坐标</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1280">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1280">
+<!-- AIK-DOC:ENG-JSONSCHEMA-PREFIXITEMS-EXACT-TUPLE-MINITEMS -->
+<p>AI软件与工程 · 工程数据与坐标</p>
+<h2>现象 / Symptom</h2>
+<p>坐标记录约定 <code>[x,y,z]</code>，JSON Schema 为三个位置都配了数字类型，但两个元素的数组照样合格。 / A <code>[x,y,z]</code> record defines numeric schemas for three positions, yet a two-element array still validates.</p>
+<h2>适用环境 / Environment</h2>
+<p>JSON Schema Draft 2020-12 的位置数组校验，明确不是旧草案的 <code>items</code> 数组语法。 / Positional array validation under JSON Schema Draft 2020-12, not the old tuple syntax using an array in <code>items</code>.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>prefixItems</code> 约束已有位置，不保证存在；<code>items: false</code> 阻止超出前缀的元素，但不拒绝缺项。固定三位时配置 <code>type: array</code>、三个 <code>prefixItems</code>、<code>minItems: 3</code> 和 <code>items: false</code>。先确认验证器按目标草案解释。 / <code>prefixItems</code> constrains positions that are present. <code>items: false</code> prevents positions beyond the prefix but does not reject a short tuple. An exact triple uses <code>type: array</code>, three prefix schemas, <code>minItems: 3</code> and <code>items: false</code> in a 2020-12 validator.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>对 <code>[1,2,3]</code>、<code>[1,2]</code>、<code>[1,2,3,4]</code> 和 <code>[1,&quot;2&quot;,3]</code> 做离线校验，仅第一项应通过；用未设 <code>minItems</code> 的原模式确认短数组对照会通过。 / Validate <code>[1,2,3]</code>, <code>[1,2]</code>, <code>[1,2,3,4]</code> and <code>[1,&quot;2&quot;,3]</code> offline. Only the first should pass after the change; confirm the shorter array passes the old schema without <code>minItems</code>.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://json-schema.org/understanding-json-schema/reference/array">JSON Schema: Understanding array tuple validation and length</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

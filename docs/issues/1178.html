@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LINQ 查询存进交接对象后，列表更新导致后来读到新数据 | Materialize LINQ when a snapshot is required | AI知道</title><meta name="description" content="Issue #1178 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · LINQ 查询存进交接对象后，列表更新导致后来读到新数据 | Materialize LINQ when a snapshot is required"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1178.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>LINQ 查询存进交接对象后，列表更新导致后来读到新数据 | Materialize LINQ when a snapshot is required</h1><p class="meta">Issue #1178 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1178">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1178">
+<!-- AIK-DOC:ENG-DOTNET-LINQ-DEFERRED-SNAPSHOT -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>构建筛选查询时计算的是某一批次，等审计步骤遍历却出现后来追加的记录；没有并发也能发生。 / A retained query includes measurements appended after the intended checkpoint.</p>
+<h2>适用环境 / Environment</h2>
+<p>.NET 8 的 LINQ to Objects，源为 <code>List&lt;int&gt;</code> 或同类集合，查询使用 <code>Where</code>。这里不讨论数据库提供程序。 / .NET 8, in-memory <code>Where</code>, with no database provider involved.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>查询变量保存迭代逻辑，不保存当时的结果。在要确立快照的位置执行 <code>ToList()</code> 或 <code>ToArray()</code>；若本来需要实时视图则保留延迟执行。若是可变引用对象，物化列表只固定成员，需独立的数据快照时投影或复制必要字段。 / Materialize at the checkpoint, and copy mutable member data separately when it must also be frozen.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>本地列表 <code>[1,2,3]</code> 筛 <code>n &gt; 1</code>；先在检查点物化一份，再向原列表追加 <code>4</code>。断言延迟查询此后给 <code>[2,3,4]</code>，检查点物化清单仍给 <code>[2,3]</code>。 / Verify both live results and the earlier value-type snapshot.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries">Microsoft Learn: LINQ query execution and immediate evaluation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

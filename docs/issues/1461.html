@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CF NetCDF 的 cell_methods 被重排后，同一值被标成另一种统计量 | Preserve the order of successive CF cell methods | AI知道</title><meta name="description" content="Issue #1461 · AI医疗与科学 · 实验数据处理 · 有文档依据，本站未实测 · CF NetCDF 的 cell_methods 被重排后，同一值被标成另一种统计量 | Preserve the order of successive CF cell methods"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1461.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="medical-science.html">AI医疗与科学 / AI Health &amp; Science</a></nav></header><main><h1>CF NetCDF 的 cell_methods 被重排后，同一值被标成另一种统计量 | Preserve the order of successive CF cell methods</h1><p class="meta">Issue #1461 · AI医疗与科学 · 实验数据处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1461">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1461">
+<!-- AIK-DOC:MED-CF-CELL-METHODS-ORDER-NONCOMMUTATIVE -->
+<p>AI医疗与科学 · 实验数据处理</p>
+<h2>现象 / Symptom</h2>
+<p>统一元数据的程序对 <code>cell_methods</code> 按字母排序，把先取空间最大再做时间均值和反过来的情况合并了。 / Sorting the method pairs conflates non-commutative aggregation histories.</p>
+<h2>适用环境 / Environment</h2>
+<p>CF Conventions 1.12 §7.3；仅合成时空栅格与元数据转换。 / CF 1.12 offline metadata with synthetic space-by-time grids.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把连续方法解析为有序列表，左侧操作先做，再依次解释后续操作；不要按维名存进无序映射后重排。数值和其统计定义一起保存，修改标签前确认数据确实按新顺序聚合。 / Store an ordered chain of aggregation steps instead of a set of dimension/method pairs.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>两个时刻各有两格 <code>[[9,1],[2,8]]</code>。<code>x: maximum time: mean</code> 得 8.5，<code>time: mean x: maximum</code> 得 5.5；往返后两条元数据仍不相等且顺序分别保留。 / Verify the two different numerical controls and compare the serialized aggregation chains.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html#cell-methods">CF Conventions 1.12, Cells and cell methods</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

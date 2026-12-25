@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel CEILING.MATH 把负差额凑到了靠零的一档，和报表规则相反 | Excel CEILING.MATH rounds negative numbers toward zero unless mode changes the direction | AI知道</title><meta name="description" content="Issue #1701 · AI办公 · Excel公式 · 有文档依据，本站未实测 · Excel CEILING.MATH 把负差额凑到了靠零的一档，和报表规则相反 | Excel CEILING.MATH rounds negative numbers toward zero unless mode changes the direction"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1701.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>Excel CEILING.MATH 把负差额凑到了靠零的一档，和报表规则相反 | Excel CEILING.MATH rounds negative numbers toward zero unless mode changes the direction</h1><p class="meta">Issue #1701 · AI办公 · Excel公式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1701">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1701">
+<!-- AIK-DOC:OFFICE-EXCEL-CEILING-MATH-NEGATIVE-MODE -->
+<p>AI办公 · Excel公式</p>
+<h2>现象 / Symptom</h2>
+<p>报表把正负差额按 5 为一档向外取整，但 -11.2 默认凑成 -10，负差额档位比规则规定的少一档。</p>
+<p>A report buckets both positive and negative deltas outward at multiples of 5, but the default produces -10 for -11.2.</p>
+<h2>适用环境 / Environment</h2>
+<p>支持 CEILING.MATH 的 Excel 365 / 2024；适用规则明确为绝对值向外取整。</p>
+<p>Excel for Microsoft 365 or Excel 2024 with CEILING.MATH; the contract explicitly requires outward rounding.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>检查第三个参数：默认负数朝 0；如确实要负数远离 0，显式用 <code>=CEILING.MATH(A2,5,1)</code>。若规则反而要求数值向正无穷取整，应保留默认。</p>
+<p>Choose the mode according to the report’s contract. Use <code>=CEILING.MATH(A2,5,1)</code> for negative values that must round away from zero. Keep default behavior for a numeric ceiling toward positive infinity.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>给 A 列填入 -11.2、11.2、-10、0。固定间隔 5；要求带模式 1 的结果依序为 -15、15、-10、0，默认模式的第一项为 -10。</p>
+<p>With significance 5, use inputs -11.2, 11.2, -10 and 0. Require -15, 15, -10 and 0 with mode 1 and -10 for the first case in the default control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/ceiling-math-function">Microsoft: CEILING.MATH mode</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

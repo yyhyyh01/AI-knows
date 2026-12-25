@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>python-pptx 按 PPT 表格可见单元格导出，合并标题后却多出空字段 | python-pptx iterates grid cells hidden by merged table cells | AI知道</title><meta name="description" content="Issue #1710 · AI办公 · 演示文稿 · 有文档依据，本站未实测 · python-pptx 按 PPT 表格可见单元格导出，合并标题后却多出空字段 | python-pptx iterates grid cells hidden by merged table cells"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1710.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="office.html">AI办公 / AI Office</a></nav></header><main><h1>python-pptx 按 PPT 表格可见单元格导出，合并标题后却多出空字段 | python-pptx iterates grid cells hidden by merged table cells</h1><p class="meta">Issue #1710 · AI办公 · 演示文稿</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1710">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1710">
+<!-- AIK-DOC:OFFICE-PYTHON-PPTX-TABLE-SKIP-SPANNED-GRID-CELLS -->
+<p>AI办公 · 演示文稿</p>
+<h2>现象 / Symptom</h2>
+<p>幻灯片一张表看起来只有一个合并标题格，但抽取程序仍在标题后写出一个空字段，造成每行条目计数不匹配。</p>
+<p>A slide table shows one merged heading cell but its export includes a hidden extra slot, inflating the apparent cell count.</p>
+<h2>适用环境 / Environment</h2>
+<p>python-pptx 1.0.0，抽取目标是可见格清单，不是原始矩形布局。</p>
+<p>python-pptx 1.0.0 exporting visible slide-table cells rather than a rectangular grid.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>底层网格在合并后仍存在。用 <code>cell.is_spanned</code> 排除被覆盖的格，记录 <code>cell.is_merge_origin</code> 的 <code>span_width</code>/<code>span_height</code> 与原坐标。若交付是二维表并需保留网格，保留占位但标记覆盖状态，不把它当正常空字段。</p>
+<p>Skip covered grid slots using <code>is_spanned</code> when the output counts visible cells. Keep coordinates and span dimensions from the merge origin. For rectangular output retain explicit covered placeholders instead of presenting them as ordinary blank cells.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>造 2×2 表格，让首行两格合并成一格 <code>Week 1</code>，次行放 <code>A</code>、<code>B</code>。要求底层网格 4 格、可见输出 3 格、第一项的列跨度为 2，且 A、B 原坐标不移。</p>
+<p>Merge the top row of a 2×2 fixture with heading <code>Week 1</code> and put A and B in the next row. Require four underlying grid slots, three visible outputs, heading span width two and unchanged A/B coordinates.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://python-pptx.readthedocs.io/en/latest/user/table.html">python-pptx: table merges and grid slots</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

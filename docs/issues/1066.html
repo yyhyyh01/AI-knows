@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go 循环请求同一服务，每次都重新建 TCP 连接 | Finish and close the Go HTTP response body when reusing persistent connections | AI知道</title><meta name="description" content="Issue #1066 · AI软件与工程 · 程序开发与运行时 · 有文档依据，本站未实测 · Go 循环请求同一服务，每次都重新建 TCP 连接 | Finish and close the Go HTTP response body when reusing persistent connections"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1066.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Go 循环请求同一服务，每次都重新建 TCP 连接 | Finish and close the Go HTTP response body when reusing persistent connections</h1><p class="meta">Issue #1066 · AI软件与工程 · 程序开发与运行时</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1066">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1066">
+<!-- AIK-DOC:ENG-GO-HTTP-BODY-READ-CLOSE-CONNECTION-REUSE -->
+<p>AI软件与工程 · 程序开发与运行时</p>
+<h2>现象 / Symptom</h2>
+<p>使用同一个 HTTP 客户端，但只读一小段响应就进入下一轮，连接复用少、重复拨号多。 / Sequential requests on one client still dial repeatedly after reading only a prefix of each response.</p>
+<h2>适用环境 / Environment</h2>
+<p>Go 1.24，标准 <code>net/http.Client</code> 与非 TLS 的 HTTP/1.1 测试源，服务器允许 keep-alive。 / Go 1.24 standard client, local HTTP/1.1 fixture and keep-alive supported.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>先检查服务器是否允许复用、客户端是否真的复用同一 Transport；正常消费的响应将有界正文读到 EOF，再关闭 <code>Body</code>，处理读错。若出于大小或期限提前退出，及时关闭即可，不要为复用无界排空。 / Read bounded content to its end and close the body. If a transfer must be abandoned, prioritize its deadline and size policy over connection reuse.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 <code>httptest.NewServer</code> 返回有限固定字节，两次串行请求使用同一客户和 Transport；在读完关好的情况下用 <code>httptrace.GotConnInfo.Reused</code> 核第二次是否复用。对照只读首字节再关闭，记录实际是否复用，不把它当跨 HTTP 版本的硬断言。 / Observe actual reuse in a local HTTP/1.1 fixture and separate response cleanup from server or transport settings.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/golang/go/blob/go1.24.0/src/net/http/client.go">Go 1.24：Client.Do 的响应体约定</a></li>
+<li><a href="https://pkg.go.dev/net/http/httptrace#GotConnInfo">Go：连接跟踪 GotConnInfo</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

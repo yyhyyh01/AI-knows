@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alembic 只改模型列名，自动迁移却准备删旧列 | Alembic autogenerate doesn&#39;t infer a column rename | AI知道</title><meta name="description" content="Issue #1184 · AI软件与工程 · 数据库与迁移 · 有文档依据，本站未实测 · Alembic 只改模型列名，自动迁移却准备删旧列 | Alembic autogenerate doesn&#39;t infer a column rename"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1184.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>Alembic 只改模型列名，自动迁移却准备删旧列 | Alembic autogenerate doesn&#39;t infer a column rename</h1><p class="meta">Issue #1184 · AI软件与工程 · 数据库与迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1184">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1184">
+<!-- AIK-DOC:ENG-ALEMBIC-AUTOGENERATE-RENAME-AS-ADD-DROP -->
+<p>AI软件与工程 · 数据库与迁移</p>
+<h2>现象 / Symptom</h2>
+<p>测量表只想把 <code>probe_name</code> 改名 <code>sensor_name</code>，生成脚本却有 <code>add_column</code> 和 <code>drop_column</code>；执行后原值不会自动搬过来。 / A rename is rendered as a destructive add/drop pair.</p>
+<h2>适用环境 / Environment</h2>
+<p>Alembic 1.20 文档所述的 autogenerate，例用 PostgreSQL 17 的普通测试表；同类型同语义，仅改名。 / Alembic autogenerate with a PostgreSQL fixture and a genuine, type-preserving rename.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>人工审查自动生成的差异；确认是改名后把成对的 add/drop 替换为 <code>op.alter_column(&#39;probes&#39;, &#39;probe_name&#39;, new_column_name=&#39;sensor_name&#39;)</code>，降级做反向改名。若新旧含义并不相同，另写显式转换和数据核对，不假装是改名。 / Replace the generated pair with a reviewed rename only when the identity and meaning of the column are unchanged.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>临时库留两行 <code>(1,&#39;A&#39;)</code>、<code>(2,&#39;B&#39;)</code>。升级后检查旧列消失、新列存在且两对 ID/文本完整；降级后反向检查，顺手审生成脚本不应仍保留 drop/add 对。 / Verify exact row values and both schema directions in a throwaway database.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://alembic.sqlalchemy.org/en/latest/autogenerate.html#what-does-autogenerate-detect-and-what-does-it-not-detect">Alembic autogenerate: column names aren&#39;t detected as renames</a></li>
+<li><a href="https://alembic.sqlalchemy.org/en/latest/ops.html#alembic.operations.Operations.alter_column">Alembic operation reference: alter_column</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

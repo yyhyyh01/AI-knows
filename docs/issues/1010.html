@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>npm install 本机正常，CI 的 npm ci 却拒绝锁文件 | Keep package.json and the lockfile in sync | AI知道</title><meta name="description" content="Issue #1010 · AI软件与工程 · 构建与依赖 · 有文档依据，本站未实测 · npm install 本机正常，CI 的 npm ci 却拒绝锁文件 | Keep package.json and the lockfile in sync"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1010.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>npm install 本机正常，CI 的 npm ci 却拒绝锁文件 | Keep package.json and the lockfile in sync</h1><p class="meta">Issue #1010 · AI软件与工程 · 构建与依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1010">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1010">
+<!-- AIK-DOC:ENG-NPM-CI-LOCKFILE-MANIFEST-MISMATCH -->
+<p>AI软件与工程 · 构建与依赖</p>
+<h2>现象 / Symptom</h2>
+<p>改了 <code>package.json</code> 的依赖范围，只提交这一个文件。本地原有 <code>node_modules</code> 能跑，CI 重装退出非零。 / The manifest changes but the checked-in dependency lock remains stale.</p>
+<h2>适用环境 / Environment</h2>
+<p>npm CLI 10.x，独立应用包、干净 CI 安装，没有使用工作区。 / npm 10.x, a single package, clean CI install.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p><code>npm ci</code> 不改锁文件，发现锁定依赖不能匹配清单时直接失败。刻意更新依赖时，用约定的 npm 版本及相同依赖解析选项重新生成锁文件，审阅并一起提交；CI 保留 <code>npm ci</code> 约束。若项目锁是用影响依赖树的选项创建，核对 CI 的同一选项，不要用无约束的安装掩盖差异。 / Update the lock deliberately, and preserve the frozen install in CI.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在一次性项目用两个已准备好的本地测试包版本，生成锁后只把清单改到不兼容的版本；<code>npm ci --offline --ignore-scripts</code> 预期失败且锁文件不变。重建锁后用同一命令成功，并核对实际安装版本。 / Use local tarballs, compare the lockfile before/after, and assert the installed fixture version.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.npmjs.com/cli/v10/commands/npm-ci/#description">npm 10：npm ci 的锁文件约束</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostgreSQL 并发建索引在迁移工具里报 cannot run inside a transaction block | Run CREATE INDEX CONCURRENTLY outside a transaction block | AI知道</title><meta name="description" content="Issue #1082 · AI软件与工程 · 数据库与迁移 · 有文档依据，本站未实测 · PostgreSQL 并发建索引在迁移工具里报 cannot run inside a transaction block | Run CREATE INDEX CONCURRENTLY outside a transaction block"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1082.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="software-engineering.html">AI软件与工程 / AI Software &amp; Engineering</a></nav></header><main><h1>PostgreSQL 并发建索引在迁移工具里报 cannot run inside a transaction block | Run CREATE INDEX CONCURRENTLY outside a transaction block</h1><p class="meta">Issue #1082 · AI软件与工程 · 数据库与迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1082">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1082">
+<!-- AIK-DOC:ENG-POSTGRES-CONCURRENT-INDEX-TRANSACTION-BLOCK -->
+<p>AI软件与工程 · 数据库与迁移</p>
+<h2>现象 / Symptom</h2>
+<p>同一条 DDL 在交互客户端可执行，放进默认套事务的迁移步骤就失败。 / The index DDL works from an autocommit SQL client but fails inside a migration that wraps statements in a transaction.</p>
+<h2>适用环境 / Environment</h2>
+<p>PostgreSQL 16，普通非分区表，迁移需要并发索引流程，不讨论生产变更审批。 / PostgreSQL 16, an ordinary non-partitioned table and a migration that needs concurrent index creation.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>把这条索引 DDL 单列到迁移器支持的非事务步骤，不要让其他 DDL 一起失去事务保护。若之前失败，先查索引是否存在且有效，不把 IF NOT EXISTS 跳过误认为索引已可用。 / Run this statement as a standalone, autocommit migration. Inspect catalog validity before treating an existing index as success.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>在隔离的临时数据库建一张小表。在显式 BEGIN 内执行并发建索引应失败并回滚；同一 DDL 在单独的自动提交调用中应成功。用 pg_index.indisvalid 检查对应索引为真。 / In a disposable database, compare explicit BEGIN with a separate autocommit call. Verify the resulting index by name and indisvalid rather than command output alone.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/16/sql-createindex.html">PostgreSQL 16：CREATE INDEX CONCURRENTLY 与事务限制</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

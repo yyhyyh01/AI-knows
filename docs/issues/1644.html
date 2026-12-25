@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebCodecs 编码队列已经是零，下载的视频仍少尾帧：封装前先等 flush | WebCodecs VideoEncoder queue size zero does not mean the output callbacks are complete | AI知道</title><meta name="description" content="Issue #1644 · AI影视 · 编码交付 · 有文档依据，本站未实测 · WebCodecs 编码队列已经是零，下载的视频仍少尾帧：封装前先等 flush | WebCodecs VideoEncoder queue size zero does not mean the output callbacks are complete"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1644.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="video.html">AI影视 / AI Video</a></nav></header><main><h1>WebCodecs 编码队列已经是零，下载的视频仍少尾帧：封装前先等 flush | WebCodecs VideoEncoder queue size zero does not mean the output callbacks are complete</h1><p class="meta">Issue #1644 · AI影视 · 编码交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1644">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1644">
+<!-- AIK-DOC:FILM-WEBCODECS-FLUSH-BEFORE-MUX-FINALIZE -->
+<p>AI影视 · 编码交付</p>
+<h2>现象 / Symptom</h2>
+<p>浏览器本地逐帧送编码器，encodeQueueSize 到 0 就关闭封装，成片有时读不到最后几张。 / A browser exporter finalizes its container when the encoder input queue reaches zero, and occasionally loses tail pictures.</p>
+<h2>适用环境 / Environment</h2>
+<p>启用 WebCodecs VideoEncoder 的浏览器，使用已测支持的本地编码配置和本地封装器；测试素材无声。 / A browser with WebCodecs VideoEncoder, a locally supported encoder configuration and a local video-only muxer.</p>
+<h2>排查与修法 / Diagnosis and remedy</h2>
+<p>队列长度适合做输入背压，不是已经收到全部编码块的证明。最后一张送入后等待 VideoEncoder.flush()；如果回调内还排了异步写文件操作，要等待这些操作也完成，再写容器尾部并关闭。发生拒绝或封装错误时不要把未完成文件标为成功。</p>
+<p>Queue size is a backpressure signal, not an output-completion barrier. Await flush after submitting the final frame, then await any asynchronous writes triggered by output callbacks before muxer finalization and close. Treat flush or muxer errors as failed exports.</p>
+<h2>合成验收 / Proposed synthetic acceptance</h2>
+<p>用 10 张编号色帧，输入时间戳每 40,000 微秒递增。完整路径应在重新解码后得到 10 张、含尾标记 9，按显示顺序核对时间戳。对照只等队列归零的实现，但不要假定每个编码器都会在对照里复现丢帧。</p>
+<p>Feed ten uniquely numbered frames at 40,000-microsecond intervals. The completed export must decode to ten frames including label 9 and the expected presentation times. Compare a queue-zero-only path without assuming every encoder will lose frames in that control.</p>
+<h2>依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/webcodecs/#videoencoder-interface">W3C WebCodecs: VideoEncoder attributes and flush</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>
