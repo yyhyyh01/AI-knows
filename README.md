@@ -1,5 +1,9 @@
 # AI knows · AI知道
 
+[官方网站 / Official website](https://yyhyyh01.github.io/AI-knows/) · [完整案例库 / Full-text case library](https://yyhyyh01.github.io/AI-knows/issues/)
+
+网站可直接阅读影视、办公、游戏制作、金融与量化、软件与工程、医疗与科学六个板块的案例正文。 / Read the full cases in six domains directly on the website.
+
 ## Technical problems and tested experience / 实际技术难题与实测经验
 
 Start with the symptom, not the platform. Each case below describes a failure reproduced during our own internal synthetic tests, the applicable version, a conditional remedy and its limits. Reading is free; external execution is not yet independently verified. / 从实际故障出发，先提供解决方法及适用限制。以下为内部合成素材实测，不代表外部独立验证。贡献自愿。
