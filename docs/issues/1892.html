@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 改共享题库一题，另一个测验也变了：固定题目版本 | Pin the question version when a quiz needs a stable item | AI知道</title><meta name="description" content="Issue #1892 · AI教育 · 题库版本管理 · 有文档依据，本站未实测 · Moodle 改共享题库一题，另一个测验也变了：固定题目版本 | Pin the question version when a quiz needs a stable item"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1892.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 改共享题库一题，另一个测验也变了：固定题目版本 | Pin the question version when a quiz needs a stable item</h1><p class="meta">Issue #1892 · AI教育 · 题库版本管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1892">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1892">
+<!-- AIK-DOC:EDU-MOODLE-QUESTION-VERSION-PIN-LATEST -->
+<p>AI教育 · 题库版本管理</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>运营者更新一条共享题库练习，另一门测试课原本预定的题目内容也随之变化，因为测验使用 Always latest。</p>
+<p>An instructor edits a shared question bank item and another sandbox quiz unexpectedly uses the revised question because it tracks Always latest.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 question bank，多版本题目在多个未开始的测试测验中被引用。</p>
+<p>Moodle LMS 5.3 shared question bank with multiple versions referenced by not-yet-started sandbox quizzes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在课程交付前决定哪些测验要跟随更新、哪些需要固定版本。对需保持设计的测验，在官方题目设置选具体版本号而非 Always latest。修改题库前查看使用范围；正式考试开始后不在没有教师批准的情况下切换版本。</p>
+<p>Decide which quizzes should track updates and which need a fixed item version. Select the specific version in the quiz rather than Always latest where stability is required. Review usage scope before editing; never switch versions during live assessment without the owner's approval.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒创建 V1 测验甲固定 V1、乙跟随最新，再生成 V2 合成版本。测试预览甲保持 V1、乙按策略使用 V2；检查既有题目正文没有被从题库删除。</p>
+<p>Create sandbox quiz A pinned to V1 and B tracking latest. Add a synthetic V2. Verify A remains V1 and B follows V2; the old item version remains intact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/mod/quiz/question">Moodle 5.3 Question banks：Version selection</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle cohort sync 成员改变会联动课程选课：不是一次性导入 | Cohort synchronization follows membership | AI知道</title><meta name="description" content="Issue #1897 · AI教育 · 学籍批量同步 · 有文档依据，本站未实测 · Moodle cohort sync 成员改变会联动课程选课：不是一次性导入 | Cohort synchronization follows membership"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1897.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle cohort sync 成员改变会联动课程选课：不是一次性导入 | Cohort synchronization follows membership</h1><p class="meta">Issue #1897 · AI教育 · 学籍批量同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1897">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1897">
+<!-- AIK-DOC:EDU-MOODLE-COHORT-SYNC-MEMBERSHIP-LINK -->
+<p>AI教育 · 学籍批量同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教务预期只维护 cohort 标签，某个虚拟学员从该 cohort 被移除后，相关课程由 cohort sync 的选课状态随之变动。</p>
+<p>An administrator expects cohort membership changes to be only labeling. Removing a synthetic learner from a cohort changes the associated cohort-sync course enrollment.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.2 Cohort sync enrolment plugin，多个测试课程引用同一 cohort；其他注册方式独立核查。</p>
+<p>Moodle LMS 5.2 Cohort sync enrollment plugin, with multiple sandbox courses using the same cohort; other enrollment methods are separately reviewed.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>cohort sync 是持续同步关系，不是一次性复制。批准的名单变更前先确定哪些课程引用该 cohort，核对其他入课方式与影响；不因清理标签或报表重复擅自动 cohort 成员。</p>
+<p>Cohort sync represents a continuing enrollment relationship, not a one-time import. Before an approved roster change, identify affected courses and any independent enrollment methods. Do not modify cohort membership merely to clean labels or reports.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个空的测试课程同步虚拟 cohort C，向 C 加入虚拟用户后两课均出现相应注册；在仅此方式注册的沙盒移出后，核查两课同步变化。正式课程不执行测试移除。</p>
+<p>Use two empty sandbox courses synced to mock cohort C. Adding the synthetic member produces both enrollments; in a disposable case with no other enrollment method, removal changes both. Do not run removal against live courses.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/502/en/admin/setting/enrolsettingscohort">Moodle 5.2 Cohort sync</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

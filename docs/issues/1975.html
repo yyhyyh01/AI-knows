@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX divided discussion 的主题各组都能看到，帖子仍按组分开 | Discussion topic visibility differs from post visibility | AI知道</title><meta name="description" content="Issue #1975 · AI教育 · 课堂分组讨论 · 有文档依据，本站未实测 · Open edX divided discussion 的主题各组都能看到，帖子仍按组分开 | Discussion topic visibility differs from post visibility"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1975.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX divided discussion 的主题各组都能看到，帖子仍按组分开 | Discussion topic visibility differs from post visibility</h1><p class="meta">Issue #1975 · AI教育 · 课堂分组讨论</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1975">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1975">
+<!-- AIK-DOC:EDU-OPENEDX-DIVIDED-DISCUSSIONS-TOPIC-POST-VISIBILITY -->
+<p>AI教育 · 课堂分组讨论</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>开启分组讨论后 B 组仍可见主题标题，教师误判隔离无效。</p>
+<p>A cohort B learner still sees the discussion topic title, and the instructor assumes division failed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX divided discussions，授权合成组和帖子。</p>
+<p>Open edX cohort-divided discussions with synthetic groups and harmless test posts.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方区分共享主题与按 cohort 分组的帖子、回应和评论。普通测试角色核可读内容，而不是看标题，不探测真实其他组资料。</p>
+<p>Topic headings can be shared while post and reply visibility is cohort-scoped. Verify ordinary sandbox role views, not just topic presence.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟 A/B 在共享测试主题各有无害标记，均见主题但本组测试视图只呈现合法范围内对应帖；无真实交流内容。</p>
+<p>Mock A/B under one topic with original harmless posts. Both see the topic and each authorized view sees its expected post only.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/latest/educators/concepts/communication/about_divided_discussions.html">Open edX：About Divided Discussions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

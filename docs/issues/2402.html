@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell get_psets mixes properties and quantities unless filtered / 属性集与数量集导出混在一列 | AI知道</title><meta name="description" content="Issue #2402 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell get_psets mixes properties and quantities unless filtered / 属性集与数量集导出混在一列"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2402.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell get_psets mixes properties and quantities unless filtered / 属性集与数量集导出混在一列</h1><p class="meta">Issue #2402 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2402">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2402">
+<!-- AIK-DOC:AEC-IFC-002 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>家具元数据清单用 get_psets 默认结果直接当描述文本属性，数量集混入普通属性。</p>
+<p>A furniture metadata export treats every default get_psets entry as descriptive property data, mixing quantity sets into the same column.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>get_psets 有 psets_only 与 qtos_only 参数，按需要分别返回属性集/数量集，保留实例/类型继承选项，并为数值记录量类型和单位。不能根据名称猜单位或把任意数量作为真实工程计算值。</p>
+<p>Use the psets_only and qtos_only switches for separate property/quantity extraction. Preserve inheritance context and record relevant measure types and units, avoiding guesses or treating arbitrary quantities as validated real-engineering values.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成家具 Pset.Color=Red、Qto.Count=2；属性导出仅Color、数量导出仅Count，两份来源标签独立。</p>
+<p>Mock Pset.Color=Red and Qto.Count=2. Property extraction includes only Color, quantity extraction only Count, with separate provenance.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/util/element/index.html">util.element property and quantity extraction</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

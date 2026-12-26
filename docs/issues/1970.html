@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 新题放进非评分小节，成绩没有计入指定类别 | Problems inherit their subsection&#x27;s assignment type | AI知道</title><meta name="description" content="Issue #1970 · AI教育 · 评分课程结构 · 有文档依据，本站未实测 · Open edX 新题放进非评分小节，成绩没有计入指定类别 | Problems inherit their subsection&#x27;s assignment type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1970.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 新题放进非评分小节，成绩没有计入指定类别 | Problems inherit their subsection&#x27;s assignment type</h1><p class="meta">Issue #1970 · AI教育 · 评分课程结构</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1970">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1970">
+<!-- AIK-DOC:EDU-OPENEDX-PROBLEM-GRADING-INHERITS-SUBSECTION -->
+<p>AI教育 · 评分课程结构</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者在练习小节放入题目却期待自动计入 Homework 类别，课程成绩没有对应条目。</p>
+<p>An instructor adds a locally scorable problem to an ungraded subsection but expects it in Homework.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX Teak problem components 与 subsection assignment type。</p>
+<p>Open edX Teak problem components with subsection-level assignment classification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>问题组件继承所在小节 assignment type。根据批准的课程评分设计放在正确小节，不能仅以可提交或局部反馈证明计入总评；正式评分规则不自行修改。</p>
+<p>Components inherit the subsection assignment type. Verify the approved course grading structure rather than assuming every scorable exercise counts toward the desired final category.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟 Homework 和未评分小节各有同类练习。独立验证两者局部反馈和课程 Homework 汇总，只有目标评分小节计入。</p>
+<p>Use synthetic Homework and ungraded subsections. Check local feedback independently from the Homework aggregate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/release-teak/educators/references/course_development/working_with_problem_components.html">Open edX Teak：Working with Problem Components</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

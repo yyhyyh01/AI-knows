@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf MINSERT virtual_entities covers only first insertion; expand multi_insert for full display / 阵列块预览只显示第一个 | AI知道</title><meta name="description" content="Issue #2451 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf MINSERT virtual_entities covers only first insertion; expand multi_insert for full display / 阵列块预览只显示第一个"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2451.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf MINSERT virtual_entities covers only first insertion; expand multi_insert for full display / 阵列块预览只显示第一个</h1><p class="meta">Issue #2451 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2451">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2451">
+<!-- AIK-DOC:AEC-DXF-001 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>读取含多行多列 MINSERT 的展陈装饰图，使用 virtual_entities 只预览出一个图元组，其余阵列实例消失。</p>
+<p>A decorative-layout DXF contains an MINSERT array, but previewing it through virtual_entities shows only one instance group.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable；离线合成图标、家具符号与版面，不用于真实建筑结构或施工。</p>
+<p>ezdxf 1.4.5 stable; offline synthetic icons, furniture symbols and presentation drawings, not actual structural/construction design.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先检查 Insert 的 mcount 等阵列语义；MINSERT 通过 multi_insert 获得每个网格位置的虚拟 INSERT，再遍历各自的虚拟实体。保持虚拟几何与模型记录区分，不将其当作额外原始图元；注意剪裁与不支持的变换另行验证。</p>
+<p>Check the array behavior, including mcount. Expand MINSERT via multi_insert to obtain per-grid virtual INSERTs, then traverse each instance's virtual geometry. Preserve the distinction between virtual output and original records and separately verify clipping/unsupported transforms.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成2行3列图标块，预期6个预览实例，原始模型仍一个阵列INSERT；只预览1个应失败。</p>
+<p>Mock a two-row by three-column icon block: six preview instances while the source remains one array INSERT. A one-instance preview fails.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/blocks/insert.html">Insert virtual and multi_insert behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

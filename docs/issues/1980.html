@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster 名单 CSV 字段正确却有 unresolved sourcedId：全量包缺关联对象 | Bulk archives require defined referenced records | AI知道</title><meta name="description" content="Issue #1980 · AI教育 · SIS/LMS 名单完整性 · 有文档依据，本站未实测 · OneRoster 名单 CSV 字段正确却有 unresolved sourcedId：全量包缺关联对象 | Bulk archives require defined referenced records"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1980.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster 名单 CSV 字段正确却有 unresolved sourcedId：全量包缺关联对象 | Bulk archives require defined referenced records</h1><p class="meta">Issue #1980 · AI教育 · SIS/LMS 名单完整性</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1980">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1980">
+<!-- AIK-DOC:EDU-ONEROSTER-SEMANTIC-BULK-REFERENCES -->
+<p>AI教育 · SIS/LMS 名单完整性</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>classes.csv 各列看似合法，但 courseSourcedId 指向没有随包提供的课程，导入失败。</p>
+<p>A syntactically valid class points to a course missing from the complete bulk exchange.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster CSV 1.2 的合成批量交换包。</p>
+<p>OneRoster CSV 1.2 bulk archive with mock data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>预检所有外键和对应文件的 manifest 声明；bulk 的引用对象要在同一交换包中定义。不要以课程名称猜配引用。</p>
+<p>Check references across the archive and its manifest. A bulk exchange requires referenced objects to be defined in the supplied data; never guess identity from display names.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用 class C 指向 course P。先缺 P，再补上 P 和其所需依赖，期待前者报引用错误、后者不再出现该错误。</p>
+<p>Mock class C referencing course P. Compare missing versus supplied P and its dependencies; the unresolved reference should disappear only in the complete fixture.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §2.1, §3.4</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

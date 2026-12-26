@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WMS OpenLayers 输出是 HTML：保存为 PNG 后图像库报格式错误 / OpenLayers preview is HTML | AI知道</title><meta name="description" content="Issue #2979 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · WMS OpenLayers 输出是 HTML：保存为 PNG 后图像库报格式错误 / OpenLayers preview is HTML"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2979.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>WMS OpenLayers 输出是 HTML：保存为 PNG 后图像库报格式错误 / OpenLayers preview is HTML</h1><p class="meta">Issue #2979 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2979">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2979">
+<!-- AIK-DOC:GEO-OGC-004 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地预览在浏览器能显示，下载的同名 PNG 却无法打开。</p>
+<p>A browser preview works, but a similarly named downloaded PNG cannot be read.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>OpenLayers 输出本质为网页，不是渲染图像文件。对于文件管道，要求明确的受支持图像格式并验证 Content-Type，HTML 走单独的预览分支。</p>
+<p>OpenLayers output is a web page rather than an image file. For file workflows, require a supported image representation and verify Content-Type; route HTML to a preview-only branch.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 HTML 与 PNG 响应；图像保存函数拒绝 HTML，不因状态码 200 而放行。</p>
+<p>Mock HTML and PNG responses; the image writer rejects HTML even if the status is 200.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.geoserver.org/main/en/user/services/wms/outputformats.html">GeoServer official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

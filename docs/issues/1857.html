@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 从外部收作业后迟交时间不见：提交时间需随归档导入 | Include trusted submission timestamps in offline nbgrader imports | AI知道</title><meta name="description" content="Issue #1857 · AI教育 · 作业时间记录 · 有文档依据，本站未实测 · nbgrader 从外部收作业后迟交时间不见：提交时间需随归档导入 | Include trusted submission timestamps in offline nbgrader imports"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1857.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 从外部收作业后迟交时间不见：提交时间需随归档导入 | Include trusted submission timestamps in offline nbgrader imports</h1><p class="meta">Issue #1857 · AI教育 · 作业时间记录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1857">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1857">
+<!-- AIK-DOC:EDU-NBGRADER-LATE-TIMESTAMP-IMPORT -->
+<p>AI教育 · 作业时间记录</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程负责人把外部教学系统的合成作业统一导入 submitted 树并评分，结果迟交统计为空，因为没有随作业保存源系统提交时间。</p>
+<p>An instructor imports synthetic submissions collected by another LMS. The autograde runs, but late-arrival data is missing because original hand-in times were not carried with the files.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6，使用外部合法收件历史的离线导入，而非标准 exchange 命令自动携带时间。</p>
+<p>nbgrader 0.9.6 offline import from an authorized LMS receipt history rather than normal exchange transfers.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>用于迟交判断的时间应取已确认的收件记录，不用导入时刻或文件修改时间代替。按文档为对应 submitted 目录提供 <code>timestamp.txt</code>，并配合课程 due date；时间应带明确时区。旧历史无可信时间时标未知，不编造时间。</p>
+<p>Use authoritative receipt history rather than import time or file modification time. Provide the documented <code>timestamp.txt</code> for each submission alongside the assignment due date, including an explicit timezone. If trustworthy historical time is absent, preserve that uncertainty.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成作业到期 12:00Z，三条已确认测试收件为 11:50Z、12:10Z、未知。前两项应区分未迟到和晚10分钟；第三项标无证据，不默认正点或填当前时间。</p>
+<p>Mock a due time of 12:00Z and three receipt states 11:50Z, 12:10Z, and unknown. Distinguish on time and ten minutes late for the first two; treat the third as unknown rather than inventing now or an on-time value.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Late assignments and timestamp.txt</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

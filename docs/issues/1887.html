@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QTI 3 开了 shuffle，但有的选项不移动：fixed 约束也要尊重 | Honor fixed choices when QTI shuffles | AI知道</title><meta name="description" content="Issue #1887 · AI教育 · 题目渲染 · 有文档依据，本站未实测 · QTI 3 开了 shuffle，但有的选项不移动：fixed 约束也要尊重 | Honor fixed choices when QTI shuffles"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1887.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>QTI 3 开了 shuffle，但有的选项不移动：fixed 约束也要尊重 | Honor fixed choices when QTI shuffles</h1><p class="meta">Issue #1887 · AI教育 · 题目渲染</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1887">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1887">
+<!-- AIK-DOC:EDU-QTI3-SHUFFLE-FIXED-CHOICE-POSITIONS -->
+<p>AI教育 · 题目渲染</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>程序打开选择题随机排序，却将作者固定在末尾的特殊提示选项也重排。另一客户端保留固定项，导致两种界面预期不一致。</p>
+<p>A renderer randomizes an item's choices and also moves the author's explicitly fixed final choice. Another renderer keeps the fixed item in place.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QTI 3 choice interaction，支持规范可选 shuffle 功能的 delivery engine。</p>
+<p>QTI 3 choice interaction in a delivery engine supporting the discretionary shuffle feature.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p><code>shuffle=true</code> 并不意味着所有选项均可乱序，按 <code>fixed</code> 属性约束重排。选项评分和响应必须仍按稳定 identifier，不能按可见位置；不支持 shuffle 的引擎要如实记录能力差异。</p>
+<p>Shuffle does not mean every choice is movable: honor each fixed flag. Keep response identity and scoring keyed by stable identifiers rather than visible positions. Record feature support differences instead of falsely claiming randomization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成四个无敏感内容的选项，其中末项 fixed=true；运行多组测试种子，最后位置应稳定，其余按支持的规则调整。选中同一 ID 后得到的响应值不因顺序改变。</p>
+<p>Use four harmless synthetic options with the last fixed. Across test seeds, that slot remains stable and the remaining choices follow supported shuffle behavior. Selecting the same ID yields the same response regardless of position.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/qti/v3p0/impl">1EdTech QTI v3 Best Practices：choice interaction and shuffle/fixed</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

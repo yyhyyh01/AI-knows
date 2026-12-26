@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 数值比较在零附近异常严格：zeroLevel/zeroLevelTol 与相对误差 | Configure tolerance around zero | AI知道</title><meta name="description" content="Issue #2029 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 数值比较在零附近异常严格：zeroLevel/zeroLevelTol 与相对误差 | Configure tolerance around zero"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2029.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 数值比较在零附近异常严格：zeroLevel/zeroLevelTol 与相对误差 | Configure tolerance around zero</h1><p class="meta">Issue #2029 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2029">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2029">
+<!-- AIK-DOC:EDU-WEBWORK-NEAR-ZERO-RELATIVE-TOLERANCE -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者选择相对误差后，虚拟目标0和极小误差输入的结果跟同样小的绝对误差在非零值时不同。</p>
+<p>A near-zero numerical response behaves differently from a similarly small absolute error around a nonzero target.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects，作者控制的合成练习预览。</p>
+<p>WeBWorK PG MathObjects preview using an author-owned synthetic question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按照题目精度要求设 tolType/tolerance，并分别核 zeroLevel、zeroLevelTol。用接近零的边界用例理解比较策略，不能只放大误差以让所有输入通过。</p>
+<p>Set the intended tolerance method and zero-specific thresholds. Use near-zero boundary cases rather than indiscriminately widening acceptance.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编目标0，以明确容差设置比较极小扰动和超出范围扰动，并用另一个非零目标作为独立控制；记录作者预览而不修改实际成绩。</p>
+<p>Use an original numeric target zero and perturbations inside/outside the documented thresholds; compare a separate nonzero control.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/pod/doc/MathObjectsAnswerCheckers.html">WeBWorK MathObjects Answer Checkers: Tolerances and Limits</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

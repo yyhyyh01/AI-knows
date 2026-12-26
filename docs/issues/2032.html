@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 多个答案同样正确却因顺序被拒绝 | Unordered blanks need an unordered answer evaluator | AI知道</title><meta name="description" content="Issue #2032 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 多个答案同样正确却因顺序被拒绝 | Unordered blanks need an unordered answer evaluator"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2032.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 多个答案同样正确却因顺序被拒绝 | Unordered blanks need an unordered answer evaluator</h1><p class="meta">Issue #2032 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2032">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2032">
+<!-- AIK-DOC:EDU-WEBWORK-UNORDERED-ANSWER-RULES -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者在自测多个答案框时，交换两个原本无需顺序的输入就变成不正确。</p>
+<p>Two otherwise valid author test entries fail solely when their order is swapped, although order is not part of the task.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects，作者控制的合成练习预览。</p>
+<p>WeBWorK PG MathObjects preview using an author-owned synthetic question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核题目本意是否允许排列；如果允许，使用 PG 的 UNORDERED_ANS 聚合相应检查器，并另外检测数量及重复值。要求有序的练习保留常规比较。</p>
+<p>Use the unordered evaluator only when order is genuinely irrelevant, while checking multiplicity and completeness. Keep ordered evaluation when required.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编两个无关真实考试的测试标签 X/Y，作者预览交换顺序都通过，漏项或重复项仍失败。</p>
+<p>Preview an original two-value task: both permutations should pass while missing or duplicate entries do not.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/sampleproblems/Algebra/UnorderedAnswers.html">WeBWorK PG sample: Unordered Answers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

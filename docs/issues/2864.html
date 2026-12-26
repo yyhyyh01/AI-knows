@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_ExteriorRing 对 MultiPolygon 返回 NULL | Extract atomic polygon rings from multipart input | AI知道</title><meta name="description" content="Issue #2864 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_ExteriorRing 对 MultiPolygon 返回 NULL | Extract atomic polygon rings from multipart input"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2864.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_ExteriorRing 对 MultiPolygon 返回 NULL | Extract atomic polygon rings from multipart input</h1><p class="meta">Issue #2864 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2864">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2864">
+<!-- AIK-DOC:GEO-PGIS-014 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一查询处理 Polygon 有边界结果，但处理 MultiPolygon 就空。</p>
+<p>A ring query works on Polygon but yields null on MultiPolygon.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ST_ExteriorRing 只接受 Polygon。先按稳定源 ID 用 ST_Dump 将多面拆成原子 Polygon，再对每一面取外环，保留 path 作为分件键。</p>
+<p>ST_ExteriorRing works on polygons, not multipart polygons. Dump components under their stable source IDs before extracting each shell, retaining path as part key.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个分离合成方形组成 MultiPolygon，直接取外环得到 NULL；拆分后每个分件都有一条闭合外环。</p>
+<p>A two-square MultiPolygon returns null directly; after dumping, each component should have a closed exterior ring.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_ExteriorRing.html">ST_ExteriorRing</a></li>
+<li><a href="https://postgis.net/docs/ST_Dump.html">ST_Dump</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai Assignments 选 Pass/Fail 后找不到自动送 Gradebook | Only Points scale can auto-link to Gradebook | AI知道</title><meta name="description" content="Issue #2007 · AI教育 · 教学成绩集成 · 有文档依据，本站未实测 · Sakai Assignments 选 Pass/Fail 后找不到自动送 Gradebook | Only Points scale can auto-link to Gradebook"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2007.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai Assignments 选 Pass/Fail 后找不到自动送 Gradebook | Only Points scale can auto-link to Gradebook</h1><p class="meta">Issue #2007 · AI教育 · 教学成绩集成</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2007">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2007">
+<!-- AIK-DOC:EDU-SAKAI-ASSIGNMENTS-POINTS-ONLY-GRADEBOOK -->
+<p>AI教育 · 教学成绩集成</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作业设成合格/不合格后，自动送成绩册的选项不出现。</p>
+<p>Automatic Gradebook linkage is missing for a pass/fail assignment.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai 25 测试课程，仅虚拟内容。</p>
+<p>Sakai 25 sandbox course with synthetic content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方界面仅在 Points 评分方式时支持自动添加到 Gradebook。先核实际评分政策，不擅自改正式成绩定义。需要数值集成时由授权老师明确分值范围及转换。</p>
+<p>Automatic gradebook integration requires Points. Confirm the approved grading policy; don't silently convert an existing pass/fail scheme.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>新建两份无真实成绩的虚拟任务，Points 与 Pass/Fail 分别检查可用的 Gradebook 链接选项。</p>
+<p>Inspect integration settings on two mock assignments, one Points and one Pass/Fail, and confirm the expected availability difference.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/m/127913/l/1916772-how-do-i-add-an-assignment">Sakai 25: Add an assignment</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

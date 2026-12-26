@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 栅格时间范围设置后没有按日期消失 | Both dynamic temporal control and animation are needed | AI知道</title><meta name="description" content="Issue #2836 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS 栅格时间范围设置后没有按日期消失 | Both dynamic temporal control and animation are needed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2836.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 栅格时间范围设置后没有按日期消失 | Both dynamic temporal control and animation are needed</h1><p class="meta">Issue #2836 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2836">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2836">
+<!-- AIK-DOC:GEO-QGR-011 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>对两个虚构时期栅格设置固定日期，普通地图画布仍显示。</p>
+<p>Two fictional time-slice rasters are assigned dates but remain visible in a normal canvas.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>动态图层按时间渲染需要地图画布 temporal navigation 开启，且图层设置 Dynamic Temporal Control。为固定时间范围指定非重叠窗口，并在动画帧内验证。</p>
+<p>Time-dependent rendering requires enabled canvas temporal navigation and layer dynamic temporal control. Set disjoint fixed time ranges and verify visibility in the relevant frames.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两合成栅格分别设为虚构的一月与二月，激活时间导航并推进两帧，检查每帧仅预期图层出现。</p>
+<p>Assign two synthetic rasters to fictional January and February ranges, enable temporal navigation, move between frames and verify the intended layer.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_raster/raster_properties.html#temporal-properties">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

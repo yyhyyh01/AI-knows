@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Offer.price takes precedence over conflicting active priceSpecification / 结构化价格两处冲突 | AI知道</title><meta name="description" content="Issue #2261 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google Offer.price takes precedence over conflicting active priceSpecification / 结构化价格两处冲突"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2261.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Offer.price takes precedence over conflicting active priceSpecification / 结构化价格两处冲突</h1><p class="meta">Issue #2261 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2261">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2261">
+<!-- AIK-DOC:ECOM-STRUCT-011 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>模板把商品现价更新到 priceSpecification.price=12，但旧 offers.price=15 仍存在，标记表达两种当前价。</p>
+<p>The template updates active priceSpecification.price to 12 but leaves stale offers.price of 15, expressing two current prices.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>当两处都编码 active price 时 Google 使用 Offer.price，忽略 priceSpecification 中的 active price。建立单一真实价格数据源，保留一种有效当前价表达或确保一致；促销划线价/会员价用相应独立角色，不借冲突暗示虚假折扣。</p>
+<p>When both represent the active price, Google takes Offer.price over priceSpecification. Use a single truthful price source, emitting one active price representation or keeping both consistent. Encode real strikethrough/member prices in the proper separate roles, not as ambiguity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成页面可见12、Offer.price15、active spec12，检查器须报冲突；修正后当前价格显示/标记一致12。</p>
+<p>Mock visible price 12, Offer.price 15 and active specification 12. Flag the inconsistency; corrected representation matches 12.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing">Active price precedence</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

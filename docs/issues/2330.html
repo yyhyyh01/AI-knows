@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce website maps to exactly one stock; reassignment removes old mapping / 一个网站不能同时属于两套Stock | AI知道</title><meta name="description" content="Issue #2330 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce website maps to exactly one stock; reassignment removes old mapping / 一个网站不能同时属于两套Stock"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2330.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce website maps to exactly one stock; reassignment removes old mapping / 一个网站不能同时属于两套Stock</h1><p class="meta">Issue #2330 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2330">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2330">
+<!-- AIK-DOC:ECOM-MAGENTO-005 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>给渠道 W 新增 stock-B 时，程序仍把 W 的旧 stock-A 纳入联合库存。</p>
+<p>After assigning website W to stock B, an integration still treats W as associated with old stock A and unions inventory.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>销售渠道只映射到一个 stock；重新分配已存在渠道会把它从原stock移除。按 stock-resolver 回读当前真实映射，缓存失效处理，迁移前核查尚未完成订单/发货。不要将stock求并集或擅自迁移。</p>
+<p>A sales channel maps to one stock; reassigning a mapped channel removes its original association. Reconcile current mapping via stock-resolver, invalidate stale caches and review outstanding orders before any authorized move.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 W→A后发生已批准映射 W→B，解析唯一B；旧A的值不再计入W。</p>
+<p>Mock W initially mapped to A, then authorized change to B. Resolve only B and exclude A from W's inventory.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.adobe.com/commerce/webapi/rest/inventory/manage-stocks">Stock channel mapping</a></li>
+<li><a href="https://developer.adobe.com/commerce/webapi/rest/inventory/check-salable-quantity">Stock resolver</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

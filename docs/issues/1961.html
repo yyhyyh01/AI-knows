@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 外部评分无法解析输入，不应等同一个正常0分 | Use gradable=false for invalid submissions under the documented contract | AI知道</title><meta name="description" content="Issue #1961 · AI教育 · 自动评分错误状态 · 有文档依据，本站未实测 · PrairieLearn 外部评分无法解析输入，不应等同一个正常0分 | Use gradable=false for invalid submissions under the documented contract"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1961.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 外部评分无法解析输入，不应等同一个正常0分 | Use gradable=false for invalid submissions under the documented contract</h1><p class="meta">Issue #1961 · AI教育 · 自动评分错误状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1961">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1961">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-EXTERNAL-GRADER-NOT-GRADABLE -->
+<p>AI教育 · 自动评分错误状态</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>某些合成答题文件格式错误、评分器无法解析，输出系统一律填 score=0，误把无法评分和可评分但答错归为一类。</p>
+<p>A grading helper cannot parse a malformed synthetic submission and emits score 0 for everything, confusing invalid input with a valid wrong answer.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn external grading results JSON，按教学规则区分可评分响应与格式不符合、不可计算的内容。</p>
+<p>PrairieLearn external grading result contract distinguishing gradable submissions from malformed input.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档对确实不可评分的响应定义 gradable=false，正常0分属于可评分结果。按教师批准的格式政策构造两个分支，错误提示说明无法解析的原因，不把普通错误答案伪装为无效，也不让系统故障静默扣0分。</p>
+<p>Use the documented gradable=false only for genuinely ungradable submissions. A valid but incorrect answer gets the appropriate normal score. Explain format failures and distinguish them from infrastructure errors and ordinary answer mistakes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成输入 A 无法按题目格式解析，B 格式合法但数值不正确。A 被标不可评分，B 为可评分0；验收报告两者状态不混。</p>
+<p>Use malformed fixture A and valid-but-incorrect B. A is ungradable under the authorized format policy; B has a gradable score of zero. Report the states separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/externalGrading/">PrairieLearn：External grading, gradable result field</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brightspace 字幕记录有文件名和语言，却没字幕正文：元数据不含文件内容 | Caption metadata is not the caption file | AI知道</title><meta name="description" content="Issue #1875 · AI教育 · 无障碍教学视频资源 · 有文档依据，本站未实测 · Brightspace 字幕记录有文件名和语言，却没字幕正文：元数据不含文件内容 | Caption metadata is not the caption file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1875.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Brightspace 字幕记录有文件名和语言，却没字幕正文：元数据不含文件内容 | Caption metadata is not the caption file</h1><p class="meta">Issue #1875 · AI教育 · 无障碍教学视频资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1875">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1875">
+<!-- AIK-DOC:EDU-BRIGHTSPACE-CAPTION-METADATA-NOT-FILE-CONTENT -->
+<p>AI教育 · 无障碍教学视频资源</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材导出器只保存字幕 metadata JSON，就把视频标成字幕已完整打包。离线预览时未能找到实际字幕文件。</p>
+<p>A course exporter saves caption metadata JSON and marks the lesson video as fully captioned. Offline playback exposes the missing caption file.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Brightspace Course content API <code>CaptionsMetadata</code>，每个字幕文件有所属音视频主题和语言；合法授权的视频/字幕资源。</p>
+<p>Brightspace Course content API CaptionsMetadata for an authorized media topic and language-specific caption resource.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>这类对象仅描述文件名、语言等元数据，不携带字幕本身。以主题 ID 和语言为关联键，按已授权的课程资源方式取得实际字幕，校验可读性和所选语言。没有实际内容只标元数据可用，不宣称交付完整或自动满足无障碍要求。</p>
+<p>The metadata describes file and language but does not contain the actual captions. Join by topic and language, retrieve the permitted caption resource via the supported course workflow, and validate readability and selected language. Metadata alone is not a complete delivery or accessibility proof.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 一个虚拟视频有 zh 和 en 两条 metadata，实际测试文件只有 en。报告 en 已有可读取文件，zh 内容待补，整体字幕不完整；两份合成字幕都可下载后才通过文件级完整性检查。</p>
+<p>Mock one video with zh and en metadata but an actual test file only for en. Report en readable and zh missing; don't claim complete delivery. Both synthetic files must be readable to pass the file-level check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.valence.desire2learn.com/res/content.html">Brightspace Developer Platform：Captions.CaptionsMetadata</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai Gradebook CSV 导入不更新 Assignments 来源的列 | Tool-managed grades cannot be edited via gradebook CSV import | AI知道</title><meta name="description" content="Issue #2012 · AI教育 · 教学成绩来源 · 有文档依据，本站未实测 · Sakai Gradebook CSV 导入不更新 Assignments 来源的列 | Tool-managed grades cannot be edited via gradebook CSV import"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2012.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai Gradebook CSV 导入不更新 Assignments 来源的列 | Tool-managed grades cannot be edited via gradebook CSV import</h1><p class="meta">Issue #2012 · AI教育 · 教学成绩来源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2012">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2012">
+<!-- AIK-DOC:EDU-SAKAI-GRADEBOOK-CSV-TOOL-OWNED-ITEMS -->
+<p>AI教育 · 教学成绩来源</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>离线调整 CSV 后模拟导入，手工成绩项能更新，而来自作业或测验的成绩列不能通过同样方式更新。</p>
+<p>A CSV import can update native Gradebook items but not the columns managed by Assignments or Tests &amp; Quizzes.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai Gradebook 22 文档所述导入格式，合成成绩。</p>
+<p>Sakai Gradebook 22 documented import flow with mock grades.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>识别成绩项的数据所有工具；只从 Gradebook 文件导入本工具创建的条目，其他成绩在对应来源工具的正式工作流处理，不能伪造为新列。</p>
+<p>Resolve item ownership. Import updates only to items created in Gradebook, and handle external-tool-owned results in their originating authorized workflow.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟创建手工列和 Assignments 来源列，使用课程导出模板做本地对照，预期手工列可纳入可编辑项，来源列不出现在可更新项中。</p>
+<p>Compare a mock manual column with an assignment-managed one in the export/import workflow. Confirm only the manual item is updateable there.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/s/sakai_help/m/105859/l/1439177-how-do-i-format-my-file-for-importing-grades-into-gradebook">Sakai 22: Format file for importing grades</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

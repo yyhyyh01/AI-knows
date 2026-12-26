@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI地理与资源工程 / AI Geospatial &amp; Resources Engineering | AI知道</title><meta name="description" content="300 条可直接阅读的 Issue 正文。GIS、地理数据交换、遥感和环境数据处理 / GIS, spatial data exchange, remote sensing and environmental data processing"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/geospatial-resources.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>AI地理与资源工程 / AI Geospatial &amp; Resources Engineering（300）</h1><p>GIS、地理数据交换、遥感和环境数据处理 / GIS, spatial data exchange, remote sensing and environmental data processing</p><p><a href="index.json">机器可读索引 / JSON index</a></p><nav aria-label="板块内按主题跳转"><ul class="jump"><li><a href="#issues-2701">GDAL：栅格与 COG（25）</a></li><li><a href="#issues-2726">GDAL ogr2ogr：矢量交换（25）</a></li><li><a href="#issues-2751">Rasterio：栅格分析（25）</a></li><li><a href="#issues-2776">GeoPandas：地理表格与几何（25）</a></li><li><a href="#issues-2801">QGIS：矢量制图与数据质检（25）</a></li><li><a href="#issues-2826">QGIS：栅格制图与版面（25）</a></li><li><a href="#issues-2851">PostGIS：空间数据库与互操作（25）</a></li><li><a href="#issues-2876">xarray 与 rioxarray：环境栅格与时间数据（25）</a></li><li><a href="#issues-2901">Sentinel-2、Landsat 与 MODIS：公共环境产品元数据（25）</a></li><li><a href="#issues-2926">laspy 与 PDAL：点文件格式（25）</a></li><li><a href="#issues-2951">STAC、PySTAC 与 GeoParquet：目录元数据（25）</a></li><li><a href="#issues-2976">GeoServer、WMS、WFS 与 OGC API Features（25）</a></li></ul></nav><section id="issues-2701"><h2>GDAL：栅格与 COG（25）</h2><ul class="entries">
+<li><a href="2725.html">#2725 GDAL 以缓冲区大小不同导致读像元数量改变：RasterIO窗口与输出尺寸分开 / Window dimensions are independent of buffer dimensions</a></li>
+<li><a href="2724.html">#2724 GDAL 写完FlushCache就检查但文件仍不完整：显式关闭 / FlushCache is not equivalent to closing output</a></li>
+<li><a href="2723.html">#2723 GDAL 只缓存 Band 导致数据集释放后失败：对象生命周期 / Keep dataset alive while using its bands</a></li>
+<li><a href="2722.html">#2722 GDAL Python 没抛异常却返回None：显式错误处理 / GDAL Python default exceptions differ from expectations</a></li>
+<li><a href="2721.html">#2721 GDAL 缩略层重采样误差进入全图预览：选择实际输入overview / Warp may select an overview automatically</a></li>
+<li><a href="2720.html">#2720 GDAL 同一分辨率参数省略时版本升级结果尺寸改变 / No reprojection default resolution changed in GDAL 3.7</a></li>
+<li><a href="2719.html">#2719 GDAL 目标已存在时 gdalwarp 没扩展图框：更新和重建不同 / Updating existing target does not resize its extent</a></li>
+<li><a href="2718.html">#2718 GDAL 多波段重采样NoData规则被默认参数改变：UNIFIED_SRC_NODATA / Multi-band validity semantics depend on unified policy</a></li>
+<li><a href="2717.html">#2717 GDAL 裁剪框超栅格边界后补零未警告：-epo/-eco / Translate window outside-source policy</a></li>
+<li><a href="2716.html">#2716 GDAL 新增偏移声明后像素仍旧：-a_scale/-a_offset是元信息 / Assigning calibration differs from applying it</a></li>
+<li><a href="2715.html">#2715 GDAL gdal_translate缩放范围外值未截断：需要-exponent 1 / Scale ranges don&#x27;t imply input clipping</a></li>
+<li><a href="2714.html">#2714 GDAL 编码温度原始整数未解码：RasterBand scale/offset / RasterIO leaves scale and offset to the caller</a></li>
+<li><a href="2713.html">#2713 GDAL 读取 UInt16 到Byte缓冲区出现饱和而非比例压缩 / RasterIO type conversion does not rescale the range</a></li>
+<li><a href="2712.html">#2712 GDAL 缩略层级太少/没有：FORCE_USE_EXISTING 和 NONE区别 / Forcing existing overviews does not create missing levels</a></li>
+<li><a href="2711.html">#2711 GDAL 新COG继承旧缩略层而数据更新后不一致：OVERVIEWS / Overview reuse versus regeneration</a></li>
+<li><a href="2710.html">#2710 GDAL COG 原地修改失败或降级：保持云优化布局 / Editing a COG can break its optimized layout</a></li>
+<li><a href="2709.html">#2709 GDAL GeoTIFF输出文件失去坐标标签：PROFILE=BASELINE / Baseline profile deliberately omits GeoTIFF tags</a></li>
+<li><a href="2708.html">#2708 GDAL 本地 TIFF颜色通道数量与原编码不同：GTIFF_RAW / Automatic photometric conversion versus raw read</a></li>
+<li><a href="2707.html">#2707 GDAL 多波段图 JPEG/YCbCr 配 BAND失败：INTERLEAVE要求 / Some image compression encodings require pixel interleave</a></li>
+<li><a href="2706.html">#2706 GDAL GeoTIFF指定无损压缩后值仍改变：DISCARD_LSB是有损 / Least-significant-bit discard is a lossy option</a></li>
+<li><a href="2705.html">#2705 GDAL 同一像素深度数据被降低精度：NBITS与表观类型不同 / NBITS can change actual stored sample precision</a></li>
+<li><a href="2704.html">#2704 GDAL 浮点栅格压缩 predictor 选择报类型限制 / Predictor must suit sample type and compression</a></li>
+<li><a href="2703.html">#2703 GDAL 稀疏TIFF在第三方打开报损坏：SPARSE_OK兼容限制 / Implicit TIFF tiles are not universally supported</a></li>
+<li><a href="2702.html">#2702 GDAL 压缩 GeoTIFF 写到4GiB附近失败：BigTIFF选择 / Compressed size cannot be known before export</a></li>
+<li><a href="2701.html">#2701 GDAL GeoTIFF 读出的坐标与内部标签不一致：外部 PAM 元数据优先级 / Georeferencing source precedence</a></li>
+</ul></section>
+<section id="issues-2726"><h2>GDAL ogr2ogr：矢量交换（25）</h2><ul class="entries">
+<li><a href="2750.html">#2750 ogr2ogr 删除全部属性的空-select被当默认保留：明确空字段选择 / An empty select list requests geometry-only output</a></li>
+<li><a href="2749.html">#2749 ogr2ogr 添加 Z 属性字段后丢失原高程含义：zfield显式赋值 / An attribute-to-Z transfer is not a coordinate transformation</a></li>
+<li><a href="2748.html">#2748 ogr2ogr 矢量坐标精度选项被误当仅文件显示：xyRes可能量化 / Coordinate resolution is a geometry precision decision</a></li>
+<li><a href="2747.html">#2747 ogr2ogr 文字与坐标输出CSV仅剩属性：指定GEOMETRY输出 / CSV output does not retain geometry by default</a></li>
+<li><a href="2746.html">#2746 ogr2ogr 使用-dialect期待改变-where语法无效：SQL方言只适用-sql / Dialect option is ignored by where filter</a></li>
+<li><a href="2745.html">#2745 ogr2ogr 字段名带逗号或空格导致-select解析错误：字段列表引用 / Quote unusual field names in the selection list</a></li>
+<li><a href="2744.html">#2744 ogr2ogr 默认域代码与人类标签混用：resolveDomains添加描述字段 / Coded-domain labels need explicit resolution</a></li>
+<li><a href="2743.html">#2743 ogr2ogr 按业务顺序导出仍保存旧FID：unsetFid用于新身份 / Output order and source ID are separate concerns</a></li>
+<li><a href="2742.html">#2742 ogr2ogr 列表属性展开漏掉后部观察：maxsubfields限制 / Split list fields can truncate represented positions</a></li>
+<li><a href="2741.html">#2741 ogr2ogr 格式转换字段由类型限制变回原类型：fieldTypeToString只改输出阶段 / Output type conversion cannot undo source parsing loss</a></li>
+<li><a href="2740.html">#2740 ogr2ogr 把有意空字符串解释成缺少观察：-emptyStrAsNull / Empty text and null are distinct unless normalized</a></li>
+<li><a href="2739.html">#2739 ogr2ogr MakeValid后较低维部件消失：后续移除规则 / Make-valid processing can remove lower-dimensional remnants</a></li>
+<li><a href="2738.html">#2738 ogr2ogr 跳过无效几何导致缺口但未记录：-skipinvalid后置检查 / Invalid geometry filtering occurs after other operations</a></li>
+<li><a href="2737.html">#2737 ogr2ogr 格式转换成功却漏掉坏要素：-skipfailures改变完整性 / Skipping failures means partial output</a></li>
+<li><a href="2736.html">#2736 ogr2ogr 多部件拆分后 FID 冲突：保留原始ID为属性 / Exploded features need new IDs and explicit lineage</a></li>
+<li><a href="2735.html">#2735 ogr2ogr 混合单多边形输出不兼容：PROMOTE_TO_MULTI / Normalize single shapes to multi geometry where intended</a></li>
+<li><a href="2734.html">#2734 ogr2ogr 转换 XYZM 到 XY 后测量维度丢失：-dim显式降维 / Forced coordinate dimension affects both features and layer</a></li>
+<li><a href="2733.html">#2733 ogr2ogr 简化容差以目标米填写但操作发生在源单位：-simplify / Simplification distance is in source units</a></li>
+<li><a href="2732.html">#2732 ogr2ogr 使用-sql时-spat_srs一起指定不可用：查询范围限制 / Spatial-filter CRS option is incompatible with SQL</a></li>
+<li><a href="2731.html">#2731 ogr2ogr fieldmap索引方向写反：每个源字段对应目标序号 / Fieldmap indexes destination slots by source position</a></li>
+<li><a href="2730.html">#2730 ogr2ogr 追加时-select不可用：字段映射走-fieldmap或SQL / Append selection uses field mapping or SQL</a></li>
+<li><a href="2729.html">#2729 ogr2ogr 仅想写入既有数据集却删除整个目标图层：-overwrite / Overwrite deletes and recreates the target layer</a></li>
+<li><a href="2728.html">#2728 ogr2ogr upsert 按文件内部FID覆盖错要素：键必须对账 / Upsert uses significant FIDs by default</a></li>
+<li><a href="2727.html">#2727 ogr2ogr 追加更新同一要素却出现重复：append不是upsert / Append does not update an existing feature</a></li>
+<li><a href="2726.html">#2726 ogr2ogr 空间筛选后图形仍超出显示框：-spat 不等于 -clipsrc / Selection does not clip geometry</a></li>
+</ul></section>
+<section id="issues-2751"><h2>Rasterio：栅格分析（25）</h2><ul class="entries">
+<li><a href="2775.html">#2775 Rasterio 内存文件从已有字节初始化后无法追加：MemoryFile模式 / Byte-initialized MemoryFile is immutable for incremental writing</a></li>
+<li><a href="2774.html">#2774 Rasterio 检查 is_valid_geom 通过仍包含拓扑错误：只是基本结构检查 / Basic GeoJSON validity is not full topological validation</a></li>
+<li><a href="2773.html">#2773 Rasterio dataset_features抽样10却以为取10倍细节：sampling倒数 / Sampling greater than one decimates source data</a></li>
+<li><a href="2772.html">#2772 Rasterio 生成的矢量坐标变成默认全球坐标：dataset_features geographic参数 / Choose native vs geographic output explicitly</a></li>
+<li><a href="2771.html">#2771 Rasterio 矢量化掩码与MaskedArray逆用：shapes mask True表示包含 / Polygonization includes True mask cells</a></li>
+<li><a href="2770.html">#2770 Rasterio 矢量化对角接触的两格被合为一个或分开：connectivity / Polygonization depends on 4 vs 8 connectivity</a></li>
+<li><a href="2769.html">#2769 Rasterio 跳过无效形状后输出看似正常：skip_invalid默认 / Rasterization can omit invalid geometry</a></li>
+<li><a href="2768.html">#2768 Rasterio rasterize无赋值与None值的含义不同：default_value和fill / Missing value tuple differs from explicit None</a></li>
+<li><a href="2767.html">#2767 Rasterio rasterize重叠标签被后一形状覆盖：merge_alg / Burn order and additive rasterization differ</a></li>
+<li><a href="2766.html">#2766 Rasterio 掩膜边缘像元数量异常：all_touched覆盖政策 / Pixel-center versus touched-pixel coverage</a></li>
+<li><a href="2765.html">#2765 Rasterio mask 默认把外部区域直接填值导致丢失有效性：filled / Keep masked data when no sentinel should overwrite values</a></li>
+<li><a href="2764.html">#2764 Rasterio 裁剪几何不相交时报错与警告不同：mask crop选项 / No-overlap behavior differs with crop</a></li>
+<li><a href="2763.html">#2763 Rasterio 输出缺测定义被第一输入决定：merge nodata / Mosaic no-data value is not automatically a union of source sentinels</a></li>
+<li><a href="2762.html">#2762 Rasterio 旋转栅格拼接报错：merge输入几何限制 / Merge requires compatible nonrotated rasters</a></li>
+<li><a href="2761.html">#2761 Rasterio 换输入顺序后拼图分辨率变了：use_highest_res或显式res / Default merge resolution follows first source</a></li>
+<li><a href="2760.html">#2760 Rasterio 重叠求平均直接用sum：需有效计数作为分母 / Merge sum is not a mean</a></li>
+<li><a href="2759.html">#2759 Rasterio 交叠区域总取第一图：merge method需明确 / Mosaic conflict policy is order dependent</a></li>
+<li><a href="2758.html">#2758 Rasterio 单波段读数组形状与库预期不同：索引列表保留波段轴 / Scalar and list band indexes differ in dimensionality</a></li>
+<li><a href="2757.html">#2757 Rasterio 窗口索引未对齐各波段块：block_shapes核对 / Band storage block shapes may differ</a></li>
+<li><a href="2756.html">#2756 Rasterio 读取栅格只裁外围缺测遗漏图内洞：get_data_window不是完整掩码 / Data window is a bounding rectangle, not every valid pixel</a></li>
+<li><a href="2755.html">#2755 Rasterio 写入窗口比数组小却没报错：自动 decimation / Writing into a smaller window decimates input</a></li>
+<li><a href="2754.html">#2754 Rasterio 窗口参数交换导致裁框宽高反：Window与NumPy轴顺序 / Window uses column,row unlike array shape</a></li>
+<li><a href="2753.html">#2753 Rasterio 像素数很少但读盘很慢：read window不等于物理块 / Small windows can still read whole storage blocks</a></li>
+<li><a href="2752.html">#2752 Rasterio 所有波段同时有效的筛选误用了dataset_mask：OR不是AND / Dataset validity differs from all-band validity</a></li>
+<li><a href="2751.html">#2751 Rasterio 有效掩码转换后统计完全反向：GDAL mask与 NumPy mask 语义相反 / Valid and masked booleans are inverse</a></li>
+</ul></section>
+<section id="issues-2776"><h2>GeoPandas：地理表格与几何（25）</h2><ul class="entries">
+<li><a href="2800.html">#2800 GeoPandas WKT 导入 ignore 让坏字符串静默变 None | Track failed parsing separately from empty geometry</a></li>
+<li><a href="2799.html">#2799 GeoPandas to_json 投影坐标直接写入 GeoJSON 网页异常 | Force WGS84 for a compatible GeoJSON export</a></li>
+<li><a href="2798.html">#2798 GeoPandas read_file bbox 更换读取引擎后筛选坐标系不同 | Pyogrio bounding box must match file CRS</a></li>
+<li><a href="2797.html">#2797 GeoPandas to_file 多了命名索引字段 | Export index policy changes the file schema</a></li>
+<li><a href="2796.html">#2796 GeoPandas to_file schema 参数换 Pyogrio 后不支持 | Explicit schema belongs to Fiona engine</a></li>
+<li><a href="2795.html">#2795 GeoPandas 属性 merge 后对象变成普通 DataFrame | Keep the GeoDataFrame as the merge receiver</a></li>
+<li><a href="2794.html">#2794 GeoPandas centroid 标签点落在面孔洞内 | A centroid is not an interior label point</a></li>
+<li><a href="2793.html">#2793 GeoPandas set_precision 后细窄测试面变空 | Precision reduction can collapse narrow geometries</a></li>
+<li><a href="2792.html">#2792 GeoPandas 重命名 geometry 后活动几何访问错误 | Use rename_geometry for active geometry names</a></li>
+<li><a href="2791.html">#2791 GeoPandas 添加 buffered 列后 plot 仍显示原点 | Select the active geometry column explicitly</a></li>
+<li><a href="2790.html">#2790 GeoPandas GeoSeries.intersection 行顺序一致却按索引配错 | Pairwise geometry operations align by index</a></li>
+<li><a href="2789.html">#2789 GeoPandas isna 没筛掉 POLYGON EMPTY | Empty and missing geometries are distinct</a></li>
+<li><a href="2788.html">#2788 GeoPandas explode 分件后索引重复导致回写关联错乱 | Preserve parent and part indexes explicitly</a></li>
+<li><a href="2787.html">#2787 GeoPandas explode 一次后 GeometryCollection 内仍有 MultiPolygon | Nested multipart components require another pass</a></li>
+<li><a href="2786.html">#2786 GeoPandas dissolve coverage 遇重叠面产生异常拓扑 | Coverage union needs non-overlapping inputs</a></li>
+<li><a href="2785.html">#2785 GeoPandas dissolve 后合计字段只保留第一条数值 | Explicitly aggregate attributes during dissolve</a></li>
+<li><a href="2784.html">#2784 GeoPandas clip 用四数矩形比实际面裁剪少掉接触点 | Fast rectangle clipping may differ at degeneracies</a></li>
+<li><a href="2783.html">#2783 GeoPandas overlay 原图无效但运行未报错 | make_valid default may repair invalid inputs</a></li>
+<li><a href="2782.html">#2782 GeoPandas overlay 相邻面的交集边不见了 | keep_geom_type can omit lower-dimensional results</a></li>
+<li><a href="2781.html">#2781 GeoPandas sjoin_nearest 自连接排除的是相等几何不是相同 ID | exclusive excludes equal geometry</a></li>
+<li><a href="2780.html">#2780 GeoPandas sjoin_nearest 超过阈值后仍保留空行 | max_distance and the left join preserve unmatched features</a></li>
+<li><a href="2779.html">#2779 GeoPandas dwithin 报缺少距离或数组长度错误 | Supply per-left-feature distances for dwithin</a></li>
+<li><a href="2778.html">#2778 GeoPandas 空间匹配混入不同调查批次的样区 | sjoin on_attribute adds an equality restriction</a></li>
+<li><a href="2777.html">#2777 GeoPandas sjoin 后几何变成右表的面或保留左表点 | Join direction controls output geometry</a></li>
+<li><a href="2776.html">#2776 GeoPandas 空间连接后同一地块出现多行 | Spatial join is not one row per left feature</a></li>
+</ul></section>
+<section id="issues-2801"><h2>QGIS：矢量制图与数据质检（25）</h2><ul class="entries">
+<li><a href="2825.html">#2825 QGIS Remove duplicate vertices 默认忽略 Z | Preserve vertical distinctions with Use Z Value</a></li>
+<li><a href="2824.html">#2824 QGIS Fix geometries 后 M 量测字段从几何里消失 | Geometry repair drops M ordinates</a></li>
+<li><a href="2823.html">#2823 QGIS Collect geometries 合并形状后重叠仍存在 | Collect creates multipart shapes without dissolving overlap</a></li>
+<li><a href="2822.html">#2822 QGIS Delete holes 的阈值 0 并不是保留所有孔 | A zero minimum area removes all holes</a></li>
+<li><a href="2821.html">#2821 QGIS Extract/clip by extent 输出超出矩形 | CLIP defaults off and retains whole matching features</a></li>
+<li><a href="2820.html">#2820 QGIS Clip 之后原面积属性还显示裁剪前数字 | Stored measurement fields are not recalculated by clip</a></li>
+<li><a href="2819.html">#2819 QGIS Add unique value index field 生成的编号不是要素唯一号 | Class indexes are shared by equal values</a></li>
+<li><a href="2818.html">#2818 QGIS 自增字段分组后出现重复编号 | Grouped sequences are not globally unique IDs</a></li>
+<li><a href="2817.html">#2817 QGIS Refactor fields 加载模板后约束未复制 | Template constraints are hints, not enforced output rules</a></li>
+<li><a href="2816.html">#2816 QGIS Delete duplicate geometries 抹掉同形不同属性的记录 | Geometry-only deduplication ignores attributes</a></li>
+<li><a href="2815.html">#2815 QGIS Merge vector layers 顺序改变时输出 CRS 也变 | Set destination CRS rather than inheriting the first layer</a></li>
+<li><a href="2814.html">#2814 QGIS Merge vector layers 同名数值字段变文本 | Conflicting field types are converted to string</a></li>
+<li><a href="2813.html">#2813 QGIS Select by location 多个谓词误当 AND | Multiple selected spatial predicates are alternatives</a></li>
+<li><a href="2812.html">#2812 QGIS Select by expression 二次筛选反而增多 | Selection method controls accumulation</a></li>
+<li><a href="2811.html">#2811 QGIS Extract selected features 输出零条但原图有数据 | An empty selection creates an empty layer</a></li>
+<li><a href="2810.html">#2810 QGIS 原本想重叠的图形被自动切掉一块 | Check overlap control settings before digitizing</a></li>
+<li><a href="2809.html">#2809 QGIS 跨图层共边编辑只改了一侧 | Topological editing requires visible editable neighbours</a></li>
+<li><a href="2808.html">#2808 QGIS 拷贝粘贴要素后部分属性没过去 | Paste copies matching field schemas only</a></li>
+<li><a href="2807.html">#2807 QGIS Join 字段前缀遗漏导致同名属性误认 | Set a joined-field prefix to prevent collisions</a></li>
+<li><a href="2806.html">#2806 QGIS Relation 只能改名称，改关联字段不起作用 | Recreate a non-polymorphic relation for key changes</a></li>
+<li><a href="2805.html">#2805 QGIS 属性 Join 遇重复键只带一条匹配 | Layer joins take the first fetched matching feature</a></li>
+<li><a href="2804.html">#2804 QGIS 字段快速更新误改所有行 | Choose Update Selected or Update Filtered explicitly</a></li>
+<li><a href="2803.html">#2803 QGIS 虚拟字段出工程后消失 | Virtual fields live in the project, not the source schema</a></li>
+<li><a href="2802.html">#2802 QGIS 表格筛选后地图仍显示被隐藏的要素 | Attribute-table filter is not a layer filter</a></li>
+<li><a href="2801.html">#2801 QGIS 编辑完成后重新打开源文件却没有修改 | Commit the vector layer edit buffer</a></li>
+</ul></section>
+<section id="issues-2826"><h2>QGIS：栅格制图与版面（25）</h2><ul class="entries">
+<li><a href="2850.html">#2850 QGIS PDF 强制矢量输出后混合效果变样 | Always export as vectors can change appearance</a></li>
+<li><a href="2849.html">#2849 QGIS Layout 多地图输出的地理参考关联到错误参考图 | Set reference map for the layout export</a></li>
+<li><a href="2848.html">#2848 QGIS 图例过滤后地图要素仍然画出来 | Legend-expression filtering changes entries only</a></li>
+<li><a href="2847.html">#2847 QGIS Print Layout 完整图层图例被裁掉 | Legend fixed frame clips overflowing content</a></li>
+<li><a href="2846.html">#2846 QGIS Layout map theme 更新后锁定版面没同步 | Following a theme differs from copying its layer list</a></li>
+<li><a href="2845.html">#2845 QGIS Print Layout 锁定图层后主画布改颜色仍变 | Lock layer styles separately from layer visibility</a></li>
+<li><a href="2844.html">#2844 QGIS Zonal histogram 新类别出现导致下游列数变化 | Histogram columns depend on encountered raster classes</a></li>
+<li><a href="2843.html">#2843 QGIS Unique values report 只有 HTML 没有结构化结果表 | Request OUTPUT_TABLE explicitly</a></li>
+<li><a href="2842.html">#2842 QGIS Raster boolean AND 把 2 也当真 | Boolean mask math treats nonzero inputs as true</a></li>
+<li><a href="2841.html">#2841 QGIS Cell statistics 遇一层 NoData 全部变 NoData | Ignore NoData changes aggregation semantics</a></li>
+<li><a href="2840.html">#2840 QGIS Cell stack percent rank 多波段输入只算第一波段 | Stack percent rank needs explicit band preparation</a></li>
+<li><a href="2839.html">#2839 QGIS Raster Reclassify 区间外保留原连续值 | Missing ranges keep original values by default</a></li>
+<li><a href="2838.html">#2838 QGIS Raster Reclassify 恰好等于阈值的像元落上一类 | Range-boundary modes change endpoint inclusion</a></li>
+<li><a href="2837.html">#2837 QGIS 构建栅格金字塔对只读源报错 | Build overviews only on a writable duplicate</a></li>
+<li><a href="2836.html">#2836 QGIS 栅格时间范围设置后没有按日期消失 | Both dynamic temporal control and animation are needed</a></li>
+<li><a href="2835.html">#2835 QGIS 定时重绘后源栅格更新没显示 | Redraw-only is not provider data reload</a></li>
+<li><a href="2834.html">#2834 QGIS 栅格标签勾选可见但某比例尺完全消失 | Scale-dependent visibility can hide a checked layer</a></li>
+<li><a href="2833.html">#2833 QGIS 隐藏栅格像元只是在样式里透明 | Additional NoData display is not a physical data rewrite</a></li>
+<li><a href="2832.html">#2832 QGIS Multiband color 只想看一个波段却带单色偏色 | Use singleband gray for one-band inspection</a></li>
+<li><a href="2831.html">#2831 QGIS Pseudocolor 超范围值被染成端点颜色 | Enable clipping for out-of-range display values</a></li>
+<li><a href="2830.html">#2830 QGIS Pseudocolor Exact 模式使未列出的数值透明 | Exact classification is not interpolation</a></li>
+<li><a href="2829.html">#2829 QGIS 估计 min/max 没抓到单个极值 | Statistics accuracy is not always exact</a></li>
+<li><a href="2828.html">#2828 QGIS 栅格色带放大缩小后同值像元颜色变了 | Dynamic min/max stretching depends on canvas extent</a></li>
+<li><a href="2827.html">#2827 QGIS Raster Calculator 比较条件生成 0 和 1，不是掩膜 NoData | Comparisons produce binary numeric values</a></li>
+<li><a href="2826.html">#2826 QGIS Raster Calculator 结果图层移到别处后失效 | Virtual raster still depends on the input files</a></li>
+</ul></section>
+<section id="issues-2851"><h2>PostGIS：空间数据库与互操作（25）</h2><ul class="entries">
+<li><a href="2875.html">#2875 PostGIS ST_BuildArea 内环成为孔，不是另一个独立面 | Build-area and polygonize have different nested-ring semantics</a></li>
+<li><a href="2874.html">#2874 PostGIS ST_SetPoint 编辑第二顶点时误改第三顶点 | Vertex editor positions use zero-based offsets</a></li>
+<li><a href="2873.html">#2873 PostGIS ST_OrderingEquals 反向顶点序列返回 false | Topological equality differs from coordinate-order equality</a></li>
+<li><a href="2872.html">#2872 PostGIS ST_Extent 结果转几何后缺少 SRID | Aggregated bounding boxes do not carry spatial-reference metadata</a></li>
+<li><a href="2871.html">#2871 PostGIS ST_Envelope 对共线几何返回的不是 Polygon | Degenerate bounding geometries have lower dimensions</a></li>
+<li><a href="2870.html">#2870 PostGIS ST_Dimension 对带 Z 的 Polygon 返回 2 | Topological dimension is not coordinate dimension</a></li>
+<li><a href="2869.html">#2869 PostGIS ST_NDims 三维坐标不一定有高度 Z | A measured XYM geometry also has three ordinates</a></li>
+<li><a href="2868.html">#2868 PostGIS ST_StartPoint 新版接收面导致线类型检查误通过 | Explicit geometry validation is necessary</a></li>
+<li><a href="2867.html">#2867 PostGIS ST_EndPoint 对单分件 MultiLineString 仍返回 NULL | A multipart wrapper is not a LineString</a></li>
+<li><a href="2866.html">#2866 PostGIS ST_IsValidDetail 使用 ESRI 标志改变有效性规范 | Record validation rule flags</a></li>
+<li><a href="2865.html">#2865 PostGIS ST_IsValid(NULL) 并不返回 false | Make missingness an explicit validation outcome</a></li>
+<li><a href="2864.html">#2864 PostGIS ST_ExteriorRing 对 MultiPolygon 返回 NULL | Extract atomic polygon rings from multipart input</a></li>
+<li><a href="2863.html">#2863 PostGIS ST_DumpRings 的外环序号为 0，而不是 1 | Ring dump path uses zero for shell</a></li>
+<li><a href="2862.html">#2862 PostGIS ST_DumpPoints 的路径用于区分外环和内环 | Polygon vertex paths carry ring and position indexes</a></li>
+<li><a href="2861.html">#2861 PostGIS ST_NumGeometries 升到 3.6 后 TIN 计数从多片变 1 | TIN face counts require ST_NumPatches</a></li>
+<li><a href="2860.html">#2860 PostGIS ST_GeometryN 用序号 0 得到 NULL | Geometry component indexing starts at one</a></li>
+<li><a href="2859.html">#2859 PostGIS ST_CollectionHomogenize 单元素集合变回原子几何 | Homogenization may return an atomic geometry</a></li>
+<li><a href="2858.html">#2858 PostGIS ST_CollectionExtract 未指定类型时线与点缺失 | Default output retains the highest-dimensional components</a></li>
+<li><a href="2857.html">#2857 PostGIS ST_Multi 处理混合集合没有得到 MultiPolygon | Existing collections remain unchanged</a></li>
+<li><a href="2856.html">#2856 PostGIS ST_AsGeoJSON 的业务 ID 被留在 properties | Use id_column when top-level Feature IDs are required</a></li>
+<li><a href="2855.html">#2855 PostGIS ST_AsGeoJSON 传入含两个几何列的记录导出错列 | Name the intended geometry column</a></li>
+<li><a href="2854.html">#2854 PostGIS ST_GeomFromGeoJSON 传入 FeatureCollection 报错 | Parse a geometry fragment instead of a whole feature document</a></li>
+<li><a href="2853.html">#2853 PostGIS ST_AsText 限制小数位后面变无效 | Text precision truncation is not topology-aware</a></li>
+<li><a href="2852.html">#2852 PostGIS WKB 比较等价点的十六进制串不同 | Normalize binary endianness for transport checks</a></li>
+<li><a href="2851.html">#2851 PostGIS ST_AsBinary 导出再读回 SRID 元数据丢失 | Standard WKB does not include SRID</a></li>
+</ul></section>
+<section id="issues-2876"><h2>xarray 与 rioxarray：环境栅格与时间数据（25）</h2><ul class="entries">
+<li><a href="2900.html">#2900 xarray interp_calendar 用于小时敏感数据导致时间含义变化 | Decimal-year interpolation is not exact timestamp matching</a></li>
+<li><a href="2899.html">#2899 xarray convert_calendar 缺失日期默认被删除而非插值 | Calendar conversion is not value interpolation</a></li>
+<li><a href="2898.html">#2898 xarray SeasonGrouper 重叠季节让同一月统计两次 | Custom overlapping seasons are intentionally nonexclusive</a></li>
+<li><a href="2897.html">#2897 xarray SeasonResampler 丢掉开头不足整季的两个月 | drop_incomplete controls partial seasons</a></li>
+<li><a href="2896.html">#2896 xarray 月均环境数据直接按月平均会忽略天数 | Weight seasonal means by represented month duration</a></li>
+<li><a href="2895.html">#2895 xarray to_netcdf compute=False 返回任务并非已写完 | Complete deferred output before handing off file</a></li>
+<li><a href="2894.html">#2894 xarray to_netcdf 自定义 encoding 后原编码设置不见 | Explicit encoding replaces inherited settings</a></li>
+<li><a href="2893.html">#2893 xarray to_netcdf mode=&#x27;a&#x27; 并非自动追加时间记录 | Existing variables can be overwritten</a></li>
+<li><a href="2892.html">#2892 xarray open_mfdataset data_vars=&#x27;different&#x27; 可能引起意外数据读取 | Variable comparison can materialize data</a></li>
+<li><a href="2891.html">#2891 xarray open_mfdataset compat=&#x27;override&#x27; 忽略同名变量冲突 | Do not silently discard conflicting metadata arrays</a></li>
+<li><a href="2890.html">#2890 xarray 拼接季节文件时全局属性取首文件导致来源误标 | Specify attribute-combination policy</a></li>
+<li><a href="2889.html">#2889 xarray open_mfdataset 无坐标文件不能按 by_coords 确定新时间轴 | Stack files explicitly with nested concatenation</a></li>
+<li><a href="2888.html">#2888 xarray open_mfdataset chunks 跨文件设置不生效 | Initial chunks are evaluated per source file</a></li>
+<li><a href="2887.html">#2887 rioxarray Dask 分布式读写锁类型不兼容 | Use matching lock types for reader and writer</a></li>
+<li><a href="2886.html">#2886 rioxarray Dask 栅格导出缺 lock 导致没有分块写入 | Dask write requires an appropriate lock</a></li>
+<li><a href="2885.html">#2885 rioxarray rio.to_raster 对四维 DataArray 报维数错误 | Export one spatial plane or a supported band stack</a></li>
+<li><a href="2884.html">#2884 rioxarray reproject_match 后像元配准相同但浮点坐标差异 | Verify alignment before replacing tiny coordinate-label discrepancies</a></li>
+<li><a href="2883.html">#2883 rioxarray 剪裁 from_disk 放到多次转换后无法减内存 | Use disk-backed clipping directly after opening</a></li>
+<li><a href="2882.html">#2882 rioxarray from_disk 裁剪边缘差一像元 | Memory and disk clip paths may differ at borders</a></li>
+<li><a href="2881.html">#2881 rioxarray rio.clip 无相交可能因为漏传掩模 CRS | Clip geometries are assumed to match the raster CRS</a></li>
+<li><a href="2880.html">#2880 rioxarray rio.nodata 返回 NaN 但原始文件是 -9999 | Encoded and in-memory NoData are separate</a></li>
+<li><a href="2879.html">#2879 rioxarray masked=True 之后整型栅格变浮点 | Missing-value decoding can promote dtype</a></li>
+<li><a href="2878.html">#2878 rioxarray Dataset.rio.crs 有值不代表每个变量同 CRS | Verify variable-level CRS metadata</a></li>
+<li><a href="2877.html">#2877 rioxarray DataArray 没有 rio 属性 | Import the extension before using its accessor</a></li>
+<li><a href="2876.html">#2876 rioxarray 读取 NetCDF 时 grid_mapping 没进入坐标，rio.crs 为 None | Decode all coordinates to preserve CRS metadata</a></li>
+</ul></section>
+<section id="issues-2901"><h2>Sentinel-2、Landsat 与 MODIS：公共环境产品元数据（25）</h2><ul class="entries">
+<li><a href="2925.html">#2925 MODIS MOD11 QC 的最低两位包含四种状态 | Decode mandatory QA as an enumeration rather than a Boolean</a></li>
+<li><a href="2924.html">#2924 MODIS MOD11A2 不是每日八条观测值 | The eight-day LST product is a composite</a></li>
+<li><a href="2923.html">#2923 Landsat ST 反复出现同位置缺测并非文件必然坏了 | Missing auxiliary emissivity can create persistent gaps</a></li>
+<li><a href="2922.html">#2922 Landsat SR-only 产品不提供 ST_QA | Missing temperature assets may be expected</a></li>
+<li><a href="2921.html">#2921 Landsat ST_QA 不是 ST 温度图层 | Treat temperature uncertainty as separate metadata</a></li>
+<li><a href="2920.html">#2920 Landsat SR_QA_AEROSOL 插值标记不等同有效检索标记 | Keep retrieval and interpolation flags distinct</a></li>
+<li><a href="2919.html">#2919 Landsat SR_QA_AEROSOL 不是所有传感器都有 | QA asset expectations vary by sensor family</a></li>
+<li><a href="2918.html">#2918 Landsat QA_RADSAT 非零并不是每个传感器波段都饱和 | Track saturation flags at band level</a></li>
+<li><a href="2917.html">#2917 Landsat QA_PIXEL 信心等级的保留码不一定是中等 | Decode each confidence field using its own enumerations</a></li>
+<li><a href="2916.html">#2916 Landsat QA_PIXEL Clear 标志不是全部质量通过 | A clear flag has limited documented meaning</a></li>
+<li><a href="2915.html">#2915 Landsat QA_PIXEL 数值不是单一类别 | QA values are packed combinations of bit fields</a></li>
+<li><a href="2914.html">#2914 Landsat Level-2 SR 与 ST 不用同一比例常数 | Keep reflectance and temperature serialization contracts separate</a></li>
+<li><a href="2913.html">#2913 Landsat Collection 1 与 2 缺失值不同 | Apply collection-specific stored fill codes</a></li>
+<li><a href="2912.html">#2912 Sentinel-2 极亮对比附近孤立 NoData 不应自动补值 | Distinguish missing pixels from validated observations</a></li>
+<li><a href="2911.html">#2911 Sentinel-2 老版本 SCL 未标记丢包像元 | Preserve baseline-specific quality limitations</a></li>
+<li><a href="2910.html">#2910 Sentinel-2 L2A 高太阳天顶角警告未被质检处理 | Retain product-level documented quality warnings</a></li>
+<li><a href="2909.html">#2909 Sentinel-2 相邻产品重叠部分值不完全相同 | Preserve tile provenance instead of assuming duplicate values match</a></li>
+<li><a href="2908.html">#2908 Sentinel-2 不能从采集年份推定 Processing Baseline | Read the version from metadata or product-name field</a></li>
+<li><a href="2907.html">#2907 Sentinel-2 SAFE 质量掩膜格式随 PB 变化，旧解析器找不到 GML | Route quality masks by package version</a></li>
+<li><a href="2906.html">#2906 Sentinel-2 L2A R10m 目录里没有标准 SCL 文件 | Read the scene classification from supported resolution folders</a></li>
+<li><a href="2905.html">#2905 Sentinel-2 L2A 20m 文件夹找不到 B8 | Do not alias B8A to B8 in a band manifest</a></li>
+<li><a href="2904.html">#2904 Sentinel-2 L2A DN=0 经过偏移变负值误当有效 | Mask the reserved raw NoData code before radiometric decoding</a></li>
+<li><a href="2903.html">#2903 Sentinel-2 L2A PB 04.00 后沿用旧除法导致数值偏移 | Decode the band-specific radiometric offset from metadata</a></li>
+<li><a href="2902.html">#2902 Sentinel-2 L1C 与 L2A 同名波段不能当同一变量 | Distinguish top-of-atmosphere and surface reflectance metadata</a></li>
+<li><a href="2901.html">#2901 Sentinel-2 SAFE 仅复制 JP2 后缺少产品元数据 | Keep the package manifest and metadata alongside raster assets</a></li>
+</ul></section>
+<section id="issues-2926"><h2>laspy 与 PDAL：点文件格式（25）</h2><ul class="entries">
+<li><a href="2950.html">#2950 PDAL filters.stats enumerate 不把字段自动加入 dimensions | Include the field in the statistics scope</a></li>
+<li><a href="2949.html">#2949 PDAL 输出 filename 没用占位符导致多个 PointView 合成单文件 | Use a declared multi-view output naming contract</a></li>
+<li><a href="2948.html">#2948 PDAL readers.las 自动修正 extra 字段名导致名称不一致 | fix_dims normalizes unsupported characters</a></li>
+<li><a href="2947.html">#2947 PDAL LAS 1.2 extra bytes VLR 默认未被读取 | use_eb_vlr is required for legacy-version extra-record metadata</a></li>
+<li><a href="2946.html">#2946 PDAL writers.las 默认不会保留所有自定义点字段 | Request extra_dims explicitly</a></li>
+<li><a href="2945.html">#2945 PDAL forward 合并多个头字段不同的 LAS 时会用默认值 | Conflicting forwarded values are not automatically reconciled</a></li>
+<li><a href="2944.html">#2944 PDAL writers.las forward=&#x27;header&#x27; 不保留比例和偏移 | Header forwarding excludes separate scale and offset groups</a></li>
+<li><a href="2943.html">#2943 laspy write 指定文件路径时 do_compress 与扩展名冲突 | Path-based write chooses compression from extension</a></li>
+<li><a href="2942.html">#2942 laspy 能读 LAS 但读取 LAZ 报缺少后端 | Compressed LAZ requires an optional codec backend</a></li>
+<li><a href="2941.html">#2941 laspy read_evlrs 在不可 seek 流上无结果 | Extended records require appropriate stream access</a></li>
+<li><a href="2940.html">#2940 laspy parse_crs 同时遇 WKT 和 GeoTIFF 标签默认选 WKT | Record the CRS interpretation preference</a></li>
+<li><a href="2939.html">#2939 laspy parse_crs 返回 None 不一定意味着文件没有 VLR | Distinguish absent and unrecognized CRS metadata</a></li>
+<li><a href="2938.html">#2938 laspy 自定义 VLR 写入超出 16 位 payload 限制 | Validate VLR payload size</a></li>
+<li><a href="2937.html">#2937 laspy 逐个添加大量 extra dimensions 导致反复复制点数组 | Allocate multiple extra fields together</a></li>
+<li><a href="2936.html">#2936 laspy extra dimension 类型前缀表示每点数组 | A 3u2 extra field is not a single uint16</a></li>
+<li><a href="2935.html">#2935 laspy 旧 Point Format 不含 RGB 维度 | Inspect PointFormat rather than assuming color fields</a></li>
+<li><a href="2934.html">#2934 laspy convert 改回旧格式不会自动降 LAS 版本 | Explicitly verify file version after conversion</a></li>
+<li><a href="2933.html">#2933 laspy 选择 point format 6 但文件版本 1.2 抛异常 | Validate LAS version and point record compatibility</a></li>
+<li><a href="2932.html">#2932 laspy 使用外部 BytesIO 句柄退出后被关闭 | closefd controls source stream ownership</a></li>
+<li><a href="2931.html">#2931 laspy read_points 请求 n 超过剩余数据不保证返回 n | Handle a short final point-record chunk</a></li>
+<li><a href="2930.html">#2930 laspy LasReader.read 读完一批后只返回剩余点 | Reader cursor advances across calls</a></li>
+<li><a href="2929.html">#2929 laspy 打开 LAS 只查头却占满内存 | Use open for header inspection instead of read</a></li>
+<li><a href="2928.html">#2928 laspy xyz 返回独立数组，修改它没有写回点记录 | xyz property materializes a new array</a></li>
+<li><a href="2927.html">#2927 laspy 直接改 header.scales 后原有编码含义改变 | Use change_scaling to update stored values consistently</a></li>
+<li><a href="2926.html">#2926 laspy 大写 X 和小写 x 数值不同 | Raw LAS integer dimensions differ from scaled views</a></li>
+</ul></section>
+<section id="issues-2951"><h2>STAC、PySTAC 与 GeoParquet：目录元数据（25）</h2><ul class="entries">
+<li><a href="2975.html">#2975 GeoPandas to_parquet 默认 WKB 与 GeoArrow 兼容性不同 | Pin encoding supported by downstream readers</a></li>
+<li><a href="2974.html">#2974 GeoPandas read_parquet 省略 primary geometry 后活动几何自动切换 | Verify the selected active geometry after partial reads</a></li>
+<li><a href="2973.html">#2973 GeoPandas read_parquet 只选择普通字段报 ValueError | Nonspatial reads should use pandas</a></li>
+<li><a href="2972.html">#2972 GeoParquet bbox 行值与 geometry null 不一致 | Row bounds exist iff row geometry exists</a></li>
+<li><a href="2971.html">#2971 GeoParquet covering.bbox 不是文件级 bbox | Per-row covering metadata references actual schema paths</a></li>
+<li><a href="2970.html">#2970 GeoParquet 1.1 geometry 放在业务 struct 子字段不符合规范 | Geometry columns must be top-level</a></li>
+<li><a href="2969.html">#2969 GeoParquet 1.1 原生 point 编码内部坐标 null 不允许 | Nulls belong to the outer geometry container</a></li>
+<li><a href="2968.html">#2968 GeoParquet 1.1 WKB 列的 M 坐标不受规范支持 | Do not assume every WKB variant fits GeoParquet</a></li>
+<li><a href="2967.html">#2967 GeoParquet geometry_types 不能把 Polygon 和 MultiPolygon 合并成一项 | The list must describe all actual geometry types</a></li>
+<li><a href="2966.html">#2966 GeoParquet crs 字段用 EPSG 字符串导致 schema 不匹配 | Non-null CRS metadata uses PROJJSON objects</a></li>
+<li><a href="2965.html">#2965 GeoParquet crs 缺字段与显式 null 含义不同 | An absent CRS defaults to CRS84; null means unknown</a></li>
+<li><a href="2964.html">#2964 GeoParquet 文件有 WKB 列但缺少 geo metadata | A generic Parquet binary column is not automatically GeoParquet</a></li>
+<li><a href="2963.html">#2963 PySTAC 自包含目录没有 self link 不是元数据损坏 | Self-contained serialization omits self links by design</a></li>
+<li><a href="2962.html">#2962 PySTAC normalize_hrefs 后只保存 JSON，资源路径仍不完整 | Separate metadata link normalization from moving asset files</a></li>
+<li><a href="2961.html">#2961 STAC summaries 中数组属性误做嵌套数组集合 | Summarize distinct elements across Item arrays</a></li>
+<li><a href="2960.html">#2960 STAC Collection license=&#x27;other&#x27; 无许可链接不能误判为开放 | Preserve explicit license reference</a></li>
+<li><a href="2959.html">#2959 STAC Collection item_assets 模板属性不自动继承到 Item 资产 | Describe properties on the actual Item asset too</a></li>
+<li><a href="2958.html">#2958 STAC Collection item_assets 不是每个 Item 都有同一附件 | Item-asset definitions describe a union of possible assets</a></li>
+<li><a href="2957.html">#2957 STAC Collection 多个时间段第一段不是整体范围 | Extent arrays put the overall interval first</a></li>
+<li><a href="2956.html">#2956 STAC Catalog 扩展字段宣告不能从所有子项复制 | Extension declaration is scoped to the current object</a></li>
+<li><a href="2955.html">#2955 STAC Item 把多个 geometry 直接包装成 GeometryCollection 导致拒绝 | GeometryCollection is not a permitted Item footprint type</a></li>
+<li><a href="2954.html">#2954 STAC Item 有 collection 字段却缺回链 | Collection membership needs both ID and relation link</a></li>
+<li><a href="2953.html">#2953 STAC 跨 Collection 合并时相同 Item.id 覆盖 | Scope item identity by collection and ID</a></li>
+<li><a href="2952.html">#2952 STAC Item datetime=null 缺少 start/end 不能通过 | An interval is required for a null representative datetime</a></li>
+<li><a href="2951.html">#2951 STAC Item geometry=null 时仍附 bbox 导致校验不通过 | A null footprint prohibits bbox</a></li>
+</ul></section>
+<section id="issues-2976"><h2>GeoServer、WMS、WFS 与 OGC API Features（25）</h2><ul class="entries">
+<li><a href="3000.html">#3000 OGC API Features next 链接不保证固定 offset：本地模拟分页需保持链接不透明 / Treat continuation links as opaque</a></li>
+<li><a href="2999.html">#2999 OGC API Features alternate 链接媒体类型：不要将所有表示都按 GeoJSON 解析 / Use link media type to select representation</a></li>
+<li><a href="2998.html">#2998 OGC API Features numberReturned 是当前响应数量而非总体 / Distinguish returned count from matching total</a></li>
+<li><a href="2997.html">#2997 OGC API Features numberMatched 缺失不是零匹配 / Missing count means unknown, not zero</a></li>
+<li><a href="2996.html">#2996 OGC API Features conformance 声明不等于支持所有扩展 / Inspect conformance declarations</a></li>
+<li><a href="2995.html">#2995 WFS GeoJSON id_policy 可能省略顶层 id：属性主键不能被静默替代 / Account for optional feature IDs</a></li>
+<li><a href="2994.html">#2994 WFS 可用输出格式因服务而异：客户端把所有扩展格式写死 / Check advertised WFS formats</a></li>
+<li><a href="2993.html">#2993 WFS Shapefile 列名缩短：按原长名读取导出属性失败 / Preserve an attribute name crosswalk</a></li>
+<li><a href="2992.html">#2992 WFS shape-zip 导出可能分出多个几何类型文件：只读取第一个 SHP 会漏数据 / Inspect all expected members of shape-zip</a></li>
+<li><a href="2991.html">#2991 WFS XML 字段名不合法：数据列名可读取但无法生成有效 XML / Check XML-compatible field names</a></li>
+<li><a href="2990.html">#2990 WFS DescribeFeatureType 与 GetFeature 不是同一资源：schema 被误当实际记录 / Separate schema discovery from feature content</a></li>
+<li><a href="2989.html">#2989 WFS typeName 与 typeNames：版本字段拼写问题导致空结果误判 / Validate feature-type request vocabulary</a></li>
+<li><a href="2988.html">#2988 WFS 2.0 count 与旧版 maxFeatures：配置字段沿用导致分页限制错误 / Version-specific response-size parameter</a></li>
+<li><a href="2987.html">#2987 WFS 版本改变默认 GML 版本：同一 XML 解析器找不到要素节点 / Check default GML version</a></li>
+<li><a href="2986.html">#2986 WMS 异常可用非正常地图载荷表示：不能只判断 HTTP 200 / Validate service exceptions independently of status code</a></li>
+<li><a href="2985.html">#2985 WMS 输出像素宽高不等于显示比例：固定缩略图缓存写错尺寸 / Validate returned raster dimensions</a></li>
+<li><a href="2984.html">#2984 WMS GetFeatureInfo 的 INFO_FORMAT 与地图 FORMAT 不同 / Separate feature-info and map output format settings</a></li>
+<li><a href="2983.html">#2983 WMS 1.1.1 与 1.3.0 参数名称不同：旧客户端复用请求配置失败 / Version-aware WMS parameter validation</a></li>
+<li><a href="2982.html">#2982 GeoServer WMS capabilities 根 Layer 不一定是统一容器 / Do not require a synthetic root Layer wrapper</a></li>
+<li><a href="2981.html">#2981 WMS GetCapabilities 返回服务描述而非地图像素 / Separate capabilities metadata from image payloads</a></li>
+<li><a href="2980.html">#2980 WMS 文件名建议不是编码选项：Content-Disposition 不能改变实际文件格式 / Filename is not an encoder setting</a></li>
+<li><a href="2979.html">#2979 WMS OpenLayers 输出是 HTML：保存为 PNG 后图像库报格式错误 / OpenLayers preview is HTML</a></li>
+<li><a href="2978.html">#2978 GeoServer WMS TIFF 与 GeoTIFF：图像能打开但空间参考没有随文件导出 / TIFF is not automatically GeoTIFF</a></li>
+<li><a href="2977.html">#2977 WMS 混合 JPEG-PNG 输出：按声明请求格式强制解码导致透明图像失败 / Decode the actual mixed JPEG-PNG response</a></li>
+<li><a href="2976.html">#2976 GeoServer WMS 请求 PNG8 颜色数减少 | PNG8 uses a quantized 256-color palette</a></li>
+</ul></section></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

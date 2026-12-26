@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL GeoTIFF 读出的坐标与内部标签不一致：外部 PAM 元数据优先级 / Georeferencing source precedence | AI知道</title><meta name="description" content="Issue #2701 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL GeoTIFF 读出的坐标与内部标签不一致：外部 PAM 元数据优先级 / Georeferencing source precedence"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2701.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL GeoTIFF 读出的坐标与内部标签不一致：外部 PAM 元数据优先级 / Georeferencing source precedence</h1><p class="meta">Issue #2701 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2701">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2701">
+<!-- AIK-DOC:GEO-GDALR-001 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一个普通环境专题图内含地理变换，但搬到有旧 .aux.xml 的目录读取变成另一组位置。</p>
+<p>An environmental test raster reads unexpected georeferencing when an older auxiliary metadata file is present.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL GTiff官方稳定版文档；合成小栅格与本地元数据，非真实测绘、航行、资源开采或安全用途。</p>
+<p>GDAL stable GTiff documentation; local synthetic rasters and metadata, no operational surveying or navigation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核对GDAL_GEOREF_SOURCES或GEOREF_SOURCES open option。默认优先级可能让PAM覆盖内部标签。先读回各元数据来源，并在复制的测试文件上明确 INTERNAL 等来源作对照；不要盲删外部元数据或改真实坐标。</p>
+<p>Inspect GDAL's configured georeferencing source priorities and compare the intended internal source against auxiliary metadata in a disposable fixture. Do not delete source metadata blindly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建无实际地点的2×2栅格，内部变换和合成辅助变换不同；分别默认与INTERNAL读取范围，预期能区分来源，记录完整选项。</p>
+<p>Create a 2-by-2 synthetic raster with distinct internal and auxiliary transforms, compare default and INTERNAL-only reads, and record the chosen configuration.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/drivers/raster/gtiff.html#georeferencing">GDAL GTiff georeferencing</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

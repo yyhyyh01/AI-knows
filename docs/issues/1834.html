@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 老作业可读，换应用后 PATCH 却拒绝：检查开发项目关联 | Classroom coursework edits depend on project association | AI知道</title><meta name="description" content="Issue #1834 · AI教育 · 应用集成与权限 · 有文档依据，本站未实测 · Google Classroom 老作业可读，换应用后 PATCH 却拒绝：检查开发项目关联 | Classroom coursework edits depend on project association"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1834.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 老作业可读，换应用后 PATCH 却拒绝：检查开发项目关联 | Classroom coursework edits depend on project association</h1><p class="meta">Issue #1834 · AI教育 · 应用集成与权限</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1834">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1834">
+<!-- AIK-DOC:EDU-GCLASSROOM-PATCH-DEVELOPER-PROJECT-ASSOCIATION -->
+<p>AI教育 · 应用集成与权限</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>迁移教学工具后，教师可读旧 CourseWork，使用新应用尝试更新同一条却被服务拒绝。仅扩大用户 OAuth 权限也不解决开发项目不匹配。</p>
+<p>Following a tool migration, an authorized teacher can read existing coursework but the new application cannot update it. Broader user OAuth scopes do not solve a project-association mismatch.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 CourseWork.patch，涉及原 OAuth client 的 Developer Console project 或该条目 add-on attachment 的合法关联。</p>
+<p>Google Classroom API v1 CourseWork.patch with the authorized association to the originating developer project or an associated add-on attachment.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先核查课程权限、创建来源和 <code>associatedWithDeveloper</code>。读得到资源不意味着新项目可写；接口有对应开发项目关联限制。合法迁移应由原所有者使用符合接口要求的项目或 Classroom UI 执行授权修改，不共享旧凭据、不试着伪造关联，无法迁移时保持只读并报告。</p>
+<p>Check role, creation source, and <code>associatedWithDeveloper</code>. Visibility does not make the new project a permitted editor. Honor the documented developer-association requirement: use the authorized originating project or the Classroom UI through its proper owner, never share credentials or fabricate an association. Keep unsupported migrations read-only.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在离线模拟中建立原项目关联为 A 的旧作业，A 的已授权编辑通过；B 的只读允许但写计划被阻断。验证 B 未修改该作业、未触发重复创建，错误保留给负责人。</p>
+<p>Mock coursework belonging to project A. An authorized A edit succeeds; B can read but its write plan is blocked. Confirm B changes no data, creates no duplicate, and preserves the error for the owner.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork/patch">Google Classroom API：CourseWork.patch project requirement</a></li>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork">Google Classroom API：associatedWithDeveloper</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

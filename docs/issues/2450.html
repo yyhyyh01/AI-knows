@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit View Template controls selected view parameters / 模板控制视图参数不能按普通实例参数覆盖 | AI知道</title><meta name="description" content="Issue #2450 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit View Template controls selected view parameters / 模板控制视图参数不能按普通实例参数覆盖"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2450.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit View Template controls selected view parameters / 模板控制视图参数不能按普通实例参数覆盖</h1><p class="meta">Issue #2450 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2450">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2450">
+<!-- AIK-DOC:AEC-REVIT-025 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自动设置展陈图某显示参数失败或被模板重新控制，脚本认为视图不可写。</p>
+<p>A documentation add-in edits a display-view parameter but it is controlled by a view template and cannot be changed as expected.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>View Template 是可控制视图参数的特殊View；GetTemplateParameterIds 和非受控参数集合提供控制范围检查。先看是否由模板控制、确切影响哪些视图；不要未经授权解除模板或全局修改。仅合成文档图显示配置。</p>
+<p>A view template is a special View controlling selected parameters. Check template-controlled and noncontrolled parameter IDs and actual affected views. Do not detach or globally edit a template without explicit authorization; this concerns synthetic presentation settings only.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟可视化参数P受Template T控制、Q不受控，局部更新P提示模板控制并停止；Q仍需适用写权限检查。</p>
+<p>Mock P controlled by template T and Q not controlled. P edit reports the control and stops; Q undergoes ordinary permission checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2024/ENU/Revit-API/files/Revit_API_Developers_Guide/Basic_Interaction_with_Revit_Elements/Views/Revit_API_Revit_API_Developers_Guide_Basic_Interaction_with_Revit_Elements_Views_View_Templates_html.html">View Templates (documented Revit 2024 guide)</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

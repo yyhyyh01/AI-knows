@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathJax 题库中的 $x+1$ 没排版：单美元符默认不是行内数学界符 | MathJax inline dollar delimiters are opt-in | AI知道</title><meta name="description" content="Issue #1849 · AI教育 · 数学题与文本编排 · 有文档依据，本站未实测 · MathJax 题库中的 $x+1$ 没排版：单美元符默认不是行内数学界符 | MathJax inline dollar delimiters are opt-in"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1849.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>MathJax 题库中的 $x+1$ 没排版：单美元符默认不是行内数学界符 | MathJax inline dollar delimiters are opt-in</h1><p class="meta">Issue #1849 · AI教育 · 数学题与文本编排</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1849">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1849">
+<!-- AIK-DOC:EDU-MATHJAX-TEX-SINGLE-DOLLAR-DELIMITER -->
+<p>AI教育 · 数学题与文本编排</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程从某 Markdown 编辑器导出，插入 <code>$x+1$</code> 后浏览器原样显示；相邻的 <code>\(x+1\)</code> 却正常。若贸然开美元符，价格说明文字也可能被当数学。</p>
+<p>A lesson exported from a Markdown editor displays <code>$x+1$</code> literally, while a nearby <code>\(x+1\)</code> renders. Enabling dollar delimiters indiscriminately can then misinterpret currency text.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MathJax TeX 输入处理，未专门启用单美元符行内定界；教材同时包含数学与普通价格文字。</p>
+<p>MathJax TeX input with no explicit single-dollar inline configuration, in a lesson mixing mathematics and ordinary currency text.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认单美元符并非行内 TeX 界符。优先在你自己的教材生成器规范输出 <code>\(...\)</code>，不要全站盲替换 <code>$</code>。确需支持原有美元符数学时，按文档在加载前显式添加界符，并处理真正的文字美元符；用正文与公式混合样本验收。</p>
+<p>Single dollar signs are not default inline TeX delimiters. Prefer emitting <code>\(...\)</code> from your own content generator rather than globally replacing <code>$</code>. When existing dollar-delimited math must be supported, configure those delimiters explicitly before loading and handle literal currency signs. Test mixed prose and math.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用虚拟课件一句“价格 $3，另收 $2”，另有 <code>\(2+3=5\)</code>。预期价格保留文字、数学排版；再建显式开启美元界符的测试版，确认 <code>$x+1$</code> 正常且已按该配置正确转义的货币符号仍为文字。</p>
+<p>Use a test lesson with the prose “Price $3 plus $2” and <code>\(2+3=5\)</code>. Expect plain currency and rendered math. In a separately configured dollar-delimiter build, verify <code>$x+1$</code> works while properly escaped currency remains text.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.mathjax.org/en/latest/input/tex/delimiters.html">MathJax documentation：TeX and LaTeX math delimiters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

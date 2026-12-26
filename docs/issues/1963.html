@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 多选空提交的状态和开关有关：allow-blank 区分无效与答错 | Model blank responses independently from wrong choices | AI知道</title><meta name="description" content="Issue #1963 · AI教育 · 题目提交验证 · 有文档依据，本站未实测 · PrairieLearn 多选空提交的状态和开关有关：allow-blank 区分无效与答错 | Model blank responses independently from wrong choices"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1963.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 多选空提交的状态和开关有关：allow-blank 区分无效与答错 | Model blank responses independently from wrong choices</h1><p class="meta">Issue #1963 · AI教育 · 题目提交验证</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1963">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1963">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-MULTIPLE-CHOICE-ALLOW-BLANK -->
+<p>AI教育 · 题目提交验证</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>测试选择题不选任何选项时，一种配置报无效，另一种却标错误；报告混用二者。</p>
+<p>A test choice item marks an empty response invalid in one configuration and incorrect in another; an analytics report merges those states.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn pl-multiple-choice allow-blank，教师自编练习。</p>
+<p>PrairieLearn pl-multiple-choice allow-blank on authored practice items.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按课程批准的空响应规则，allow-blank=true 时空响应标错误而非无效；不允许时遵循无效状态。保留正常答错与空无效的区别，不自动修改真实测验尝试规则。</p>
+<p>Follow the approved policy: true marks an empty response incorrect rather than invalid; the disallowed case is separate. Do not alter live assessment attempt rules.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒两个相同题目只改 allow-blank，送入相同空输入，核对不同响应状态；合法但选错的测试选项仍正常评分。</p>
+<p>Compare two sandbox items differing only in allow-blank. Verify distinct empty-response states and normal grading of a chosen incorrect option.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/elements/pl-multiple-choice/">PrairieLearn：pl-multiple-choice allow-blank</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

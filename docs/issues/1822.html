@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 普通题能晚交，手填截止的 ORA 不吃宽限期 | Manual ORA deadlines do not inherit course grace | AI知道</title><meta name="description" content="Issue #1822 · AI教育 · 评审截止时间 · 有文档依据，本站未实测 · Open edX 普通题能晚交，手填截止的 ORA 不吃宽限期 | Manual ORA deadlines do not inherit course grace"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1822.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 普通题能晚交，手填截止的 ORA 不吃宽限期 | Manual ORA deadlines do not inherit course grace</h1><p class="meta">Issue #1822 · AI教育 · 评审截止时间</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1822">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1822">
+<!-- AIK-DOC:EDU-OPENEDX-ORA-MANUAL-DEADLINES-IGNORE-GRACE -->
+<p>AI教育 · 评审截止时间</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学团队给全课设了宽限和某名学员延时。普通作业显示延后，但开放作答 ORA 的提交阶段仍按原截止封住。</p>
+<p>A course grace period and learner-specific extension affect ordinary work, but an Open Response Assessment submission still closes at the original time.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX Verawood 的 ORA，Date configuration 为手工填写各阶段日期；受支持的设置以实施站点版本为准。</p>
+<p>Open edX Verawood ORA using manually configured stage dates. Confirm feature availability in the site's release.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先看 ORA 的日期模式。手工阶段日期不接收课程宽限或个人延期。如果这项教学安排确实需要继承延期，可在沙盒验证 Match deadlines to the subsection due date；它会让各阶段用同一截止，不能再假定有互评缓冲。若须保留错开的各阶段日期，按课程授权单独调整，明确提示哪个阶段到期。</p>
+<p>Inspect the ORA deadline mode. Manually scheduled stages do not inherit course grace or individual extensions. If extensions are required, verify Match deadlines to the subsection due date in a sandbox. It gives all stages the same deadline, so it removes the usual peer review buffer. If staggered stage dates are needed, make separately authorized course changes and label each stage's deadline.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟课程使用同一天 UTC+0 截止和模拟宽限，用同一个合成学员，在原截止后、宽限内对照手工日期 ORA 和采用小节截止的 ORA。预期前者按手工时间关闭，后者按已确认适用的宽限行为核对，并检查提交与互评是否共享截止。</p>
+<p>In a sandbox, use UTC timestamps and a test grace period. With the same synthetic learner, compare manual dates against subsection dates after the original deadline but within grace. Expect the manual stage to close at its explicit time; verify the subsection-driven ORA's grace behavior and whether submission and peer assessment now share a deadline.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/release-verawood/educators/how-tos/course_development/exercise_tools/CreateORAAssignment.html">Open edX Verawood：Create an Open Response Assessment Assignment，Dates configuration</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

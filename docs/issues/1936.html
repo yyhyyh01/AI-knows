@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 本机模板 logo 正常，分享牌组却丢图片：模板专用媒体要按规范命名 | Include template media in deck exports | AI知道</title><meta name="description" content="Issue #1936 · AI教育 · 教材卡片媒体交付 · 有文档依据，本站未实测 · Anki 本机模板 logo 正常，分享牌组却丢图片：模板专用媒体要按规范命名 | Include template media in deck exports"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1936.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 本机模板 logo 正常，分享牌组却丢图片：模板专用媒体要按规范命名 | Include template media in deck exports</h1><p class="meta">Issue #1936 · AI教育 · 教材卡片媒体交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1936">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1936">
+<!-- AIK-DOC:EDU-ANKI-TEMPLATE-STATIC-MEDIA-UNDERSCORE-EXPORT -->
+<p>AI教育 · 教材卡片媒体交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自编词卡模板引用静态 logo，作者端存在该图片，但接收者导入演示包后缺图；资源仅由模板引用而非笔记字段。</p>
+<p>A custom card template displays a static logo locally, yet the shared demonstration deck lacks it. This asset is referenced only by the template, not by individual notes.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop 模板使用自己拥有且可再分发的静态图片，导出含媒体的牌组。</p>
+<p>Anki Desktop template referencing an owned, redistributable static image in a media-inclusive deck export.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>模板专用静态资源按手册以 <code>_</code> 起始文件名，例如 <code>_demo-logo.png</code>，模板匹配精确路径，并包含媒体导出。确认图像确有授权，安装到独立 profile 回读可见后再交付；不能用作者端缓存当验收。</p>
+<p>Use the documented leading underscore for template-only assets, keep the template reference exact, and include media during export. Use authorized imagery and verify a clean import rather than trusting the author's local cache.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用原创纯色测试 logo 引用 <code>_demo-logo.png</code> 导出，然后在新的测试 profile 导入，断言文件随包可用、卡片渲染显示；清洁环境测试不依赖作者原媒体目录。</p>
+<p>Reference an original test logo as <code>_demo-logo.png</code>, export with media, and import into a fresh sandbox profile. Confirm the resource arrives and renders without depending on the origin media folder.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/templates/fields">Anki Manual：Field Replacements, static template media</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

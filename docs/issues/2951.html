@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STAC Item geometry=null 时仍附 bbox 导致校验不通过 | A null footprint prohibits bbox | AI知道</title><meta name="description" content="Issue #2951 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · STAC Item geometry=null 时仍附 bbox 导致校验不通过 | A null footprint prohibits bbox"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2951.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>STAC Item geometry=null 时仍附 bbox 导致校验不通过 | A null footprint prohibits bbox</h1><p class="meta">Issue #2951 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2951">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2951">
+<!-- AIK-DOC:GEO-CAT-001 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚构资料条目未知覆盖范围，用 geometry=null 并保留 bbox:[] 后校验失败。</p>
+<p>A fictional item with unknown footprint fails validation when it contains geometry=null and bbox: [].</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STAC Item 1.1.0 规范，离线人工目录，不读取真实位置或受保护资源。</p>
+<p>STAC Item 1.1.0, offline artificial catalog only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Item 的 geometry 字段必须存在，但允许 null。仅当 geometry 有实际值时 bbox 必须存在；geometry=null 时 bbox 不允许出现。未知范围不要填空框或假坐标，保留未知状态。</p>
+<p>The geometry field is mandatory but can be null. bbox is required for nonnull geometry and forbidden for null geometry. Preserve unknown extent rather than inserting an empty array or fabricated coordinates.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造两个其余字段一致的人工 Item：geometry=null 且不设 bbox，以及 geometry=null、bbox=[]。依据 1.1.0 schema，预期仅第一份通过此约束。</p>
+<p>Construct two otherwise equal artificial Items: geometry=null without bbox, and geometry=null with bbox=[]. Only the former should satisfy the 1.1.0 rule.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/radiantearth/stac-spec/blob/v1.1.0/item-spec/item-spec.md">STAC 1.1.0 Item specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

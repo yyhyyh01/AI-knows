@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ogr2ogr 添加 Z 属性字段后丢失原高程含义：zfield显式赋值 / An attribute-to-Z transfer is not a coordinate transformation | AI知道</title><meta name="description" content="Issue #2749 · AI地理与资源工程 · 矢量地图与空间数据交换 · 有文档依据，本站未实测 · ogr2ogr 添加 Z 属性字段后丢失原高程含义：zfield显式赋值 / An attribute-to-Z transfer is not a coordinate transformation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2749.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>ogr2ogr 添加 Z 属性字段后丢失原高程含义：zfield显式赋值 / An attribute-to-Z transfer is not a coordinate transformation</h1><p class="meta">Issue #2749 · AI地理与资源工程 · 矢量地图与空间数据交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2749">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2749">
+<!-- AIK-DOC:GEO-OGR-024 -->
+<p>AI地理与资源工程 · 矢量地图与空间数据交换 / Vector map and spatial data interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>给测试展示点指定高度字段后，输出Z改变，程序称完成高程基准转换。</p>
+<p>Filling Z from an attribute is mislabeled as a vertical coordinate-system conversion.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版及相应矢量驱动，记录版本与能力；合成环境地图/数据表，不涉及真实位置定位、航行、开采或安全用途。</p>
+<p>GDAL stable and appropriate vector driver; record versions/capabilities, use synthetic environmental-map records only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>-zfield只用指定字段填充几何Z。来源值含义及单位必须明确；不因填入Z就声称完成高程基准或实测验证。源几何与属性保留。</p>
+<p>Use zfield only to populate coordinates from known attribute values; it does not establish a vertical datum transformation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成无真实地点的XY点及值3、5，指定该字段后验收Z分别3、5，报告仅是字段赋值。</p>
+<p>Use synthetic XY points with attributes 3 and 5; verify assigned Z values, labeling the operation as attribute transfer only.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/ogr2ogr.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

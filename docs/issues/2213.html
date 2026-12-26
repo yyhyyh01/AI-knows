@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay variation pivot aspect must be enabled for variations / 普通商品属性不一定能做变体轴 | AI知道</title><meta name="description" content="Issue #2213 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay variation pivot aspect must be enabled for variations / 普通商品属性不一定能做变体轴"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2213.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay variation pivot aspect must be enabled for variations / 普通商品属性不一定能做变体轴</h1><p class="meta">Issue #2213 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2213">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2213">
+<!-- AIK-DOC:ECOM-EBAY-013 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>分类资料中存在某属性，构建器把它任意加入 variesBy，导致 Disabled as variant。</p>
+<p>A catalog builder adds an ordinary category attribute to variesBy solely because it exists, triggering Disabled as variant.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>查询目标市场叶分类 getItemAspectsForCategory，仅将 aspectEnabledForVariations=true 的适用属性作为变体轴。其他描述属性可以按分类要求存放于商品资料，但不要用来组织变体。分类和能力需要按实际元数据核实。</p>
+<p>Consult getItemAspectsForCategory for the target marketplace leaf. Only a suitable aspect with aspectEnabledForVariations=true may become a pivot. Ordinary descriptive aspects remain product attributes as needed rather than defining variations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成元数据 Color=true、Material=false；候选组以 Material 为变体轴时拦截，以 Color 为轴仅通过此项检查。</p>
+<p>Mock metadata Color=true and Material=false. Reject Material as a variation axis; Color passes this specific check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/inventory-error-details.html">Variation aspect flags</a></li>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/metadata/sell-categories.html">Category discovery</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

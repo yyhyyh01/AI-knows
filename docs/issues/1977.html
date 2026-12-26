@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster 解压正常但导入找不到 manifest：CSV 文件被套在目录里 | ZIP members must be at the root | AI知道</title><meta name="description" content="Issue #1977 · AI教育 · SIS/LMS 数据封装 · 有文档依据，本站未实测 · OneRoster 解压正常但导入找不到 manifest：CSV 文件被套在目录里 | ZIP members must be at the root"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1977.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster 解压正常但导入找不到 manifest：CSV 文件被套在目录里 | ZIP members must be at the root</h1><p class="meta">Issue #1977 · AI教育 · SIS/LMS 数据封装</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1977">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1977">
+<!-- AIK-DOC:EDU-ONEROSTER-ZIP-FLAT-ROOT -->
+<p>AI教育 · SIS/LMS 数据封装</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>ZIP 解压后能看到 CSV 文件，但导入器报 manifest 缺失，文件实际位于 export/ 下。</p>
+<p>An apparently complete archive fails because its CSV members are nested in an export folder.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster 1.2 CSV 文件交换。</p>
+<p>OneRoster 1.2 CSV archive exchange.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>查看 ZIP 成员路径，不只看解压后的目录树。规范要求交换文件直接位于 ZIP 根层。重打包已授权的原始 CSV，不改正文或编码。</p>
+<p>Inspect ZIP member paths rather than the extracted view. Repackage the same authorized CSV files at the archive root.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成同样的文件两份：manifest.csv 与 export/manifest.csv 两种路径；前者进入内容校验，后者应被结构预检指出。</p>
+<p>Build identical mock data with root versus nested member paths. The root form reaches content checks; the nested form fails structural validation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §2.2</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

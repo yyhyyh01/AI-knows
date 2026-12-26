@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google single-page ProductGroup canonical differs from multi-page variants / 单页组与多页变体的canonical规则不同 | AI知道</title><meta name="description" content="Issue #2257 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google single-page ProductGroup canonical differs from multi-page variants / 单页组与多页变体的canonical规则不同"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2257.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google single-page ProductGroup canonical differs from multi-page variants / 单页组与多页变体的canonical规则不同</h1><p class="meta">Issue #2257 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2257">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2257">
+<!-- AIK-DOC:ECOM-STRUCT-007 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>模板对所有变体页面统一设置一个 canonical，无法区分实际上多页各自重要的产品详情页。</p>
+<p>A template imposes one canonical URL on every variant page even where the variants occupy equally important separate pages.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>单页可选规格网站应为总体 ProductGroup 设置一个 distinct canonical（通常基础页）；多页产品变体没有一个代表全部的单一 group canonical，官方这条规则不适用。先识别真实页面架构再制定 canonical，不强行合并不同内容。</p>
+<p>A single-page variant selector should have one distinct canonical representing the overall ProductGroup, usually the base URL. The guide does not apply that group-canonical rule to equally important multi-page variants. Identify the real page architecture before choosing canonical relationships.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构单页 /coat?color=red/blue 均属于 /coat，检查组规范URL唯一；另两个独立详情页标为多页，不自动套用该组canonical规则。</p>
+<p>Mock a single-page /coat with parameter-selected red/blue variants and one group canonical. Two genuinely independent variant detail pages are classified multi-page and do not automatically receive that group rule.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">Canonical rules for variants</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

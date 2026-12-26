@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoServer WMS capabilities 根 Layer 不一定是统一容器 / Do not require a synthetic root Layer wrapper | AI知道</title><meta name="description" content="Issue #2982 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · GeoServer WMS capabilities 根 Layer 不一定是统一容器 / Do not require a synthetic root Layer wrapper"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2982.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoServer WMS capabilities 根 Layer 不一定是统一容器 / Do not require a synthetic root Layer wrapper</h1><p class="meta">Issue #2982 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2982">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2982">
+<!-- AIK-DOC:GEO-OGC-007 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>解析器硬编码跳过第一层 Layer；当服务没有额外总根层时，一个数据层被漏掉。</p>
+<p>A parser always skips the top Layer, so a named dataset can disappear when the optional wrapper is absent.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>根层配置可影响层级表示。读取实际 XML 层树，区别可命名层与组织节点，不靠固定深度决定是否为数据层。</p>
+<p>Root-layer options can affect the hierarchy. Walk the actual layer tree and distinguish named layers from organizational nodes without relying on depth.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两份 XML，一份含无名容器，另一份直接含命名层。抽取器应都保留该命名层且不增加虚构数据层。</p>
+<p>Use two XML fixtures, one with an unnamed wrapper and one with a named top layer. Extraction retains the named layer without introducing a fake one.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.geoserver.org/main/en/user/services/wms/vendor.html">GeoServer official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

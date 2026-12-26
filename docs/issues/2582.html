@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 路径末段丢失而文件仍能显示：d 语法需验证 / Malformed path can render only a valid prefix | AI知道</title><meta name="description" content="Issue #2582 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 路径末段丢失而文件仍能显示：d 语法需验证 / Malformed path can render only a valid prefix"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2582.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 路径末段丢失而文件仍能显示：d 语法需验证 / Malformed path can render only a valid prefix</h1><p class="meta">Issue #2582 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2582">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2582">
+<!-- AIK-DOC:AEC-SVG-007 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导出装饰线时语法缺参数，浏览器仍显示前半段，流程误报成功。</p>
+<p>A malformed path renders its earlier segments, making a partial drawing look successful.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>验证 d 字符串是否符合路径命令文法，并检查实际几何终点与预期命令数；SVG错误处理可能绘制可解析部分，不以SVG文件能打开判断完整。</p>
+<p>Validate path grammar and expected geometry rather than treating any rendered pixels as proof of complete path data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 M0,0 L10,0 L10 与完整修正路径比较，检查错误尾段以及验收预期终点是否存在。</p>
+<p>Compare a path with an incomplete final line command against a corrected fixture and check the expected endpoint.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/paths.html#PathDataErrorHandling">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

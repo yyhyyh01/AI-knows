@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 读取 UInt16 到Byte缓冲区出现饱和而非比例压缩 / RasterIO type conversion does not rescale the range | AI知道</title><meta name="description" content="Issue #2713 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL 读取 UInt16 到Byte缓冲区出现饱和而非比例压缩 / RasterIO type conversion does not rescale the range"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2713.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL 读取 UInt16 到Byte缓冲区出现饱和而非比例压缩 / RasterIO type conversion does not rescale the range</h1><p class="meta">Issue #2713 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2713">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2713">
+<!-- AIK-DOC:GEO-GDALR-013 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>原始栅格0–1000读取成8bit预览后高值都为255，以为采样会自动拉伸。</p>
+<p>Reading a 16-bit environmental variable into a byte buffer collapses high values to 255.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>RasterIO类型转换超输出范围时限制到合法值，并不自动把源值域重新映射。分析保留原类型；可视化另行明确缩放并保留原数据。</p>
+<p>Keep native sample precision for analysis; use a separate explicitly scaled visualization product rather than relying on buffer conversion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成[0,100,300,1000]的UInt16，读取原类型和Byte，Byte高值应饱和；显式预览映射对照不同。</p>
+<p>Read [0,100,300,1000] as UInt16 and byte; compare saturation to a separately specified visualization scale.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/tutorials/raster_api_tut.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

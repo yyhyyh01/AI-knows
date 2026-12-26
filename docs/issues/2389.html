@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify cart/update.js may add an absent variant when changing intended existing line / 编辑现有购物车数量不应误生成新行 | AI知道</title><meta name="description" content="Issue #2389 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify cart/update.js may add an absent variant when changing intended existing line / 编辑现有购物车数量不应误生成新行"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2389.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify cart/update.js may add an absent variant when changing intended existing line / 编辑现有购物车数量不应误生成新行</h1><p class="meta">Issue #2389 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2389">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2389">
+<!-- AIK-DOC:ECOM-THEME-014 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>只想修改已有行数量却使用 update.js 按 variant，若当前行已不存在，则可能新增一条。</p>
+<p>A quantity editor uses update.js by variant ID, so a stale selection may add a line that is no longer in the cart.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档明确 update.js 若 variant_id 不匹配当前行可能新增，多个匹配则改第一行；已有行单项变更用 change.js 和确认过的行标识。不要在找不到目标时隐式添加；通过 mock 测试错误分支，不实际操作购物车。</p>
+<p>update.js may add an absent variant, or update the first matching line. For a single existing line, use change.js with verified identity, and treat a missing target as an error rather than an implicit add. Test with mocked responses only.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟目标K不存在，变更计划必须停止并显示已失效，不生成add或variant-based update。</p>
+<p>Mock a missing cart line K. Stop the proposed change and show a stale selection; do not generate add or variant-based update.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/ajax/reference/cart">Cart update versus change</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

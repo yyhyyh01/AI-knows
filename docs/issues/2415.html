@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell representation context decides Body versus other representation purposes / 收集所有表示造成预览重叠 | AI知道</title><meta name="description" content="Issue #2415 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell representation context decides Body versus other representation purposes / 收集所有表示造成预览重叠"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2415.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell representation context decides Body versus other representation purposes / 收集所有表示造成预览重叠</h1><p class="meta">Issue #2415 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2415">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2415">
+<!-- AIK-DOC:AEC-IFC-015 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一家具对象含3D展示网格与2D轮廓，转换器将所有表示当同样的3D实体渲染，产生重复图形。</p>
+<p>An object has a 3D display mesh and a 2D outline; exporting all representations as 3D creates duplicate geometry.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>IFC 通过 Representation Context 区分不同用途的表示；若目标为3D家具展示，选择实际合适的目标 context（例如文档所述 Body/Model）。环境配置保留其他表示用于对应平面视图，不把全部几何合为同一显示。</p>
+<p>IFC representation contexts distinguish intended representation purposes. For an appropriate 3D furniture preview, choose the relevant Body/Model context and keep other representations for their intended views. Do not merge every representation indiscriminately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成对象含Body网格与Plan轮廓，3D预览只提取相应 Body，二维查看单独保留轮廓。</p>
+<p>Mock a Body mesh and a Plan outline. The 3D preview consumes Body only; 2D output retains the outline separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/ifcopenshell-python/geometry_creation.html">Representation contexts</a></li>
+<li><a href="https://docs.ifcopenshell.org/ifcopenshell/geometry_settings.html">Geometry context selection</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

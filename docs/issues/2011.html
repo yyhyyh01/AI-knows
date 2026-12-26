@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai LTI 作业已回传分数，Gradebook 仍为空：Assignments 尚未发布成绩 | LTI assignment scores require release | AI知道</title><meta name="description" content="Issue #2011 · AI教育 · LTI 成绩交付 · 有文档依据，本站未实测 · Sakai LTI 作业已回传分数，Gradebook 仍为空：Assignments 尚未发布成绩 | LTI assignment scores require release"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2011.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai LTI 作业已回传分数，Gradebook 仍为空：Assignments 尚未发布成绩 | LTI assignment scores require release</h1><p class="meta">Issue #2011 · AI教育 · LTI 成绩交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2011">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2011">
+<!-- AIK-DOC:EDU-SAKAI-LTI-ASSIGNMENT-GRADE-RELEASE -->
+<p>AI教育 · LTI 成绩交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>外部教学工具报告已经传入结果，Assignments 有分数但 Gradebook 未显示。</p>
+<p>An LTI assignment score is present in Assignments but still absent from the Gradebook.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai 25 测试课程，仅虚拟内容。</p>
+<p>Sakai 25 sandbox course with synthetic content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先核 LTI 项目是否配置为需评分并关联 Gradebook。Sakai 对经 Assignments 接入的 LTI 成绩还须在作业工具发布；按真实教师批准政策执行，不以重复回传解决。</p>
+<p>Check that the assignment is graded and linked to Gradebook, then inspect its release state. Sakai routes these LTI scores via assignment release; don't duplicate passback.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用模拟 LTI 测试分数，同一合成作业未发布时查看 gradebook，授权发布后再核对应条目；确保只修改测试课。</p>
+<p>Use a mock LTI score, compare before/after release in a test-only assignment, and check the associated Gradebook item.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/s/sakai_help/m/127913/l/1916895-how-do-i-grade-an-external-tool-lti-item">Sakai 25: External Tool (LTI) settings</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

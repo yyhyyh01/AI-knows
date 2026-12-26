@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoServer WMS 请求 PNG8 颜色数减少 | PNG8 uses a quantized 256-color palette | AI知道</title><meta name="description" content="Issue #2976 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · GeoServer WMS 请求 PNG8 颜色数减少 | PNG8 uses a quantized 256-color palette"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2976.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoServer WMS 请求 PNG8 颜色数减少 | PNG8 uses a quantized 256-color palette</h1><p class="meta">Issue #2976 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2976">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2976">
+<!-- AIK-DOC:GEO-OGC-001 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地虚构地图预览用 PNG8 时颜色变化，误以为源色表损坏。</p>
+<p>A local artificial map preview changes colors when exported as PNG8, leading to a mistaken source-color-table diagnosis.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer WMS 官方手册，离线合成响应或授权本地模拟服务；不调用第三方地图服务。</p>
+<p>GeoServer WMS official documentation; offline synthetic responses or an authorized local mock, no third-party map services.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>WMS 的 image/png8 输出会使用最多256色的调色板，与普通 PNG 的颜色容量不同。对颜色保真要求高的插图使用服务声明支持的非索引 PNG，并独立验证输出图像实际色表；不要按预览色判断数值。</p>
+<p>image/png8 quantizes to a palette of up to 256 colors, unlike ordinary PNG output. For color fidelity use a supported non-indexed PNG response and inspect the actual image palette; preview colors are not underlying values.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>本地合成一张超过256个颜色的渐变预览，比较模拟 PNG8 与普通 PNG 的色表及颜色变化，确认源数组没有被修改。</p>
+<p>Use an artificial gradient containing more than 256 colors; compare palette and color changes in local PNG8 and standard PNG fixture outputs, verifying the source array is untouched.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.geoserver.org/main/en/user/services/wms/outputformats.html">GeoServer WMS output formats</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce Inventory API is not channel aware / 多店库存批量修改可能跨频道影响商品 | AI知道</title><meta name="description" content="Issue #2364 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce Inventory API is not channel aware / 多店库存批量修改可能跨频道影响商品"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2364.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce Inventory API is not channel aware / 多店库存批量修改可能跨频道影响商品</h1><p class="meta">Issue #2364 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2364">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2364">
+<!-- AIK-DOC:ECOM-BC-014 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>集成给 storefront X 做库存标准化，Inventory API范围却包含不在X销售的商品。</p>
+<p>An inventory job intended for storefront X includes products not assigned to that channel because the inventory API is not channel-aware.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档明确 Inventory API 不按 channel 限定，批量操作会影响所包含的实际项目。先只读核对目标渠道商品分配与位置，并明确计划会影响共享库存/其他渠道；真实操作须匹配用户批准的范围。</p>
+<p>The Inventory API is not channel-aware; bulk changes affect included inventory items regardless of store assignment. First reconcile the approved channel's product assignments and locations, and disclose impact on shared stock/other channels. Limit any live action to approved scope.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成X允许A/B，Y独有C，生成X库存计划时C必须被拦；若A共享给Y，显示跨渠道影响待确认。</p>
+<p>Mock X assigned A/B and Y-only C. Exclude C from an X plan; if A is shared with Y, show shared-stock impact for review.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/catalog-and-inventory/inventory-adjustments">Inventory API channel scope</a></li>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/multi-storefront/api-guide">Channel assignment guide</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

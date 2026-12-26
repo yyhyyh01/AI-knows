@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK Units 输入缺单位直接 invalid，扣分树没有执行 | Unit syntax validation happens before scoring | AI知道</title><meta name="description" content="Issue #2065 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK Units 输入缺单位直接 invalid，扣分树没有执行 | Unit syntax validation happens before scoring"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2065.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK Units 输入缺单位直接 invalid，扣分树没有执行 | Unit syntax validation happens before scoring</h1><p class="meta">Issue #2065 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2065">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2065">
+<!-- AIK-DOC:EDU-STACK-UNIT-INPUT-VALIDATION-BEFORE-PRT -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者希望缺单位只扣部分分，但 Units 输入直接把无单位数字判无效，PRT 未进入。</p>
+<p>A Units input rejects a bare number during validation, preventing a desired partial-scoring tree from executing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方指出该类型不能把纯数字当有效输入再由树扣缺单位分。按题目意图选择合适且明确的输入/评定策略，必要时调整自制题结构并测试，避免承诺未经支持的部分评分。</p>
+<p>The documented Units input rejects a unitless numeric response before the tree. If the intended pedagogy differs, redesign the authorized mock input/assessment structure and test it.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在纯自编尺寸题预览带单位与不带单位的测试数字，核后者验证阶段状态与评分树未运行，不涉及真实成绩。</p>
+<p>Preview original mock dimensional values with and without units and confirm the latter fails validation before scoring.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/Topics/Units/">STACK Scientific Units</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

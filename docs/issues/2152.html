@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce CSV 迁移时把源店 ID 当新店产品 ID | Importer does not assign chosen IDs to new products | AI知道</title><meta name="description" content="Issue #2152 · AI电商与营销 · 电商跨店目录迁移 · 有文档依据，本站未实测 · WooCommerce CSV 迁移时把源店 ID 当新店产品 ID | Importer does not assign chosen IDs to new products"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2152.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce CSV 迁移时把源店 ID 当新店产品 ID | Importer does not assign chosen IDs to new products</h1><p class="meta">Issue #2152 · AI电商与营销 · 电商跨店目录迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2152">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2152">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-NEW-ID-CANNOT-ASSIGN -->
+<p>AI电商与营销 · 电商跨店目录迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成器保留源店数字 ID，尝试创建同ID新商品后目标没有按计划生成。</p>
+<p>A migration carries source-site IDs over and expects those exact IDs to be assigned to new products in the destination store.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core CSV 导入器（依实际版本），合成测试商品；只做预检，不写正式店铺。</p>
+<p>Version-matched WooCommerce core CSV importer with synthetic local catalog only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方 ID 列用于匹配既有商品，不能指定新商品内部ID。新增使用授权稳定业务 SKU/合规全球标识，并记录目标生成ID；跨店引用重映射。</p>
+<p>Use import IDs only to match existing destination records. For new products, keep approved stable business identifiers and record assigned destination IDs.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两店中同一个数字ID关联不同记录，预检拒绝直接跨店使用；用正确 SKU 映射目标并保存返回ID。</p>
+<p>Mock the same numeric ID in two distinct catalogs. Require a target-specific mapping rather than reusing the source ID.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce built-in CSV schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

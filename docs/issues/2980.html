@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WMS 文件名建议不是编码选项：Content-Disposition 不能改变实际文件格式 / Filename is not an encoder setting | AI知道</title><meta name="description" content="Issue #2980 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · WMS 文件名建议不是编码选项：Content-Disposition 不能改变实际文件格式 / Filename is not an encoder setting"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2980.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>WMS 文件名建议不是编码选项：Content-Disposition 不能改变实际文件格式 / Filename is not an encoder setting</h1><p class="meta">Issue #2980 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2980">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2980">
+<!-- AIK-DOC:GEO-OGC-005 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>改了响应建议名称和扩展名后，解析器仍报告旧的图像编码。</p>
+<p>After the suggested filename and suffix change, the parser still sees the original image encoding.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文件处置方式或下载名只影响呈现名称，不能代替输出格式选择。接收端应单独记录请求格式、MIME 和安全本地文件名。</p>
+<p>Disposition and suggested filenames control presentation, not encoding. Track requested format, MIME, and a safe local filename separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟相同 PNG 字节但不同建议文件名；检查识别结果保持 PNG，冲突后缀不自动转换数据。</p>
+<p>Use identical PNG bytes with two suggested names; detected format remains PNG and a misleading suffix does not convert it.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.geoserver.org/main/en/user/services/wms/vendor.html">GeoServer official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

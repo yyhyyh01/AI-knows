@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API 补充来源 offerId 对但没覆盖主商品字段 | Supplemental matching needs full identity | AI知道</title><meta name="description" content="Issue #2130 · AI电商与营销 · 商品 feed 补充数据 · 有文档依据，本站未实测 · Google Merchant API 补充来源 offerId 对但没覆盖主商品字段 | Supplemental matching needs full identity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2130.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API 补充来源 offerId 对但没覆盖主商品字段 | Supplemental matching needs full identity</h1><p class="meta">Issue #2130 · AI电商与营销 · 商品 feed 补充数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2130">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2130">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-SUPPLEMENTAL-MATCH-KEY -->
+<p>AI电商与营销 · 商品 feed 补充数据</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>补充数据集使用已有 SKU，后台处理仍不显示补充属性，因为 label 或 language 与主来源不一致。</p>
+<p>A supplemental input shares an offer ID but fails to match the intended primary input due to differing label or language.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按完整 offerId/feedLabel/contentLanguage 核映射，检查合法的补充来源类型及规则；只修改正确源数据，不盲目创建第二个主商品。</p>
+<p>Match supplemental inputs on all identity components and reconcile the approved source configuration before attempting updates.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 主 en~US~A，补充 fr~US~A不匹配；改为对应 en~US~A 的合成输入后按规则能关联。</p>
+<p>Mock one primary tuple and a mismatched supplemental tuple, then align all identity components and verify the intended synthetic match.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/guides/data-sources/api-sources">Google Merchant API data source matching</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

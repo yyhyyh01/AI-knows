@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Liquid for loop limited to 50 iterations; collection grid needs intentional pagination / 列表超过50项不全 | AI知道</title><meta name="description" content="Issue #2396 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify Liquid for loop limited to 50 iterations; collection grid needs intentional pagination / 列表超过50项不全"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2396.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify Liquid for loop limited to 50 iterations; collection grid needs intentional pagination / 列表超过50项不全</h1><p class="meta">Issue #2396 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2396">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2396">
+<!-- AIK-DOC:ECOM-THEME-021 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>集合有80商品，主题用普通 for 循环显示全部，后30永远不出现。</p>
+<p>A collection contains eighty products but a bare Liquid for loop displays only the first fifty.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Liquid for 每页迭代上限50；需要真正可翻页的集合用支持的 paginate 并按产品集合有效 page size 设置分页导航。固定展示少量产品则采用合理 limit，不制造额外页面和访问来凑数量。</p>
+<p>Liquid for loops are limited to 50 iterations per page. For a genuinely browsable collection use supported paginate sizing and navigation. For a fixed small display use an appropriate limit, not generated traffic or duplicate pages.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线80项集合以每页40合成分页，page1/2各40，80个唯一键，正常第一页不是全部完成。</p>
+<p>Mock 80 items split into two pages of 40, totaling 80 unique IDs. One page alone is not complete.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/liquid/tags/for">for iteration limit</a></li>
+<li><a href="https://shopify.dev/docs/api/liquid/tags/paginate">paginate tag</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

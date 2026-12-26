@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit GetInstanceGeometry returns copied references unsuitable for original dimension annotations / 可视导出几何引用不能当稳定模型引用 | AI知道</title><meta name="description" content="Issue #2444 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit GetInstanceGeometry returns copied references unsuitable for original dimension annotations / 可视导出几何引用不能当稳定模型引用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2444.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit GetInstanceGeometry returns copied references unsuitable for original dimension annotations / 可视导出几何引用不能当稳定模型引用</h1><p class="meta">Issue #2444 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2444">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2444">
+<!-- AIK-DOC:AEC-REVIT-019 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>家具打印图注释模块从导出的 GeometryInstance 拷贝里拿 Reference，然后尝试当原对象引用用于图纸注释。</p>
+<p>A furniture documentation tool retrieves references from copied GetInstanceGeometry data and treats them as references to the original model for annotations.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明 GetInstanceGeometry 返回拷贝，几何对象内的 references 不适用于创建引用原元素的 Revit 对象；无额外transform的 GetSymbolGeometry 在文档说明的适用场景返回原引用表示。严格区分可视导出和数字文档注释引用，未验证引用不可用于真实标注。</p>
+<p>GetInstanceGeometry returns copied geometry; its references are unsuitable for creating objects referring to the original. Untransformed GetSymbolGeometry has documented original-reference behavior. Distinguish visualization exports from annotation references and reject unverified references for actual annotation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线拟标注装饰样品 faceRefCopy，只读验证器拒绝复制引用作为原始引用；docRefOriginal 进入文档适用性检查，不实际创建尺寸。</p>
+<p>Mock faceRefCopy from a decorative mesh; reject as original-reference source. A genuine-original-reference fixture enters further validation without creating actual dimensions.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/22d4a5d4-dfc2-7227-2cae-b989729696ec.htm">Copied instance geometry reference restriction</a></li>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/7daa0e66-9921-3214-91f4-028e8cfd2618.htm">GetSymbolGeometry</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

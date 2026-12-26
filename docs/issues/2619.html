@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archicad JSON 图纸编目从错误导航树取数据：Project Map、View Map分开 / Navigator tree type matters | AI知道</title><meta name="description" content="Issue #2619 · AI建筑与设计 · BIM项目数据与图纸目录 · 有文档依据，本站未实测 · Archicad JSON 图纸编目从错误导航树取数据：Project Map、View Map分开 / Navigator tree type matters"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2619.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Archicad JSON 图纸编目从错误导航树取数据：Project Map、View Map分开 / Navigator tree type matters</h1><p class="meta">Issue #2619 · AI建筑与设计 · BIM项目数据与图纸目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2619">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2619">
+<!-- AIK-DOC:AEC-ARCHI-019 -->
+<p>AI建筑与设计 · BIM项目数据与图纸目录 / BIM project data and documentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报告意图列已保存展板视图，却查到项目原始视图目录。</p>
+<p>A view-inventory export reads project map entries instead of saved presentation views.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Graphisoft Archicad 28 b3001 Python wrapper文档；只用合成项目元数据与展示图纸，不作实际建筑判断。</p>
+<p>Graphisoft Archicad 28 b3001 Python wrapper documentation; synthetic project metadata and visualization files only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GetNavigatorItemTree需明确NavigatorTreeId类型。项目来源、保存视图、布局、发布集不等同；记录查询树类型并校对根和目标项。</p>
+<p>Select the intended navigator tree explicitly; project items, saved views, layouts and publisher sets serve different roles.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟Project树含Source和View树含Presentation，验收视图清单只由指定树生成，混用时拒绝。</p>
+<p>Provide separate project and saved-view trees in a fixture; only the intended tree may supply the presentation view inventory.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://archicadapi.graphisoft.com/archicadPythonPackage/archicad.releases.ac28.html#archicad.releases.ac28.b3001commands.Commands.GetNavigatorItemTree">Graphisoft official command/type reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

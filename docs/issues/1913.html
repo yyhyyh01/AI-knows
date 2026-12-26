@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI AGS Result 列表可能省略尚未评分的学员：不要补零或删名单 | AGS missing result is not a zero grade | AI知道</title><meta name="description" content="Issue #1913 · AI教育 · 成绩读取与统计 · 有文档依据，本站未实测 · LTI AGS Result 列表可能省略尚未评分的学员：不要补零或删名单 | AGS missing result is not a zero grade"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1913.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI AGS Result 列表可能省略尚未评分的学员：不要补零或删名单 | AGS missing result is not a zero grade</h1><p class="meta">Issue #1913 · AI教育 · 成绩读取与统计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1913">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1913">
+<!-- AIK-DOC:EDU-LTI-AGS2-RESULT-ABSENCE-NOT-ZERO -->
+<p>AI教育 · 成绩读取与统计</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>完整班级名单30人，Result 服务仅返回已评分部分。报表将不在列表的剩余成员自动补0或者从名册删掉。</p>
+<p>The class roster contains 30 learners, but the Result service carries only some graded rows. An importer fills missing members with zero or treats them as no longer enrolled.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI AGS 2.0 Result service 对授权 line item 的查询，与获准的课程名单分开管理。</p>
+<p>LTI AGS 2.0 result reads for an authorized line item, with roster identity managed separately.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>平台对没有结果的成员可省略该记录或返回不带分数的结果。把明确的零与无结果分开；使用授权名单作为成员范围，再关联可用结果，缺失按未有结果或未知展示，不自动创建成绩。</p>
+<p>Platforms may omit a member with no result or return a result without a score. Distinguish actual zero from no grade. Join results to the authorized roster and preserve missing state without writing new scores.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成名单 A/B/C：A 显式0、B 有结果对象无分、C 被结果接口省略。应保留三名，只有 A 是零分，后两者无已知分值。</p>
+<p>Mock roster A/B/C with explicit zero for A, scoreless result for B, and no result row for C. Keep all three people and identify only A as zero; the others have no known score.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti-ags/v2p0">1EdTech LTI AGS 2.0：Result service behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

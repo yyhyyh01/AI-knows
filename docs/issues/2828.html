@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 栅格色带放大缩小后同值像元颜色变了 | Dynamic min/max stretching depends on canvas extent | AI知道</title><meta name="description" content="Issue #2828 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS 栅格色带放大缩小后同值像元颜色变了 | Dynamic min/max stretching depends on canvas extent"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2828.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 栅格色带放大缩小后同值像元颜色变了 | Dynamic min/max stretching depends on canvas extent</h1><p class="meta">Issue #2828 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2828">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2828">
+<!-- AIK-DOC:GEO-QGR-003 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成栅格的同一值在换不同显示范围后变成另一种颜色，报告前后对不上。</p>
+<p>The same cell appears in different colors when the canvas extent changes, making reports incomparable.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Updated canvas 统计范围动态改变显示拉伸值。跨版面图例需要可比时，固定用户定义 min/max 或选适当整图统计，再保存样式；这些设置不改像元。</p>
+<p>Updated canvas recomputes display stretch limits with extent changes. For comparable layouts, lock explicit limits or appropriate whole-layer statistics and save the style; this does not change pixel values.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>仿真栅格左半值 0–10，右半 10–100；取固定值像元在两范围下检查颜色，固定 min/max 后同值色应一致。</p>
+<p>Use a fictional raster with left values 0–10 and right values 10–100. Inspect one value under changing extents; fixed min/max should keep its color stable.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_raster/raster_properties.html#setting-the-min-and-max-values">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 两个视频用了同名 transcript，前一个字幕被后一个替换 | Use unique transcript filenames by video and language | AI知道</title><meta name="description" content="Issue #1969 · AI教育 · 多语课程字幕 · 有文档依据，本站未实测 · Open edX 两个视频用了同名 transcript，前一个字幕被后一个替换 | Use unique transcript filenames by video and language"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1969.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 两个视频用了同名 transcript，前一个字幕被后一个替换 | Use unique transcript filenames by video and language</h1><p class="meta">Issue #1969 · AI教育 · 多语课程字幕</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1969">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1969">
+<!-- AIK-DOC:EDU-OPENEDX-VIDEO-TRANSCRIPT-FILENAME-COLLISION -->
+<p>AI教育 · 多语课程字幕</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个自录教学视频上传同名 demo.srt，第二次上传后前者显示另一字幕。</p>
+<p>Two original clips use the same transcript filename and the latter upload appears for both.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX Studio 多视频/语言字幕，内容获准。</p>
+<p>Open edX Studio multi-video transcripts with authorized media.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>同名字幕可能让最近的上传用于所有引用该名的组件。生成不同的素材标识加语言命名，核对视频、字幕语言、内容和时码；先审核既有引用影响。</p>
+<p>Use unique transcript names per video and language because the most recent upload can supply all same-name references. Reconcile actual contents and timing.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两段自录测试视频分别配 demo-a-zh.srt 与 demo-b-zh.srt，读回各自字幕；同名包预检阻断。</p>
+<p>Use distinct synthetic transcript names for two original clips and read them back. Reject repeated filenames in preflight.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/latest/educators/how-tos/course_development/manage_video_transcripts.html">Open edX：Manage Video Transcripts</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

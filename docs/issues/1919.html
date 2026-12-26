@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H5P 包导入成功但没有出现互动练习：可能是仅库包 | An H5P package can legally contain libraries without content | AI知道</title><meta name="description" content="Issue #1919 · AI教育 · 互动内容打包 · 有文档依据，本站未实测 · H5P 包导入成功但没有出现互动练习：可能是仅库包 | An H5P package can legally contain libraries without content"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1919.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>H5P 包导入成功但没有出现互动练习：可能是仅库包 | An H5P package can legally contain libraries without content</h1><p class="meta">Issue #1919 · AI教育 · 互动内容打包</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1919">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1919">
+<!-- AIK-DOC:EDU-H5P-PACKAGE-LIBRARIES-ONLY-NOT-LESSON -->
+<p>AI教育 · 互动内容打包</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程资源系统导入 .h5p 后看到库可用，但没有新互动练习。打包列表没有内容 data，仅有库和包定义。</p>
+<p>An H5P import makes libraries available but creates no lesson instance. Archive inspection shows libraries and package metadata without a content payload.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>H5P 文件规范，教务作者要交付实际互动活动，而非仅部署内容库。</p>
+<p>H5P file specification where the instructor's target is an actual interactive lesson, not library deployment.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范允许只用 .h5p 传输库，内容结构是可选的。交付活动时应验收 content.json 以及语义、依赖和素材完整性，库包导入成功不等于存在可读练习。只处理自己授权的包，不从外部不明库下载执行。</p>
+<p>Library-only .h5p files are permitted; content is optional. When delivering a lesson, verify the content payload, semantics, approved dependencies and media. Successful library installation is not evidence that a lesson instance exists.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用自编库包与带相同库的合成活动各一份，预检前者标库部署、后者才候选活动。沙盒打开活动应有测试内容，库包不得统计为1道练习。</p>
+<p>Compare a synthetic library-only artifact with a lesson package containing the same library. Classify the first as library delivery and the second as a candidate exercise; only the latter may count as an exercise after read-back.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://h5p.org/documentation/developers/h5p-specification">H5P：The .h5p Specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

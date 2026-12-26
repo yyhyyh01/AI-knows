@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 不同 seed 可能对应同一 question note | Seeds are not unique variation identities | AI知道</title><meta name="description" content="Issue #2061 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 不同 seed 可能对应同一 question note | Seeds are not unique variation identities"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2061.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 不同 seed 可能对应同一 question note | Seeds are not unique variation identities</h1><p class="meta">Issue #2061 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2061">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2061">
+<!-- AIK-DOC:EDU-STACK-QUESTION-NOTE-VARIANT-IDENTITY -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者按随机种子数统计变体，结果多个种子产生同一试题，报表覆盖量被高估。</p>
+<p>An author counts seeds as distinct variants, although multiple seeds generate identical questions.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>STACK 以教师生成的 question note 区分变体；设计能代表实际变体特征的 note，预部署后按 note 对账，不以 seed 数替代内容覆盖。</p>
+<p>Represent intended variant identity through a meaningful question note. Distinguish seed inventory from distinct question variants.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自制小题让多个 mock seed 生成同一参数，核相同 note 对应同变体，确认不同内容不应误用同 note。</p>
+<p>Map several synthetic seeds to identical parameters and verify one meaningful note represents the same variant; distinct content needs distinct note identity.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/STACK_question_admin/Deploying/">STACK Deploying</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

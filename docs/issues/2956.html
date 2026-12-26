@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STAC Catalog 扩展字段宣告不能从所有子项复制 | Extension declaration is scoped to the current object | AI知道</title><meta name="description" content="Issue #2956 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · STAC Catalog 扩展字段宣告不能从所有子项复制 | Extension declaration is scoped to the current object"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2956.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>STAC Catalog 扩展字段宣告不能从所有子项复制 | Extension declaration is scoped to the current object</h1><p class="meta">Issue #2956 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2956">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2956">
+<!-- AIK-DOC:GEO-CAT-006 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>为了表示所有功能，把子 Item 的扩展 schema 全抄到根 Catalog，导致扩展验证失败。</p>
+<p>A root fixture catalog copies every child Item's extension declaration and fails scope validation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STAC 1.1.0 规范 / specification；仅离线人工目录与数据，不读取真实位置或受保护资源。</p>
+<p>STAC 1.1.0 规范 / specification; offline artificial catalog and data only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Catalog 的 stac_extensions 仅列实际扩展当前 Catalog 对象的 schema，不是所有后代的合集。每个对象独立声明适用扩展，未知声明不可凭名称扩散。</p>
+<p>A catalog's stac_extensions lists schemas extending that catalog itself, not the union of all descendant extensions. Declare applicability independently on each object.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造父 Catalog 无自定义字段、一个 Item 使用仅适用 Item 的模拟扩展；检查父声明不包含该扩展。</p>
+<p>Build a fictional root without extension fields and a child using a mock Item-only extension; ensure the parent declaration does not list it.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/radiantearth/stac-spec/blob/v1.1.0/catalog-spec/catalog-spec.md">STAC 1.1.0 规范 / specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

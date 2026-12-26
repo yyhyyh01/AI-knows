@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 极亮对比附近孤立 NoData 不应自动补值 | Distinguish missing pixels from validated observations | AI知道</title><meta name="description" content="Issue #2912 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 极亮对比附近孤立 NoData 不应自动补值 | Distinguish missing pixels from validated observations"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2912.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 极亮对比附近孤立 NoData 不应自动补值 | Distinguish missing pixels from validated observations</h1><p class="meta">Issue #2912 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2912">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2912">
+<!-- AIK-DOC:GEO-EOQA-012 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一个合成图有孤立0值，插值修补后质量标识被误改为真实观测。</p>
+<p>An isolated missing cell in a toy image is filled and then mislabeled as observed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明某些极高对比区域可出现孤立缺失且邻近值也有不确定性。保留原始无值和不确定标识；展示用插补必须在单独衍生层记录，并保持原始观测掩膜。</p>
+<p>The product notes isolated missing pixels and surrounding uncertainty in some high-contrast areas. Preserve original missingness and uncertainty; any display-only interpolation must be labeled in a separate derived layer.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 3×3 虚构栅格中心 NoData，通过原掩膜验收历史值；即便派生展示层有插补，也应仍标为 derived，而非 observed。</p>
+<p>Use a 3×3 toy raster with missing center; an optional illustrative filled layer must remain derived while the original observation mask stays unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

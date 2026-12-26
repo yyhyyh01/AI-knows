@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon report optional compressionAlgorithm controls GZIP decoding / 报表下载成功却出现乱码或重复解压 | AI知道</title><meta name="description" content="Issue #2245 · AI电商与营销 · 商品报表导入 · 有文档依据，本站未实测 · Amazon report optional compressionAlgorithm controls GZIP decoding / 报表下载成功却出现乱码或重复解压"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2245.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon report optional compressionAlgorithm controls GZIP decoding / 报表下载成功却出现乱码或重复解压</h1><p class="meta">Issue #2245 · AI电商与营销 · 商品报表导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2245">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2245">
+<!-- AIK-DOC:ECOM-SPAPI-020 -->
+<p>AI电商与营销 · 商品报表导入 / Catalog report ingestion</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>下载得到字节流直接当 TSV 解码，压缩文件乱码；另一段代码对已非压缩内容仍强行 gzip。</p>
+<p>A report downloader decodes compressed bytes as TSV, while another branch tries gzip on uncompressed content.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>getReportDocument 或 getFeedDocument 可能提供 compressionAlgorithm；根据返回元数据条件解压，核对传输库是否已处理编码，避免二次解压。保持原始数据安全，敏感报表不落明文磁盘；解析前验证预期文件格式。</p>
+<p>getReportDocument/getFeedDocument may specify compressionAlgorithm. Decode conditionally, accounting for any transport decoding to avoid double decompression. Keep report data secure and never write sensitive reports to plaintext disk; validate the expected parser format.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造同一合成 TSV 的 raw 与 gzip 字节，分别附无 compressionAlgorithm 与 GZIP。两者应解析相同两条行，错误元数据夹具应失败。</p>
+<p>Mock raw and gzip streams containing the same synthetic TSV, respectively omitting compressionAlgorithm or setting GZIP. Both yield the same two rows; inconsistent metadata triggers an error.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/retrieve-a-report">Retrieve report and compression</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

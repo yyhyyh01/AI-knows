@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 BigQuery daily exports can receive late events for three days / 每日增量归档过早冻结 | AI知道</title><meta name="description" content="Issue #2193 · AI电商与营销 · 电商数据仓库 · 有文档依据，本站未实测 · GA4 BigQuery daily exports can receive late events for three days / 每日增量归档过早冻结"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2193.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 BigQuery daily exports can receive late events for three days / 每日增量归档过早冻结</h1><p class="meta">Issue #2193 · AI电商与营销 · 电商数据仓库</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2193">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2193">
+<!-- AIK-DOC:ECOM-GA4-018 -->
+<p>AI电商与营销 · 电商数据仓库 / Ecommerce data warehouse</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>每天首次导出结束就冻结当天商品汇总，后续迟到事件永远未纳入。</p>
+<p>A daily item aggregate is frozen immediately after first export and never incorporates late-arriving events.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 BigQuery Export；离线虚构电商事件行，不读取个人数据或真实交易。</p>
+<p>GA4 BigQuery Export; offline mock ecommerce event rows, no personal data or live transactions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>日表可以在事件日期后的三天内加入迟到事件。按源数据的文档窗口重算最近日期分区并以分区替换/可重跑更新，保留数据新鲜度；不要仅凭首个导出完成就声明最终。对超出标准窗口的特殊数据行为按各自文档处理，不擅自承诺完整。</p>
+<p>Daily exports can be updated with late events for up to three days after the event date. Recompute affected recent date partitions with replay-safe replacement and retain freshness metadata; the first completed export does not establish finality. Handle documented exceptions separately without promising perfect completeness.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 D 日初次 5 单，D+2 日重读为 6 单；重算后应是 6，再重跑仍是 6，不得累加出 11 或继续保留 5。</p>
+<p>Mock day D with five orders, revised to six on D+2. Rebuild to six; rerunning remains six rather than eleven or stale five.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/7029846?hl=en">BigQuery late events</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

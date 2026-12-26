@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 练习配置仅关闭后给总体反馈，但从未设置关闭时间 | After-close review never starts without a close date | AI知道</title><meta name="description" content="Issue #1893 · AI教育 · 练习反馈时序 · 有文档依据，本站未实测 · Moodle 练习配置仅关闭后给总体反馈，但从未设置关闭时间 | After-close review never starts without a close date"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1893.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 练习配置仅关闭后给总体反馈，但从未设置关闭时间 | After-close review never starts without a close date</h1><p class="meta">Issue #1893 · AI教育 · 练习反馈时序</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1893">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1893">
+<!-- AIK-DOC:EDU-MOODLE-QUIZ-REVIEW-WITHOUT-CLOSE-DATE -->
+<p>AI教育 · 练习反馈时序</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师在练习设置中只启用 After the quiz is closed 的总体反馈，测试学生完成后始终看不到预期反馈，测验没有 close date。</p>
+<p>An instructor enables overall review feedback only in the after-close phase. A test learner finishes but the feedback never appears because the practice quiz has no close date.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle 5.3 Quiz review options，只使用教师自编的公开练习及合成反馈，不调整实际考试的答案显示。</p>
+<p>Moodle 5.3 Quiz review options for instructor-owned practice items and synthetic feedback, not a live exam's answer-release settings.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>提交后两分钟内、之后仍开放、测验关闭是不同阶段。如果没有关闭日期，“仍开放”阶段不会结束。按课程正式反馈政策设置明确的关闭时间，或选择适合开放式练习的 review 时间段；通过普通虚拟学生预览，不用教师能看见的界面代替。</p>
+<p>Immediate review, later while open, and after close are separate phases. The latter cannot begin without a closing date. Set an approved close time or the intended review interval for ongoing practice. Verify with an ordinary synthetic learner account, not the privileged teacher view.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个合成练习都设仅关闭后显示无敏感总体反馈；甲没有关闭日期，乙有临近测试关闭日期。提交后超过两分钟但未关时均不出现；乙关闭后才按策略展示。</p>
+<p>Create two sandbox exercises with harmless overall feedback enabled only after close: A without a closing date, B with an explicit test date. Neither enters after-close review while still open; B shows the agreed feedback only after closing.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/mod/quiz/mod">Moodle 5.3 Quiz settings：Review options timeframes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

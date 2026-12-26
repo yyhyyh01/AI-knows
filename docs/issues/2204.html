@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay createOffer succeeds but publishOffer rejects missing merchantLocationKey / 草稿创建成功不等于可发布 | AI知道</title><meta name="description" content="Issue #2204 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay createOffer succeeds but publishOffer rejects missing merchantLocationKey / 草稿创建成功不等于可发布"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2204.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay createOffer succeeds but publishOffer rejects missing merchantLocationKey / 草稿创建成功不等于可发布</h1><p class="meta">Issue #2204 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2204">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2204">
+<!-- AIK-DOC:ECOM-EBAY-004 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品报价草稿返回 offerId，发布检查才提示缺少 merchantLocationKey。</p>
+<p>Creating an offer returns an offerId, but publish validation subsequently rejects missing merchantLocationKey.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>创建 offer 时一些字段可暂缺，而发布需要更多字段；merchantLocationKey 是明确例子。将草稿状态与发布就绪/真实已刊登状态分开，预检查已建立的库存地点键以及发布阶段必填字段，不因创建成功显示线上。</p>
+<p>Some fields can be absent at offer creation but become mandatory for publication; merchantLocationKey is an explicit example. Separate draft status from publication readiness and actual live status; preflight the existing inventory-location key and publication-required fields.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟创建草稿成功但无地点键；UI 显示草稿/缺字段，不显示已刊登。补入合成地点键后只通过这一项检查，不发真实刊登。</p>
+<p>Mock successful draft creation without a location key; show draft/missing field, not live. A valid synthetic key clears that specific readiness check without publication.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/publishing-offers.html">Publishing requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

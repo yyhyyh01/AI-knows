@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rioxarray Dask 栅格导出缺 lock 导致没有分块写入 | Dask write requires an appropriate lock | AI知道</title><meta name="description" content="Issue #2886 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · rioxarray Dask 栅格导出缺 lock 导致没有分块写入 | Dask write requires an appropriate lock"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2886.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>rioxarray Dask 栅格导出缺 lock 导致没有分块写入 | Dask write requires an appropriate lock</h1><p class="meta">Issue #2886 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2886">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2886">
+<!-- AIK-DOC:GEO-XRIO-011 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>已经用 chunks 打开测试栅格，但直接 to_raster 出现意外同步写入行为。</p>
+<p>A fixture opened with chunks unexpectedly writes synchronously when passed to to_raster.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>rioxarray 0.22 文档及 xarray；本地合成栅格。</p>
+<p>rioxarray 0.22 documentation and xarray; local synthetic raster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档提示不提供 lock 时 to_raster 不使用 dask 写磁盘。若需要并行任务，选择与调度器适配的读取和写入锁类型，避免并发破坏目标；只在临时文件中验证。</p>
+<p>The example notes to_raster without a lock does not use Dask for disk writing. If parallel writing is required, choose scheduler-compatible read/write lock types and verify a disposable output.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>本地 16×16 分块栅格，比较无 lock 与适当锁的输出文件，独立确认数值、变换及 mask 一致，再测资源表现。</p>
+<p>Export a local chunked 16×16 fixture with and without a compatible lock; confirm identical values, transform and mask before comparing resource behavior.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://corteva.github.io/rioxarray/stable/examples/dask_read_write.html">rioxarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 作业操作响应成功，状态还未变：不要紧接着执行下一次状态变更 | Microsoft Graph submission transitions are asynchronous | AI知道</title><meta name="description" content="Issue #1839 · AI教育 · 提交状态机 · 有文档依据，本站未实测 · Teams 作业操作响应成功，状态还未变：不要紧接着执行下一次状态变更 | Microsoft Graph submission transitions are asynchronous"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1839.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 作业操作响应成功，状态还未变：不要紧接着执行下一次状态变更 | Microsoft Graph submission transitions are asynchronous</h1><p class="meta">Issue #1839 · AI教育 · 提交状态机</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1839">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1839">
+<!-- AIK-DOC:EDU-MSGRAPH-SUBMISSION-ACTION-ASYNCHRONOUS -->
+<p>AI教育 · 提交状态机</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学管理应用发起一次允许的作业状态操作，看见成功响应后立即做下一次动作，但读回仍是旧状态或者下一次状态变更不被允许。</p>
+<p>An education integration receives a successful response for an allowed submission action and immediately starts another action. A read-back still shows the old state or the next transition is rejected.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph Education v1.0，提交状态迁移由已授权的课程/学生角色发起，使用合成提交。</p>
+<p>Microsoft Graph Education v1.0 submission transitions under authorized teacher or learner roles, using a synthetic submission.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>不要把动作请求的成功等同于后台工作已完成。按官方状态迁移表判断允许动作，异步操作之后用授权 GET 观察预期状态，限定重试与超时；保持一个提交对象同一时刻只有一个迁移动作。旧状态未收敛时不能把下一条动作作为补救盲发。</p>
+<p>A successful action response does not establish completed background work. Validate transitions against the documented state table, poll authorized GET for the expected state with bounded retries, and keep one action in flight per submission. Do not issue a later transition simply to force convergence.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟状态 working，动作请求成功，头两次 GET 仍 working，第三次才 submitted。应只发一次动作，在第三次状态确认后释放后续步骤；超时则待处理，不重发改变状态的指令。仅使用模拟数据。</p>
+<p>Mock working, a successful allowed action, two stale GETs, and then submitted. Issue the action once and unlock later steps only after the final read. Timeout remains pending without duplicating the mutation. Use mock data only.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/submissions-status-transition">Microsoft Graph：Status, transitions, and limitations for submissions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

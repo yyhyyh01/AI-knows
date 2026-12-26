@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCF API 3.0 视点上传视觉辅助信息却没相机：viewpoint 基本结构 / Visualization information requires a camera | AI知道</title><meta name="description" content="Issue #2665 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · BCF API 3.0 视点上传视觉辅助信息却没相机：viewpoint 基本结构 / Visualization information requires a camera"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2665.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>BCF API 3.0 视点上传视觉辅助信息却没相机：viewpoint 基本结构 / Visualization information requires a camera</h1><p class="meta">Issue #2665 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2665">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2665">
+<!-- AIK-DOC:AEC-BIM-015 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>审阅视点有局部选中对象和标注线，却只包含截图，没有相机，服务拒绝或无法回放。</p>
+<p>A viewpoint contains selection and annotation geometry plus an image but lacks the camera required for replay.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BCF API 3.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>BCF API 3.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查视点必须有相机或截图至少一个；带可视化辅助数据必须带相机；透视和正交二者只能选一种。构造前校验负面用例。</p>
+<p>Require a snapshot or exactly one camera definition, and include a camera for visualization data such as components or lines.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>验证空payload、仅snapshot、snapshot+lines无相机、仅有效相机的四个合成结构；前述缺必要字段者应失败。</p>
+<p>Check mock empty, snapshot-only, snapshot-with-lines-but-no-camera and valid camera-only payload structures.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/BCF-API/blob/release_3_0/README.md#352-post-viewpoint-service">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

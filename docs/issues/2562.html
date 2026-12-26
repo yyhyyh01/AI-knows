@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCAD .NET 交互输入点与世界坐标轴偏差：命令点按 UCS / Convert coordinate systems at the command boundary | AI知道</title><meta name="description" content="Issue #2562 · AI建筑与设计 · CAD图纸自动化 · 有文档依据，本站未实测 · AutoCAD .NET 交互输入点与世界坐标轴偏差：命令点按 UCS / Convert coordinate systems at the command boundary"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2562.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>AutoCAD .NET 交互输入点与世界坐标轴偏差：命令点按 UCS / Convert coordinate systems at the command boundary</h1><p class="meta">Issue #2562 · AI建筑与设计 · CAD图纸自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2562">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2562">
+<!-- AIK-DOC:AEC-ACAD-012 -->
+<p>AI建筑与设计 · CAD图纸自动化 / CAD drawing automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>插件发起绘图命令时把世界坐标直接当当前用户坐标，旋转UCS后图案位置错。</p>
+<p>A command-driven drawing routine passes WCS values directly into a rotated user-coordinate command context.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>AutoCAD Managed .NET API，参考2026及对应版本文档；空白合成展示图纸，非施工或安全判断。</p>
+<p>AutoCAD managed .NET API, check documented SDK release; disposable visual-design fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分AutoCAD命令点所用当前UCS与数据库属性各自坐标；发送命令前将世界点转到UCS，读回按对应定义转换。不把所有API输入统一假设为UCS。</p>
+<p>Convert world points to the current command UCS at that boundary, and follow each database API's documented frame separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>设置合成平移/旋转UCS，在同一已知世界点绘制标记，比较未经转换命令与转换后的世界坐标。</p>
+<p>Use a translated/rotated UCS and create a marker at a known world location using transformed and raw command input controls.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-DevGuide-Managed/files/GUID-0EFA65CC-C1AB-4B99-8159-C31602C1A5E8.htm">Autodesk official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

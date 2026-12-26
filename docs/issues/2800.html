@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas WKT 导入 ignore 让坏字符串静默变 None | Track failed parsing separately from empty geometry | AI知道</title><meta name="description" content="Issue #2800 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas WKT 导入 ignore 让坏字符串静默变 None | Track failed parsing separately from empty geometry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2800.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas WKT 导入 ignore 让坏字符串静默变 None | Track failed parsing separately from empty geometry</h1><p class="meta">Issue #2800 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2800">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2800">
+<!-- AIK-DOC:GEO-GPD-025 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>文本几何导入使用 ignore，坏 WKT 变成缺失值，数据质量统计却认为全成功。</p>
+<p>Importing text geometries with ignore converts malformed WKT into missing values without a warning.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.1 系列 from_wkt API。</p>
+<p>GeoPandas 1.1 series from_wkt API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认 raise 能暴露解析错误；warn 或 ignore 可能返回 None。保留原字符串和稳定行 ID，统计解析失败、源缺失和合法 EMPTY 各自数量，拓扑合法性另行校验。</p>
+<p>The default raise reveals parse errors; warn or ignore can yield None. Preserve source strings and record IDs, distinguish parse failures from source null and valid EMPTY, and validate topology separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>输入 POINT (1 1)、明显坏字符串、POINT EMPTY 和 None；使用 ignore 后核对第二条解析失败、第三条为空几何、第四条源缺失。</p>
+<p>Use a valid point, malformed text, POINT EMPTY and None; under ignore, distinguish parsing failure, valid empty geometry and source null.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.from_wkt.html">geopandas.GeoSeries.from_wkt</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 算出迟交分钟，却没有自动扣分 | nbgrader default lateness calculation does not impose a penalty | AI知道</title><meta name="description" content="Issue #1858 · AI教育 · 评分规则 · 有文档依据，本站未实测 · nbgrader 算出迟交分钟，却没有自动扣分 | nbgrader default lateness calculation does not impose a penalty"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1858.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 算出迟交分钟，却没有自动扣分 | nbgrader default lateness calculation does not impose a penalty</h1><p class="meta">Issue #1858 · AI教育 · 评分规则</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1858">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1858">
+<!-- AIK-DOC:EDU-NBGRADER-LATE-MEASUREMENT-NOT-AUTO-PENALTY -->
+<p>AI教育 · 评分规则</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>评分系统显示一份合成作业提交晚10分钟，但数值分没有变化；操作员误认为罚分计算坏了。</p>
+<p>A synthetic submission is recorded ten minutes late, yet the numeric score stays unchanged. The operator assumes lateness processing failed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6 默认配置，有已确认提交时间及正式教学截止。</p>
+<p>nbgrader 0.9.6 default configuration with confirmed submission time and a course deadline.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认计算迟交时长与按政策扣分是两回事：文档说明默认没有实际迟交扣分。把时间指标和人工批准的评分政策分别输出；需要自动罚分时应由教师确认明确插件/规则并在沙盒验收，不擅自给学员扣分。</p>
+<p>Default lateness measurement is separate from a deduction: the documented default does not explicitly assign a late penalty. Report timing separately from an authorized grading policy. A course owner must approve any configured penalty and validate it on synthetic data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在默认沙盒规则下准备一个正点和一个迟10分钟的测试记录，两份基础分均为 8。迟交时长有区别，但保留默认未扣分结果；启用经批准的模拟政策时另测边界。</p>
+<p>In a sandbox with the default policy, give on-time and ten-minute-late fixtures the same base score 8. Their lateness differs without silently imposing a deduction. Test any approved custom mock policy separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Default handling of late penalties</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

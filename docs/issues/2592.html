@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 描边压住说明文字填色：paint-order 调整绘制顺序 / Stroke paint order can obscure letter fills | AI知道</title><meta name="description" content="Issue #2592 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 描边压住说明文字填色：paint-order 调整绘制顺序 / Stroke paint order can obscure letter fills"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2592.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 描边压住说明文字填色：paint-order 调整绘制顺序 / Stroke paint order can obscure letter fills</h1><p class="meta">Issue #2592 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2592">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2592">
+<!-- AIK-DOC:AEC-SVG-017 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展板标题加粗外轮廓后字面变窄，字号实际一样。</p>
+<p>An outlined caption looks overly thin because the stroke covers its fill.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查paint-order，默认填充与描边顺序可能遮住字芯。需要外轮廓视觉时先绘制stroke再fill，兼容性差时用两个同位置图层并核对结果。</p>
+<p>Choose stroke-before-fill when needed to preserve glyph interiors, and verify exporter support or an explicit layered fallback.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成标题同字同粗，比较默认与stroke fill，取字芯和轮廓像素并核对文字没有变形。</p>
+<p>Render the same synthetic caption with default and stroke-first ordering; compare glyph interior and outlines.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/painting.html#PaintOrder">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

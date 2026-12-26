@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 未打开的作业没有 creationTime，却不能从名单过滤掉 | NEW Classroom submissions can lack timestamps | AI知道</title><meta name="description" content="Issue #1828 · AI教育 · 作业记录同步 · 有文档依据，本站未实测 · Google Classroom 未打开的作业没有 creationTime，却不能从名单过滤掉 | NEW Classroom submissions can lack timestamps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1828.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 未打开的作业没有 creationTime，却不能从名单过滤掉 | NEW Classroom submissions can lack timestamps</h1><p class="meta">Issue #1828 · AI教育 · 作业记录同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1828">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1828">
+<!-- AIK-DOC:EDU-GCLASSROOM-NEW-SUBMISSION-NO-TIMESTAMPS -->
+<p>AI教育 · 作业记录同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作业给全班发出，报名人数 30，但同步器要求每条提交都有 <code>creationTime</code> 和 <code>updateTime</code>，只剩打开过作业的 12 人。</p>
+<p>An assignment goes to 30 learners, but the importer requires both timestamp fields and retains only the 12 people who opened it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 StudentSubmission，授权读取教师的作业状态；<code>state=NEW</code> 可能出现无时间字段的占位记录。</p>
+<p>Google Classroom API v1 StudentSubmission with authorized teacher read access; a NEW placeholder may lack timestamps.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>保留有效的提交 ID、所属作业和用户，时间字段解析成可空值，依 <code>state</code> 统计。NEW 行未互动，不能记为实际提交，也不能丢弃；用更新后状态对账而非用时间字段非空作为入表条件。</p>
+<p>Keep valid submission, assignment and learner IDs, parse timestamps as nullable, and interpret <code>state</code>. NEW placeholders have not been accessed: do not count them as turned in or drop them. Reconcile subsequent state changes rather than requiring non-null timestamps for ingestion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造三行：NEW 且无时间字段、CREATED 有时间、TURNED_IN 有时间。应入库 3 行，正式已交计数 1；以后 NEW 读回成为 CREATED 时，应更新同一条 ID 而非新建一行。</p>
+<p>Mock NEW without timestamps, CREATED with timestamps and TURNED_IN with timestamps. Persist all three but count only one turned-in submission. When the first later becomes CREATED, update the same ID rather than insert another row.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork.studentSubmissions">Google Classroom API：StudentSubmission object</a></li>
+<li><a href="https://developers.google.com/workspace/classroom/guides/key-concepts/grades">Google Classroom：Grades and placeholders</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

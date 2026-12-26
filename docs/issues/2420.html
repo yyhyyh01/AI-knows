@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell assign_container removes previous spatial decomposition relationships / 变更房间归属可能破坏原分解关系 | AI知道</title><meta name="description" content="Issue #2420 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell assign_container removes previous spatial decomposition relationships / 变更房间归属可能破坏原分解关系"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2420.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell assign_container removes previous spatial decomposition relationships / 变更房间归属可能破坏原分解关系</h1><p class="meta">Issue #2420 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2420">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2420">
+<!-- AIK-DOC:AEC-IFC-020 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>跨房间家具组合的数据归类直接调用 assign_container，导致原有 aggregate/nesting 关系被替代。</p>
+<p>A cross-room furniture grouping calls assign_container merely to tag another room, replacing previous decomposition relationships.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>空间分解中一个产品只能有一个主要位置；assign_container 会移除其旧的相关 aggregation/containment/nesting。为了添加非主归属的信息不要用重分配覆盖分解树；先理解真实意图和关系类型并在合成拷贝上检查前后关系，避免意外改变模型。</p>
+<p>A product has a single primary spatial-decomposition location; assign_container can replace previous aggregation/containment/nesting. Do not use reassignment just to add supplementary associations. Review the intended relationship and before/after graph on a synthetic copy.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成家具B属于组合A，若计划直接把B容纳于Room2，预览应显示A关系可能会丢失，未明确授权则不套用。</p>
+<p>Mock child B belonging to assembly A. Proposed assign_container to Room2 exposes potential lost A relationship and remains unexecuted absent explicit intent.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/spatial/assign_container/index.html">Spatial containment behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

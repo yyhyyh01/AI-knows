@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell reference_structure is distinct from containment / 多个空间关联不应反复改主容器 | AI知道</title><meta name="description" content="Issue #2421 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell reference_structure is distinct from containment / 多个空间关联不应反复改主容器"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2421.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell reference_structure is distinct from containment / 多个空间关联不应反复改主容器</h1><p class="meta">Issue #2421 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2421">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2421">
+<!-- AIK-DOC:AEC-IFC-021 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展陈组件需在两个空间的数据视图可引用，程序连续 assign_container 两次，第一主容器被改掉。</p>
+<p>A display object needs references in two space views; repeated assign_container replaces its original primary container.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>主 containment 只关联一个空间结构；附加参与空间关系可采用 reference_structure（对应IFC数据语义允许时）。区分主容器、附加引用，不将数据引用解释为施工占用、承载或安全边界。</p>
+<p>Primary containment associates the product with one spatial structure; reference_structure can express additional appropriate spatial references. Keep primary container and supplementary references distinct, not safety, load or construction claims.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成展示物主RoomA、附加RoomB引用；验收读取主容器仍A且B存在引用，而非主容器变B。</p>
+<p>Mock a display item contained by RoomA and referenced in RoomB. Require primary A and supplementary B, not replacement with B.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/spatial/reference_structure/index.html">Reference spatial structures</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

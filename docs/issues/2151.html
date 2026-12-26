@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce CSV 更新 SKU 写错却不按 GTIN 回退匹配 | Global Unique ID fallback requires blank ID and SKU | AI知道</title><meta name="description" content="Issue #2151 · AI电商与营销 · 电商目录 CSV 更新 · 有文档依据，本站未实测 · WooCommerce CSV 更新 SKU 写错却不按 GTIN 回退匹配 | Global Unique ID fallback requires blank ID and SKU"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2151.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce CSV 更新 SKU 写错却不按 GTIN 回退匹配 | Global Unique ID fallback requires blank ID and SKU</h1><p class="meta">Issue #2151 · AI电商与营销 · 电商目录 CSV 更新</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2151">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2151">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-ID-SKU-GLOBAL-ID-PRECEDENCE -->
+<p>AI电商与营销 · 电商目录 CSV 更新</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>来源行同时有错误 SKU 与正确的 Global Unique ID，Update existing products 仍没有匹配目标商品。</p>
+<p>A catalog update row has an incorrect SKU and the correct Global Unique ID, but the importer doesn't use the latter as fallback.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core CSV importer 11.2及以后（官方文档），合成本地数据预览。</p>
+<p>WooCommerce core CSV importer 11.2+ as documented, with local synthetic fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按实际版本核识别键优先规则：只有 ID 和 SKU 都空时才使用映射的 Global Unique ID 回退。提供不匹配的 ID/SKU 不触发 GTIN 回退。先核真实标识、防重复，再选批准的识别键。</p>
+<p>Use the documented match precedence. A supplied unmatched ID or SKU does not fall back to Global Unique ID; only blank ID and SKU allow that fallback. Resolve genuine identifiers first.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 已存在商品 SKU=A、合成全球标识G，导入分别写错误 SKU=B 与仅提供映射的 G，预期第一条不按G匹配，第二条按受支持规则匹配。</p>
+<p>Mock an existing A with synthetic global ID G. Compare wrong SKU B plus G and a row containing only mapped G; the latter alone uses fallback.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce built-in Product CSV Importer and Exporter</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

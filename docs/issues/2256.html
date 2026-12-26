@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google ProductGroup productGroupID must match inProductGroupWithID / 父组引用ID和子款引用冲突 | AI知道</title><meta name="description" content="Issue #2256 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google ProductGroup productGroupID must match inProductGroupWithID / 父组引用ID和子款引用冲突"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2256.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google ProductGroup productGroupID must match inProductGroupWithID / 父组引用ID和子款引用冲突</h1><p class="meta">Issue #2256 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2256">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2256">
+<!-- AIK-DOC:ECOM-STRUCT-006 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>ProductGroup.productGroupID=G1，但子款 inProductGroupWithID=G2；图谱关联不一致。</p>
+<p>ProductGroup.productGroupID is G1, while child inProductGroupWithID is G2, creating inconsistent graph relationships.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>若组和子节点同时提供组 ID，两处应该匹配。由真实产品目录的一个稳定 group key 输出一致指向，校验图关系。不要在仅有同品牌或相似商品时擅自组合为变体组。</p>
+<p>When both the group and variant group identifier are present they must match. Generate consistent references from a single verified catalog group key, validate graph relationships and avoid grouping merely similar or same-brand products as variants.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成父 ID G1、子 A G1、子 B G2，准确报B冲突；真实映射核实一致后才通过关联检查。</p>
+<p>Mock parent G1 with A→G1 and B→G2, flag B. Only a verified consistent mapping passes the relationship check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">ProductGroup identity requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

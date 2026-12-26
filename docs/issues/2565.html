@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCAD .NET 不同电脑出图比例和设备不一致：不要依赖未明确的默认 / Plot from explicit validated settings | AI知道</title><meta name="description" content="Issue #2565 · AI建筑与设计 · CAD图纸自动化 · 有文档依据，本站未实测 · AutoCAD .NET 不同电脑出图比例和设备不一致：不要依赖未明确的默认 / Plot from explicit validated settings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2565.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>AutoCAD .NET 不同电脑出图比例和设备不一致：不要依赖未明确的默认 / Plot from explicit validated settings</h1><p class="meta">Issue #2565 · AI建筑与设计 · CAD图纸自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2565">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2565">
+<!-- AIK-DOC:AEC-ACAD-015 -->
+<p>AI建筑与设计 · CAD图纸自动化 / CAD drawing automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一展示图换电脑输出后比例或纸张变了，程序从未设置输出区域和比例。</p>
+<p>An appearance-sheet export changes layout or scale across machines because settings were left implicit.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>AutoCAD Managed .NET API，参考2026及对应版本文档；空白合成展示图纸，非施工或安全判断。</p>
+<p>AutoCAD managed .NET API, check documented SDK release; disposable visual-design fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>用PlotSettings复制目标布局设置、明确所需区域、比例和本地可用文件输出，再通过PlotInfoValidator检查；不要仅依赖当前显示或系统默认打印机。</p>
+<p>Use a copy of layout settings, set intended output area, scale and local file-output configuration, and validate the PlotInfo before previewing.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成100×50图形，只做本地文件预览，记录媒体大小与输出几何比例；另选不同设置对比，不打印实物。</p>
+<p>Preview a synthetic 100 by 50 drawing using explicit layout settings; measure the intended aspect and file page size without physical printing.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/view/OARX/2026/ENU/?guid=GUID-6E0B1F7B-7B0E-4E3E-B1FD-018E0A3673BE">Autodesk official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

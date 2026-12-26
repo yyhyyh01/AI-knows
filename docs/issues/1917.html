@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caliper 事件 action 是有效词汇，却不一定允许与当前 Event type 配合 | Validate actions for the specific profile | AI知道</title><meta name="description" content="Issue #1917 · AI教育 · 学习记录词汇 · 有文档依据，本站未实测 · Caliper 事件 action 是有效词汇，却不一定允许与当前 Event type 配合 | Validate actions for the specific profile"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1917.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Caliper 事件 action 是有效词汇，却不一定允许与当前 Event type 配合 | Validate actions for the specific profile</h1><p class="meta">Issue #1917 · AI教育 · 学习记录词汇</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1917">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1917">
+<!-- AIK-DOC:EDU-CALIPER12-EVENT-TYPE-ACTION-COMPATIBILITY -->
+<p>AI教育 · 学习记录词汇</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自建教学数据编码器仅验证 action 在全局词表中出现，但校验器拒绝某一 Event type 对应的 action 组合。</p>
+<p>A teaching event encoder validates actions against a global vocabulary but a specific event type/action pair still fails conformance.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Caliper Analytics 1.2 官方 profile 及事件类型约束；用教师合成事件，避免采集真实行为。</p>
+<p>Caliper 1.2 official profiles and per-event constraints; synthetic instructor-authored events only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Event action 只允许一个项，并受该 Event type/profile 的具体规则约束。生成器使用规范对应的允许矩阵，不把常见动词任意套入所有类型；未支持的本地事件保留为单独内部记录。</p>
+<p>Each event has one action, and the event type/profile can restrict its set further. Build the mapping against its documented allowed matrix rather than accepting any globally recognized term. Keep unsupported local events separate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用一条官方示例支持的 ToolUseEvent/Used 合成记录作正例，再将不属于该类型的搭配或 action 数组作为负例。预检应分别接受和拒绝，不静默改写事实。</p>
+<p>Use a synthetic documented ToolUseEvent/Used combination as the positive case. An incompatible combination or array of actions is rejected rather than silently rewritten.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/caliper/v1p2/">1EdTech Caliper Analytics 1.2：Event action range and profile constraints</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads available field options vary by API version / 缓存旧API字段兼容导致升级查询错误 | AI知道</title><meta name="description" content="Issue #2320 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads available field options vary by API version / 缓存旧API字段兼容导致升级查询错误"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2320.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads available field options vary by API version / 缓存旧API字段兼容导致升级查询错误</h1><p class="meta">Issue #2320 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2320">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2320">
+<!-- AIK-DOC:ECOM-ADS-020 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>升级客户端版本后仍使用旧 GoogleAdsFieldService 的字段可用性缓存，报告部分字段不支持。</p>
+<p>A client upgrades API versions while retaining the old field-availability cache, producing unsupported report fields.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>字段资源与兼容组合按主要 API 版本变化；GoogleAdsFieldService 应调用目标版本对应元数据端点。缓存键加入版本、资源与所需类型，并在升级后重新验证请求；不硬编码所有旧字段均可用。</p>
+<p>Field and compatibility sets vary across major API versions. Query metadata at the target version's GoogleAdsFieldService endpoint. Include API version and resource context in the cache and revalidate when upgrading.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构版本23字段X selectable、24中不支持该资源组合；升级时旧缓存无效并提示不兼容，不能继续发送原报表。</p>
+<p>Mock v23 allowing X and v24 disallowing it on the resource. Invalidate old metadata on upgrade and flag the incompatibility.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/query/structure">Version-specific field metadata</a></li>
+<li><a href="https://developers.google.com/google-ads/api/docs/reporting/segmentation">Selectable segment fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

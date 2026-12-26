@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI registration 相同，却包含多项活动：不能当成一条行为主键 | Registration can span multiple activities | AI知道</title><meta name="description" content="Issue #1880 · AI教育 · 学习进度与会话 · 有文档依据，本站未实测 · xAPI registration 相同，却包含多项活动：不能当成一条行为主键 | Registration can span multiple activities"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1880.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI registration 相同，却包含多项活动：不能当成一条行为主键 | Registration can span multiple activities</h1><p class="meta">Issue #1880 · AI教育 · 学习进度与会话</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1880">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1880">
+<!-- AIK-DOC:EDU-XAPI-REGISTRATION-NOT-ACTIVITY-OR-PERSON-KEY -->
+<p>AI教育 · 学习进度与会话</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报表按 registration 去重记录，把同一会话的阅读、练习和反馈合成一条，丢失实际活动维度。</p>
+<p>An importer deduplicates by registration and collapses several reading, exercise and feedback records from the same learning experience into one.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Context registration UUID，可由教学应用用于会话或尝试关联，不等同单一事件身份。</p>
+<p>xAPI 1.0.3 Context registration UUID used by a teaching application to relate sessions or attempts, rather than as an event key.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>registration 是关联语义，可以覆盖多个活动，规范不假设一个活动结束等于注册结束。用 Statement ID 识别各独立记录；registration 用于汇聚同一教学体验。状态书签与记录关联使用同一已确认 registration，不拿它来推断个人唯一身份。</p>
+<p>Registration links a broader experience and may cover multiple activities. Completing one activity does not necessarily end it. Identify individual records by statement ID, use registration for grouping, and keep matching documented State/Statement context for bookmarks. Do not infer a unique person from registration.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成同一 R 下 U1、U2、U3 三个不同 Statement ID。记录表保留3条且体验组1个；重复 U2 时事件数仍为3。另一个 R2 单独汇总。</p>
+<p>Mock three distinct statement IDs under R, expecting three records and one experience group. Replay U2 without increasing the event count, and keep another registration R2 separate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Data.md">ADL xAPI 1.0.3：Context registration property</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle H5P 课程设置60分通过，尝试报告 Success 为什么仍是 No？ | H5P report success is not the activity pass grade | AI知道</title><meta name="description" content="Issue #1806 · AI教育 · 互动课件 · 有文档依据，本站未实测 · Moodle H5P 课程设置60分通过，尝试报告 Success 为什么仍是 No？ | H5P report success is not the activity pass grade"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1806.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle H5P 课程设置60分通过，尝试报告 Success 为什么仍是 No？ | H5P report success is not the activity pass grade</h1><p class="meta">Issue #1806 · AI教育 · 互动课件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1806">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1806">
+<!-- AIK-DOC:EDU-MOODLE-H5P-ATTEMPTS-SUCCESS-NOT-PASS-GRADE -->
+<p>AI教育 · 互动课件</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>互动课件答了 8/10，已经达到作业配置的 60% 通过线，H5P Attempts report 却把 Success 写成 No。</p>
+<p>A learner gets 8/10 on interactive content, above the configured 60% grade-to-pass threshold, yet the H5P Attempts report says Success is No.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 的可评分 H5P activity，课件能够在结束时报告尝试数据；不是任意网页内嵌播放器。</p>
+<p>A gradeable Moodle LMS 5.3 H5P activity whose content reports attempts at the end, not an arbitrary embedded web player.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>H5P 尝试报告的 Success 按课件得到 100% 判断；Completion 表示是否走到内容末尾。这两个字段不等于 Moodle 的 Grade to pass 或活动完成规则。需要统计课程通过时用核对过的成绩与该课阈值，把两套字段分别命名，不改课件原始尝试。</p>
+<p>The H5P attempts report treats 100% as success and reaching the end as completion. Those fields are separate from Moodle's Grade to pass and activity completion rules. Compute course pass from the verified grade and its threshold, and name the two sets of fields separately without rewriting raw attempts.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用支持报告的合成 10 题课件分别得到 8/10 和 10/10，均完成到末尾。核对尝试报告 Completion 两条相同、Success 一否一是；单独用 60% 线核对两份成绩均达到阈值。不要把预期当作实测。</p>
+<p>Use a synthetic ten-item activity known to report attempts. Finish two attempts at 8/10 and 10/10. Expect the same completion state but different Success flags. Separately verify both marks reach the 60% grade threshold; treat these as proposed checks, not observed results.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/H5P_activity">Moodle 5.3 H5P activity：Attempts report</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

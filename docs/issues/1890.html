@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QTI 3 文本题 expected-length=10 不应被当成必须截断到10字 | Expected length is a presentation hint | AI知道</title><meta name="description" content="Issue #1890 · AI教育 · 文字题呈现 · 有文档依据，本站未实测 · QTI 3 文本题 expected-length=10 不应被当成必须截断到10字 | Expected length is a presentation hint"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1890.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>QTI 3 文本题 expected-length=10 不应被当成必须截断到10字 | Expected length is a presentation hint</h1><p class="meta">Issue #1890 · AI教育 · 文字题呈现</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1890">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1890">
+<!-- AIK-DOC:EDU-QTI3-EXPECTED-LENGTH-HINT-NOT-TRUNCATION -->
+<p>AI教育 · 文字题呈现</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>试题编辑器把 expected-length 映为强制字符串截断，学员合法输入超过建议长度的响应被静默丢失后半部分。</p>
+<p>A renderer maps expected-length to forced string truncation, silently discarding part of a learner's otherwise valid response.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QTI 3/3.0.1 text/extended text interaction，题目有建议答题长度以及可能独立定义的验证条件。</p>
+<p>QTI 3/3.0.1 text or extended-text interaction with an expected-length hint and any separately defined validation rules.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范把 expected-length 描述为提示用途，不能凭它自动修改原始回答。把输入框尺寸/提示和实际内容验证分开，只有经确认的明确限制才执行相应校验，并提供用户可读说明而非静默截断。</p>
+<p>The specification treats expected-length as a hint. Keep field layout and guidance separate from real response validation, and do not silently truncate original input. Apply actual constraints only when explicitly defined and show clear feedback.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成无其他长度限制的自编文本题 expected-length=10，录入 12 个测试字符应完整保留并能回读；显示提示可仍为10。另测试显式内容规则，若不满足应报告错误、不丢字符。</p>
+<p>Use a synthetic item with expected-length 10 and no separate length limit. Enter 12 test characters and preserve them on read-back. A real independently specified validation failure should produce an error, not lost characters.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/sites/default/files/spec/qti/v3/info/imsqti_asi_v3p0p1_infomodel_v1p0.html">1EdTech QTI ASI information model：expected-length characteristic</a></li>
+<li><a href="https://www.imsglobal.org/spec/qti/v3p0/impl">QTI v3 Best Practices：text entry attributes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

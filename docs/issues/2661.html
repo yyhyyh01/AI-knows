@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>buildingSMART IDS 材料规则要求含某成分却误称全部一致：Material facet 匹配任一 / Presence of a material does not prove exclusive composition | AI知道</title><meta name="description" content="Issue #2661 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · buildingSMART IDS 材料规则要求含某成分却误称全部一致：Material facet 匹配任一 / Presence of a material does not prove exclusive composition"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2661.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>buildingSMART IDS 材料规则要求含某成分却误称全部一致：Material facet 匹配任一 / Presence of a material does not prove exclusive composition</h1><p class="meta">Issue #2661 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2661">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2661">
+<!-- AIK-DOC:AEC-BIM-011 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展具包含木色和玻璃成分，要求有木这一规则通过后报告写成全木。</p>
+<p>A mixed-material decorative object passes a wood-presence check and is falsely described as exclusively wood.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IDS 1.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>IDS 1.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Material facet可按关联材料名或类别匹配；多个关联中存在符合项即可满足该存在条件。全材料专属约束是额外任务，不能将存在性当纯度判断。</p>
+<p>Treat a material match as presence within associated materials rather than exclusive composition.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成木+玻璃家具和仅玻璃家具，以含木为要求，预期第一通过、第二不通；两者均不得从本规则推断成分比例。</p>
+<p>Check synthetic wood+glass and glass-only objects against a wood-presence condition; do not infer exclusivity or proportions.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/IDS/blob/development/Documentation/UserManual/material-facet.md">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

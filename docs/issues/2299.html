@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo Multi-checkbox attribute requires Never variant creation mode / 多选附加选项不应生成组合SKU | AI知道</title><meta name="description" content="Issue #2299 · AI电商与营销 · 商品规格与导入 · 有文档依据，本站未实测 · Odoo Multi-checkbox attribute requires Never variant creation mode / 多选附加选项不应生成组合SKU"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2299.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo Multi-checkbox attribute requires Never variant creation mode / 多选附加选项不应生成组合SKU</h1><p class="meta">Issue #2299 · AI电商与营销 · 商品规格与导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2299">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2299">
+<!-- AIK-DOC:ECOM-ODOO-024 -->
+<p>AI电商与营销 · 商品规格与导入 / Catalog variants and imports</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品多选附加项 Display Type=Multi-checkbox，却按 Instantly 生成每个可选项排列的变体SKU。</p>
+<p>A product's multi-checkbox extras are set to Instantly and treated as generated SKU combinations.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方 Product variants 文档指出 Multi-checkbox 的 Variant Creation 必须设为 Never。把可多选的实际附加配置与真实库存商品规格区别开；在新属性设计时验证合法组合，不擅自修改已在用属性。</p>
+<p>The guide requires Never variant creation for the Multi-checkbox display type. Distinguish real selectable add-ons from actual stock-keeping variants. Validate legal configuration during design; do not silently restructure existing attributes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成属性 ShipDecoration Display=Multi-checkbox、mode=Instantly 被拦；Never通过这一设置检查，不生成额外库存SKU。</p>
+<p>Mock an add-on attribute with Multi-checkbox/Instantly and reject; Multi-checkbox/Never passes this rule and creates no extra inventory SKU.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/products/variants.html">Multi-checkbox mode constraint</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI NRPS 无 email/name 导致入班同步全失败 | Optional identity data must not be required | AI知道</title><meta name="description" content="Issue #1990 · AI教育 · LTI 数据最小化 · 有文档依据，本站未实测 · LTI NRPS 无 email/name 导致入班同步全失败 | Optional identity data must not be required"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1990.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI NRPS 无 email/name 导致入班同步全失败 | Optional identity data must not be required</h1><p class="meta">Issue #1990 · AI教育 · LTI 数据最小化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1990">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1990">
+<!-- AIK-DOC:EDU-NRPS-OPTIONAL-IDENTITY-FIELDS -->
+<p>AI教育 · LTI 数据最小化</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>只有 user_id 和 roles 的合法成员响应被工具拒绝，因它强制要求邮箱和姓名。</p>
+<p>An otherwise valid member with only user_id and roles is rejected because the client requires an email and name.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI NRPS 2.0，合成用户、平台已获授权范围。</p>
+<p>LTI NRPS 2.0 with mock members and approved scopes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>姓名邮箱等其他属性的共享依约定与同意，不应作必填。用部署/上下文作用域内的平台 user_id 建关联；显示名缺失时用非敏感占位，不去其他渠道补身份。</p>
+<p>Treat additional personal fields as optional. Use platform user_id in the applicable integration scope and a neutral display placeholder; do not obtain private attributes elsewhere.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟一个仅有必需属性和一个有合成 display name 的成员，二者都入合成名单；无需补查任何真实邮箱。</p>
+<p>Mock a minimum member and one with an optional synthetic display name; both should parse without identity lookup.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti-nrps/v2p0/">1EdTech NRPS §2.2</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

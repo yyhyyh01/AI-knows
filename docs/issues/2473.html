@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf recover returns audit errors without raising for some decoding failures / 修复读取成功不代表无损DXF | AI知道</title><meta name="description" content="Issue #2473 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf recover returns audit errors without raising for some decoding failures / 修复读取成功不代表无损DXF"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2473.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf recover returns audit errors without raising for some decoding failures / 修复读取成功不代表无损DXF</h1><p class="meta">Issue #2473 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2473">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2473">
+<!-- AIK-DOC:AEC-DXF-023 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>损坏DXF用 recover.readfile 后获得Drawing，程序立即覆盖原件，未检查Auditor发现的解码错误。</p>
+<p>recover.readfile returns a Drawing, so an importer overwrites the source without checking reported decode errors.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>recover 同时返回 Drawing 和 Auditor；部分解码错误不会抛DXFStructureError而记入不可恢复errors，重新写出可能丢数据。保留原始文件，检查 audit errors/fixes，输出独立候选并明确无法恢复的内容，不把读取成功视为无损。</p>
+<p>recover returns Drawing plus Auditor. Certain decoding errors are logged instead of raising DXFStructureError, and writing back may lose data. Keep the source, inspect errors/fixes, produce a separately named candidate and disclose unresolved data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成recover响应有Drawing但Auditor.errors有DECODING项，流程标部分恢复/禁止覆盖原件；干净fixture另走候选验证。</p>
+<p>Mock a Drawing plus Auditor decode error. Mark partial recovery and block overwriting source. A clean audit fixture undergoes separate output checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/drawing/recover.html">DXF recover and audit errors</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo 19 Forecasted report missing for untracked goods / 未开启库存跟踪看不到商品预测 | AI知道</title><meta name="description" content="Issue #2277 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo 19 Forecasted report missing for untracked goods / 未开启库存跟踪看不到商品预测"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2277.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo 19 Forecasted report missing for untracked goods / 未开启库存跟踪看不到商品预测</h1><p class="meta">Issue #2277 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2277">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2277">
+<!-- AIK-DOC:ECOM-ODOO-002 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一商品目录有些条目没有 Forecast 按钮或有效库存预测，系统把缺失预测当零。</p>
+<p>Some catalog goods have no applicable stock forecast, so a dashboard treats missing forecasts as zero.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Forecasted report适用于启用库存跟踪的产品；未跟踪商品在确认收货时不产生同样的在库变化。先核实产品的 Track Inventory 配置以及商品类型，未跟踪商品明确标不适用，不能随意修改真实产品跟踪模式以补报表。</p>
+<p>The forecast report is for inventory-tracked products; untracked goods do not have the same on-hand updates on receipt. Check actual Track Inventory configuration and item type, label untracked items not applicable, and do not change live tracking settings merely to fill a report.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟两个普通SKU，A tracked、B untracked，A显示预测数据，B显示N/A而不是0。</p>
+<p>Mock ordinary SKUs A tracked and B untracked; display the forecast for A and N/A for B, not zero.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/forecast.html">Forecasted report</a></li>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/configure/type.html">Product type</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

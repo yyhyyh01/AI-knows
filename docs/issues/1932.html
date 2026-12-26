@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 界面停在60秒，答题仍可继续：Maximum answer seconds 是计时统计上限 | Recorded answer time is capped | AI知道</title><meta name="description" content="Issue #1932 · AI教育 · 学习统计 · 有文档依据，本站未实测 · Anki 界面停在60秒，答题仍可继续：Maximum answer seconds 是计时统计上限 | Recorded answer time is capped"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1932.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 界面停在60秒，答题仍可继续：Maximum answer seconds 是计时统计上限 | Recorded answer time is capped</h1><p class="meta">Issue #1932 · AI教育 · 学习统计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1932">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1932">
+<!-- AIK-DOC:EDU-ANKI-TIMER-MAXIMUM-ANSWER-SECONDS-STATS-CAP -->
+<p>AI教育 · 学习统计</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学习统计显示大量60秒的卡，课堂辅助工具认为这些都在60秒被强制结束，但实际上复习仍可完成。</p>
+<p>A study report contains many 60-second observations. A classroom helper mistakes this cap for a forced answer-time limit, even though review can continue.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop Deck Options：Maximum answer seconds 与内部计时器，不涉及另配自动前进等功能。</p>
+<p>Anki Desktop Deck Options maximum answer seconds/internal timer, excluding separate automatic advance features.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该设置限制用于统计的每次复习时间，不能把恰好达到上限的记录当真实精确耗时或回答超时失败。统计报告注明截断阈值；如需独立限时练习，另外使用符合需求的明确功能。</p>
+<p>The option caps the recorded review duration; it is not by itself a hard answer deadline. Treat cap-valued durations as censored for analytics rather than exact times or failed attempts. A genuinely timed exercise needs a separately defined feature.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟卡一张答用20秒、一张等待90秒，统计上限60。预期记录20和60，第二张不应仅凭该计时器被标答错或终止。</p>
+<p>In a controlled fixture with cap 60, one card is answered in 20 seconds and another after 90. Expect recorded durations 20 and 60; the cap alone does not imply a wrong answer or forced termination.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/deck-options">Anki Manual：Deck options, Maximum answer seconds</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

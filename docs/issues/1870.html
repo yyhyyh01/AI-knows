@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brightspace 测试账号停用后从当前视图消失，不能把历史记录当作已删除 | User activation is separate from enrollments | AI知道</title><meta name="description" content="Issue #1870 · AI教育 · 用户档案和课程名单 · 有文档依据，本站未实测 · Brightspace 测试账号停用后从当前视图消失，不能把历史记录当作已删除 | User activation is separate from enrollments"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1870.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Brightspace 测试账号停用后从当前视图消失，不能把历史记录当作已删除 | User activation is separate from enrollments</h1><p class="meta">Issue #1870 · AI教育 · 用户档案和课程名单</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1870">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1870">
+<!-- AIK-DOC:EDU-BRIGHTSPACE-USER-INACTIVE-ENROLLMENTS-RETAINED -->
+<p>AI教育 · 用户档案和课程名单</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程人员将虚拟账号标为非活动，名单同步看到数据不再显示，误把其全部历史课程记录标为永久删除。</p>
+<p>A test account is deactivated and no longer appears in the current view. A sync mistakenly marks all its past course enrollments as permanently deleted.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Brightspace Developer Platform Users API，教务的账户 activation 与 enrollment 归属不同；使用批准的测试账号。</p>
+<p>Brightspace Users API, separating account activation and course enrollments in an approved synthetic roster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>停用阻止访问并隐藏相关数据，并非移除选课记录。把账号状态、记录不可见和明确删除分别建模，不能用缺失扫描推断删除。重新启用涉及权限，由学校负责人决定，不由同步器自动执行。</p>
+<p>Deactivation blocks access and hides data without removing enrollments. Model account state, temporary nonvisibility, and verified deletion separately. Never infer deletion from an absent list row or automatically reactivate an account.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 已选两门课的虚拟身份：激活→停用→再激活的已授权测试序列。当前视图随状态变化，历史关联保持两条；没有任何删除/创建选课请求。</p>
+<p>Mock an identity linked to two courses, then an authorized activation/deactivation/reactivation sequence. Current visibility changes while two historical links remain. No enrollment deletion or creation request is issued.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.valence.desire2learn.com/res/user.html">Brightspace Developer Platform：Users, Activation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 未解锁活动有的灰显，有的完全不见：Restrict access 的眼睛设置 | Hidden and unavailable are different UI states | AI知道</title><meta name="description" content="Issue #1895 · AI教育 · 课程导航和访问状态 · 有文档依据，本站未实测 · Moodle 未解锁活动有的灰显，有的完全不见：Restrict access 的眼睛设置 | Hidden and unavailable are different UI states"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1895.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 未解锁活动有的灰显，有的完全不见：Restrict access 的眼睛设置 | Hidden and unavailable are different UI states</h1><p class="meta">Issue #1895 · AI教育 · 课程导航和访问状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1895">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1895">
+<!-- AIK-DOC:EDU-MOODLE-RESTRICT-ACCESS-HIDDEN-EYE-PRECEDENCE -->
+<p>AI教育 · 课程导航和访问状态</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程展示工具期望所有未满足条件的活动都灰显，但含关闭眼睛的日期条件时活动直接不在测试学生列表。</p>
+<p>A course navigator expects every unmet restriction to show a disabled item, but a date condition with its eye closed hides the activity entirely.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Restrict access，多个条件中有开启或关闭眼睛显示设置，普通学生视图。</p>
+<p>Moodle LMS 5.3 Restrict access with multiple conditions and eye-display settings, viewed under a normal learner role.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分显示状态与实际可访问。关闭眼睛的未满足条件隐藏活动；开启眼睛允许显示原因但仍不开放。多个条件中隐藏条件优先，跳转链接不能替代平台授权。按批准的教学界面预期校验。</p>
+<p>Separate presentation from access. An unmet hidden condition removes the item from the view; a visible restriction can show its explanation while still denying access. Hidden conditions take precedence among the applicable restrictions. Navigation links do not override the actual gate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒活动有日期隐藏条件和前置任务灰显条件；日期前不可见，日期通过但未完成前置时可见不可访问，两个条件满足后才可进入。用已入班的测试用户验证。</p>
+<p>Mock an activity with a hidden date condition and visible prerequisite restriction. Before the date it is absent; after the date but before completion, visible yet unavailable; after both, accessible. Verify only with an authorized synthetic learner.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Restrict_access_settings">Moodle 5.3 Restrict access settings：Hiding the conditions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

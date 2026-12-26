@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy parse_crs 同时遇 WKT 和 GeoTIFF 标签默认选 WKT | Record the CRS interpretation preference | AI知道</title><meta name="description" content="Issue #2940 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy parse_crs 同时遇 WKT 和 GeoTIFF 标签默认选 WKT | Record the CRS interpretation preference"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2940.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy parse_crs 同时遇 WKT 和 GeoTIFF 标签默认选 WKT | Record the CRS interpretation preference</h1><p class="meta">Issue #2940 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2940">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2940">
+<!-- AIK-DOC:GEO-LAS-015 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>头部合成测试包含两种参考信息，两个读取器结果不一致。</p>
+<p>A fixture header has both WKT and GeoTIFF metadata and different readers choose differently.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>laspy 2.5.0 official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>laspy 2.5 parse_crs(prefer_wkt=True) 默认优先 WKT，选 False 可比较其它记录。质检核对两者等价性，若冲突记录为待审，不以切换偏好悄悄解决真实语义。</p>
+<p>In laspy 2.5, parse_crs prefers WKT by default when both exist. Compare interpretations when needed and flag conflicts for review rather than silently changing the preference.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>仅用虚构标签对比两种 metadata 存在时的解析偏好，预期等价标签结果一致；不一致时拒绝自动批准。</p>
+<p>Compare both preferences on a fictional dual-tag fixture; equivalent tags should agree and a conflict should not auto-pass.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/api/laspy.header.html">laspy official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

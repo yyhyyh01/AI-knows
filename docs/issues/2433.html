@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit LookupParameter matches localized name and may be ambiguous / 同名参数与跨语言字段读取错误 | AI知道</title><meta name="description" content="Issue #2433 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit LookupParameter matches localized name and may be ambiguous / 同名参数与跨语言字段读取错误"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2433.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit LookupParameter matches localized name and may be ambiguous / 同名参数与跨语言字段读取错误</h1><p class="meta">Issue #2433 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2433">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2433">
+<!-- AIK-DOC:AEC-REVIT-008 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>英文环境脚本通过显示名读取展品评论，在中文环境找不到；另一模型同名共享参数返回不确定项。</p>
+<p>A script locates a display item's comments by English display name; it fails in localized Revit or matches an ambiguous shared parameter.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>LookupParameter 匹配显示名称，内建名称会翻译且多个参数可能同名；优先用真实 BuiltInParameter 或共享参数 GUID/明确 Definition 定位。若只能用名称，GetParameters 返回匹配集合，发现多个应报歧义而非取首项。</p>
+<p>LookupParameter matches localized display names; built-in names are translated and duplicates can coexist. Prefer the correct built-in ID, verified shared GUID or definition. If using a name, GetParameters returns all matches and ambiguity must be handled, not resolved by the first result.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构模型两个Label（内建ID和共享GUID），按GUID选择后正确读取；名称查询返回两项时提示歧义。</p>
+<p>Mock two Label parameters with distinct built-in ID and shared GUID. Exact GUID resolves intended value; name matching two entries signals ambiguity.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/4400b9f8-3787-0947-5113-2522ff5e5de2.htm">LookupParameter method</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

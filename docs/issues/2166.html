@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce 批量按 regular price 降价输入0 清除已有促销价 | Zero in this bulk action clears existing sale prices | AI知道</title><meta name="description" content="Issue #2166 · AI电商与营销 · 商品价格批量编辑预检 · 有文档依据，本站未实测 · WooCommerce 批量按 regular price 降价输入0 清除已有促销价 | Zero in this bulk action clears existing sale prices"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2166.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce 批量按 regular price 降价输入0 清除已有促销价 | Zero in this bulk action clears existing sale prices</h1><p class="meta">Issue #2166 · AI电商与营销 · 商品价格批量编辑预检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2166">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2166">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-BULK-SALE-ZERO-CLEARS -->
+<p>AI电商与营销 · 商品价格批量编辑预检</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>操作方想用0折减表示保持现状，选了批量按常规价减金额/比例的操作，原本促销价可能被清除。</p>
+<p>An operator assumes zero discount in the specific bulk sale action means no-op, but it can clear existing sale prices.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core Variable Products，完全虚拟的测试数据。</p>
+<p>WooCommerce core Variable Products using synthetic sandbox data only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该官方工作流中输入0是清除促销价，取消或某些非法空值才不变；批量动作立即保存。正式价格变动要先做拟变更清单与确认，不把 UI 计算测试当批准。</p>
+<p>In this particular bulk action, zero clears sale prices; cancel preserves them. Preview and authorize any catalog price changes before proceeding.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 现价/促销字段均已有值，模拟取消、0、正额三种操作的差异，报告清除风险，不改真实价格。</p>
+<p>Model existing regular and sale prices and compare cancel, zero and a positive reduction without writing live prices.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/variable-product/">WooCommerce Variable Products: bulk editing sale prices</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

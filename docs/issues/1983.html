@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster 学科名称排序后和 subjectCodes 错配 | Parallel subject lists are positionally aligned | AI知道</title><meta name="description" content="Issue #1983 · AI教育 · 课程目录与编码 · 有文档依据，本站未实测 · OneRoster 学科名称排序后和 subjectCodes 错配 | Parallel subject lists are positionally aligned"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1983.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster 学科名称排序后和 subjectCodes 错配 | Parallel subject lists are positionally aligned</h1><p class="meta">Issue #1983 · AI教育 · 课程目录与编码</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1983">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1983">
+<!-- AIK-DOC:EDU-ONEROSTER-CSV-SUBJECT-CODE-LIST-ALIGNMENT -->
+<p>AI教育 · 课程目录与编码</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程表的学科显示名称都正确，机器却把科学代码分到数学，因为一列被独立排序了。</p>
+<p>Subject labels look correct but codes have been independently sorted and no longer match their labels.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster CSV 1.2 classes.csv，虚拟学科编码。</p>
+<p>OneRoster CSV 1.2 classes.csv with mock subject vocabulary.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>同时存在 subjects 与 subjectCodes 时检查列表长度和位置配对；将它们作为键值对一起排序或传输，包含逗号的列表使用合规 CSV 引号。</p>
+<p>The two lists must align in length and order when both are supplied. Transform paired values together and encode list fields with valid CSV quoting.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成数学=M、科学=S两对，倒序后仍应匹配各自代码；故意独立排序/缺一项时校验报告差异。</p>
+<p>Mock Math=M and Science=S. Reorder pairs together and retain meaning; an independently sorted list or missing element should be flagged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §3.4</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

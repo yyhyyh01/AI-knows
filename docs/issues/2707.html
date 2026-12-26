@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 多波段图 JPEG/YCbCr 配 BAND失败：INTERLEAVE要求 / Some image compression encodings require pixel interleave | AI知道</title><meta name="description" content="Issue #2707 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL 多波段图 JPEG/YCbCr 配 BAND失败：INTERLEAVE要求 / Some image compression encodings require pixel interleave"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2707.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL 多波段图 JPEG/YCbCr 配 BAND失败：INTERLEAVE要求 / Some image compression encodings require pixel interleave</h1><p class="meta">Issue #2707 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2707">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2707">
+<!-- AIK-DOC:GEO-GDALR-007 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>可视RGB专题图导出JPEG压缩YCbCr时选了BAND组织，驱动拒绝。</p>
+<p>A visual RGB map requests JPEG YCbCr with band interleave and fails.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该压缩与色彩布局组合要求PIXEL交错，确认仅对视觉图采用有损色彩编码；科学多波段数据不应用JPEG浏览配置。</p>
+<p>Use pixel interleave for the documented JPEG/YCbCr visual combination and keep quantitative raster exports on a suitable lossless encoding.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成RGB小色卡，对允许的PIXEL设置读回通道和视觉误差；检查BAND配置预检拒绝，科学数据另用无损。</p>
+<p>Export a synthetic RGB preview with compatible interleave and check channels; reject the incompatible candidate configuration.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/drivers/raster/gtiff.html#creation-options">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

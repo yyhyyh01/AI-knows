@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 输入括号数对被解析成区间而非坐标 | Context determines interval versus point syntax | AI知道</title><meta name="description" content="Issue #2028 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 输入括号数对被解析成区间而非坐标 | Context determines interval versus point syntax"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2028.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 输入括号数对被解析成区间而非坐标 | Context determines interval versus point syntax</h1><p class="meta">Issue #2028 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2028">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2028">
+<!-- AIK-DOC:EDU-WEBWORK-CONTEXT-INTERVAL-VS-POINT -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者题要求平面坐标，预览时同样的括号输入被解析为区间，导致类型不匹配。</p>
+<p>The same parenthesized pair is interpreted as an interval rather than a point in an author's preview.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects，作者控制的合成练习预览。</p>
+<p>WeBWorK PG MathObjects preview using an author-owned synthetic question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先核 Context：Interval 将括号用于区间，Point 用于点。按题目所需类型显式设上下文并定义正确 answer object。</p>
+<p>Inspect the parser context and choose the intended mathematical type explicitly. Use the corresponding answer object rather than coercing mismatched types.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在 Point 与 Interval 的作者自制示例中分别解析 (1,2)，核各自类型；确认测试题要求的是对应类型。</p>
+<p>In original mock Point and Interval cases, parse the same pair and inspect the resulting object type.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/pod/doc/UsingMathObjects.html">WeBWorK Using MathObjects: Specifying the Context</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

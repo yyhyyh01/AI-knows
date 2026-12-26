@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit FilteredElementCollector host view link instance scope differs among repeated links / 同一链接文件的两个实例可视集合不同 | AI知道</title><meta name="description" content="Issue #2449 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit FilteredElementCollector host view link instance scope differs among repeated links / 同一链接文件的两个实例可视集合不同"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2449.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit FilteredElementCollector host view link instance scope differs among repeated links / 同一链接文件的两个实例可视集合不同</h1><p class="meta">Issue #2449 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2449">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2449">
+<!-- AIK-DOC:AEC-REVIT-024 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>主视图里同一IFC/Revit链接放了两个实例，程序按链接文件名缓存同一个可视清单，忽略实例之间显示差别。</p>
+<p>The same linked model has two instances in a host view; a cache by file name incorrectly reuses the same visible-element list for both.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Revit 2026 三参 collector 可按 host document/viewId/linkId 查询指定链接实例可见对象，文档说明其他同源实例可见性可能不同。缓存键需包含主文档视图和实际 link instance，核查每个实例语义，并保留候选/最终可见性限制。</p>
+<p>The 2026 three-argument collector scopes link visibility to host document, view and link ID. Other instances of the same source link may differ. Key cache by host view and actual link instance, retaining candidate/visibility limitations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成实例I1/I2同文件，视图V的候选集合不同，缓存两条独立键(V,I1)/(V,I2)，不按文件名覆盖。</p>
+<p>Mock instances I1/I2 sharing a file but different candidate lists in view V; keep distinct cache keys (V,I1)/(V,I2).</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/968b52a0-de55-2f96-de40-968812bc41c7.htm">Linked-view FilteredElementCollector constructor</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay error 25013 VariationSpecifics mismatch: every SKU needs every pivot aspect / 变体颜色与尺寸字段不齐 | AI知道</title><meta name="description" content="Issue #2211 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay error 25013 VariationSpecifics mismatch: every SKU needs every pivot aspect / 变体颜色与尺寸字段不齐"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2211.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay error 25013 VariationSpecifics mismatch: every SKU needs every pivot aspect / 变体颜色与尺寸字段不齐</h1><p class="meta">Issue #2211 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2211">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2211">
+<!-- AIK-DOC:ECOM-EBAY-011 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>组 variesBy 声明 Color 和 Size，但某 SKU 只有 Color；多规格校验报 25013。</p>
+<p>A group declares Color and Size in variesBy but a member SKU only has Color, triggering a variation-specifics mismatch.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>读取组 variesBy.specifications 和各 SKU product.aspects；每个成员必须有所有 pivoting aspect，值也要出现在对应规格集合。按实际商品资料补缺或修正规格声明，不凭空给商品填颜色、尺码。</p>
+<p>Compare group variesBy.specifications and each member's product.aspects. Every variant needs all pivoting aspects with values listed in the corresponding specification. Correct the declaration or missing verified data rather than inventing product specifics.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 SKU-A=Red/S、SKU-B=Blue/缺Size，声明 Color={Red,Blue} Size={S,M}；预检查准确指出 B 的 Size 缺失。</p>
+<p>Mock SKU-A=Red/S, SKU-B=Blue with Size absent, and group lists Color={Red,Blue}, Size={S,M}. Identify the missing Size in B.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/inventory-error-details.html">Inventory API 25013 troubleshooting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce theme activation for multi-storefront needs configuration and channel/site context / 旧which参数不能指定多店主题 | AI知道</title><meta name="description" content="Issue #2370 · AI电商与营销 · 多店与渠道目录 · 有文档依据，本站未实测 · BigCommerce theme activation for multi-storefront needs configuration and channel/site context / 旧which参数不能指定多店主题"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2370.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce theme activation for multi-storefront needs configuration and channel/site context / 旧which参数不能指定多店主题</h1><p class="meta">Issue #2370 · AI电商与营销 · 多店与渠道目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2370">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2370">
+<!-- AIK-DOC:ECOM-BC-020 -->
+<p>AI电商与营销 · 多店与渠道目录 / Multi-storefront catalog</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧主题部署脚本只传 variation_id 与 which，无法确定多个 storefront 的实际配置。</p>
+<p>A legacy theme activation script sends only variation_id and which, unable to target the intended storefront configuration.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>多店文档说明主题激活需 variation_id、configuration_id 及指定目标 site_id 或 channel_id，which 不支持多店部署。检查目标站点与实际候选配置，不擅自激活生产主题或改变其他店铺外观。</p>
+<p>Multi-storefront theme activation requires variation_id, configuration_id and target site_id or channel_id; which is not supported for multi-storefront. Validate intended site/configuration mapping and do not activate live themes without explicit approval.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构站点X与Y都有主题变体V1，X的配置C1、Y为C2。X计划必须指定X/C1，旧which-only预检失败。</p>
+<p>Mock sites X/Y sharing variation V1 but configurations C1/C2. An X plan includes X/C1; reject a legacy which-only plan.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/multi-storefront/api-guide">Multi-storefront theme activation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

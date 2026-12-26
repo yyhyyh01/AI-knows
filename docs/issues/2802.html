@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 表格筛选后地图仍显示被隐藏的要素 | Attribute-table filter is not a layer filter | AI知道</title><meta name="description" content="Issue #2802 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS 表格筛选后地图仍显示被隐藏的要素 | Attribute-table filter is not a layer filter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2802.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 表格筛选后地图仍显示被隐藏的要素 | Attribute-table filter is not a layer filter</h1><p class="meta">Issue #2802 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2802">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2802">
+<!-- AIK-DOC:GEO-QGV-002 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把虚构样区表过滤到 A 类，地图仍看到 B 类。</p>
+<p>Filtering a fictional plot table to category A leaves category B on the map.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>属性表过滤仅影响表中的显示行，不改变图层的要素子集。需要图层级过滤时选择 Query Builder 的实际源过滤功能（提供者支持时），并核验图层数量，避免把可视表格当作导出范围。</p>
+<p>A table filter affects visible rows only. For a layer subset, use a supported provider's Query Builder and verify its feature count instead of treating table visibility as export scope.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>三个临时要素类别 A、A、B，表筛选显示两个但地图仍三；图层子集筛选后预期只剩两个。</p>
+<p>Use three fixtures labeled A,A,B; table filter shows two rows but map still three, while a layer subset should contain two.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_vector/attribute_table.html#filtering-features">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

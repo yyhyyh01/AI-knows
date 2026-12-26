@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray to_netcdf 自定义 encoding 后原编码设置不见 | Explicit encoding replaces inherited settings | AI知道</title><meta name="description" content="Issue #2894 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · xarray to_netcdf 自定义 encoding 后原编码设置不见 | Explicit encoding replaces inherited settings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2894.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>xarray to_netcdf 自定义 encoding 后原编码设置不见 | Explicit encoding replaces inherited settings</h1><p class="meta">Issue #2894 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2894">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2894">
+<!-- AIK-DOC:GEO-XRIO-019 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>为一个环境变量指定压缩后，其原始序列化单位或打包策略未按预期保留。</p>
+<p>After supplying compression encoding, an environmental fixture loses expected prior serialization settings.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xarray stable Dataset.to_netcdf API。</p>
+<p>xarray stable Dataset.to_netcdf API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>显式 encoding 参数会忽略原编码；准备完整、经验证的每变量编码字典，包括确需保留的时间单位、缺测、存储类型等。不可盲目复制过时编码；实际文件读回 raw/decoded 各验一次。</p>
+<p>Explicit encoding ignores inherited settings. Construct and verify complete per-variable serialization settings, preserving needed time units, missing metadata and storage dtype without blindly copying obsolete encoding; inspect raw and decoded reads.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成变量预期 int16 存储和指定填充值，分别只给压缩和给完整编码写出临时文件，检查实际 dtype、填充值及解码数值。</p>
+<p>Write a synthetic packed variable using compression-only versus complete encoding; inspect stored dtype, fill value and decoded results.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_netcdf.html">xarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

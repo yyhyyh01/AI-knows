@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rasterio 所有波段同时有效的筛选误用了dataset_mask：OR不是AND / Dataset validity differs from all-band validity | AI知道</title><meta name="description" content="Issue #2752 · AI地理与资源工程 · Python栅格分析与环境专题图 · 有文档依据，本站未实测 · Rasterio 所有波段同时有效的筛选误用了dataset_mask：OR不是AND / Dataset validity differs from all-band validity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2752.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Rasterio 所有波段同时有效的筛选误用了dataset_mask：OR不是AND / Dataset validity differs from all-band validity</h1><p class="meta">Issue #2752 · AI地理与资源工程 · Python栅格分析与环境专题图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2752">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2752">
+<!-- AIK-DOC:GEO-RIO-002 -->
+<p>AI地理与资源工程 · Python栅格分析与环境专题图 / Python raster analysis and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>只有一波段有效的像元仍进入要求两波段共同有效的计算。</p>
+<p>A multiband environmental calculation includes cells where one required band is missing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Rasterio 1.4.4 文档，记录GDAL/NumPy版本；只用合成环境栅格，无实际地理定位用途。</p>
+<p>Rasterio 1.4.4 docs; record GDAL/NumPy versions and use only synthetic environmental grids.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>dataset_mask遵循特定优先级，使用NoData路径时可以对mask作OR；其并非所有波段共同有效的定义。按需要用read_masks逐波段组合AND，并保留共同样本数。</p>
+<p>Create an explicit all-required-band valid mask from per-band masks instead of assuming dataset_mask enforces joint validity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两波段不同缺测位置，分别计算OR与AND，核对下游分析只接收交集。</p>
+<p>Use two synthetic masks with different missing cells and verify the joint calculation uses their intersection.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://rasterio.readthedocs.io/en/stable/topics/masks.html#dataset-masks">Rasterio official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

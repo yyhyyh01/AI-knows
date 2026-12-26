@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search Console Search Analytics groups keys in request dimension order / 商品自然搜索报表列顺序错读 | AI知道</title><meta name="description" content="Issue #2270 · AI电商与营销 · 自然搜索聚合报表 · 有文档依据，本站未实测 · Search Console Search Analytics groups keys in request dimension order / 商品自然搜索报表列顺序错读"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2270.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Search Console Search Analytics groups keys in request dimension order / 商品自然搜索报表列顺序错读</h1><p class="meta">Issue #2270 · AI电商与营销 · 自然搜索聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2270">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2270">
+<!-- AIK-DOC:ECOM-STRUCT-020 -->
+<p>AI电商与营销 · 自然搜索聚合报表 / Organic search aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>查询 dimensions=[page,device]，解析器假定 keys=[device,page]，输出列交换。</p>
+<p>A query uses dimensions=[page,device] but the parser assumes device then page, swapping the columns.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Console Search Analytics API v3；只读聚合报表，以下是离线虚构数据，不制造访问或收集个人标识。</p>
+<p>Google Search Console Search Analytics API v3; read-only aggregate reports. Offline fictional data, no generated traffic or personal identifiers.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>响应 rows.keys 的顺序与请求定义的 dimensions 一致；请求上下文与响应一起存储，按维度名称和索引映射，检查长度。不要依赖某一次返回或测试样例硬编码。</p>
+<p>rows.keys follows the request dimensions order. Save request context and map index to dimension name, checking lengths. Avoid hard-coded assumptions from a prior example.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟两份报告使用 [page,device] 与 [device,page]，keys 相应交换；两份规范化后应同为 page=/product-a &amp; device=MOBILE。</p>
+<p>Mock two requests with reversed dimension order and correspondingly reversed keys. Both normalize to the same page=/product-a and device=MOBILE.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query">Search Analytics response columns</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

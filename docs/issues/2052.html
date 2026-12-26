@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 多输入只靠大小写区分：部分数据库唯一键冲突 | Input IDs should not differ only by case | AI知道</title><meta name="description" content="Issue #2052 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 多输入只靠大小写区分：部分数据库唯一键冲突 | Input IDs should not differ only by case"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2052.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 多输入只靠大小写区分：部分数据库唯一键冲突 | Input IDs should not differ only by case</h1><p class="meta">Issue #2052 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2052">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2052">
+<!-- AIK-DOC:EDU-STACK-INPUT-ID-CASE-COLLISION -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者在同一题中用了标识 a 与 A，某部署环境保存时报重复键。</p>
+<p>Input IDs a and A collide on a database using case-insensitive unique keys.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方建议不使用仅大小写不同的输入名称。用不同字母数字标识如 ans1 与 ans2，统一改题文、校验标签和 response tree 中变量引用。</p>
+<p>Use genuinely distinct alphanumeric input identifiers and update the question text, validation tags and tree references together.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在合成数据库约束下比较 a/A 与 ans1/ans2 的唯一键校验；后者通过且映射不串。</p>
+<p>Mock a case-insensitive uniqueness check and compare a/A versus ans1/ans2; valid names must preserve their distinct input mappings.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/Authoring/Inputs/">STACK Inputs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

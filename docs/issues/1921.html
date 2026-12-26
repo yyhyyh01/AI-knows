@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H5P 库文件存在，编辑器却没有新建选项：检查 runnable | Non-runnable libraries are not standalone content types | AI知道</title><meta name="description" content="Issue #1921 · AI教育 · 内容类型编辑器 · 有文档依据，本站未实测 · H5P 库文件存在，编辑器却没有新建选项：检查 runnable | Non-runnable libraries are not standalone content types"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1921.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>H5P 库文件存在，编辑器却没有新建选项：检查 runnable | Non-runnable libraries are not standalone content types</h1><p class="meta">Issue #1921 · AI教育 · 内容类型编辑器</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1921">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1921">
+<!-- AIK-DOC:EDU-H5P-LIBRARY-RUNNABLE-AUTHORING-LIST -->
+<p>AI教育 · 内容类型编辑器</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自编课件依赖的 helper library 安装后维护者在新建内容类型列表找不到；把每个库都当成可编辑活动造成错误汇总。</p>
+<p>An installed helper library is absent from the create-content chooser, even though the library files exist. A catalog incorrectly labels every installed library a standalone activity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>H5P library.json，runnable 按官方语义为0或1；测试仅自己创建的 helper 和内容类型。</p>
+<p>H5P library.json with documented runnable flags; test only owner-created helper and content-type libraries.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>runnable 元数据决定是否允许作者创建该库的独立内容实例。依赖库正常可以不是 runnable，不应改成1靠列表出现来解决；检查内容类型真正的入口及其必要语义定义。</p>
+<p>The runnable flag distinguishes a standalone authorable content type from helpers. A dependency need not appear as a standalone authoring choice; changing the flag merely to list it is not a fix. Check the intended content-type entry and required semantics.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两份经过验证的库定义：helper runnable=0，实际课件类型 runnable=1 且配套语义正常。库 inventory 有2条，独立内容候选列表只有后者。</p>
+<p>Use mock valid helper and content library definitions with runnable 0 and 1 respectively, and the required semantics on the latter. Both appear in the library inventory, only the runnable type in standalone authoring choices.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://h5p.org/library-definition">H5P Library Definition：runnable</a></li>
+<li><a href="https://h5p.org/documentation/developers/h5p-specification">H5P Specification：Semantics definition for runnable content</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 建课响应丢失后重试，生成两门同名课程 | Use a project alias to reconcile uncertain course creation | AI知道</title><meta name="description" content="Issue #1826 · AI教育 · 课程开通与同步 · 有文档依据，本站未实测 · Google Classroom 建课响应丢失后重试，生成两门同名课程 | Use a project alias to reconcile uncertain course creation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1826.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 建课响应丢失后重试，生成两门同名课程 | Use a project alias to reconcile uncertain course creation</h1><p class="meta">Issue #1826 · AI教育 · 课程开通与同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1826">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1826">
+<!-- AIK-DOC:EDU-GCLASSROOM-PROJECT-ALIAS-IDEMPOTENT-CREATE -->
+<p>AI教育 · 课程开通与同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>集成工具发起建课后网络超时，无法确定服务端是否成功。按相同显示名称重建，在名单出现两个同名课程。</p>
+<p>A course-creation request times out without a clear outcome. Retrying by display name creates a second course with the same name.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1，第三方系统对自己的授权测试课程执行创建，同一 Developer Console project 管理映射。</p>
+<p>Google Classroom API v1, creating authorized test courses and keeping mappings within the same Developer Console project.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>显示名称不适合作唯一键。为每条外部课程记录预先生成固定且合法的项目域别名 <code>p:&lt;name&gt;</code>，按官方课程创建接口用该别名；响应不确定时先按别名查回和对账，只有确实不存在时再复用原别名重试。<code>ALREADY_EXISTS</code> 表示可能先建好了，不能自动换随机别名；持久化真实课程 ID。</p>
+<p>A display name is not an identity key. Assign each source course a stable valid project alias <code>p:&lt;name&gt;</code> and use it through the documented creation endpoint. If the result is uncertain, reconcile by alias before retrying the same alias when absent. Treat <code>ALREADY_EXISTS</code> as a signal to reconcile, not to generate a new alias; persist the actual course ID.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成模拟器收到建课请求 <code>p:demo-course-a</code> 时创建课程 ID 42，但丢弃响应。再次查别名或同别名重试时，应找回 ID 42，已创建课程数仍为 1；另一个外部课程映射到另一个别名。</p>
+<p>Have a mock server create course 42 under <code>p:demo-course-a</code> but drop its response. Alias lookup or retry of the same alias should reconcile to course 42 rather than create a second course. A different source course gets a different alias.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.aliases">Google Classroom API：Course aliases and scope</a></li>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses">Google Classroom API：Course resource</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

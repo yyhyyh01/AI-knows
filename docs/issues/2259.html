@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google variant URL must preselect the same visual product as its Offer / 规格直达URL选中错误商品 | AI知道</title><meta name="description" content="Issue #2259 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google variant URL must preselect the same visual product as its Offer / 规格直达URL选中错误商品"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2259.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google variant URL must preselect the same visual product as its Offer / 规格直达URL选中错误商品</h1><p class="meta">Issue #2259 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2259">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2259">
+<!-- AIK-DOC:ECOM-STRUCT-009 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>Offer.url 含 blue 参数，但直接访问显示默认 red，价格、图片和加购规格不一致。</p>
+<p>Offer.url contains the blue selector, but direct visits show red by default, including mismatched price, image and cart selection.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>每个真实变体应可通过独立 URL 直接预选，页面显示对应图片、价格、可用性，加购对象也一致。让路由解析与目录 key 使用同一映射；不要只调整 markup URL 或伪造库存以贴合。</p>
+<p>Each real variant needs a distinct URL that preselects it directly, showing matching image, price and availability and the correct cart target. Use the same catalog key in routing and display; do not merely alter markup or invent stock.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线渲染 /fixture?color=blue，检查所选SKU、可见颜色、价格和目标加购参数一致；跳到默认红色的夹具失败，不进行真实加购。</p>
+<p>Mock-render /fixture?color=blue; selected SKU, visible color, price and intended cart parameter must all match. Reject default-red behavior without adding real items.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">Distinct variant URLs and preselection</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

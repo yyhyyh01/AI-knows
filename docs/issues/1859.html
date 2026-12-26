@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 教师生成 HTML 反馈了，学生作业列表仍看不见 | Generate feedback and release feedback are separate | AI知道</title><meta name="description" content="Issue #1859 · AI教育 · 反馈交付 · 有文档依据，本站未实测 · nbgrader 教师生成 HTML 反馈了，学生作业列表仍看不见 | Generate feedback and release feedback are separate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1859.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 教师生成 HTML 反馈了，学生作业列表仍看不见 | Generate feedback and release feedback are separate</h1><p class="meta">Issue #1859 · AI教育 · 反馈交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1859">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1859">
+<!-- AIK-DOC:EDU-NBGRADER-FEEDBACK-GENERATED-NOT-RELEASED -->
+<p>AI教育 · 反馈交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程维护者在教师目录找到已批阅练习的反馈 HTML，但虚拟学员的 Assignment List 仍没有相应反馈。</p>
+<p>A teacher sees a graded exercise's HTML feedback in the instructor directory, but test learners still have no feedback in their Assignment List.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6，使用已配置和授权的文件 exchange；成绩正在教师审阅阶段或待发布。</p>
+<p>nbgrader 0.9.6 with the authorized file exchange configured and grades reviewed or awaiting release.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>生成反馈只在教师目录产生 HTML；将批准的反馈交给学生，还须通过官方 <code>release_feedback</code> 流程或课程认可的隐私安全交付方式。明确每份反馈对应学生/作业，审核后发布；不将所有 HTML 打成公开压缩包。</p>
+<p>Generation produces HTML in the instructor area. Actual delivery requires the documented release workflow or another approved private handoff. Match each feedback artifact to its intended learner and assignment, and release only after review; do not share a public archive.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用沙盒两个虚拟学生分别生成各自反馈，生成时确认教师可读、本学员侧尚未收到；授权发布后检查各自只收到对应反馈，不混入另一测试记录。</p>
+<p>Generate separate feedback for two synthetic learners. Before release the instructor has the artifacts, not the learners. After the authorized sandbox release, each learner obtains only the matching feedback.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/latest/user_guide/creating_and_grading_assignments.html">nbgrader 0.9.6：Creating and grading assignments, generating/releasing feedback</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

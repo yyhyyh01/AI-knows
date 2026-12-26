@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn pl-figure 引用 PDF 无法显示：图片展示与文档下载是不同元素 | Use supported figure formats or file download | AI知道</title><meta name="description" content="Issue #1965 · AI教育 · 教材插图与附件 · 有文档依据，本站未实测 · PrairieLearn pl-figure 引用 PDF 无法显示：图片展示与文档下载是不同元素 | Use supported figure formats or file download"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1965.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn pl-figure 引用 PDF 无法显示：图片展示与文档下载是不同元素 | Use supported figure formats or file download</h1><p class="meta">Issue #1965 · AI教育 · 教材插图与附件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1965">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1965">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-PL-FIGURE-PDF-UNSUPPORTED -->
+<p>AI教育 · 教材插图与附件</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者将自编 PDF 教学讲义交给图像组件，PDF 本身正常但图片不显示。</p>
+<p>An authored PDF handout is supplied to an image element and cannot render as a figure even though the PDF is valid.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn pl-figure，自己有权分发的 PDF/图片。</p>
+<p>PrairieLearn pl-figure with owned distributable lesson media.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明该元素支持图像而非 PDF。文档下载使用 pl-file-download；确需图像预览，可另做合法预览图和描述并保留原 PDF。</p>
+<p>Use the documented file-download element for PDFs. For a visual preview, generate an authorized separate image with descriptive text while preserving the original document.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒自编 PDF 与对应 PNG，分别以下载元素和图像元素读取；误传 PDF 至图像元素的预检负例失败，不改扩展名伪装。</p>
+<p>Provide original PDF and PNG fixtures to the download and figure elements respectively. A PDF-as-figure control fails preflight without disguising the extension.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/elements/pl-figure/">PrairieLearn：pl-figure supported types</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

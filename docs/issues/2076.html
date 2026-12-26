@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud v2 课程刚打开正常，隔天复用 launchLink 失效 | Generate a fresh short-lived launch link | AI知道</title><meta name="description" content="Issue #2076 · AI教育 · 培训平台 API 集成 · 有文档依据，本站未实测 · SCORM Cloud v2 课程刚打开正常，隔天复用 launchLink 失效 | Generate a fresh short-lived launch link"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2076.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud v2 课程刚打开正常，隔天复用 launchLink 失效 | Generate a fresh short-lived launch link</h1><p class="meta">Issue #2076 · AI教育 · 培训平台 API 集成</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2076">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2076">
+<!-- AIK-DOC:EDU-SCORMCLOUD-EXPIRING-LAUNCH-LINK-CACHE -->
+<p>AI教育 · 培训平台 API 集成</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>LMS 集成将一次 BuildRegistrationLaunchLink 返回的 URL 永久存为课程入口，稍后重用失败。</p>
+<p>An LMS caches a returned registration launch link indefinitely and later finds it unusable.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Rustici SCORM Cloud v2 接口；纯模拟响应，不调用付费服务。</p>
+<p>Rustici SCORM Cloud v2 integration using mocked responses only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>保存已授权的注册 ID 而非把短效 launchLink 当长期地址。在合法用户实际选择打开课程时通过受控后台生成新链接，并使用原先批准的返回位置，不向其他人共享链接。</p>
+<p>Store authorized registration identity rather than a transient URL. Generate a fresh launch link at the authorized launch time and protect it from unrelated users.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>假服务在发出链接后规定到期时间，模拟有效期前后；旧链接过期时走已授权的生成流程，新链接进入 mock 课程；不实际创建 Cloud 注册或花费。</p>
+<p>Use a mock API with expiring links. Before/after expiry, verify the integration obtains a fresh authorized link when required, without real registrations or service charges.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/tutorials/course_registration_launch/create_registration/">SCORM Cloud v2: Register Your Learners</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

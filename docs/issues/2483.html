@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 自动取景漏掉高精模型：BBoxCache includedPurposes / Camera framing uses the wrong purpose set | AI知道</title><meta name="description" content="Issue #2483 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 自动取景漏掉高精模型：BBoxCache includedPurposes / Camera framing uses the wrong purpose set"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2483.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 自动取景漏掉高精模型：BBoxCache includedPurposes / Camera framing uses the wrong purpose set</h1><p class="meta">Issue #2483 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2483">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2483">
+<!-- AIK-DOC:AEC-USD-008 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展陈场景高精装饰物超出自动取景范围，但其网格存在。</p>
+<p>A detailed exhibition prop exists but falls outside automatic framing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 参考文档；Python pxr、合成室内预览场景，不涉及建筑安全判断。</p>
+<p>OpenUSD 26.11 reference; Python pxr and synthetic interior visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>包围盒聚合受 includedPurposes 限制。按目标预览选择 default/render/proxy，而非把代理范围当最终高精范围；读取组成 purpose 并建立该用途的缓存。</p>
+<p>Build the bounds cache with the intended purpose filter. Do not equate proxy bounds with render geometry; inspect the composed purpose.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>同一根下放默认小 Cube 与 render 大 Cube；使用 default 单独和 default+render 两组缓存，预期后者覆盖大物体。</p>
+<p>Place a small default cube and larger render-purpose cube under one root; compare default-only vs default+render aggregated bounds.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/api/class_usd_geom_b_box_cache.html">OpenUSD official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

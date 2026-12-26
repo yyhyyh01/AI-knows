@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify productSet 只传一个 variant 导致其它变体消失 | List fields use replacement semantics | AI知道</title><meta name="description" content="Issue #2101 · AI电商与营销 · 电商商品目录同步 · 有文档依据，本站未实测 · Shopify productSet 只传一个 variant 导致其它变体消失 | List fields use replacement semantics"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2101.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify productSet 只传一个 variant 导致其它变体消失 | List fields use replacement semantics</h1><p class="meta">Issue #2101 · AI电商与营销 · 电商商品目录同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2101">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2101">
+<!-- AIK-DOC:ECOM-SHOPIFY-PRODUCTSET-LIST-PARTIAL-DELETES -->
+<p>AI电商与营销 · 电商商品目录同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>增量同步只想修正一个规格，但 productSet 输入的 variants 列表漏掉其他已有规格，变更计划会移除它们。</p>
+<p>A delta sync feeds only the changed variant to productSet and risks removing omitted existing variants.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10，模拟商品数据和本地请求预检，禁止写真实商店。</p>
+<p>Shopify GraphQL Admin API 2026-10, synthetic catalog and local dry-run only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分列表替换和其他字段增量行为。只有完整权威快照且删除范围经批准时才使用完整列表同步；单独更新变体采用对应 mutation 并先核 ID，预览删除清单。</p>
+<p>Treat supplied list fields as replacement sets rather than patches. Only full authorized snapshots should use replacement; use the variant-specific update path for a delta, and review omitted records.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造虚拟商品含 S/M/L 3变体。productSet 仅传 M 的 mock 计划必须显示 S/L 删除风险并阻止；针对 M 的更新计划只有 M 改动。</p>
+<p>Model a three-variant mock product. A replacement containing M alone exposes S/L removal; a targeted variant update changes only M.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet">Shopify Admin GraphQL: productSet</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

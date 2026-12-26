@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inkscape PDF回转源SVG后编辑结构丢失：保留独立源档 / PDF is a deliverable, not an editable master | AI知道</title><meta name="description" content="Issue #2600 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · Inkscape PDF回转源SVG后编辑结构丢失：保留独立源档 / PDF is a deliverable, not an editable master"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2600.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Inkscape PDF回转源SVG后编辑结构丢失：保留独立源档 / PDF is a deliverable, not an editable master</h1><p class="meta">Issue #2600 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2600">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2600">
+<!-- AIK-DOC:AEC-SVG-025 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展板只保留PDF后再次导入，文字、滤镜和设计对象不再按原结构可编辑。</p>
+<p>A presentation saved only as PDF no longer round-trips to the original editable object structure.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Inkscape 1.x；以所装版本帮助为准；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>Inkscape 1.x; check installed CLI or UI; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SVG与PDF支持的特性不同。用Save a Copy输出PDF，保留原可编辑SVG与授权素材；不将PDF回转当无损备份。</p>
+<p>Export a separate PDF copy and retain the editable SVG master plus permitted dependencies. Do not treat PDF round-tripping as lossless.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>制作带文字、简单路径和滤镜的合成源，导出后复制PDF导入新文档，比较对象结构及原始文件哈希不变。</p>
+<p>Create a synthetic SVG with text, geometry and a filter, export PDF, import into a separate document and compare editability while verifying the original is unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://inkscape-manuals.readthedocs.io/en/latest/export-pdf.html">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

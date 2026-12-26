@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAISY Ace JSON 顶级文档断言没有 CFI：定位解析器不应报错 | Document-level assertions have different granularity | AI知道</title><meta name="description" content="Issue #2072 · AI教育 · 无障碍电子教材验收 · 有文档依据，本站未实测 · DAISY Ace JSON 顶级文档断言没有 CFI：定位解析器不应报错 | Document-level assertions have different granularity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2072.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>DAISY Ace JSON 顶级文档断言没有 CFI：定位解析器不应报错 | Document-level assertions have different granularity</h1><p class="meta">Issue #2072 · AI教育 · 无障碍电子教材验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2072">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2072">
+<!-- AIK-DOC:EDU-DAISY-ACE-JSON-DOCUMENT-ASSERTION-NO-POINTER -->
+<p>AI教育 · 无障碍电子教材验收</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报告分析器假定所有 earl:result 都有 CSS/CFI 指针，读取文档级断言崩溃。</p>
+<p>A parser expects every assertion result to include a precise location, but document-level assertions omit it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>DAISY Ace 1.4.6 文档，合成非 DRM 教材 EPUB 与本地检查。</p>
+<p>DAISY Ace 1.4.6 documented workflow using synthetic non-DRM EPUB fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按嵌套层级处理文档与单项测试断言。文档级用其 earl:testSubject 的 URL 标识；具体子项有定位指针时再解析。不要臆造 CFI。</p>
+<p>Interpret document summaries separately from test details. Use the test-subject document URL and only consume location pointers where available.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一个无指针的文档失败摘要，内含一项带合成 CFI 的断言，期待分级报告而非解析异常。</p>
+<p>Mock a document-level failure with no pointer plus one nested located failure. The parser should preserve both levels.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://daisy.github.io/ace/docs/report-json/">Ace JSON Report: Assertions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

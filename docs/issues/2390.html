@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify JSON template and same-name Liquid template cannot coexist / 模板迁移文件名冲突 | AI知道</title><meta name="description" content="Issue #2390 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify JSON template and same-name Liquid template cannot coexist / 模板迁移文件名冲突"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2390.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify JSON template and same-name Liquid template cannot coexist / 模板迁移文件名冲突</h1><p class="meta">Issue #2390 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2390">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2390">
+<!-- AIK-DOC:ECOM-THEME-015 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>开发者保留 product.liquid 同时新建 product.json，主题构建不接受同名称两个模板。</p>
+<p>A theme migration retains product.liquid while creating product.json with the same template name; the theme rejects the conflict.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方 JSON templates 说明同名的一种模板已存在时不能同时创建另一种。通过实际主题版本迁移并备份现有逻辑，将 Liquid/HTML移入引用的 section，再切换模板文件，不删除未知生产模板。</p>
+<p>A same-named JSON and Liquid template cannot coexist. Plan migration with existing logic preserved, move markup into referenced sections and switch the template in an authorized development copy. Do not delete an unknown production template.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线检查 templates/product.liquid + product.json 触发冲突；候选 JSON引用 main-product section 且无同名Liquid才过结构检查。</p>
+<p>Mock both product.liquid and product.json and flag conflict. Candidate JSON referencing main-product without a same-named Liquid template passes the structural check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates">JSON template restrictions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

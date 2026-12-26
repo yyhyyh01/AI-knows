@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 导入 TSV 后词义备注列没了：首行决定字段数量 | Validate every Anki text row against the intended field count | AI知道</title><meta name="description" content="Issue #1926 · AI教育 · 记忆卡片导入 · 有文档依据，本站未实测 · Anki 导入 TSV 后词义备注列没了：首行决定字段数量 | Validate every Anki text row against the intended field count"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1926.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 导入 TSV 后词义备注列没了：首行决定字段数量 | Validate every Anki text row against the intended field count</h1><p class="meta">Issue #1926 · AI教育 · 记忆卡片导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1926">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1926">
+<!-- AIK-DOC:EDU-ANKI-TEXT-IMPORT-FIRST-ROW-FIELD-COUNT -->
+<p>AI教育 · 记忆卡片导入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师编的虚拟词卡文件第一条只有两列，其他条带第三列备注；导入后备注未进入笔记。</p>
+<p>The first row of a synthetic vocabulary file has two fields while following rows add a third note field. The imported notes lack that extra content.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop 官方文本导入，统一分隔符和明确笔记字段；仅导入自编测试卡。</p>
+<p>Anki Desktop text import with a fixed separator and defined note fields, using synthetic cards.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>未使用相应列定义时，Anki 从首个非注释行确定列数，额外列可能被忽略、缺列填空。生成器使用真实分隔规则进行逐行解析，确保首行及后续数据均有目标列数；预览映射和记录数再导入，不以文件扩展名推断列数。</p>
+<p>When column definitions are not otherwise provided, the first non-comment row establishes the number of fields. Extra data can be omitted and missing fields treated as blank. Parse all records using the actual separator, enforce the intended width including the first row, and inspect import mapping before writing.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造两条前两列均有效的合成记录，第一条第三列为空但分隔符仍保留，第二条第三列有 NOTE-B。预检和导入应保留三列；故意少首行分隔符的对照应阻断。</p>
+<p>Use two synthetic rows with three columns, with an intentionally empty third field in the first and NOTE-B in the second. Preflight and import preserve all columns; a malformed first row lacking its separator is rejected.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/importing/text-files">Anki Manual：Importing text files</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

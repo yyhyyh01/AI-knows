@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce cancellation before shipment compensates reservation without adding physical stock / 取消未发货单不是仓库入库 | AI知道</title><meta name="description" content="Issue #2338 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce cancellation before shipment compensates reservation without adding physical stock / 取消未发货单不是仓库入库"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2338.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce cancellation before shipment compensates reservation without adding physical stock / 取消未发货单不是仓库入库</h1><p class="meta">Issue #2338 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2338">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2338">
+<!-- AIK-DOC:ECOM-MAGENTO-013 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>取消一个尚未发货订单后，库存同步器额外增加源仓实物，造成账面虚增。</p>
+<p>After an unshipped order is canceled, the sync adds physical units to the source even though they never left.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>取消发货前的订单通过正预留补偿使库存恢复可售，不扣减/增加物理仓库存。对取消事件与实际退货入库事件分开处理，不能用同一增加 source 的逻辑。</p>
+<p>Pre-shipment cancellation restores salability through a reservation compensation without a physical source movement. Distinguish cancellation from an actual return receipt; do not apply the same physical increment logic.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成物理10、预留-2，取消后补偿+2，物理仍10、可售恢复；不是12。</p>
+<p>Mock physical ten and reserve -2. Cancellation compensation +2 keeps physical ten and restores salability; not twelve.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/order-status">Cancellation reservation effects</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

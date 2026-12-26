@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads historical report granular date retention differs from month/year aggregates / 超历史范围日明细不可用 | AI知道</title><meta name="description" content="Issue #2311 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads historical report granular date retention differs from month/year aggregates / 超历史范围日明细不可用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2311.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads historical report granular date retention differs from month/year aggregates / 超历史范围日明细不可用</h1><p class="meta">Issue #2311 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2311">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2311">
+<!-- AIK-DOC:ECOM-ADS-011 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>读取4年前日级广告报告返回日期粒度错误，但程序不断重试认为临时故障。</p>
+<p>A four-year-old daily ad report returns an unsupported-granularity error, yet the client repeatedly retries it as transient.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>当前文档详细历史日/周/小时窗口37个月；月/季度/年或不分段的较高粒度支持至11年，具体版本错误码可能不同。超出明细保留范围应标不可用，只有用户确实接受更高粒度才改请求且按月界线；绝不从月总值虚构每天数据。</p>
+<p>The current reference retains day/week/hour data up to 37 months and higher-level month/quarter/year or unsegmented history up to 11 years. Recognize version-specific error handling. Mark expired detail unavailable; use aggregate history only when suitable and never fabricate daily values from monthly totals.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成48个月前日请求标超范围；同月份合成月总量可显示一个月值，不分配成30天明细。</p>
+<p>Mock a 48-month-old daily query as out of retention. A monthly aggregate fixture shows one monthly value, not invented daily rows.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/query/date-ranges">Historical date-granularity restrictions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

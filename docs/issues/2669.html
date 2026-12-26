@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCF API 3.0 审阅相机传入水平FOV：BCF使用竖直角度 / Field of view is vertical and expressed in degrees | AI知道</title><meta name="description" content="Issue #2669 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · BCF API 3.0 审阅相机传入水平FOV：BCF使用竖直角度 / Field of view is vertical and expressed in degrees"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2669.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>BCF API 3.0 审阅相机传入水平FOV：BCF使用竖直角度 / Field of view is vertical and expressed in degrees</h1><p class="meta">Issue #2669 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2669">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2669">
+<!-- AIK-DOC:AEC-BIM-019 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>宽屏展示在接收工具里缩放不一样，使用了水平角度直接填写field_of_view。</p>
+<p>A widescreen review viewpoint is misframed because horizontal FOV was written into the vertical field.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BCF API 3.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>BCF API 3.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>透视相机字段field_of_view表达完整竖直视场角（度），aspect_ratio为宽/高。根据源相机参数转换并检查不是半角或弧度，仅对应数字场景取景。</p>
+<p>Supply the total vertical angle in degrees and the width/height ratio; convert the source camera's convention deliberately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成视觉相机verticalFOV=60、aspect=2，验收序列化为60与2而非水平角或弧度；在预览核对等构图。</p>
+<p>Serialize a synthetic visualization camera with vertical FOV 60° and aspect 2; verify those fields rather than horizontal angle or radians.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/BCF-API/blob/release_3_0/README.md#3524-perspective-camera">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce 导出规格名称缺属性不是丢失规格列 | Variation display names are not unique identifiers | AI知道</title><meta name="description" content="Issue #2160 · AI电商与营销 · 商品 CSV 变体对账 · 有文档依据，本站未实测 · WooCommerce 导出规格名称缺属性不是丢失规格列 | Variation display names are not unique identifiers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2160.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce 导出规格名称缺属性不是丢失规格列 | Variation display names are not unique identifiers</h1><p class="meta">Issue #2160 · AI电商与营销 · 商品 CSV 变体对账</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2160">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2160">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-VARIATION-NAME-NOT-UNIQUE -->
+<p>AI电商与营销 · 商品 CSV 变体对账</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导出含多种属性时几个变体名称可能一样，导入程序按 Name 去重导致不同 SKU 行被合并。</p>
+<p>Multiple exported variants share a shortened display name and a name-keyed import erroneously merges them.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core CSV 导入器（依实际版本），合成测试商品；只做预检，不写正式店铺。</p>
+<p>Version-matched WooCommerce core CSV importer with synthetic local catalog only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明某些属性数量/名称组合会从变体显示名省略属性值。对账以目标 SKU/ID、实际属性列和父关系为准，不拿名称判断同一行。</p>
+<p>Variation display naming may omit values. Use the stable identifier, attributes and parent relation rather than the display name for reconciliation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两不同SKU共享Name但属性不同，预期输出两条，不重复合并。</p>
+<p>Mock two variants sharing a shortened name but distinct IDs and attributes; both remain independent.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce Variation names in exports</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

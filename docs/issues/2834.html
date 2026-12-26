@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 栅格标签勾选可见但某比例尺完全消失 | Scale-dependent visibility can hide a checked layer | AI知道</title><meta name="description" content="Issue #2834 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS 栅格标签勾选可见但某比例尺完全消失 | Scale-dependent visibility can hide a checked layer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2834.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 栅格标签勾选可见但某比例尺完全消失 | Scale-dependent visibility can hide a checked layer</h1><p class="meta">Issue #2834 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2834">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2834">
+<!-- AIK-DOC:GEO-QGR-009 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>图层树勾选后在一个布局比例下仍不可见，放大才出现。</p>
+<p>A checked raster disappears at one layout scale but appears after zooming.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查 Rendering 中的 scale-dependent visibility 上下边界；在固定合成版面比例内确认该层被允许渲染。不把可见勾选等同最终渲染。</p>
+<p>Inspect the scale-dependent visibility limits and confirm the fixture layout scale falls within them. A checked layer is not guaranteed to render.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成栅格设定允许的比例尺范围，制作一个范围内和范围外的版面导出对照，核对可见性。</p>
+<p>Give a fixture raster a scale range; export one layout inside and one outside, and compare visibility.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_raster/raster_properties.html#rendering-properties">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

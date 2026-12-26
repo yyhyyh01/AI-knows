@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 修改笔记结构后提示单向同步：两端未合并的变更不能盲选覆盖 | Preserve divergent collections before one-way sync | AI知道</title><meta name="description" content="Issue #1937 · AI教育 · 学习集合迁移 · 有文档依据，本站未实测 · Anki 修改笔记结构后提示单向同步：两端未合并的变更不能盲选覆盖 | Preserve divergent collections before one-way sync"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1937.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 修改笔记结构后提示单向同步：两端未合并的变更不能盲选覆盖 | Preserve divergent collections before one-way sync</h1><p class="meta">Issue #1937 · AI教育 · 学习集合迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1937">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1937">
+<!-- AIK-DOC:EDU-ANKI-ONE-WAY-SYNC-BOTH-ENDS-DIVERGED -->
+<p>AI教育 · 学习集合迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个设备各有未同步的测试编辑，修改模板/字段结构后 Anki 要求选 Upload 或 Download。用户本以为仍是普通双向合并。</p>
+<p>Two devices contain divergent unsynced test edits. Following a structural note change, Anki prompts for Upload or Download even though a normal merge was expected.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop 与其同步服务，结构变更使普通合并不可用；真实集合涉及潜在数据丢失。</p>
+<p>Anki Desktop synchronization after a structural note change makes a normal merge unavailable; real collections have a potential data-loss risk.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>单向同步需要明确保留哪端集合，两端不同编辑不能自动都保留。停止继续修改，分别做官方支持的集合备份，先核对记录范围和结构，并由使用者决定恢复/合并保留方案；不得自动点 Upload/Download。</p>
+<p>A one-way sync requires choosing one collection side; divergent changes are not automatically merged. Stop further editing, back up each side using the supported workflow, reconcile content and schema, and have the owner decide what to preserve. Never automatically select upload or download.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>制作两个隔离虚拟集合 A/B，各有一条独有标记，模拟单向同步提示。测试助手只报告冲突并阻止自动覆盖；在备份副本验证批准的恢复方案确实保留两条预期内容。</p>
+<p>Use two independent synthetic collections with a unique marker on each and simulate a one-way prompt. The helper should block automatic replacement and flag the conflict. Verify the approved reconciliation in disposable backups.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/syncing">Anki Manual：Syncing, conflicts and one-way synchronization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

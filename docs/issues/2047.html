@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyST remove-output 后代码仍会运行 | Rendering suppression is distinct from skipping execution | AI知道</title><meta name="description" content="Issue #2047 · AI教育 · 可计算教材执行控制 · 有文档依据，本站未实测 · MyST remove-output 后代码仍会运行 | Rendering suppression is distinct from skipping execution"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2047.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>MyST remove-output 后代码仍会运行 | Rendering suppression is distinct from skipping execution</h1><p class="meta">Issue #2047 · AI教育 · 可计算教材执行控制</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2047">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2047">
+<!-- AIK-DOC:EDU-MYST-NOTEBOOK-SKIP-EXECUTION-VS-REMOVE-OUTPUT -->
+<p>AI教育 · 可计算教材执行控制</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>可执行教程把某个输出隐藏后，作者误以为该计算步骤也不执行。</p>
+<p>Removing a cell output is mistakenly treated as disabling the computation itself.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Jupyter Book 2 / MyST，合成教程内容。</p>
+<p>Jupyter Book 2 / MyST using synthetic tutorial content.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>remove-output 是渲染控制，skip-execution 标记才用于跳过该单元执行。选择符合教程需求的执行政策；未知或有副作用的代码先不执行。</p>
+<p>Separate display removal from skip-execution. Use explicit execution policy and do not run unknown or side-effectful code.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>只用两段可信合成代码在隔离目录写两个无害标记文件。设 remove-output 与 skip-execution，核前者计算标记存在而后者不运行；不用网络、真实数据或费用。</p>
+<p>Two trusted fixture cells write harmless local markers in a sandbox. Removing output may still produce its marker; skip-execution should not.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://mystmd.org/guide/notebook-configuration">MyST: Add metadata to notebooks</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

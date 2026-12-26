@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_Multi 处理混合集合没有得到 MultiPolygon | Existing collections remain unchanged | AI知道</title><meta name="description" content="Issue #2857 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_Multi 处理混合集合没有得到 MultiPolygon | Existing collections remain unchanged"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2857.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_Multi 处理混合集合没有得到 MultiPolygon | Existing collections remain unchanged</h1><p class="meta">Issue #2857 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2857">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2857">
+<!-- AIK-DOC:GEO-PGIS-007 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>将混合点和面的合成 GeometryCollection 调用 ST_Multi，写入 MultiPolygon 类型的临时列仍失败。</p>
+<p>ST_Multi on a mixed point/polygon fixture still fails insertion into a MultiPolygon column.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ST_Multi 只包装单一几何，已有集合原样返回。先核验允许的类型，若契约明确只输出面，可在独立副本提取 polygon 分件再 ST_Multi，并记录被排除的点与有效性。</p>
+<p>ST_Multi wraps atomic geometries and leaves collections unchanged. If the contract explicitly requests polygons only, extract polygon components on a copy, wrap as needed and audit excluded pieces and validity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造包含一方形和一点的集合；ST_Multi 仍为集合，而提取类型 3 后得到面类几何；确认原集合未变。</p>
+<p>Use a collection containing one square and one point; ST_Multi remains a collection, whereas extracting type 3 yields polygonal geometry without changing the original.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_Multi.html">ST_Multi</a></li>
+<li><a href="https://postgis.net/docs/ST_CollectionExtract.html">ST_CollectionExtract</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 布景根材质覆盖未生效：后代绑定优先 / Descendant material bindings can win | AI知道</title><meta name="description" content="Issue #2495 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 布景根材质覆盖未生效：后代绑定优先 / Descendant material bindings can win"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2495.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 布景根材质覆盖未生效：后代绑定优先 / Descendant material bindings can win</h1><p class="meta">Issue #2495 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2495">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2495">
+<!-- AIK-DOC:AEC-USD-020 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>预览方案给整个陈设组换材质，但有子件保持旧材质。</p>
+<p>An assigned group finish does not propagate to some leaf objects.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 参考文档；Python pxr、合成室内预览场景，不涉及建筑安全判断。</p>
+<p>OpenUSD 26.11 reference; Python pxr and synthetic interior visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查解析后的材质，通常近叶的绑定优先。如果明确需要整组统一替换，设置相应祖先绑定 strength 为 strongerThanDescendants；避免意外覆盖细节材质。</p>
+<p>Inspect resolved material bindings. For a deliberately uniform group override, choose the appropriate stronger-than-descendants binding strength without unintentionally replacing detailed finishes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>祖先绑定蓝、叶子绑定红；比较不同祖先 strength 下 ComputeBoundMaterial，预期普通叶红、强祖先蓝。</p>
+<p>Bind blue on a parent and red on a child. Compare resolved material with normal vs stronger ancestor strength.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/api/class_usd_shade_material_binding_a_p_i.html">OpenUSD official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

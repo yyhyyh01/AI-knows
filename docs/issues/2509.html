@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SketchUp Ruby 地平面新建图案法线总向下：add_face 特殊规则 / Ground-plane face orientation | AI知道</title><meta name="description" content="Issue #2509 · AI建筑与设计 · 建筑与室内模型工具 · 有文档依据，本站未实测 · SketchUp Ruby 地平面新建图案法线总向下：add_face 特殊规则 / Ground-plane face orientation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2509.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SketchUp Ruby 地平面新建图案法线总向下：add_face 特殊规则 / Ground-plane face orientation</h1><p class="meta">Issue #2509 · AI建筑与设计 · 建筑与室内模型工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2509">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2509">
+<!-- AIK-DOC:AEC-SU-009 -->
+<p>AI建筑与设计 · 建筑与室内模型工具 / Architectural and interior modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成地面装饰图案，即使顶点改成反向顺序，初始法线仍朝下。</p>
+<p>A generated floor decal faces downward despite reversing input vertex order.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SketchUp Ruby API（相关方法最低文档版本 6.0），仅合成装饰展示模型。</p>
+<p>SketchUp Ruby API (documented method version 6.0 or later), synthetic visualization objects only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>地平面创建面有特殊朝向规则。创建后读取 Face.normal，并仅在与预期展示朝向不一致时 reverse!；不要仅依赖输入点顺序。</p>
+<p>Inspect the actual face normal after creation and reverse the face only if its orientation differs from the intended display side.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用XY平面两种相反顶点顺序各建矩形，读取法线；检查需要朝上预览的面反转后法线符合目标。</p>
+<p>Create two XY squares with opposite winding, inspect normals, and verify an explicit correction yields the desired upward display orientation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ruby.sketchup.com/Sketchup/Entities.html">SketchUp Ruby API official reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

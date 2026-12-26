@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify metafieldsSet 新建字段与其他进程冲突 | compareDigest null can assert a metafield does not exist | AI知道</title><meta name="description" content="Issue #2115 · AI电商与营销 · 商品自定义字段并发 · 有文档依据，本站未实测 · Shopify metafieldsSet 新建字段与其他进程冲突 | compareDigest null can assert a metafield does not exist"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2115.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify metafieldsSet 新建字段与其他进程冲突 | compareDigest null can assert a metafield does not exist</h1><p class="meta">Issue #2115 · AI电商与营销 · 商品自定义字段并发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2115">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2115">
+<!-- AIK-DOC:ECOM-SHOPIFY-METAFIELD-COMPAREDIGEST-NULL-CREATE -->
+<p>AI电商与营销 · 商品自定义字段并发</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个连接器都发现同一自定义字段不存在，先后尝试新建，后提交的一方可能覆盖另一方。</p>
+<p>Two clients inspect an absent metafield and race to create it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10，纯本地 mock 商品数据与接口响应，不改真实商店。</p>
+<p>Shopify GraphQL Admin API 2026-10, local mock catalog and API responses only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>使用文档 compareDigest 机制。对于预期不存在的字段明确 null，而不是省略 CAS；已存在的字段使用读到的 digest。冲突后重新查询并按批准权威内容解决。</p>
+<p>For a create-if-absent expectation, explicitly use the null digest guard. For an update, use the observed digest. Re-read after conflicting writes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 初始缺 key，A 新建成功，B 携带期望不存在的条件失败；预期 B 不覆盖 A。</p>
+<p>Mock two clients expecting an absent key; after A creates it, B's guarded create must fail rather than overwrite.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/metafieldsSet">Shopify metafieldsSet</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

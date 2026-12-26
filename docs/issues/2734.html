@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ogr2ogr 转换 XYZM 到 XY 后测量维度丢失：-dim显式降维 / Forced coordinate dimension affects both features and layer | AI知道</title><meta name="description" content="Issue #2734 · AI地理与资源工程 · 矢量地图与空间数据交换 · 有文档依据，本站未实测 · ogr2ogr 转换 XYZM 到 XY 后测量维度丢失：-dim显式降维 / Forced coordinate dimension affects both features and layer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2734.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>ogr2ogr 转换 XYZM 到 XY 后测量维度丢失：-dim显式降维 / Forced coordinate dimension affects both features and layer</h1><p class="meta">Issue #2734 · AI地理与资源工程 · 矢量地图与空间数据交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2734">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2734">
+<!-- AIK-DOC:GEO-OGR-009 -->
+<p>AI地理与资源工程 · 矢量地图与空间数据交换 / Vector map and spatial data interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>矢量格式转换后附带的Z/M信息消失，命令强制-dim XY。</p>
+<p>A vector export loses auxiliary coordinate dimensions because it was forced into an XY representation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版及相应矢量驱动，记录版本与能力；合成环境地图/数据表，不涉及真实位置定位、航行、开采或安全用途。</p>
+<p>GDAL stable and appropriate vector driver; record versions/capabilities, use synthetic environmental-map records only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>-dim指定XY、XYZ、XYM、XYZM等并会改变实际要素。先梳理需要保留的坐标维度与接收格式支持，明确降维副本用途，不把二维输出当完整原档。</p>
+<p>Choose a dimensionality supported by the receiver and retain the full source if a lower-dimensional display copy is requested.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成带Z/M的点或线，以支持保留的格式输出全维和XY，读回维数、附属值，预期XY仅保留平面维度。</p>
+<p>Round-trip synthetic Z/M feature data to full-dimensional and XY representations, inspecting dimensions independently.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/ogr2ogr.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

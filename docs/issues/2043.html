@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jupyter Book 2 构建成功但教材内部引用断开 | Strict mode turns reference warnings into failures | AI知道</title><meta name="description" content="Issue #2043 · AI教育 · 可计算教材构建门禁 · 有文档依据，本站未实测 · Jupyter Book 2 构建成功但教材内部引用断开 | Strict mode turns reference warnings into failures"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2043.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Jupyter Book 2 构建成功但教材内部引用断开 | Strict mode turns reference warnings into failures</h1><p class="meta">Issue #2043 · AI教育 · 可计算教材构建门禁</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2043">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2043">
+<!-- AIK-DOC:EDU-JUPYTERBOOK2-STRICT-UNRESOLVED-REFERENCES -->
+<p>AI教育 · 可计算教材构建门禁</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程章节间引用有错误，但普通构建仍给出页面，自动发布脚本误判没问题。</p>
+<p>A normal build emits HTML despite broken instructional cross-references and a release pipeline treats it as complete.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Jupyter Book 2 / MyST，合成教程内容。</p>
+<p>Jupyter Book 2 / MyST using synthetic tutorial content.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>为验收构建启用官方 --strict 选项，查看错误引用目标并修复；不通过禁用警告隐藏断链。开发预览和发布门禁分开。</p>
+<p>Use the documented strict build for release acceptance and resolve reference errors rather than suppressing them. A preview can remain permissive.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>做两页 mock 教材，故意写错一个内部 label；普通预览可生成页面并警告，strict 门禁应失败。修正后重核。</p>
+<p>Mock an invalid label between two pages; strict build should fail until the reference is corrected.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://jupyterbook.org/stable/build-and-publish/website/">Jupyter Book 2: Build website and strict mode</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

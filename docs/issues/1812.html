@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 备份恢复了活动却没恢复学生：无用户 .mbz 是课程模板 | Moodle course backup without users is not a roster backup | AI知道</title><meta name="description" content="Issue #1812 · AI教育 · 课程备份与复用 · 有文档依据，本站未实测 · Moodle 备份恢复了活动却没恢复学生：无用户 .mbz 是课程模板 | Moodle course backup without users is not a roster backup"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1812.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 备份恢复了活动却没恢复学生：无用户 .mbz 是课程模板 | Moodle course backup without users is not a roster backup</h1><p class="meta">Issue #1812 · AI教育 · 课程备份与复用</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1812">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1812">
+<!-- AIK-DOC:EDU-MOODLE-BACKUP-NO-USERS-TEMPLATE -->
+<p>AI教育 · 课程备份与复用</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>迁移后活动都出现，原有选课和提交没有跟来；查看 <code>.mbz</code> 备份时发现当时选的是无用户内容模板。</p>
+<p>A course restore recreates activities, but enrollments and submissions do not follow. The source <code>.mbz</code> was exported as a no-user content template.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 course backup/restore；先区分可公开复用的课程模板和仅限授权人员的完整迁移。</p>
+<p>Moodle LMS 5.3 course backup/restore. Distinguish a reusable template from a user-data migration restricted to authorized staff.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>备份 Initial settings 决定是否包含用户及相关的完成详情、用户文件等；后缀 <code>-nu.mbz</code> 是无用户的提示，但不能代替查看备份设置与验收。模板应排除用户数据并核查资源文本无私密内容；若是迁移，另建授权的私有备份并在隔离课验收，不把含真实学生数据的包当模板分享。</p>
+<p>Backup Initial settings control whether users and related data such as completion details and user files are included. A <code>-nu.mbz</code> suffix is a clue, not a substitute for checking backup settings and testing a restore. Keep user data out of reusable templates and check the content itself for private material. Use a separately authorized private backup and isolated restore for a migration.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒建一个虚拟学生、一项练习和一份合成提交。从同一课生成有用户与无用户两个测试包，恢复到两个空课程。比较活动数和选课数、提交数；不含用户包应有同样的活动，但没有该虚拟选课和提交。</p>
+<p>Build a sandbox with one learner, one exercise, and one synthetic submission. Restore two test backups of this course, one with users and one without, to empty target courses. Compare activity, enrollment and submission counts. The no-user template should restore the activity but not the synthetic learner or submission.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Course_backup">Moodle 5.3 Course backup：Initial settings and archive suffixes</a></li>
+<li><a href="https://docs.moodle.org/503/en/Course_restore">Moodle 5.3 Course restore</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

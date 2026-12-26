@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ogr2ogr 删除全部属性的空-select被当默认保留：明确空字段选择 / An empty select list requests geometry-only output | AI知道</title><meta name="description" content="Issue #2750 · AI地理与资源工程 · 矢量地图与空间数据交换 · 有文档依据，本站未实测 · ogr2ogr 删除全部属性的空-select被当默认保留：明确空字段选择 / An empty select list requests geometry-only output"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2750.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>ogr2ogr 删除全部属性的空-select被当默认保留：明确空字段选择 / An empty select list requests geometry-only output</h1><p class="meta">Issue #2750 · AI地理与资源工程 · 矢量地图与空间数据交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2750">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2750">
+<!-- AIK-DOC:GEO-OGR-025 -->
+<p>AI地理与资源工程 · 矢量地图与空间数据交换 / Vector map and spatial data interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>只需要图形的公共展示副本却保留所有备注列，抽象测试数据被误带出。</p>
+<p>A geometry-only export unintentionally retains attribute fields because no select option was passed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版及相应矢量驱动，记录版本与能力；合成环境地图/数据表，不涉及真实位置定位、航行、开采或安全用途。</p>
+<p>GDAL stable and appropriate vector driver; record versions/capabilities, use synthetic environmental-map records only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>未指定-select默认所有属性；显式空字符串可不选属性只留几何（驱动必需标识等仍核对）。公开导出前查看实际输出schema，确保敏感列无泄漏。</p>
+<p>Explicitly request a geometry-only projection and audit resulting fields, rather than equating omitted select with no attributes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成带public_label和private_fixture_note的测试几何，分别默认、空选列转换，验证后者不含两原属性；保留必要格式标识。</p>
+<p>Use synthetic labels, compare default versus explicit empty field selection, and verify the geometry-only output excludes source fields.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/ogr2ogr.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

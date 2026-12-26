@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CadQuery STEP 导入后不能编辑原参数：交换几何不携带脚本历史 / STEP isn&#x27;t the editable parametric source | AI知道</title><meta name="description" content="Issue #2626 · AI建筑与设计 · 参数化装饰设计 · 有文档依据，本站未实测 · CadQuery STEP 导入后不能编辑原参数：交换几何不携带脚本历史 / STEP isn&#x27;t the editable parametric source"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2626.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>CadQuery STEP 导入后不能编辑原参数：交换几何不携带脚本历史 / STEP isn&#x27;t the editable parametric source</h1><p class="meta">Issue #2626 · AI建筑与设计 · 参数化装饰设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2626">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2626">
+<!-- AIK-DOC:AEC-CQ-001 -->
+<p>AI建筑与设计 · 参数化装饰设计 / Parametric decorative modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入展台用的STEP模型后，找不到原CadQuery脚本里的变量、特征命令和设计顺序。</p>
+<p>A STEP model of a decorative stand imports successfully, but original script variables and operation history are absent.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>CadQuery 官方 latest 文档；只测试合成装饰形状，不涉及制造、危险工具或承重设计。</p>
+<p>CadQuery official docs and synthetic nonfunctional decorative geometry only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>CadQuery交换格式不是完整参数化脚本序列。保留原始可编辑Python源及依赖版本；STEP用于交换边界几何，不将其作为可恢复全部逻辑的备份。</p>
+<p>Preserve the original editable CadQuery program and dependency versions separately from STEP geometry. Interchange success is not reconstruction of parametric design history.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>生成有变量 edge=10 的合成盒，导出STEP再导入，检查形体范围，同时核对原脚本仍含参数命名、流程，报告两种交付用途区别。</p>
+<p>Export a synthetic box parameterized by edge=10, import STEP and compare geometric extents; verify source program retains its parameter and operation sequence.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cadquery.readthedocs.io/en/latest/importexport.html">CadQuery import / export</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

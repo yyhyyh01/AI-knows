@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI 离线学完晚上同步，日报把学习时间错记在上传时刻 | Distinguish xAPI timestamp from stored | AI知道</title><meta name="description" content="Issue #1877 · AI教育 · 学习记录时间语义 · 有文档依据，本站未实测 · xAPI 离线学完晚上同步，日报把学习时间错记在上传时刻 | Distinguish xAPI timestamp from stored"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1877.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI 离线学完晚上同步，日报把学习时间错记在上传时刻 | Distinguish xAPI timestamp from stored</h1><p class="meta">Issue #1877 · AI教育 · 学习记录时间语义</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1877">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1877">
+<!-- AIK-DOC:EDU-XAPI-TIMESTAMP-VS-STORED-OFFLINE -->
+<p>AI教育 · 学习记录时间语义</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学员模拟器白天完成离线活动，晚间连接 LRS 才同步。日报把记录的 <code>stored</code> 当发生时间，活动落到错误教学时段。</p>
+<p>A lab simulator completes offline work during the day and synchronizes at night. A daily report incorrectly treats <code>stored</code> as the actual activity time.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Statement，授权提供者提交合成学习记录，发生和入库时间可能不同。</p>
+<p>xAPI 1.0.3 Statements submitted by an authorized provider, with synthetic activity time differing from storage time.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按字段保留两种时间：timestamp 代表经历时刻，stored 是 LRS 保存时刻。学习过程统计按已可信的 timestamp，数据处理增量按 stored；日期统一明确时区，不因延时而改写原发生记录。</p>
+<p>Keep the event timestamp and LRS storage timestamp independently. Use known event time for learning-time reports and storage time for ingestion bookkeeping. Normalize timezone representation without rewriting history because synchronization was delayed.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构活动 10:00Z 完成，19:00Z 入库。学习时间报表应归 10:00，入库存量应归 19:00；跨日再构造一条明确时区样本，确保两列不互相覆盖。</p>
+<p>Mock a completed activity at 10:00Z stored at 19:00Z. The learning report groups at 10:00 and the ingestion report at 19:00. Include a cross-date control and preserve both fields.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Data.md">ADL xAPI 1.0.3：Statement timestamp and stored</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

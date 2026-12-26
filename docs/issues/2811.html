@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Extract selected features 输出零条但原图有数据 | An empty selection creates an empty layer | AI知道</title><meta name="description" content="Issue #2811 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS Extract selected features 输出零条但原图有数据 | An empty selection creates an empty layer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2811.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Extract selected features 输出零条但原图有数据 | An empty selection creates an empty layer</h1><p class="meta">Issue #2811 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2811">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2811">
+<!-- AIK-DOC:GEO-QGV-011 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>处理工具导出已选择要素，但未选任何行后得到空文件。</p>
+<p>The selected-feature extraction produces an empty file when nothing is selected.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该工具只保存当前明确选择的要素。先检查 selectedFeatureCount 和是否用户期待空集；全量需使用相应全量导出，不把零选择当全选。</p>
+<p>The tool exports only the actual current selection. Check selectedFeatureCount and whether an empty set is intended; use a whole-layer export for all features.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>三个虚构要素，无选择时输出 0，明确选 A 后输出 1。</p>
+<p>Use three fictional features; expect zero extraction without selection and one after selecting A.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#extract-selected-features">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

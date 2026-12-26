@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon feed DONE still requires record-level processing report / Feed处理完成不等于所有商品成功 | AI知道</title><meta name="description" content="Issue #2241 · AI电商与营销 · 批量商品Feed · 有文档依据，本站未实测 · Amazon feed DONE still requires record-level processing report / Feed处理完成不等于所有商品成功"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2241.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon feed DONE still requires record-level processing report / Feed处理完成不等于所有商品成功</h1><p class="meta">Issue #2241 · AI电商与营销 · 批量商品Feed</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2241">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2241">
+<!-- AIK-DOC:ECOM-SPAPI-016 -->
+<p>AI电商与营销 · 批量商品Feed / Bulk listing feeds</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>getFeed 返回 DONE 后将全部商品视为成功，未检查记录级错误。</p>
+<p>A job marks all listing updates successful immediately on getFeed DONE, without reviewing per-record issues.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>DONE 说明处理阶段结束，应继续取得并检查处理报告里的实际记录结果与错误；报告无问题才形成提交成功证据，商品是否就绪还可能需要实际列表核对。按消息标识/SKU匹配报告，汇总成功、失败与不确定条目，不把提交条数当完成条数。</p>
+<p>DONE means processing ended; retrieve the processing report and inspect record-level issues before declaring submission success. Actual listing readiness may still need readback. Correlate message identifiers/SKUs and distinguish success, failure and unknown counts.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 DONE 报告含十条记录、两条错误、八条成功。结果显示8成功2失败而非10；报告未读到则不作全量成功宣称。</p>
+<p>Mock DONE with ten records, eight successful and two errors. Report 8/2, not ten successes; if the report is unavailable retain unknown status.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/submit-a-feed">Check feed processing report</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

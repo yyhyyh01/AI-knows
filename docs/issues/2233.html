@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon Product Type Definitions default schema may change / 固定旧产品schema导致新属性校验不一致 | AI知道</title><meta name="description" content="Issue #2233 · AI电商与营销 · 产品类型与schema · 有文档依据，本站未实测 · Amazon Product Type Definitions default schema may change / 固定旧产品schema导致新属性校验不一致"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2233.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon Product Type Definitions default schema may change / 固定旧产品schema导致新属性校验不一致</h1><p class="meta">Issue #2233 · AI电商与营销 · 产品类型与schema</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2233">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2233">
+<!-- AIK-DOC:ECOM-SPAPI-008 -->
+<p>AI电商与营销 · 产品类型与schema / Product types and schema</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地缓存一份产品类型 schema 永久用于后续提交，而市场属性需求已更新。</p>
+<p>An integration caches a product-type schema forever while catalog requirements evolve.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>如果不明确指定历史 productTypeVersion，Product Type Definitions 描述的是最新要求。记录实际 schema 版本与目标产品类型、市场、卖家适用范围；识别缓存过期并刷新，在变动时复核字段，不默默提交旧结构。</p>
+<p>Unless an earlier productTypeVersion is specified, Product Type Definitions describes current requirements. Track the version and product-type, store and seller scope; refresh stale cache and revalidate changes instead of submitting obsolete structures.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线 schema v1 要求 A，v2 合成要求 A+B；版本更新后旧载荷应提示缺 B，不把 v1 通过视为当前通过。</p>
+<p>Mock v1 requiring A and v2 requiring A+B. After migration, old payload must fail for missing B rather than relying on prior validation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/product-type-definitions-api">Product Type Definitions latest requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

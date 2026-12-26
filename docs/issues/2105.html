@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify 新增规格后默认独立变体仍存在或被删除 | Standalone variant strategy controls retention | AI知道</title><meta name="description" content="Issue #2105 · AI电商与营销 · 商品规格迁移 · 有文档依据，本站未实测 · Shopify 新增规格后默认独立变体仍存在或被删除 | Standalone variant strategy controls retention"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2105.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify 新增规格后默认独立变体仍存在或被删除 | Standalone variant strategy controls retention</h1><p class="meta">Issue #2105 · AI电商与营销 · 商品规格迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2105">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2105">
+<!-- AIK-DOC:ECOM-SHOPIFY-BULKCREATE-STANDALONE-STRATEGY -->
+<p>AI电商与营销 · 商品规格迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>原商品有唯一变体，批建其他规格后出现不期望的占位规格或旧独立规格不见。</p>
+<p>Adding variants unexpectedly retains or removes an existing standalone variant.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10 文档，纯本地 mock 商品/库存，不操作真实商店或订单。</p>
+<p>Shopify GraphQL Admin API 2026-10 with local mock catalog/inventory only; no real shop or order changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查 productVariantsBulkCreate 的 strategy（例如保留或删除独立变体的模式），先确认原规格是否有实际库存与引用，使用符合批准映射的规划，禁止无意删除原 SKU。</p>
+<p>Inspect the documented standalone-variant strategy and existing references before choosing a retain/remove behavior. Review an explicit approved migration plan rather than blindly replacing the variant.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造唯一的虚拟旧变体与两条新规格：分别模拟保留/移除策略，列出对应ID及潜在影响，不执行真实删除。</p>
+<p>Model an existing standalone variant with two planned variants; compare retain/remove strategies and resulting ID sets.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/admin-graphql/latest/enums/ProductVariantsBulkCreateStrategy">Shopify ProductVariantsBulkCreateStrategy</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

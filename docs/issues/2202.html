@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay updateOffer replaces offer fields; inventory SKU updates are not offer edits / 修改刊登报价要保留整套报价字段 | AI知道</title><meta name="description" content="Issue #2202 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay updateOffer replaces offer fields; inventory SKU updates are not offer edits / 修改刊登报价要保留整套报价字段"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2202.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay updateOffer replaces offer fields; inventory SKU updates are not offer edits / 修改刊登报价要保留整套报价字段</h1><p class="meta">Issue #2202 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2202">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2202">
+<!-- AIK-DOC:ECOM-EBAY-002 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>更新某个市场的报价时只提交 pricingSummary，结果报价其他必要字段缺失。</p>
+<p>An offer-price revision sends only pricingSummary and omits other required offer settings.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>updateOffer 根据 offerId 替换整个已发布或未发布 offer。与 SKU 商品对象分离，先读取明确的报价对象，构造保留所有适用可写字段的完整载荷；已发布对象成功更新会影响真实刊登，因此自动化仅在明确授权对应刊登后运行。仅价格/数量可用相应局部接口。</p>
+<p>updateOffer replaces the entire published or unpublished offer identified by offerId. Read that specific object and preserve all applicable writable fields separately from the SKU record. Updating a published offer has live consequences, so require explicit listing authorization; use the targeted price/quantity API where applicable.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线报价包含 market M、类别 C、地点 L、三种 policy、价格 10；新价格 12 的完整替换仍包含其他设置。</p>
+<p>Mock offer market M, category C, location L, three policies and price 10. A replacement at 12 must preserve all other settings.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/managing-offers.html">Managing offers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

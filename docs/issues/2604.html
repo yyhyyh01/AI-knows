@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archicad JSON 选中清单包含不可编辑对象：onlyEditable 非默认 true / Selected does not mean editable | AI知道</title><meta name="description" content="Issue #2604 · AI建筑与设计 · BIM项目数据与图纸目录 · 有文档依据，本站未实测 · Archicad JSON 选中清单包含不可编辑对象：onlyEditable 非默认 true / Selected does not mean editable"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2604.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Archicad JSON 选中清单包含不可编辑对象：onlyEditable 非默认 true / Selected does not mean editable</h1><p class="meta">Issue #2604 · AI建筑与设计 · BIM项目数据与图纸目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2604">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2604">
+<!-- AIK-DOC:AEC-ARCHI-004 -->
+<p>AI建筑与设计 · BIM项目数据与图纸目录 / BIM project data and documentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>元数据更新脚本将选择列表直接做写入队列，部分目标编辑失败。</p>
+<p>A metadata updater assumes every selected element can be changed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Graphisoft Archicad 28 b3001 Python wrapper文档；只用合成项目元数据与展示图纸，不作实际建筑判断。</p>
+<p>Graphisoft Archicad 28 b3001 Python wrapper documentation; synthetic project metadata and visualization files only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>写候选可启用onlyEditable=true作第一层筛选，并仍核对特定属性可编辑性与授权，不自动解锁或修改团队权限；只读报告可使用完整选区。</p>
+<p>Use the editable selection filter when building a write candidate set, still check the target property and permissions, and keep the full selection for read-only reporting.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟可编辑A、不可编辑B，分别检查只读清单两项、写候选仅A，未知状态不执行修改。</p>
+<p>Fixture A is editable and B is not. Verify read-only inventory has both while the candidate write set contains only A.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://archicadapi.graphisoft.com/archicadPythonPackage/archicad.releases.ac28.html#archicad.releases.ac28.b3001commands.Commands.GetSelectedElements">Graphisoft official command/type reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

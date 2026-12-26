@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 质性评分量表导入时 grading 为 null：不应补成 0 分 | No-points rubric levels have null grading | AI知道</title><meta name="description" content="Issue #1846 · AI教育 · 评分量表 · 有文档依据，本站未实测 · Teams 质性评分量表导入时 grading 为 null：不应补成 0 分 | No-points rubric levels have null grading"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1846.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 质性评分量表导入时 grading 为 null：不应补成 0 分 | No-points rubric levels have null grading</h1><p class="meta">Issue #1846 · AI教育 · 评分量表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1846">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1846">
+<!-- AIK-DOC:EDU-MSGRAPH-RUBRIC-NO-POINTS-GRADING-NULL -->
+<p>AI教育 · 评分量表</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师建立只评价“达到要求”等级的非数值 rubric，序列化导出因 level 内 <code>grading=null</code> 报错，或者报告混进人为的零分。</p>
+<p>A rubric describes qualitative levels, but serialization fails on <code>grading:null</code> for a level, or the reporting pipeline silently invents numeric zeroes.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph v1.0 rubricLevel，按有分值 rubric 和 no-points rubric 两类读取。</p>
+<p>Microsoft Graph v1.0 rubricLevel, covering both point-based and no-points rubrics.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方类型允许非数值 rubric 的 level grading 为 null；有分值时才解析 <code>educationAssignmentPointsGradeType</code>。保留层级描述与标识，区分质性等级、真正零分和未知记录；不要自动构造不存在的分数。</p>
+<p>The documented level type allows null grading for a no-points rubric. Interpret educationAssignmentPointsGradeType only for a real points rubric. Preserve level ID and description, distinguishing qualitative levels, a genuine numerical zero, and unknown data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两个 rubric level，一个有描述及 null grading、一个确有数值评分类型。输出前者“无数值评分”而后者正常读值；统计均分只基于明确有数值分母的项目，不错误加一条零分。</p>
+<p>Mock a level with description and null grading, and a level with a numerical grading type. Display the first as nonnumeric, parse the second normally, and keep the qualitative row out of numerical average denominators.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/rubriclevel?view=graph-rest-1.0">Microsoft Graph：rubricLevel resource</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

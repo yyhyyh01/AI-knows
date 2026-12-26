@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 已开始遍历 PRT 才想跳过评测：不能事后 bail | Halt decisions belong to feedback variables | AI知道</title><meta name="description" content="Issue #2059 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 已开始遍历 PRT 才想跳过评测：不能事后 bail | Halt decisions belong to feedback variables"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2059.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 已开始遍历 PRT 才想跳过评测：不能事后 bail | Halt decisions belong to feedback variables</h1><p class="meta">Issue #2059 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2059">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2059">
+<!-- AIK-DOC:EDU-STACK-PRT-STOP-BEFORE-TRAVERSAL -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>多输入题要求某个合成输入缺失时不评分，作者在树后段才尝试取消已执行结果。</p>
+<p>A multi-input item attempts to cancel an already executing PRT when a precondition is absent.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方提供在 feedback variables 末尾决定的 halt 机制；树一旦开始不可用此方式撤回结果。先核空输入类型，再按授权的教学策略决定是否执行该树。</p>
+<p>Use the documented feedback-variable stop condition before traversal starts; it cannot retroactively undo an evaluated response tree.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在虚拟题对比满足及缺少先决条件的输入，核停止路径标记、评分未更新与正常路径分别符合要求。</p>
+<p>Preview mock satisfied/missing preconditions; check the intended skipped state and unchanged score versus the normal assessment path.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/Authoring/Potential_response_trees/">STACK Potential response trees: Halting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

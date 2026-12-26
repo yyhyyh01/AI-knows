@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell get_mappeditem_transformation must include mapping target/origin / 同一家具类型实例几何位置不一致 | AI知道</title><meta name="description" content="Issue #2410 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell get_mappeditem_transformation must include mapping target/origin / 同一家具类型实例几何位置不一致"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2410.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell get_mappeditem_transformation must include mapping target/origin / 同一家具类型实例几何位置不一致</h1><p class="meta">Issue #2410 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2410">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2410">
+<!-- AIK-DOC:AEC-IFC-010 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>读取 IfcMappedItem 的几何表示时只用类型源网格，未应用实例映射变换，多个展示对象堆在原点。</p>
+<p>An importer reads only the source mesh of IfcMappedItem and ignores the instance transformation, stacking display objects at their source origin.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>IfcMappedItem 有 representation mapping 的来源及目标变换。util.placement.get_mappeditem_transformation 给出该映射最终矩阵；在直接解析表示时保持源网格与映射矩阵对应，再应用需处理的对象放置。若使用几何内核已处理结果，不再无条件重复变换。</p>
+<p>IfcMappedItem carries source/target representation mapping. util.placement.get_mappeditem_transformation resolves its final matrix; when parsing raw representations, associate source mesh with this matrix and relevant object placement. Avoid repeating transforms already applied by the geometry kernel.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成同一装饰物源点，映射A平移0、B平移5，预期对应两点而不是都在0或双移到10。</p>
+<p>Mock one decorative source point mapped at translations 0 and 5. Expect distinct positions; reject stacking or a doubled translation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/util/placement/index.html">Mapped-item transformation utility</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

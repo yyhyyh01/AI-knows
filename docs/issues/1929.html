@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 给一张正向卡片加标签，逆向卡片也被筛中 | Tags belong to notes; flags are card-specific | AI知道</title><meta name="description" content="Issue #1929 · AI教育 · 卡片分类与标记 · 有文档依据，本站未实测 · Anki 给一张正向卡片加标签，逆向卡片也被筛中 | Tags belong to notes; flags are card-specific"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1929.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 给一张正向卡片加标签，逆向卡片也被筛中 | Tags belong to notes; flags are card-specific</h1><p class="meta">Issue #1929 · AI教育 · 卡片分类与标记</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1929">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1929">
+<!-- AIK-DOC:EDU-ANKI-NOTE-TAG-VS-CARD-FLAG -->
+<p>AI教育 · 卡片分类与标记</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一条笔记生成正向和反向两张卡。助教给正向卡的笔记加某标签后，两方向都进入复习标签筛选，和原先只选一方向的计划不符。</p>
+<p>One note produces forward and reverse cards. Tagging its note from the forward-card view puts both directions in the tag filter instead of only the selected card.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop Browser 的 cards/notes 视图，测试笔记包含多个模板生成的卡片。</p>
+<p>Anki Desktop Browser card/note modes with a synthetic note generating multiple card templates.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>标签是笔记属性，不是每卡独立元数据。需要标记某张卡时使用卡层级支持的 flag 或 card-type 条件；需要描述知识点时使用 note tag。数据工具分开存 note ID、card ID 与关联标记。</p>
+<p>Tags belong to notes; card flags and card-type conditions can target individual cards. Use note labels for shared content categories and per-card properties for card-specific workflows. Keep note and card identities separate in data handling.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成一笔记两卡，添加主题标签后预期两卡都匹配；仅为正向测试卡设 flag，按该 flag 搜索只得一张，反向卡仍存在。</p>
+<p>Use one synthetic note generating two cards. A topic tag matches both. Set a flag on only the forward test card and verify its flag query returns one while the reverse card remains intact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/editing">Anki Manual：Adding/Editing, Tags</a></li>
+<li><a href="https://docs.ankiweb.net/manual/browsing">Anki Manual：Browsing, Tags and Flag</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

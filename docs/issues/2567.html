@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCAD .NET 内存中 DBText 对齐点未更新：AdjustAlignment / In-memory text alignment is not automatically refreshed | AI知道</title><meta name="description" content="Issue #2567 · AI建筑与设计 · CAD图纸自动化 · 有文档依据，本站未实测 · AutoCAD .NET 内存中 DBText 对齐点未更新：AdjustAlignment / In-memory text alignment is not automatically refreshed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2567.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>AutoCAD .NET 内存中 DBText 对齐点未更新：AdjustAlignment / In-memory text alignment is not automatically refreshed</h1><p class="meta">Issue #2567 · AI建筑与设计 · CAD图纸自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2567">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2567">
+<!-- AIK-DOC:AEC-ACAD-017 -->
+<p>AI建筑与设计 · CAD图纸自动化 / CAD drawing automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成单行说明标签后直接测量位置，居中效果与提交后的图纸不同。</p>
+<p>An in-memory text-label layout calculation disagrees with the final committed alignment.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>AutoCAD Managed .NET API，参考2026及对应版本文档；空白合成展示图纸，非施工或安全判断。</p>
+<p>AutoCAD managed .NET API, check documented SDK release; disposable visual-design fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>闭合时会调整文本位置，而未关闭的内存对象可能尚未调整。需提前测量时用正确数据库及有效文字样式调用AdjustAlignment，检查位置/对齐点并与最终读回比较。</p>
+<p>When pre-closure measurements are required, adjust alignment using the correct working database and valid text style, then check committed positions.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成标签设居中对齐与已知对齐点，比较内存调整前后及提交读回；验收锚点一致。</p>
+<p>Compare a centered label before explicit alignment adjustment, afterwards and after transaction commit using the same anchor.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/view/OARX/2026/ENU/?guid=OARX-RefGuide-AcDbText__adjustAlignment_AcDbDatabase_">Autodesk official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell append_asset assume_asset_uniqueness_by_name may reuse same-named assets / 同名材质或样式不一定相同 | AI知道</title><meta name="description" content="Issue #2423 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell append_asset assume_asset_uniqueness_by_name may reuse same-named assets / 同名材质或样式不一定相同"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2423.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell append_asset assume_asset_uniqueness_by_name may reuse same-named assets / 同名材质或样式不一定相同</h1><p class="meta">Issue #2423 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2423">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2423">
+<!-- AIK-DOC:AEC-IFC-023 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个家具资料库使用相同纹理样式名称但内容不同，导入后其中一个复用了另一种样式。</p>
+<p>Two decorative asset libraries use the same material/style name with different contents; import unexpectedly reuses an existing asset.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>append_asset 的 assume_asset_uniqueness_by_name=True 可按相同名称复用 profiles/materials/styles。对于名字碰撞不代表内容相等的库，明确关闭该假设并验证实际内容/目标引用；单纯同名不要当几何/样式一致证明。</p>
+<p>append_asset can reuse named profiles/materials/styles when assume_asset_uniqueness_by_name=True. If duplicate names do not establish equivalence, disable that assumption explicitly and verify actual asset content and references. Names are not proof of visual equivalence.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两物体材质同名 Wood、实际颜色分别红棕/浅棕；依据确认不同后检查导入应保留不同样式引用。</p>
+<p>Mock two materials named Wood with distinct visual colors. With verified differences, require separate material/style references in the fixture.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/project/append_asset/index.html">Asset uniqueness by name</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

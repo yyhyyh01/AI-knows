@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 BigQuery predefined item fields are not in items.item_params / 商品内置字段误查自定义参数 | AI知道</title><meta name="description" content="Issue #2197 · AI电商与营销 · 电商数据仓库 · 有文档依据，本站未实测 · GA4 BigQuery predefined item fields are not in items.item_params / 商品内置字段误查自定义参数"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2197.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 BigQuery predefined item fields are not in items.item_params / 商品内置字段误查自定义参数</h1><p class="meta">Issue #2197 · AI电商与营销 · 电商数据仓库</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2197">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2197">
+<!-- AIK-DOC:ECOM-GA4-022 -->
+<p>AI电商与营销 · 电商数据仓库 / Ecommerce data warehouse</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品 ID 明明存在，但分析程序在 items.item_params.key 中找 item_id 得到空；又在 event_params 查 item 自定义字段导致错配。</p>
+<p>Product IDs exist, but a query searches items.item_params.key for item_id and gets null; it also looks for an item custom parameter inside event_params.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 BigQuery Export；离线虚构电商事件行，不读取个人数据或真实交易。</p>
+<p>GA4 BigQuery Export; offline mock ecommerce event rows, no personal data or live transactions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在当前导出结构中 item_id/item_name 等预定义项目字段是 items 下的显式字段；items.item_params 存放自定义项目参数。先展开 items 获取商品，然后只对该商品的自定义键取值，避免交叉展开其他商品参数。旧 SDK 输出结构可能不同，先验证 schema。</p>
+<p>In the current export, predefined item_id/item_name fields are explicit fields under items; items.item_params holds custom item parameters. Expand items first and extract the custom key within the corresponding item. Check schema when dealing with older SDK exports.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造同一事件 A/B，各有自定义 material=wood/metal；期望读取 A、wood 与 B、metal，不产生四个交叉组合或空商品ID。</p>
+<p>Mock one event with items A/B and custom material=wood/metal. Obtain two matched pairs, not four cross-combinations or missing product IDs.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/7029846?hl=en">BigQuery item params and SDK schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

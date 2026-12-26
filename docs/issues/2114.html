@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify 订单占用库存后仓库实物数没变，可售数量却下降 | Keep committed and sellable quantities distinct | AI知道</title><meta name="description" content="Issue #2114 · AI电商与营销 · 库存展示对账 · 有文档依据，本站未实测 · Shopify 订单占用库存后仓库实物数没变，可售数量却下降 | Keep committed and sellable quantities distinct"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2114.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify 订单占用库存后仓库实物数没变，可售数量却下降 | Keep committed and sellable quantities distinct</h1><p class="meta">Issue #2114 · AI电商与营销 · 库存展示对账</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2114">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2114">
+<!-- AIK-DOC:ECOM-SHOPIFY-INVENTORY-COMMITTED-NOT-AVAILABLE -->
+<p>AI电商与营销 · 库存展示对账</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚拟仓库实物10件，3件已被订单占用，但导出可售列表仍写10。</p>
+<p>A mock stock report publishes all ten physically present units as sellable even though three are committed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10，纯本地 mock 商品数据与接口响应，不改真实商店。</p>
+<p>Shopify GraphQL Admin API 2026-10, local mock catalog and API responses only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>根据已授权库存字段分别记录 available、on-hand、committed，而非以实物数量代替可售。不要人为改 committed 以解除订单占用；以平台管理的状态为准。</p>
+<p>Use the actual available quantity for sellable inventory. Keep physical and committed stock separate; do not directly alter committed quantity or release reservations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 on-hand=10，committed=3，无其他限制，available=7；核报表三字段保留且可售是7。</p>
+<p>Mock ten on hand, three committed, seven available. Preserve all quantities while displaying seven sellable units.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/apps/build/inventory-management-apps">Shopify Inventory management concepts</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

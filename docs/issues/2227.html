@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon Listings Items putListingsItem may remove omitted bullet points / 全量替换商品后卖点丢失 | AI知道</title><meta name="description" content="Issue #2227 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · Amazon Listings Items putListingsItem may remove omitted bullet points / 全量替换商品后卖点丢失"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2227.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon Listings Items putListingsItem may remove omitted bullet points / 全量替换商品后卖点丢失</h1><p class="meta">Issue #2227 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2227">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2227">
+<!-- AIK-DOC:ECOM-SPAPI-002 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报价更新只提交 LISTING_OFFER_ONLY 所需属性，随后原商品 bullet points 消失。</p>
+<p>An offer-only putListingsItem request omits existing bullet points, which subsequently disappear.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>putListingsItem 创建或替换现有内容；省略属性可能移除旧数据，官方例子明确包含 bullet points。对只改部分属性的任务采用文档支持的 patch，完整替换先保留所有目标可写属性并验证 schema，输出计划时清楚列出任何删除。</p>
+<p>putListingsItem creates or replaces listing content; omitted attributes may be dropped, with bullet points explicitly documented. Use supported partial update for narrow changes; a replacement must preserve intended writable attributes, validate its schema and expose removal differences.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 SKU 有两条 bullet points，只改价格的计划不得把卖点作为删除项；误用仅 offer 字段的替换载荷应触发差异告警。</p>
+<p>Mock a SKU with two bullet points; the proposed price-only modification must not delete them. Flag a replacement payload that omits those fields.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/listings-items-api">Listings Items API PUT behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

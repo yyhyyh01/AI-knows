@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay migration eligibility requires unique SKU per variant / 旧刊登变体SKU为空或重复导致迁移失败 | AI知道</title><meta name="description" content="Issue #2224 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay migration eligibility requires unique SKU per variant / 旧刊登变体SKU为空或重复导致迁移失败"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2224.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay migration eligibility requires unique SKU per variant / 旧刊登变体SKU为空或重复导致迁移失败</h1><p class="meta">Issue #2224 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2224">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2224">
+<!-- AIK-DOC:ECOM-EBAY-024 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>准备把旧多变体刊登迁入 Inventory API，但多个变体未设 SKU 或复用同一 SKU。</p>
+<p>A legacy variation listing is slated for Inventory API migration although member SKUs are absent or duplicated.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方迁移前提包括每个商品/变体都有卖家定义的 SKU，变体之间唯一，并满足业务政策与地点资料前提。先做只读合规检查及真实商品键映射，不自动重命名或迁移实际刊登。</p>
+<p>Eligibility requires seller-defined SKUs, including a unique SKU per variation, plus business-policy and location prerequisites. Audit readiness and verified product mapping read-only; do not automatically rename or migrate live listings.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟三变体 SKU=[A,A,缺失]，输出重复和缺项；[A,B,C] 只通过 SKU 检查，不宣称完全可迁。</p>
+<p>Mock three variants [A,A,missing] and report duplicate and missing keys. [A,B,C] passes SKU validation only, not full migration eligibility.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/migrating-listings.html">Migration requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

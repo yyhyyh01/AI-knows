@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landsat QA_PIXEL Clear 标志不是全部质量通过 | A clear flag has limited documented meaning | AI知道</title><meta name="description" content="Issue #2916 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Landsat QA_PIXEL Clear 标志不是全部质量通过 | A clear flag has limited documented meaning"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2916.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Landsat QA_PIXEL Clear 标志不是全部质量通过 | A clear flag has limited documented meaning</h1><p class="meta">Issue #2916 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2916">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2916">
+<!-- AIK-DOC:GEO-EOQA-016 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>质量报告看到 Clear=1 就写不存在任何问题，忽略其它字段。</p>
+<p>A fixture report interprets Clear=1 as complete quality assurance and ignores other fields.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>USGS Landsat Collection 2 产品手册；离线虚构数值与质量标志，不使用实际地点。</p>
+<p>USGS Landsat Collection 2 documentation; offline fictional values and flags only, no actual locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Landsat 8-9 Clear 位仅描述 cloud 与 dilated cloud 两位是否未设置，不能代表所有其它质量条件都通过。分别保留 fill、shadow、snow 等标志，并按报告契约解释。</p>
+<p>For Landsat 8-9, the Clear bit summarizes cloud/dilated-cloud flag status, not all validity criteria. Report fill, shadow, snow and other fields separately under a stated QA policy.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 QA 记录同时标 Clear 和 Snow，验证解析为两个字段并显示雪标识，不能只按 Clear 判全项通过。</p>
+<p>A synthetic QA record carrying both Clear and Snow must retain both decoded fields; do not classify it as passing every quality condition.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS official Landsat documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

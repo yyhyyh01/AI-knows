@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads Search valid pagination and invalid token requests have different quota accounting / 过期分页Token仍会消耗操作额度 | AI知道</title><meta name="description" content="Issue #2314 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads Search valid pagination and invalid token requests have different quota accounting / 过期分页Token仍会消耗操作额度"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2314.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads Search valid pagination and invalid token requests have different quota accounting / 过期分页Token仍会消耗操作额度</h1><p class="meta">Issue #2314 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2314">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2314">
+<!-- AIK-DOC:ECOM-ADS-014 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>后台错误地把所有带 token 的请求视为免费，持续使用失效 token 导致额外消耗。</p>
+<p>A background client treats all token requests as quota-free and repeatedly issues expired tokens.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档说明有效分页请求不计相应每日操作限额（按适用权限），过期或无效 token 的错误请求仍计入。跟踪 token 状态及实际请求，达到限制就退避或停止；不得轮换账号/项目规避。</p>
+<p>Documented valid pagination requests do not count against the applicable daily operation quota, but invalid or expired token requests do. Track request outcomes, pause or back off near limits, and never rotate projects or accounts to bypass them.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线计数 初始查询1、有效分页3、无效token失败1，配额记录2而非1；失效后停止盲重试。</p>
+<p>Mock one initial query, three valid pages, one invalid-token failure. Quota accounting reflects two operations, not one, and stops blind token retries.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/best-practices/quotas">Paginated request quota rules</a></li>
+<li><a href="https://developers.google.com/google-ads/api/docs/reporting/paging">Paging cache</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

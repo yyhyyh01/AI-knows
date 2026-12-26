@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarto 教材里的 @fig-demo 未生成图号：检查图标识 fig- 前缀 | Bind figure cross-references with valid labels | AI知道</title><meta name="description" content="Issue #1946 · AI教育 · 教材图号和引用 · 有文档依据，本站未实测 · Quarto 教材里的 @fig-demo 未生成图号：检查图标识 fig- 前缀 | Bind figure cross-references with valid labels"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1946.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Quarto 教材里的 @fig-demo 未生成图号：检查图标识 fig- 前缀 | Bind figure cross-references with valid labels</h1><p class="meta">Issue #1946 · AI教育 · 教材图号和引用</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1946">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1946">
+<!-- AIK-DOC:EDU-QUARTO-LESSON-FIGURE-CROSSREF-PREFIX -->
+<p>AI教育 · 教材图号和引用</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师为教学示意图写了标题和图引用，但 HTML 出现未解析的 <code>@fig-demo</code>，因为目标图片 ID 只是 demo 或可执行单元没有相应 label。</p>
+<p>An authored instructional figure has a caption and reference, yet HTML shows unresolved @fig-demo because the target ID or executable-cell label lacks the corresponding prefix.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Quarto HTML/PDF 中的静态或由自编代码产生图，使用官方 cross-reference 约定。</p>
+<p>Quarto HTML/PDF figures, static or produced by instructor-authored code, using documented cross-reference syntax.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>为可引用图设置 <code>fig-</code> 前缀的稳定唯一 ID 或相同前缀的 cell label；正文引用对应 <code>@fig-...</code> 并检查字面边界。不要硬写数字冒充动态图号，生成后点引用到实际图。</p>
+<p>Give referenceable figures stable unique identifiers or cell labels with the fig- prefix, and use the matching text reference with appropriate boundaries. Do not replace unresolved references with hardcoded numbers; verify the generated target.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两幅原始测试图，标识 fig-a/fig-b，并分别引用。渲染后应显示对应编号与有效跳转；去掉 fig-a 的正确前缀作负例，预检或构建输出应识别无法解析。</p>
+<p>Create two original figures with fig-a and fig-b and matching cross-references. Expect correct numbers and working links; changing fig-a to a mismatched identifier must be flagged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://quarto.org/docs/authoring/figures.html">Quarto：Figures, cross-referencing figures</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

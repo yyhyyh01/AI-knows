@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDAL 输出 filename 没用占位符导致多个 PointView 合成单文件 | Use a declared multi-view output naming contract | AI知道</title><meta name="description" content="Issue #2949 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · PDAL 输出 filename 没用占位符导致多个 PointView 合成单文件 | Use a declared multi-view output naming contract"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2949.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PDAL 输出 filename 没用占位符导致多个 PointView 合成单文件 | Use a declared multi-view output naming contract</h1><p class="meta">Issue #2949 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2949">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2949">
+<!-- AIK-DOC:GEO-LAS-024 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成处理流水线产生两份视图，但只看到一个输出文件。</p>
+<p>A toy pipeline produces two PointViews but writes only one output file.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PDAL stable 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>PDAL stable official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>writers.las 文件名含单个 <code>#</code> 占位符时可为不同 PointView 写独立文件，否则聚合为单个输出。根据下游契约明确选择并检查总记录数；不以文件个数推断数据丢失。</p>
+<p>A single # placeholder requests separate files by PointView; without it views are aggregated. Choose the intended output contract and verify total record count rather than inferring loss from file count.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个纯人工 PointView 各2条，用无占位符与带占位符分别写临时文件，核对输出1或2文件、总点数4。</p>
+<p>Write two toy views with two records each with and without a placeholder; expect one or two files respectively, both totaling four records.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://pdal.io/en/stable/stages/writers.las.html">PDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

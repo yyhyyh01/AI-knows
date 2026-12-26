@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce asynchronous Inventory write transaction_id does not prove readback updated / 库存调整接收后即时回读未变 | AI知道</title><meta name="description" content="Issue #2359 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce asynchronous Inventory write transaction_id does not prove readback updated / 库存调整接收后即时回读未变"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2359.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce asynchronous Inventory write transaction_id does not prove readback updated / 库存调整接收后即时回读未变</h1><p class="meta">Issue #2359 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2359">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2359">
+<!-- AIK-DOC:ECOM-BC-009 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>库存写请求返回 transaction_id，立即查仍旧余额，程序以为失败再重复调整。</p>
+<p>An inventory write returns transaction_id, immediate read still shows old quantity, so the client assumes failure and repeats the adjustment.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Inventory API 异步执行；transaction_id 不等于余额已更新，短时间内 Get Stock 可能仍旧。保留事务标识及计划结果，在正常频率下核对最终状态；不因一次旧读就重复特别是相对调整。持续未确认时标不确定。</p>
+<p>Inventory writes are asynchronous; transaction_id does not prove the updated balance is already visible. Persist the transaction reference and expected outcome, perform bounded readback checks, and avoid retrying relative adjustments solely because an immediate read is stale.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟返回事务T，下一次回读旧10，稍后8。状态先pending再 verified；发送次数1，不重复扣2。</p>
+<p>Mock transaction T with an immediate read at ten and later eight. Progress pending→verified, with one write, not a duplicated deduction.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/catalog-and-inventory/inventory-adjustments">Async adjustments and delayed reads</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

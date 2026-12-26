@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JupyterHub 管理服务能读课程配置，学生 Notebook 里环境变量却没有 | Set learner environment variables on singleuser pods | AI知道</title><meta name="description" content="Issue #1866 · AI教育 · 教学环境变量 · 有文档依据，本站未实测 · JupyterHub 管理服务能读课程配置，学生 Notebook 里环境变量却没有 | Set learner environment variables on singleuser pods"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1866.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>JupyterHub 管理服务能读课程配置，学生 Notebook 里环境变量却没有 | Set learner environment variables on singleuser pods</h1><p class="meta">Issue #1866 · AI教育 · 教学环境变量</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1866">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1866">
+<!-- AIK-DOC:EDU-Z2JH-EXTRAENV-HUB-VS-SINGLEUSER -->
+<p>AI教育 · 教学环境变量</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>维护员添加一条无害的课程配置环境变量，Hub 容器可以读取，开出的学生服务器却报告变量缺失。</p>
+<p>An administrator adds a harmless course configuration variable. The Hub process sees it but a newly spawned learner notebook server does not.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Zero to JupyterHub with Kubernetes chart，Hub 与单用户服务器是不同 Pod；只涉及可向学员公开的非敏感配置。</p>
+<p>Zero to JupyterHub on Kubernetes, with distinct Hub and learner pods, and a nonsecret value intended for learner use.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>环境变量有组件范围。学生运行所需可公开变量在官方 <code>singleuser.extraEnv</code> 路径配置，而不是只给 hub.extraEnv。检查新测试 Pod 环境及用户进程，不把管理员 API token 或私钥复制到单用户环境。</p>
+<p>Environment values are component-scoped. For a nonsecret value needed in learner servers, use the documented <code>singleuser.extraEnv</code> rather than setting it only on the Hub. Inspect a new test pod and its user process; never propagate administrator tokens or private keys into learner pods.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用无敏感内容的 <code>DEMO_COURSE_LABEL=A</code> 做离线 chart 渲染和沙盒启动。期望 user pod 包含该值；另设仅 hub 的测试标签，用户环境中不得出现它。</p>
+<p>Use nonsecret <code>DEMO_COURSE_LABEL=A</code> in a chart render and sandbox spawn. The user pod gets that value; a separate hub-only test label must not appear in the learner environment.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://z2jh.jupyter.org/en/latest/resources/reference.html">Zero to JupyterHub Configuration Reference：hub.extraEnv, singleuser.extraEnv</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

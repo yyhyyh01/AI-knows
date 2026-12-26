@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf XREF definition is external reference with no embedded geometry / 仅复制XREF块定义看不到源装饰图 | AI知道</title><meta name="description" content="Issue #2471 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf XREF definition is external reference with no embedded geometry / 仅复制XREF块定义看不到源装饰图"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2471.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf XREF definition is external reference with no embedded geometry / 仅复制XREF块定义看不到源装饰图</h1><p class="meta">Issue #2471 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2471">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2471">
+<!-- AIK-DOC:AEC-DXF-021 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>收到使用外部引用的展陈DXF，当前文件 BLock有名字，但预览几何空；误认为外部图元已嵌入。</p>
+<p>A presentation DXF contains a named XREF block but empty local geometry; the viewer assumes the referenced drawing should already be embedded.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>XREF是带外部文件名及标识的块定义，内容来自链接文件 modelspace，而非本地内嵌几何。仅在用户已提供/授权访问源文件时解析依赖；文件缺失报告未解析，不联网下载未知文件或编造内容。</p>
+<p>An XREF block definition holds a referenced filename/flags, while the source modelspace supplies content. Resolve only user-supplied or authorized local dependencies; if missing, report unresolved rather than fetching unknown content or inventing geometry.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成块X只含虚构external.dxf引用，源不存在时预览标未解析；附有合法合成源时才读取相应定义。</p>
+<p>Mock X with reference external.dxf but no source supplied; mark unresolved, not an empty valid object. Read only a separately available authorized fixture.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/xref.html">XREF representation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

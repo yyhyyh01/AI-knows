@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge 网页资源有文件清单但课程目录打不开：缺 launch href | Linked web content needs a launch target | AI知道</title><meta name="description" content="Issue #2019 · AI教育 · 课件导航 · 有文档依据，本站未实测 · Common Cartridge 网页资源有文件清单但课程目录打不开：缺 launch href | Linked web content needs a launch target"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2019.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge 网页资源有文件清单但课程目录打不开：缺 launch href | Linked web content needs a launch target</h1><p class="meta">Issue #2019 · AI教育 · 课件导航</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2019">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2019">
+<!-- AIK-DOC:EDU-CC14-WEBCONTENT-HREF-LAUNCH-TARGET -->
+<p>AI教育 · 课件导航</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>manifest 的 webcontent resource 有文件却未指定入口，学习目录不能确定启动哪个页面。</p>
+<p>A linked webcontent resource lists files but lacks the entry document needed for launch.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>对经 Item 指向的 webcontent 资源检查资源级 href，并核它对应包内已声明的实际入口文件；不要随意选第一个附件当入口。</p>
+<p>Check the resource-level entry href of a linked webcontent item against the declared file inventory. Do not arbitrarily launch the first attachment.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>纯合成资源含 lesson.html 和 note.txt。对照只有文件列表和明确 href=lesson.html 两份包，预期校验区分缺入口和可启动。</p>
+<p>Mock lesson.html and note.txt. Compare missing versus explicit launch href; only the latter should resolve the intended entry.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §7.1</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

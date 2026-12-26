@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify inventoryAdjustQuantities 把总库存传成 delta 后数量翻倍 | Incremental adjustments are not absolute sets | AI知道</title><meta name="description" content="Issue #2112 · AI电商与营销 · 库存数据语义 · 有文档依据，本站未实测 · Shopify inventoryAdjustQuantities 把总库存传成 delta 后数量翻倍 | Incremental adjustments are not absolute sets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2112.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify inventoryAdjustQuantities 把总库存传成 delta 后数量翻倍 | Incremental adjustments are not absolute sets</h1><p class="meta">Issue #2112 · AI电商与营销 · 库存数据语义</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2112">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2112">
+<!-- AIK-DOC:ECOM-SHOPIFY-INVENTORY-ADJUST-DELTA-VS-ABSOLUTE -->
+<p>AI电商与营销 · 库存数据语义</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>当前虚拟库存10，来源给新总量12，适配器却发送 delta=12，结果计划变成22。</p>
+<p>A source sends an absolute quantity of 12, but an adapter interprets it as a +12 adjustment to existing stock 10.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10 文档，纯本地 mock 商品/库存，不操作真实商店或订单。</p>
+<p>Shopify GraphQL Admin API 2026-10 with local mock catalog/inventory only; no real shop or order changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按来源语义区分增量事件与权威总数量；adjust 接收实际变化量，set 仅适用于受权库存主数据并使用并发校验。不将来源总量直接作增量。</p>
+<p>Distinguish absolute snapshots and incremental events. Use actual change amounts for adjustments; an authoritative set uses its intended concurrency guard.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 初始10，收到权威新总量12；校验应区别 +2 的差值与错误 +12，最终计划不得出现22。</p>
+<p>Mock initial ten and target total twelve. Expected delta is +2 when applicable; reject treating twelve as the increment.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/inventoryAdjustQuantities">Shopify inventoryAdjustQuantities</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

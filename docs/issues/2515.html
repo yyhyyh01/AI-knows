@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SketchUp Ruby 组件清理后备选模型消失：purge_unused 不等于无价值 / Purging unplaced component definitions can lose assets | AI知道</title><meta name="description" content="Issue #2515 · AI建筑与设计 · 建筑与室内模型工具 · 有文档依据，本站未实测 · SketchUp Ruby 组件清理后备选模型消失：purge_unused 不等于无价值 / Purging unplaced component definitions can lose assets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2515.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SketchUp Ruby 组件清理后备选模型消失：purge_unused 不等于无价值 / Purging unplaced component definitions can lose assets</h1><p class="meta">Issue #2515 · AI建筑与设计 · 建筑与室内模型工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2515">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2515">
+<!-- AIK-DOC:AEC-SU-015 -->
+<p>AI建筑与设计 · 建筑与室内模型工具 / Architectural and interior modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>清理模型后未摆入场景的备用家具库条目不见。</p>
+<p>A cleanup removed furniture alternatives that were intentionally not placed yet.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SketchUp Ruby API（相关方法最低文档版本 6.0），仅合成装饰展示模型。</p>
+<p>SketchUp Ruby API (documented method version 6.0 or later), synthetic visualization objects only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>purge_unused 删除未被使用的定义。先输出待删除清单和备份，获得确认后只对交付副本做清理；需要保留候选资产时不要执行全局清除。</p>
+<p>Inventory unplaced definitions and retain a backup. Purge only a designated copy with explicit approval; unused definitions can be intentional asset stock.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>新建两种合成定义，只放一种，复制模型后清理副本，对比定义列表并确认源文件仍保留两种。</p>
+<p>Create two synthetic definitions and instantiate only one; purge a disposable copy, compare lists and verify the source retained both.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ruby.sketchup.com/Sketchup/DefinitionList.html">SketchUp Ruby API official reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_IsValidDetail 使用 ESRI 标志改变有效性规范 | Record validation rule flags | AI知道</title><meta name="description" content="Issue #2866 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_IsValidDetail 使用 ESRI 标志改变有效性规范 | Record validation rule flags"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2866.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_IsValidDetail 使用 ESRI 标志改变有效性规范 | Record validation rule flags</h1><p class="meta">Issue #2866 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2866">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2866">
+<!-- AIK-DOC:GEO-PGIS-016 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧报告按一种拓扑规则通过，另一套严格 OGC 规则不通过。</p>
+<p>A fixture validity report passes one model but fails the strict OGC rule set.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>flags=0 使用通常 OGC 规则；flags=1 允许特定自接触环而非 OGC。为质量门明确规则版本，记录 valid/reason/location，不通过换标志掩盖问题。</p>
+<p>Flag 0 uses usual OGC semantics; flag 1 permits particular self-touching cases rejected by OGC. State the rule model and record valid/reason/location rather than changing flags to hide failures.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在临时库比较普通方形与已知自接触形状在两个 flags 下的 valid_detail；普通方形两者均应有效，对差异记录具体原因。</p>
+<p>Compare a square and an explicitly self-touching fixture under both flag settings; the square should be valid in both, and any differences should be recorded with reasons.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_IsValidDetail.html">ST_IsValidDetail</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

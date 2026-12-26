@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 aggregate report rows must not be imported as products / RESERVED 汇总行混进商品表 | AI知道</title><meta name="description" content="Issue #2189 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 aggregate report rows must not be imported as products / RESERVED 汇总行混进商品表"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2189.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 aggregate report rows must not be imported as products / RESERVED 汇总行混进商品表</h1><p class="meta">Issue #2189 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2189">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2189">
+<!-- AIK-DOC:ECOM-GA4-014 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>请求 metricAggregations 后，ETL 把汇总值当成商品键写入明细；仪表板二次求和导致翻倍。</p>
+<p>After requesting metricAggregations, an ETL process imports aggregate rows as products and the dashboard sums them again.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Analytics Data API v1beta；仅针对获授权的聚合报表，下面用虚构数据。</p>
+<p>Google Analytics Data API v1beta; authorized aggregate reporting only, with fictional fixtures below.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>汇总结果有独立 totals/maximums/minimums 结构；相关维度值可能采用 RESERVED_ 前缀。分别解析明细 rows 与汇总集合，禁止把保留标志当真实商品；不要重复把汇总加到明细。</p>
+<p>Aggregate results have dedicated totals/maximums/minimums structures and use reserved dimension markers. Parse detail rows separately from aggregate collections and never import reserved markers as real products or add aggregates to detail totals.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟商品 A=4 B=6，totals 中 RESERVED_TOTAL=10。明细求和为 10，汇总表为 10；不产生第三个商品或 20 的总值。</p>
+<p>Mock A=4 and B=6, with RESERVED_TOTAL=10 in totals. The detail sum and separate total both equal 10; no third item or total 20.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport">Metric aggregations</a></li>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/RunReportResponse">Response fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

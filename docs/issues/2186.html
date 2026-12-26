@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 paginated product ranking needs tie-break ordering / 相同销量排序翻页漏商品 | AI知道</title><meta name="description" content="Issue #2186 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 paginated product ranking needs tie-break ordering / 相同销量排序翻页漏商品"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2186.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 paginated product ranking needs tie-break ordering / 相同销量排序翻页漏商品</h1><p class="meta">Issue #2186 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2186">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2186">
+<!-- AIK-DOC:ECOM-GA4-011 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>按销量降序下载时，很多商品并列；仅设销量一个排序字段，拼页容易无法判断并列顺序。</p>
+<p>Several products tie in a sales-ranked download; a single metric sort gives no explicit tie-breaker across pages.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Analytics Data API v1beta；仅针对获授权的聚合报表，下面用虚构数据。</p>
+<p>Google Analytics Data API v1beta; authorized aggregate reporting only, with fictional fixtures below.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在 orderBys 里首先指定指标顺序，再用实际请求中的稳定商品键及其余行维度作为次级排序，固定请求范围。即使明确排序，也不把实时变化的报表误当快照；检测重复键、总行数变化，必要时择后重取已稳定的范围。</p>
+<p>Set the metric order first, followed by a stable requested item key and any remaining row dimensions for tie-breaking. Freeze query parameters. This still does not turn changing reports into a snapshot; detect duplicate keys or changing row counts and re-fetch a stable interval when appropriate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 A/B/C 销量均为 10，排序销量降序、商品键升序，分页应依次 A、B、C；重复 B 的异常夹具应告警。</p>
+<p>Mock A/B/C each with sales 10; sales descending plus item key ascending gives A, B, C. Flag a fixture that repeats B.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/OrderBy">OrderBy</a></li>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport">runReport</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

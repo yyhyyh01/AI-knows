@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google merchant markup serving different currencies at one URL / 多币种商品缺少独立货币网址 | AI知道</title><meta name="description" content="Issue #2253 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google merchant markup serving different currencies at one URL / 多币种商品缺少独立货币网址"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2253.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google merchant markup serving different currencies at one URL / 多币种商品缺少独立货币网址</h1><p class="meta">Issue #2253 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2253">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2253">
+<!-- AIK-DOC:ECOM-STRUCT-003 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一商品详情 URL 按访问环境显示不同币种与价格，结构化标记自动改变，难以确定用户实际显示币种。</p>
+<p>A product URL changes displayed currencies and prices based on visitor context, making its markup ambiguous.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Google merchant 指南建议多币种销售有每种货币独立 URL。提供真实稳定、可访问的货币页面，核对页面显示与该 URL 对应的 Offer 价格/币种；不按爬虫身份呈现不同隐蔽价格。URL 方案与实际结账一致。</p>
+<p>The merchant guidelines call for distinct URLs for different currencies. Serve real stable currency-specific pages with matching visible offer prices/currencies; do not show hidden crawler-only prices. Keep the destination consistent with actual checkout.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 /item-usd 与 /item-cad，页面和 JSON-LD 各自货币匹配；只用一个URL并在标记写USD而显示CAD时标记冲突。</p>
+<p>Mock /item-usd and /item-cad with matching visible and marked-up currencies. Flag a URL that displays CAD while its JSON-LD says USD.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing">Multiple-currency URLs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

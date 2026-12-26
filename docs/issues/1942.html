@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPUB 在线时音视频正常，断网后课件不可读：远程资源是独立依赖 | Audit remote EPUB dependencies | AI知道</title><meta name="description" content="Issue #1942 · AI教育 · 离线电子教材 · 有文档依据，本站未实测 · EPUB 在线时音视频正常，断网后课件不可读：远程资源是独立依赖 | Audit remote EPUB dependencies"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1942.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>EPUB 在线时音视频正常，断网后课件不可读：远程资源是独立依赖 | Audit remote EPUB dependencies</h1><p class="meta">Issue #1942 · AI教育 · 离线电子教材</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1942">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1942">
+<!-- AIK-DOC:EDU-EPUB33-REMOTE-RESOURCE-OFFLINE-DEPENDENCY -->
+<p>AI教育 · 离线电子教材</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材在开发机可访问受授权的远程媒体，准备送到离线教室时该片段不可用；打包验收只测了联网。</p>
+<p>A textbook works on the development computer when permitted remote media are available, but the lesson fragment is unavailable in an offline classroom.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>EPUB 3.3 中允许远程位置的资源类型，目标为离线课堂阅读；不下载受保护的外部内容。</p>
+<p>EPUB 3.3 remote-resource rules, with an offline classroom target and no fetching of protected outside media.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分包内与允许存在包外的资源，按 remote-resources 属性和规范要求标注；远程引用不保证可用且阅读器可能限制。离线交付优先使用自己有权打包的本地替代资源或明确不可离线的片段，不偷偷联网跟踪学员。</p>
+<p>Audit packaged versus allowed remote resources and declare remote dependencies as required. A remote link does not guarantee a reader can fetch it. For offline delivery use owned distributable local content or label the resource unavailable offline.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编教材仅含本地测试媒体和一个模拟不可达远程引用。断网测试应保留本地片段，远程依赖单独标失败或使用获准本地版本；不能把联网成功说成离线完整。</p>
+<p>Use an original fixture with local test media and a mocked inaccessible remote reference. In an offline check the local fragment works and the remote one is flagged or replaced with an approved local asset. Online success is not offline completion.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/epub-33/">W3C EPUB 3.3：Resource locations and remote-resources</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

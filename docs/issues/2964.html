@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoParquet 文件有 WKB 列但缺少 geo metadata | A generic Parquet binary column is not automatically GeoParquet | AI知道</title><meta name="description" content="Issue #2964 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · GeoParquet 文件有 WKB 列但缺少 geo metadata | A generic Parquet binary column is not automatically GeoParquet"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2964.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoParquet 文件有 WKB 列但缺少 geo metadata | A generic Parquet binary column is not automatically GeoParquet</h1><p class="meta">Issue #2964 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2964">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2964">
+<!-- AIK-DOC:GEO-CAT-014 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自制人工 Parquet 包含 WKB bytes，但地理读取器报无法识别。</p>
+<p>A fictional Parquet table contains WKB bytes but a geospatial reader fails to identify it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoParquet 1.1.0 规范 / specification；仅离线人工目录与数据，不读取真实位置或受保护资源。</p>
+<p>GeoParquet 1.1.0 规范 / specification; offline artificial catalog and data only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GeoParquet 需要文件 key-value 中的 geo JSON 元数据，说明规范版本、primary_column 和各几何列编码。通过规范写入器生成或验收该元数据，不凭 bytes 列名推断。</p>
+<p>GeoParquet requires the geo JSON key in file metadata describing schema version, primary column and geometry encodings. Use a conforming writer or validate metadata, rather than inferring geometry from a byte column name.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>同一人工点序列分别写普通 Parquet binary 与符合规范的 GeoParquet，检验后者具有有效 geo metadata。</p>
+<p>Write the same artificial points as plain Parquet binary and conforming GeoParquet; verify the latter contains valid geo metadata.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geoparquet.org/releases/v1.1.0/">GeoParquet 1.1.0 规范 / specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

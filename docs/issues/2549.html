@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grasshopper 分支位置索引不是业务路径：路径访问明确 / Branch ordinal is not a GH_Path identity | AI知道</title><meta name="description" content="Issue #2549 · AI建筑与设计 · 数字设计与曲线几何 · 有文档依据，本站未实测 · Grasshopper 分支位置索引不是业务路径：路径访问明确 / Branch ordinal is not a GH_Path identity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2549.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Grasshopper 分支位置索引不是业务路径：路径访问明确 / Branch ordinal is not a GH_Path identity</h1><p class="meta">Issue #2549 · AI建筑与设计 · 数字设计与曲线几何</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2549">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2549">
+<!-- AIK-DOC:AEC-RHINO-024 -->
+<p>AI建筑与设计 · 数字设计与曲线几何 / Digital design and curve geometry</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>房间路径{2}和{9}被排序后，脚本将序号1当作路径{1}，结果丢了第二组。</p>
+<p>A sparse branch list is indexed by ordinal while the script assumes contiguous path IDs.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Grasshopper 1 SDK 官方 API；版本以安装环境为准，合成装饰模型，非施工或安全判断。</p>
+<p>Grasshopper 1 SDK official API; verify installed version, synthetic decorative models only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>读取路径列表和对应分支，业务键以 GH_Path 作为身份；显式路径存在性检查，不从0到BranchCount-1硬推真实路径序列。</p>
+<p>Use the actual Paths collection and path-specific lookup instead of constructing keys from ordinal indexes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>仅创建{2}与{9}，逐一输出路径和值；预期序号1对应{9}而非{1}。</p>
+<p>Create sparse branches {2} and {9}; enumerate actual paths, expecting ordinal one to correspond to {9}.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.rhino3d.com/api/gh1/type/grasshopper.datatree-1/">McNeel official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

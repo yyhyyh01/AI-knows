@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 作业批阅器拿到了学生工作区文件，不是正式提交副本 | Grade Microsoft Graph submittedResources, not working resources | AI知道</title><meta name="description" content="Issue #1840 · AI教育 · 附件及批阅工作区 · 有文档依据，本站未实测 · Teams 作业批阅器拿到了学生工作区文件，不是正式提交副本 | Grade Microsoft Graph submittedResources, not working resources"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1840.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 作业批阅器拿到了学生工作区文件，不是正式提交副本 | Grade Microsoft Graph submittedResources, not working resources</h1><p class="meta">Issue #1840 · AI教育 · 附件及批阅工作区</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1840">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1840">
+<!-- AIK-DOC:EDU-MSGRAPH-RESOURCES-VS-SUBMITTED-RESOURCES -->
+<p>AI教育 · 附件及批阅工作区</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学批阅工具把 <code>/resources</code> 里的文件直接标记为已交，遇到学生仍在编辑的文件时，老师看到的“交付版本”与学生提交状态不一致。</p>
+<p>A reviewing integration treats every file in <code>/resources</code> as handed in. When a learner is still editing a working file, the nominated review artifact disagrees with submission state.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph v1.0 <code>educationSubmission</code>，同时具备合法的教师访问和提交记录读取，不读取超出范围的学生文件。</p>
+<p>Microsoft Graph v1.0 educationSubmission with authorized class-specific teacher and submission access, not broader access to learner files.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p><code>resources</code> 是工作区，<code>submittedResources</code> 是通过提交动作进入批阅范围的资源。批阅实际交付物应检查状态并按正式集合读取，草稿准备场景单独授权。重新提交时读回新的正式集合，状态和资源未同步时标待处理。</p>
+<p>Distinguish working <code>resources</code> from the formally submitted collection. Review delivered artifacts only with the appropriate submission state and <code>submittedResources</code>; preparation in a learner workspace is a separate workflow. Re-read the formal collection after resubmission and report unsynchronized state as pending.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 一个 working 对象有资源 W、正式集合为空，再模拟 submitted 时正式集合出现 S。批阅清单前者为空，后者只包含 S；不把 W 的存在计为学生已交。</p>
+<p>Mock a working object with file W and no formal submitted resources. In the submitted fixture, add formal artifact S. The review list is empty for the first and contains S for the second; W never counts as a hand-in by itself.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/educationsubmission?view=graph-rest-1.0">Microsoft Graph：educationSubmission resource</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/educationsubmission-list-resources?view=graph-rest-1.0">Microsoft Graph：List submission resources</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

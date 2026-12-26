@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarto 单文件 HTML 已 embed-resources，离线仍有动态组件失败 | Self-contained HTML does not include every runtime-loaded asset | AI知道</title><meta name="description" content="Issue #1947 · AI教育 · 离线课堂资源 · 有文档依据，本站未实测 · Quarto 单文件 HTML 已 embed-resources，离线仍有动态组件失败 | Self-contained HTML does not include every runtime-loaded asset"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1947.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Quarto 单文件 HTML 已 embed-resources，离线仍有动态组件失败 | Self-contained HTML does not include every runtime-loaded asset</h1><p class="meta">Issue #1947 · AI教育 · 离线课堂资源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1947">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1947">
+<!-- AIK-DOC:EDU-QUARTO-HTML-EMBED-DYNAMIC-RESOURCES-LIMIT -->
+<p>AI教育 · 离线课堂资源</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成独立 HTML 教学资源并启用 embed-resources，作者在线打开正常，但无网教室中某个动态脚本再加载资源失败。</p>
+<p>A standalone HTML lesson built with embed-resources works online, yet a dynamic component fails when no network is available.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Quarto HTML output，合法自编教学资源与动态 JS 内容；离线交付。</p>
+<p>Quarto HTML output with authorized authored materials and dynamic script-loaded resources for offline delivery.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>embed-resources 能内嵌生成期已知的资源，但官方限制说明 JavaScript 动态加载资源不一定可纳入。盘点真正运行期依赖，采用授权本地方案或降级静态教学内容，断网验收；不随意下载不明第三方脚本。</p>
+<p>Embed-resources handles identified linked resources, but runtime JavaScript loads are a documented limitation. Audit genuine runtime dependencies, use authorized bundled or static alternatives, and confirm operation offline without fetching unknown external scripts.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建原始测试 HTML：一张静态本地图、一项模拟动态外部请求。内嵌后断网验证图能展示，动态依赖仍失败时明确标不可用；替换为自编本地实现后再验证。</p>
+<p>Use a synthetic lesson with one local image and one mocked dynamic remote request. Offline check confirms the static image and reports any dynamic failure; retest after replacing it with an approved local implementation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://quarto.org/docs/reference/formats/html.html">Quarto：HTML Options, embed-resources limitation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

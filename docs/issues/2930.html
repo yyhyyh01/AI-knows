@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy LasReader.read 读完一批后只返回剩余点 | Reader cursor advances across calls | AI知道</title><meta name="description" content="Issue #2930 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy LasReader.read 读完一批后只返回剩余点 | Reader cursor advances across calls"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2930.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy LasReader.read 读完一批后只返回剩余点 | Reader cursor advances across calls</h1><p class="meta">Issue #2930 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2930">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2930">
+<!-- AIK-DOC:GEO-LAS-005 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>先预览两点再 read，只得到总数减二的点列表，误认为丢点。</p>
+<p>After sampling two points, reading returns the remainder and appears to lose rows.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>laspy 2.5.0 official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>reader.read_points 会推进游标，read() 返回未读部分。若要全量读取，重开或显式 seek 指定起点；汇总分批计数时必须计入预览记录。</p>
+<p>read_points advances the cursor and read returns unread records. Reopen or seek explicitly for full data, or include sampled rows in the cumulative count.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>文件含5个人工点，预览2后 read() 应得到3点；重新打开全读应5。</p>
+<p>Use a five-point fixture; after reading two, read should return three, while a new reader returns all five.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/api/laspy.lasreader.html">laspy official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

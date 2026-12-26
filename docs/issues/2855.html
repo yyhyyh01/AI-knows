@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_AsGeoJSON 传入含两个几何列的记录导出错列 | Name the intended geometry column | AI知道</title><meta name="description" content="Issue #2855 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_AsGeoJSON 传入含两个几何列的记录导出错列 | Name the intended geometry column"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2855.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_AsGeoJSON 传入含两个几何列的记录导出错列 | Name the intended geometry column</h1><p class="meta">Issue #2855 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2855">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2855">
+<!-- AIK-DOC:GEO-PGIS-005 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一临时记录含 outline 与 label_point，输出 Feature 使用了不期望的几何。</p>
+<p>A fictional record contains outline and label_point but exports the unintended feature geometry.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 记录版本 ST_AsGeoJSON API。</p>
+<p>PostGIS 3.x record-form ST_AsGeoJSON API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>记录版本的 ST_AsGeoJSON 若未指定 geom_column，会寻找第一个几何列。明确传入目标几何列名，并先建立只含授权输出属性的记录，避免把其它字段自动带出。</p>
+<p>The record form discovers the first geometry column unless geom_column is specified. Name the intended geometry column and use a projected record containing only authorized attributes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成查询记录同时含点与方形，分别明确导出两列，解码 JSON geometry.type 预期 Point 和 Polygon。</p>
+<p>Make a fixture record with point and square geometries, export each named column, and verify JSON geometry.type is respectively Point and Polygon.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_AsGeoJSON.html">ST_AsGeoJSON</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

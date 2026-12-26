@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce 用 Global Unique ID 匹配更新却不能转换 simple 为 variable | Fallback matching does not change product type | AI知道</title><meta name="description" content="Issue #2153 · AI电商与营销 · 商品规格迁移 · 有文档依据，本站未实测 · WooCommerce 用 Global Unique ID 匹配更新却不能转换 simple 为 variable | Fallback matching does not change product type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2153.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce 用 Global Unique ID 匹配更新却不能转换 simple 为 variable | Fallback matching does not change product type</h1><p class="meta">Issue #2153 · AI电商与营销 · 商品规格迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2153">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2153">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-GLOBAL-ID-TYPE-MISMATCH -->
+<p>AI电商与营销 · 商品规格迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入行只以 Global Unique ID 匹配现有 simple 商品，同时把 Type 设置为 variable；该行失败。</p>
+<p>An update identified by Global Unique ID alone attempts to convert an existing simple product to variable and is rejected.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce 11.2+ core CSV importer，纯合成商品。</p>
+<p>WooCommerce 11.2+ built-in CSV importer with mock products.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方规定此 fallback 匹配的 Type 不可与已匹配产品类型不同；转换需按官方 simple-to-variable 流程使用目标 ID/SKU，并确认完整规格计划。不要靠重复新建来规避。</p>
+<p>Type checking applies to this fallback. Use the documented conversion workflow and approved destination ID/SKU for intended type changes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 unique G对应simple，更新以G+variable预检拒绝；以核实目标SKU进入转换计划，检查父属性和变体依赖。</p>
+<p>Mock a simple product matched by G; a conflicting type through fallback fails, while the approved SKU-based conversion has a distinct plan.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce CSV schema Global Unique ID</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

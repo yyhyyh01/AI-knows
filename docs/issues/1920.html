@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H5P 更新同 major/minor 的 patch 后旧课件跟着变：补丁不能改变既有行为 | H5P patch releases are shared within a version line | AI知道</title><meta name="description" content="Issue #1920 · AI教育 · 互动内容版本兼容 · 有文档依据，本站未实测 · H5P 更新同 major/minor 的 patch 后旧课件跟着变：补丁不能改变既有行为 | H5P patch releases are shared within a version line"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1920.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>H5P 更新同 major/minor 的 patch 后旧课件跟着变：补丁不能改变既有行为 | H5P patch releases are shared within a version line</h1><p class="meta">Issue #1920 · AI教育 · 互动内容版本兼容</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1920">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1920">
+<!-- AIK-DOC:EDU-H5P-LIBRARY-PATCH-COMPATIBILITY -->
+<p>AI教育 · 互动内容版本兼容</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>维护员把交互显示逻辑改得不兼容，原本以为 patch 仅用于新添加的练习，已有测试内容却也使用新 patch 表现。</p>
+<p>A library maintainer changes interaction behavior incompatibly in a patch, assuming only newly created exercises will use it. Previously authored test content changes too.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>H5P library.json 的 majorVersion、minorVersion、patchVersion，部署管理员维护自己授权库。</p>
+<p>H5P library.json versioning for an authorized content-type library.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>相同 major/minor 的已安装内容使用该线最新 patch，故补丁只能修复错误而不得改变兼容行为。需要引入不同内容结构/行为时选择规范支持的新版本与迁移方式，测试旧实例，不直接替换正式课程使用的库。</p>
+<p>Content on the same major/minor line uses the latest installed patch. Keep patches behavior-compatible; changes requiring new content structures belong in a suitable version and migration plan. Verify existing lesson instances before deploying a library update.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用教师开发的虚拟库版本 X.Y.0 与兼容修复 X.Y.1，准备旧内容实例并确认修复后旧内容仍可正常使用；对不兼容语义变更的测试计划预检阻断 patch 发布。</p>
+<p>Use a synthetic library X.Y.0 and compatible fix X.Y.1. Confirm old instances remain compatible. A test release plan that changes content semantics incompatibly must not pass as a patch update.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://h5p.org/library-definition">H5P Library Definition：patchVersion</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas overlay 原图无效但运行未报错 | make_valid default may repair invalid inputs | AI知道</title><meta name="description" content="Issue #2783 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas overlay 原图无效但运行未报错 | make_valid default may repair invalid inputs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2783.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas overlay 原图无效但运行未报错 | make_valid default may repair invalid inputs</h1><p class="meta">Issue #2783 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2783">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2783">
+<!-- AIK-DOC:GEO-GPD-008 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>拓扑质检期望无效图形阻止处理，overlay 却继续。</p>
+<p>A topology QA pipeline expects invalid input to stop processing, but overlay proceeds.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认 make_valid=True 会修复无效输入；它不等于源数据合法。正式修复前另存无效行清单；要求严格拒绝时使用 make_valid=False，显式审查修复结果和变更记录。</p>
+<p>The default may repair invalid input rather than establishing that source data was valid. Preserve the invalid-row inventory; use make_valid=False for a strict rejection gate, and separately review any proposed repair.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造自交蝴蝶形多边形与普通方形，先断言自交面不合法，严格模式应抛 ValueError；修复试验独立保存结果。</p>
+<p>Pair a self-intersecting bow-tie polygon with a square, verify invalidity first, and expect ValueError in strict mode; keep repair output separate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.overlay.html">geopandas.overlay</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

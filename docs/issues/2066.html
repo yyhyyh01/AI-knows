@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAISY Ace 默认退出0却报告无障碍违规 | Successful CLI execution is not a clean accessibility report | AI知道</title><meta name="description" content="Issue #2066 · AI教育 · 无障碍电子教材验收 · 有文档依据，本站未实测 · DAISY Ace 默认退出0却报告无障碍违规 | Successful CLI execution is not a clean accessibility report"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2066.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>DAISY Ace 默认退出0却报告无障碍违规 | Successful CLI execution is not a clean accessibility report</h1><p class="meta">Issue #2066 · AI教育 · 无障碍电子教材验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2066">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2066">
+<!-- AIK-DOC:EDU-DAISY-ACE-EXIT-0-NOT-PASS -->
+<p>AI教育 · 无障碍电子教材验收</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自动交付脚本以 exit code=0 判定教材无障碍通过，但报告列有问题。</p>
+<p>An automated textbook gate marks a successful validator run as accessibility conformance despite reported failures.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>DAISY Ace 1.4.6 文档，合成非 DRM 教材 EPUB 与本地检查。</p>
+<p>DAISY Ace 1.4.6 documented workflow using synthetic non-DRM EPUB fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认退出0表示工具正常完成；检查 JSON 中实际失败项。若版本支持且流程需要可按文档使用 exiterror2 选项区分自动违规。即使自动报告无错也不能代替人工检查。</p>
+<p>Default process success means the checker ran. Evaluate reported failures; use the documented distinct exit option when appropriate. A clean automated run still requires manual accessibility verification.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用一份合成教材故意遗漏有意义图片替代文本，核默认退出行为和报告违规是独立结果；门禁应识别违规而不发布。</p>
+<p>Use a mock EPUB with an intentionally missing meaningful text alternative; verify process completion differs from report success.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://daisy.github.io/ace/docs/cli/">Ace CLI overview and options</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

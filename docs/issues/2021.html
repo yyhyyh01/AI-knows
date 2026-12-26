@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge 题库资源不能当学习目录里的在线测验项 | Question banks are supplemental, not learner navigation entries | AI知道</title><meta name="description" content="Issue #2021 · AI教育 · 课件题库互操作 · 有文档依据，本站未实测 · Common Cartridge 题库资源不能当学习目录里的在线测验项 | Question banks are supplemental, not learner navigation entries"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2021.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge 题库资源不能当学习目录里的在线测验项 | Question banks are supplemental, not learner navigation entries</h1><p class="meta">Issue #2021 · AI教育 · 课件题库互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2021">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2021">
+<!-- AIK-DOC:EDU-CC14-QUESTIONBANK-NOT-ORGANIZATION-ITEM -->
+<p>AI教育 · 课件题库互操作</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>包中有 question-bank 对象，生成器把它直接放在课程目录下，导入校验指出不合规。</p>
+<p>A question-bank resource is directly linked from the learner organization, causing a conformance failure.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>题库供教师在目标系统另行组卷，不能从组织树直接引用，也不是 assessment 的题目引用来源。需要活动时创建独立且授权的测验资源；不公开真实题库。</p>
+<p>Represent question banks as supplemental instructor resources, not learner-facing organization items or cross-bank assessment references. A learner activity requires its own authorized assessment.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>使用自编虚构问题构造有/无组织树引用的题库包，预期错误引用被拦；教师测试库仍可按平台支持方式处理。</p>
+<p>Validate mock question banks with and without a learner-organization reference; reject the forbidden link and retain the supplemental resource.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §7.8–7.9</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

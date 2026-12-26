@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 只在 grade 验证格式，Save only 时错误仍未被发现 | Validate form errors in parse | AI知道</title><meta name="description" content="Issue #1958 · AI教育 · 题目输入校验 · 有文档依据，本站未实测 · PrairieLearn 只在 grade 验证格式，Save only 时错误仍未被发现 | Validate form errors in parse"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1958.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 只在 grade 验证格式，Save only 时错误仍未被发现 | Validate form errors in parse</h1><p class="meta">Issue #1958 · AI教育 · 题目输入校验</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1958">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1958">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-PARSE-FORMAT-VALIDATION-STAGE -->
+<p>AI教育 · 题目输入校验</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材作者把输入范围/格式检查放在评分阶段，学生先保存不评分时，错误格式未及时反馈。</p>
+<p>An exercise's format checks run only during grading, so Save only accepts malformed test input without timely validation feedback.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn question server.py parse/grade 生命周期，尤其是人工/外部评分或不即时评分的自编练习。</p>
+<p>PrairieLearn server.py parse and grade lifecycle for instructor-authored activities that may be saved without immediate grading.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>输入能否解码和评分是否正确是两层。按官方 parse 阶段对已解析字段检查格式并通过 format_errors 给合理反馈，grade 处理确实可评分的响应。真实合法但答错的情况仍应正常评分，不把所有错误判断都标格式问题。</p>
+<p>Separate whether an input is valid from whether its answer is correct. Use parse and format_errors for shape or format requirements, while grade evaluates valid responses. Do not reclassify genuinely incorrect answers as invalid format.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编参数型练习输入要求整数，合成文本 abc 应在 Save only 格式检查被拦截，合法但不正确的整数可保存并按正常规则评分。两种错误分别记录。</p>
+<p>Use a synthetic integer input exercise: abc should fail format validation on Save only, while an incorrect but well-formed integer remains a valid answer for grading.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/question/server/">PrairieLearn：server.py, Parsing and format errors</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

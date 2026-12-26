@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf layer dxf.color sign encodes off status / 负图层颜色不是无效颜色索引 | AI知道</title><meta name="description" content="Issue #2464 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf layer dxf.color sign encodes off status / 负图层颜色不是无效颜色索引"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2464.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf layer dxf.color sign encodes off status / 负图层颜色不是无效颜色索引</h1><p class="meta">Issue #2464 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2464">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2464">
+<!-- AIK-DOC:AEC-DXF-014 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>读到 layer.dxf.color=-3 时导入器认为颜色编号非法并强行写3，结果意外改变可见性。</p>
+<p>An importer sees layer.dxf.color=-3 as an invalid color, writes +3 and unintentionally changes visibility.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>图层关闭状态编码在原始 color的负号。官方建议通过 Layer.color 属性读取/设置颜色，另用 is_off/on/off等状态API管理可见性；不要直接取abs后覆盖原字段。</p>
+<p>The layer OFF state is encoded in the sign of raw color. Use Layer.color for color and the documented visibility methods for state; avoid overwriting the raw signed field through an absolute-value conversion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 layer raw=-3，读取颜色3且off；只改显示颜色到5的计划应仍保持off。</p>
+<p>Mock raw layer color -3. Read color three and OFF state; changing its color to five must preserve OFF.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/tables/layer_table_entry.html">Layer color/status</a></li>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/usage_for_beginners.html">Layer examples</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

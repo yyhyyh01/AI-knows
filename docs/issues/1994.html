@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Badges JSON Schema 通过不代表徽章真实有效 | Schema validity does not establish credential authenticity | AI知道</title><meta name="description" content="Issue #1994 · AI教育 · 电子徽章验证 · 有文档依据，本站未实测 · Open Badges JSON Schema 通过不代表徽章真实有效 | Schema validity does not establish credential authenticity"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1994.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open Badges JSON Schema 通过不代表徽章真实有效 | Schema validity does not establish credential authenticity</h1><p class="meta">Issue #1994 · AI教育 · 电子徽章验证</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1994">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1994">
+<!-- AIK-DOC:EDU-OPENBADGES-SCHEMA-PASS-NOT-VERIFIED -->
+<p>AI教育 · 电子徽章验证</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入器只检字段和类型就显示“已验证”，即使签名无效。</p>
+<p>An importer displays Verified after only a schema check, even when proof is invalid.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open Badges 3.0.3 验证器，公开测试向量或明显无效的合成数据。</p>
+<p>Open Badges 3.0.3 verifier using public test fixtures or clearly invalid mock records.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>分离结构符合、证明校验、状态和有效期结果。即使全部符合也不证明所声明的事实真实；依据业务规则另作判断。不能只凭 JSON 格式发验证标记。</p>
+<p>Keep schema conformance, proof, status and validity separate. Successful verification is not independent proof of factual claims; application validation is separate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>将结构正确但签名错误的公开负面测试向量送入本地验证器，期待结构通过、prove/verified失败；不生成或发布真实证件。</p>
+<p>A structurally valid negative fixture with an invalid signature should pass schema checks but fail proof and overall verification.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/ob/v3p0">1EdTech Open Badges §9, §9.1</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

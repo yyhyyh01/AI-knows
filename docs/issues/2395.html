@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Liquid render snippet does not inherit caller-created local variables / 商品卡片render后局部变量为空 | AI知道</title><meta name="description" content="Issue #2395 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify Liquid render snippet does not inherit caller-created local variables / 商品卡片render后局部变量为空"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2395.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify Liquid render snippet does not inherit caller-created local variables / 商品卡片render后局部变量为空</h1><p class="meta">Issue #2395 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2395">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2395">
+<!-- AIK-DOC:ECOM-THEME-020 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>集合模板 assign card_product 然后 <code>{% render 'card' %}</code>，snippet 中访问card_product无值。</p>
+<p>A collection template assigns card_product and renders a card snippet without passing it; the snippet cannot see the caller-local variable.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>render 有独立变量作用域，调用者本地创建变量通过命名参数显式传入；片段内对该变量的修改仅在本处，不依赖它回写外层。全局上下文对象可按文档访问但不要混淆调用参数。</p>
+<p>render isolates local variables. Pass caller-created variables explicitly by name; changes stay within the snippet. Supported global context objects differ from caller-local values.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 product A/B循环，render使用 <code>card_product: item</code>，两个卡片分别显示A/B；省略参数的旧模板触发缺失检查。</p>
+<p>Mock product A/B loop using a named card_product parameter; each card shows its own item. Missing parameter yields validation failure.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/liquid/tags/render">Liquid render tag</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

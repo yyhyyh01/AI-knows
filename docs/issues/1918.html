@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caliper anonymous Person 使用统一类型IRI，不能按它识别同一学员 | An anonymous entity ID is not a person key | AI知道</title><meta name="description" content="Issue #1918 · AI教育 · 非个人化学习分析 · 有文档依据，本站未实测 · Caliper anonymous Person 使用统一类型IRI，不能按它识别同一学员 | An anonymous entity ID is not a person key"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1918.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Caliper anonymous Person 使用统一类型IRI，不能按它识别同一学员 | An anonymous entity ID is not a person key</h1><p class="meta">Issue #1918 · AI教育 · 非个人化学习分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1918">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1918">
+<!-- AIK-DOC:EDU-CALIPER12-ANONYMOUS-ENTITY-NOT-GLOBAL-PERSON -->
+<p>AI教育 · 非个人化学习分析</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>用于无身份课程汇总的数据中，anonymous Person 对象使用同一类型 IRI。图数据库识别为一个真实学生，错误合并所有匿名事件并累积个人历史。</p>
+<p>An anonymous teaching aggregate uses the same Person type IRI for anonymous actors. A graph importer treats it as one real learner and joins all anonymous events into that supposed user's history.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Caliper Analytics 1.2 anonymous entity 约定；只聚合明确无身份的合成事件。</p>
+<p>Caliper Analytics 1.2 anonymous-entity convention, using anonymous synthetic events for aggregate-only reporting.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>标准用实体类型 IRI 作为明确匿名表示，不是稳定用户标识。接收方按事件内匿名实体语义处理，不把它建成真实全局用户；不对匿名数据尝试关联或猜测收件人身份。</p>
+<p>A type IRI in this convention indicates anonymous entity semantics, not a stable learner identity. Preserve anonymous occurrences within their events without creating a global real-user key. Do not attempt to infer the individual from anonymous telemetry.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock A/B 两条匿名事件使用同一个 Person 类型 ID。允许统计2个事件，但不输出某人完成2次或计算唯一用户1；匿名不同事件的上下文不会覆盖彼此。</p>
+<p>Mock two anonymous events using the shared Person type ID. Count two events without claiming one unique learner or a personal two-event history. Keep per-event context separate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/caliper/v1p2/">1EdTech Caliper Analytics 1.2：Anonymous Entities</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

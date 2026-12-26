@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 调整 patternContentUnits 不生效：已有 viewBox / Pattern viewBox overrides content units | AI知道</title><meta name="description" content="Issue #2588 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 调整 patternContentUnits 不生效：已有 viewBox / Pattern viewBox overrides content units"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2588.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 调整 patternContentUnits 不生效：已有 viewBox / Pattern viewBox overrides content units</h1><p class="meta">Issue #2588 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2588">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2588">
+<!-- AIK-DOC:AEC-SVG-013 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>修改图案内部坐标单位但图标未变化，pattern已有viewBox。</p>
+<p>Changing patternContentUnits does not affect a tile that declares viewBox.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>存在viewBox时内容单位字段不再决定该内部映射，按viewBox映射到tile范围；决定用一种明确坐标策略，不同时误调两套。</p>
+<p>When a tile has a viewBox, control content mapping through it and the tile bounds rather than expecting content-units changes to override it.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>相同图案定义带viewBox，两次仅切换patternContentUnits；预期呈现不变。移除viewBox后用正确坐标重建作对照。</p>
+<p>Compare identical viewBox-based patterns while changing only content units; expect unchanged output, then test an explicit no-viewBox mapping.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/pservers.html#PatternElement">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

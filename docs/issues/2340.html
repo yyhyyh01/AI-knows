@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce salability status asynchronous consumer may lag while source values are current / 来源库存正确但网站可售状态滞后 | AI知道</title><meta name="description" content="Issue #2340 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce salability status asynchronous consumer may lag while source values are current / 来源库存正确但网站可售状态滞后"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2340.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce salability status asynchronous consumer may lag while source values are current / 来源库存正确但网站可售状态滞后</h1><p class="meta">Issue #2340 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2340">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2340">
+<!-- AIK-DOC:ECOM-MAGENTO-015 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>仓库源库存已更新，但 storefront 可售或索引状态迟迟未变化；重复写源数量没有改善。</p>
+<p>Source quantities changed but storefront salability/index state remains stale; repeatedly rewriting source quantity does not resolve it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在受管理 PaaS/相应 MSI 环境，inventory.reservations.updateSalabilityStatus 消费者负责异步可售更新，应持续运行；选择异步索引时还需相应 inventory.indexer.sourceItem/stock。诊断服务状态、队列积压与当前配置，先只读，不自动重启生产或修改数据库。</p>
+<p>In applicable managed/PaaS MSI deployments, inventory.reservations.updateSalabilityStatus handles asynchronous salability updates and should run continuously; async indexing also needs the relevant sourceItem/stock consumers. Inspect service health, backlog and configuration read-only; avoid unapproved restarts or database edits.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成源记录已更新、消费者停止、网站回读旧；诊断报告待消费处理而不是再次扣增库存。消费者健康后模拟回读一致才标同步。</p>
+<p>Mock updated source, stopped consumer and stale storefront. Report lag rather than proposing duplicate stock writes. Require matching readback in a healthy-consumer fixture.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/selection-reservations">Reservation consumer requirements</a></li>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-operations/configuration-guide/message-queues/consumers">Message queue consumers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

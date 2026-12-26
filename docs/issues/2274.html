@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search Console dataState=all includes fresh partial results / 新鲜搜索数据不能当最终日报 | AI知道</title><meta name="description" content="Issue #2274 · AI电商与营销 · 自然搜索聚合报表 · 有文档依据，本站未实测 · Search Console dataState=all includes fresh partial results / 新鲜搜索数据不能当最终日报"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2274.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Search Console dataState=all includes fresh partial results / 新鲜搜索数据不能当最终日报</h1><p class="meta">Issue #2274 · AI电商与营销 · 自然搜索聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2274">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2274">
+<!-- AIK-DOC:ECOM-STRUCT-024 -->
+<p>AI电商与营销 · 自然搜索聚合报表 / Organic search aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>当天商品点击报表 dataState=all 与已完结日期合并，系统认为当天数已定稿。</p>
+<p>Today's product-click report uses dataState=all but is combined with historical results as if it were finalized.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Console Search Analytics API v3；只读聚合报表，以下是离线虚构数据，不制造访问或收集个人标识。</p>
+<p>Google Search Console Search Analytics API v3; read-only aggregate reports. Offline fictional data, no generated traffic or personal identifiers.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认或 final 查询只返回 finalized 数据；all 包含较新的数据，hourly_all 包含小时部分数据。将新鲜/小时数据标为未定稿，后续按授权、合理频率再读取最终数据，替换同键而非追加累加。</p>
+<p>Default or final returns finalized data; all can include fresh data, and hourly_all includes partial hourly data. Label provisional intervals and later reconcile with finalized records using key-based replacement, not additive duplication.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟某日 fresh clicks=5、final=7，重读后应替换成7而非12；状态由 provisional 改 final。</p>
+<p>Mock fresh clicks 5 then finalized 7; replace with 7, not 12, changing the status from provisional to final.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query">Search Analytics dataState</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

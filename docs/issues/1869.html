@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brightspace 成绩项的 CategoryId=0，程序却查了不存在的分类 0 | Normalize null and zero as uncategorized | AI知道</title><meta name="description" content="Issue #1869 · AI教育 · 成绩分类导出 · 有文档依据，本站未实测 · Brightspace 成绩项的 CategoryId=0，程序却查了不存在的分类 0 | Normalize null and zero as uncategorized"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1869.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Brightspace 成绩项的 CategoryId=0，程序却查了不存在的分类 0 | Normalize null and zero as uncategorized</h1><p class="meta">Issue #1869 · AI教育 · 成绩分类导出</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1869">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1869">
+<!-- AIK-DOC:EDU-BRIGHTSPACE-GRADE-CATEGORY-NULL-OR-ZERO -->
+<p>AI教育 · 成绩分类导出</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步成绩项目时，有些返回 CategoryId=null，有些是0；导入器只判断 null，随后请求分类 0 并遇到不存在错误。</p>
+<p>Some grade objects return CategoryId null, others zero. The importer recognizes only null and tries to fetch a nonexistent category 0.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Brightspace LE Grades API，读入了允许访问的成绩对象结构，不读取真实个人分数做测试。</p>
+<p>Brightspace LE Grades API object synchronization under proper authorization, tested without live individual marks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方契约说明没有分类时可以返回 0 或 null。两者都归一为无分类，非空且合法的其他 ID 才做分类关联。保留原字段用于排错，不创建虚假零号分类。</p>
+<p>The documented contract may use either zero or null to represent no grade category. Normalize both as uncategorized; look up only valid actual category IDs. Keep raw values for troubleshooting and never invent category 0.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造三个成绩对象 CategoryId:null、0、42，分类表仅有42。预期前两项进入无分类，第三关联42；分类查询记录中不得出现 ID 0。</p>
+<p>Mock three objects with null, zero and 42, and only category 42. Expect the first two uncategorized and the third linked. Assert no lookup is made for ID zero.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.valence.desire2learn.com/res/grade.html">Brightspace Developer Platform：Grades, GradeObject CategoryId</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 导出 CSV 成功却是另一门课程：检查 gradebook 数据库 URL | Check the gradebook URL before exporting | AI知道</title><meta name="description" content="Issue #1856 · AI教育 · 成绩导出 · 有文档依据，本站未实测 · nbgrader 导出 CSV 成功却是另一门课程：检查 gradebook 数据库 URL | Check the gradebook URL before exporting"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1856.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 导出 CSV 成功却是另一门课程：检查 gradebook 数据库 URL | Check the gradebook URL before exporting</h1><p class="meta">Issue #1856 · AI教育 · 成绩导出</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1856">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1856">
+<!-- AIK-DOC:EDU-NBGRADER-EXPORT-ROOT-GRADEBOOK-URL -->
+<p>AI教育 · 成绩导出</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个课程目录分别有 gradebook.db。自动导出作业时工作目录切换，生成的 CSV 可读却引用了错误课程的数据。</p>
+<p>Two course directories each contain gradebook.db. An automated export changes working roots and successfully produces a CSV for the wrong course.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6 <code>nbgrader export</code>，多门隔离课程；仅以测试数据核对。</p>
+<p>nbgrader 0.9.6 export across isolated course roots; verify with synthetic data only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认数据库随课程 root 解析为 <code>gradebook.db</code>。导出时把已授权目标 root/<code>CourseDirectory.db_url</code> 或 <code>--db</code> 显式绑定至对应课程，读回课程或作业身份、行数及目的文件。不可因导出没有报错就宣布是正确班级，也不可把真实成绩写到共享路径。</p>
+<p>The default gradebook path follows the configured course root. Bind the intended authorized root or database URL explicitly and reconcile assignment identity, row counts and output target. A successful CSV write says nothing about whether it was the intended class.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>建立两个合成课 A/B，分别有一条可辨认的作业 ID 和虚拟分数。用显式数据库参数导 A，期望只出现 A，改变默认工作目录不影响该结果；用 B 做反向控制。</p>
+<p>Give two synthetic courses A/B one distinct assignment ID and score each. Export A with an explicit database URL and assert only A appears, even after changing the working directory; verify the converse with B.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/command_line_tools/nbgrader-export.html">nbgrader 0.9.6 CLI：nbgrader export, --db</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI 重试上传同一 Statement ID，更改内容反而出现 409 | xAPI statement UUID reuse is not update | AI知道</title><meta name="description" content="Issue #1876 · AI教育 · 学习记录交换标准 · 有文档依据，本站未实测 · xAPI 重试上传同一 Statement ID，更改内容反而出现 409 | xAPI statement UUID reuse is not update"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1876.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI 重试上传同一 Statement ID，更改内容反而出现 409 | xAPI statement UUID reuse is not update</h1><p class="meta">Issue #1876 · AI教育 · 学习记录交换标准</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1876">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1876">
+<!-- AIK-DOC:EDU-XAPI-STATEMENT-UUID-IMMUTABLE-RETRY -->
+<p>AI教育 · 学习记录交换标准</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学习记录同步的第一次请求响应丢失。同步器再次用相同 UUID 发送，但同时修改内容，服务器返回冲突或保留原记录。</p>
+<p>The first learning-record upload loses its response. The retry reuses the same UUID but changes the payload, so the server rejects the conflict or retains the original record.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Statements Resource，授权学习记录提供者和 LRS，使用虚构活动与代理标识，不收集真实学员行为。</p>
+<p>xAPI 1.0.3 Statements Resource with authorized provider and LRS; only synthetic learning activities and identities.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在首次提交前固定 Statement ID 和内容。网络重试复用相同事件及内容，而不是把 UUID 当更新键；如果服务已存在该 ID，应读回核对，一旦发现冲突就保留证据并暂停自动重试。不更改历史记录或为相同事件生成第二 UUID 来掩盖错误。</p>
+<p>Choose the event UUID and contents before upload. Network retries resend the same event rather than treating its ID as an update key. If it exists, reconcile the record; stop on a content conflict. Do not edit historical evidence or mint another identifier to hide a duplicate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 LRS 保存虚拟 UUID U 的记录后丢弃响应。原内容重试仍只有一条；改变内容用 U 时应不修改该服务器记录，并记录冲突分支；另一个独立活动用新 UUID。</p>
+<p>Mock LRS storage of UUID U followed by a lost response. An identical retry leaves one record. A changed payload with U must not alter the existing record, with the conflict branch flagged. A genuinely distinct activity gets a new ID.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Communication.md">ADL xAPI 1.0.3 specification：Statements Resource, duplicate statement IDs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

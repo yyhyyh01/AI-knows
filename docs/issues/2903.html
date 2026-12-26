@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 L2A PB 04.00 后沿用旧除法导致数值偏移 | Decode the band-specific radiometric offset from metadata | AI知道</title><meta name="description" content="Issue #2903 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 L2A PB 04.00 后沿用旧除法导致数值偏移 | Decode the band-specific radiometric offset from metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2903.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 L2A PB 04.00 后沿用旧除法导致数值偏移 | Decode the band-specific radiometric offset from metadata</h1><p class="meta">Issue #2903 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2903">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2903">
+<!-- AIK-DOC:GEO-EOQA-003 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成旧版和新版产品使用同一简单比例公式，读出的反射率产生系统差异。</p>
+<p>A single legacy scaling expression gives inconsistent values across fictional product versions.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>PB 04.00 起 L2A 增加每波段 BOA_ADD_OFFSET，应以产品 XML 中的偏移量和量化因子解码有效 DN；区分处理基线并防止重复解码。</p>
+<p>Starting with PB 04.00 the L2A format adds a per-band offset. Read that offset and quantification factor from product metadata for valid stored numbers, and track the baseline and decoding state.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构有效 DN=2000、offset=-1000、quant=10000，按文档得到 0.1 而非仅除法0.2；原始整数另存。</p>
+<p>For fixture DN 2000, offset -1000 and quantification 10000, expect 0.1 rather than 0.2 from division alone; preserve the raw value.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

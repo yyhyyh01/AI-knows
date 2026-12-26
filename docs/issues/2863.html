@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_DumpRings 的外环序号为 0，而不是 1 | Ring dump path uses zero for shell | AI知道</title><meta name="description" content="Issue #2863 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_DumpRings 的外环序号为 0，而不是 1 | Ring dump path uses zero for shell"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2863.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_DumpRings 的外环序号为 0，而不是 1 | Ring dump path uses zero for shell</h1><p class="meta">Issue #2863 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2863">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2863">
+<!-- AIK-DOC:GEO-PGIS-013 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>复用 ST_DumpPoints 的环号规则后，环导出把外环标成内洞。</p>
+<p>A ring export mistakenly labels the shell as a hole after reusing vertex-dump indexing assumptions.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ST_DumpRings 的 path 取外环 0、内环 1 起，其 geom 是表示该环的 Polygon。按函数自己的契约识别环，不和顶点 dump 的环索引混用。</p>
+<p>ST_DumpRings uses shell index 0 and hole indexes starting at 1; its geom is a polygon representing the ring. Interpret indexes under this function's own contract.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>含方孔的合成方形调用 ST_DumpRings，核对 path={0} 是面积较大的外环，{1} 为孔的独立面。</p>
+<p>Dump the rings of a square-with-hole fixture; verify path={0} represents the larger shell and {1} the hole polygon.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_DumpRings.html">ST_DumpRings</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

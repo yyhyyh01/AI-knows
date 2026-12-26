@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI AGS Completed 活动仍需教师评分：不能直接标 FullyGraded | Separate activityProgress and gradingProgress | AI知道</title><meta name="description" content="Issue #1911 · AI教育 · 作业状态映射 · 有文档依据，本站未实测 · LTI AGS Completed 活动仍需教师评分：不能直接标 FullyGraded | Separate activityProgress and gradingProgress"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1911.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI AGS Completed 活动仍需教师评分：不能直接标 FullyGraded | Separate activityProgress and gradingProgress</h1><p class="meta">Issue #1911 · AI教育 · 作业状态映射</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1911">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1911">
+<!-- AIK-DOC:EDU-LTI-AGS2-ACTIVITY-COMPLETED-NOT-FULLY-GRADED -->
+<p>AI教育 · 作业状态映射</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>外部作业显示活动已完成，但实体题还待人工评分。工具把 Completed 直接映射成已最终评分，进度报表误报。</p>
+<p>An external assignment is marked completed while a question still needs teacher grading. The dashboard converts Completed into final grade status automatically.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI AGS 2.0 Score message 的 activityProgress 和 gradingProgress；无真实评分数据。</p>
+<p>LTI AGS 2.0 score messages with separate activityProgress and gradingProgress; synthetic data only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>这两个枚举描述不同轴。活动完成且 <code>PendingManual</code> 同时成立，分数若存在也可能是暂时值；只有 FullyGraded 表示评分流程完成。报告同时显示两个状态，不提前向学生公布未批准结果。</p>
+<p>The fields describe independent axes. Completed with PendingManual is valid, and any score can still be provisional; FullyGraded identifies grading completion. Display both states and do not release unapproved interim marks.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 一条 Completed/PendingManual 与一条 Completed/FullyGraded：活动完成计数2，最终评分计数1。之后合法的模拟评分完成事件更新第一条，不能重复计为完成活动。</p>
+<p>Mock Completed/PendingManual and Completed/FullyGraded. Both count as completed activities but only one fully graded. A later mock approved grade update changes the first grading state without counting the activity twice.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti-ags/v2p0">1EdTech LTI AGS 2.0：activityProgress, gradingProgress</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

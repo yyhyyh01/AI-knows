@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay multi-warehouse SKU-location mapping update replaces the set / 新增仓库映射误删原仓库 | AI知道</title><meta name="description" content="Issue #2225 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay multi-warehouse SKU-location mapping update replaces the set / 新增仓库映射误删原仓库"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2225.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay multi-warehouse SKU-location mapping update replaces the set / 新增仓库映射误删原仓库</h1><p class="meta">Issue #2225 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2225">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2225">
+<!-- AIK-DOC:ECOM-EBAY-025 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>给刊登 SKU 增加仓库 W3 时只提交新映射，后续 W1/W2 不再关联。</p>
+<p>Adding warehouse W3 for a listed SKU sends only the new mapping, removing W1/W2 from the association.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SKU-location mapping 更新需要提交要保留的全部现有位置映射，而不是只发变化部分。读明当前 listingId/SKU 对应的完整位置键集合，构造完整映射和去留差异，避免更改其他刊登或擅自解除仓库；按官方当前方案核实适用资格。</p>
+<p>A SKU-location mapping update requires all mappings that are intended to stay, not just changes. Read the full set for the exact listingId/SKU, construct the proposed replacement and diff, and avoid changing other listings or removing locations without authorization. Check eligibility for the documented multi-warehouse program.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线原映射 W1/W2，添加 W3 后完整计划应为 W1/W2/W3，删除集合为空。</p>
+<p>Mock W1/W2 mapped initially. Adding W3 generates W1/W2/W3 with an empty removal set.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/multi-warehouse-program.html">Multi-warehouse mapping updates</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

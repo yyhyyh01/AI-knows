@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center Invalid GTIN in unsupported format：数字长度或校验位错误 | Validate supplied GTIN format without inventing codes | AI知道</title><meta name="description" content="Issue #2139 · AI电商与营销 · 商品标识校验 · 有文档依据，本站未实测 · Merchant Center Invalid GTIN in unsupported format：数字长度或校验位错误 | Validate supplied GTIN format without inventing codes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2139.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center Invalid GTIN in unsupported format：数字长度或校验位错误 | Validate supplied GTIN format without inventing codes</h1><p class="meta">Issue #2139 · AI电商与营销 · 商品标识校验</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2139">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2139">
+<!-- AIK-DOC:ECOM-GMC-GTIN-FORMAT-CHECKDIGIT -->
+<p>AI电商与营销 · 商品标识校验</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>CSV 处理把条码当数值或拼错一位，上传后标 Invalid GTIN。</p>
+<p>A source barcode is coerced to a number or mistyped and fails the feed format check.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>保留制造方原始标识的字符串表达，核允许长度和 GS1 校验位。若不正确回到真实包装/授权资料核实；不能自动改出一个校验位对的假条码，亦不能使用别的商品标识。</p>
+<p>Preserve the assigned identifier as a string and validate supported length/check digit. Correct from actual authorized source records, not invented barcodes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线使用明显虚构、不发布的负例，含非数字、非法长度和错误校验位；预检报告不同问题，不生成可用商品码。</p>
+<p>Use intentionally invalid synthetic fixtures: nonnumeric characters, unsupported length and bad checksum. Report failures without generating identifiers.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/12158484">Google Merchant Center Invalid GTIN</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

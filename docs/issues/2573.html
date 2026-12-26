@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCAD .NET 用户取消选择后仍修改图纸：PromptStatus 门禁 / Honor selection cancellation | AI知道</title><meta name="description" content="Issue #2573 · AI建筑与设计 · CAD图纸自动化 · 有文档依据，本站未实测 · AutoCAD .NET 用户取消选择后仍修改图纸：PromptStatus 门禁 / Honor selection cancellation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2573.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>AutoCAD .NET 用户取消选择后仍修改图纸：PromptStatus 门禁 / Honor selection cancellation</h1><p class="meta">Issue #2573 · AI建筑与设计 · CAD图纸自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2573">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2573">
+<!-- AIK-DOC:AEC-ACAD-023 -->
+<p>AI建筑与设计 · CAD图纸自动化 / CAD drawing automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>用户按Esc，脚本仍使用旧选中对象修改颜色。</p>
+<p>A canceled selection prompt reuses stale entities from an earlier operation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>AutoCAD Managed .NET API，参考2026及对应版本文档；空白合成展示图纸，非施工或安全判断。</p>
+<p>AutoCAD managed .NET API, check documented SDK release; disposable visual-design fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>每次重新获取选择后先检查PromptStatus.OK，再读取本次选择集合；Cancel、None或错误应停止修改并清理旧缓存，不用上一次对象替代。</p>
+<p>Gate any edit on the current successful prompt result and discard stale selection state after cancellation or no result.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>测试图先选择一个装饰对象成功，再取消下一次提示，核对对象颜色和数量未变，成功选择时才执行预期修改。</p>
+<p>Select a synthetic element once, cancel the next prompt and verify no change; compare a successful current-selection edit.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-DevGuide-Managed/files/GUID-BE8B5EE4-9B5A-4D1F-B2D8-7DC013BFC6C0.htm">Autodesk official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

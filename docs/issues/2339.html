@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce reservation ledger is append-only; zero-sum completion is scoped by order and item / 预留总和异常不能直接删除日志 | AI知道</title><meta name="description" content="Issue #2339 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce reservation ledger is append-only; zero-sum completion is scoped by order and item / 预留总和异常不能直接删除日志"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2339.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce reservation ledger is append-only; zero-sum completion is scoped by order and item / 预留总和异常不能直接删除日志</h1><p class="meta">Issue #2339 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2339">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2339">
+<!-- AIK-DOC:ECOM-MAGENTO-014 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>已完成订单的某SKU预留总和不是0，脚本计划删除旧负数行来修正。</p>
+<p>A completed order's item reservation sum is not zero; a script proposes deleting old negative ledger entries.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>预留是类似事件日志的 append-only 操作，初始负数、后续补偿正数；完成/取消的订单预留应在相应范围归零。不直接删账本或改数量，先核实订单/SKU/stock和状态及补偿情况，通过平台支持的修复流程经授权处理，保留审计。</p>
+<p>Reservations are append-only events, initially negative and later positively compensated. Completed/canceled orders should reconcile to zero within the relevant scope. Do not delete or rewrite ledger entries; examine order, item, stock and state, then use supported authorized reconciliation with audit trail.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟完成订单A SKU1 -4,+4 合计0；完成B -4,+2 合计-2，报出B异常，不生成删日志命令。</p>
+<p>Mock completed A with -4,+4 and B with -4,+2. Flag B's residual -2, do not generate ledger deletion commands.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/selection-reservations">Reservation calculations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

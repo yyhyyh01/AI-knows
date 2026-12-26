@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center 单位价不合理：unit pricing measure 与 base measure 单位不一致 | Keep compatible quantity measures | AI知道</title><meta name="description" content="Issue #2147 · AI电商与营销 · 商品单位量计价展示 · 有文档依据，本站未实测 · Merchant Center 单位价不合理：unit pricing measure 与 base measure 单位不一致 | Keep compatible quantity measures"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2147.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center 单位价不合理：unit pricing measure 与 base measure 单位不一致 | Keep compatible quantity measures</h1><p class="meta">Issue #2147 · AI电商与营销 · 商品单位量计价展示</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2147">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2147">
+<!-- AIK-DOC:ECOM-GMC-UNITPRICE-MEASURE-BASE-UNITS -->
+<p>AI电商与营销 · 商品单位量计价展示</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品总量用 ml，基准量却误填质量单位，计算的单位价格不具备比较意义。</p>
+<p>A unit-price feed combines volume measure with a mass denominator, creating an incompatible price normalization.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分售价对应的净量和单位价基准量，保留相同量纲及平台支持单位；核与真实规格一致，不把单位价作为整件售价。</p>
+<p>Keep actual sale quantity and unit-denominator measures compatible, using the supported unit forms. Separate unit display price from item sale price.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 300 ml 售价9，基准100 ml则单位价3；错误基准100g要报量纲不符。仅作合成计算。</p>
+<p>Mock a 300ml item priced 9 with a 100ml base; expected normalized price is 3. Reject a 100g denominator.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/6324490">Google Merchant Center Unit pricing base measure</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

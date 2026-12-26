@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 材质图案平铺间距随矩形大小变：patternUnits / Tile coordinates default to object bounds | AI知道</title><meta name="description" content="Issue #2587 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 材质图案平铺间距随矩形大小变：patternUnits / Tile coordinates default to object bounds"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2587.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 材质图案平铺间距随矩形大小变：patternUnits / Tile coordinates default to object bounds</h1><p class="meta">Issue #2587 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2587">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2587">
+<!-- AIK-DOC:AEC-SVG-012 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一纹理图案铺在两幅不同尺寸图上，格子物理间距不相同。</p>
+<p>A texture swatch uses different tile spacing on differently sized panels.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>patternUnits控制tile的x/y/width/height坐标。统一展板网格间距时明确userSpaceOnUse及固定长度，patternContentUnits另行设定。</p>
+<p>Use user-space tile dimensions for a common visual grid pitch, and configure content coordinates independently.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个宽度50与100的矩形，各自以10% tile与固定10单位 tile对照，后者预期格距一致。</p>
+<p>Compare 10%-width tiles with fixed 10-unit tile sizes on 50- and 100-unit-wide rectangles.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/pservers.html#PatternElement">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

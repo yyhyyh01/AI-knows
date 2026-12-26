@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify section blocks are not nestable while theme blocks support hierarchy / 把子块嵌入局部section block无效 | AI知道</title><meta name="description" content="Issue #2394 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify section blocks are not nestable while theme blocks support hierarchy / 把子块嵌入局部section block无效"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2394.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify section blocks are not nestable while theme blocks support hierarchy / 把子块嵌入局部section block无效</h1><p class="meta">Issue #2394 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2394">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2394">
+<!-- AIK-DOC:ECOM-THEME-019 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>模板尝试在 section schema 的本地 blocks 内继续嵌套子块，无法按层级编辑。</p>
+<p>A template attempts to nest child blocks inside locally defined section blocks, but nested editing is unsupported.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>section blocks 是该 section 本地定义的块，不支持嵌套其他块；需要可复用层级时使用适用的 theme blocks，遵守支持深度及 schema。不是随意把本地 block JSON 递归塞入。</p>
+<p>Local section blocks cannot nest other blocks. Where reusable hierarchy is necessary, use supported theme blocks and comply with schema/depth constraints instead of recursively inserting local block definitions.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟本地 section block含children，校验失败；采用一个支持嵌套的合成theme block结构并在文档深度内才通过。</p>
+<p>Mock a local section block containing children and reject. A supported theme-block hierarchy within the documented depth passes that condition.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/architecture/blocks/section-blocks">Section blocks</a></li>
+<li><a href="https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema">Theme block schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

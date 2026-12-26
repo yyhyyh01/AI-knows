@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grasshopper 只想导出一维清单却改变原始数据树：FlattenData / Read-only flat collection versus mutating Flatten | AI知道</title><meta name="description" content="Issue #2541 · AI建筑与设计 · 数字设计与曲线几何 · 有文档依据，本站未实测 · Grasshopper 只想导出一维清单却改变原始数据树：FlattenData / Read-only flat collection versus mutating Flatten"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2541.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Grasshopper 只想导出一维清单却改变原始数据树：FlattenData / Read-only flat collection versus mutating Flatten</h1><p class="meta">Issue #2541 · AI建筑与设计 · 数字设计与曲线几何</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2541">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2541">
+<!-- AIK-DOC:AEC-RHINO-016 -->
+<p>AI建筑与设计 · 数字设计与曲线几何 / Digital design and curve geometry</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成展示索引的过程调用 Flatten，后续室内设计仍需要的分组全没了。</p>
+<p>A report flattens the live tree, breaking consumers that require room grouping.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Grasshopper 1 SDK 官方 API；版本以安装环境为准，合成装饰模型，非施工或安全判断。</p>
+<p>Grasshopper 1 SDK official API; verify installed version, synthetic decorative models only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GH_Structure.FlattenData 返回线性列表而不改变结构，Flatten 则重组树。只读导出采用前者，不应对返回的数据项做意外原位修改。</p>
+<p>Use FlattenData for a flat inventory without altering the tree. Keep returned items read-only unless independent copies are required.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>树{0}含A、{1}含B，调用 FlattenData 后预期列表2项且树仍保留两支；Flatten 的副本作对照。</p>
+<p>FlattenData on two one-item branches should return two items and leave branch count two; compare deliberate Flatten on a disposable copy.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.rhino3d.com/api/gh1/type/grasshopper.kernel.data.gh-structure-1/">McNeel official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

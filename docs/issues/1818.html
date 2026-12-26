@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 已评分却还没发布：学生可见状态别用 graded_at | Canvas grading time does not mean a grade was posted | AI知道</title><meta name="description" content="Issue #1818 · AI教育 · 成绩与发布 · 有文档依据，本站未实测 · Canvas 已评分却还没发布：学生可见状态别用 graded_at | Canvas grading time does not mean a grade was posted"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1818.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas 已评分却还没发布：学生可见状态别用 graded_at | Canvas grading time does not mean a grade was posted</h1><p class="meta">Issue #1818 · AI教育 · 成绩与发布</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1818">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1818">
+<!-- AIK-DOC:EDU-CANVAS-SUBMISSIONS-POSTED-AT-NOT-GRADED-AT -->
+<p>AI教育 · 成绩与发布</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程看板把有 <code>graded_at</code> 的提交列为“成绩已出”，但手动发布下学生还看不见；提交对象的 <code>posted_at</code> 为空。</p>
+<p>A course dashboard calls a submission's grade released as soon as <code>graded_at</code> is populated. With manual posting, the learner cannot see it, and <code>posted_at</code> is null.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS REST Submissions API；从有权查看评分及发布状态的课程账号读取，作业有可独立发布的评分。</p>
+<p>Canvas LMS REST Submissions API with an authorized course role and an assignment whose grades can be posted separately.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>将内部已评分与已向学生发布时间当作两个字段。Canvas 的提交 <code>posted_at</code> 为学生发布的时间，未发布为空。需要“已发布”指标时检查该字段，不输出未发布的分数；缺字段或无访问权限应标未知，不误判。</p>
+<p>Track internal grading time separately from posting. Canvas identifies posting with the submission's <code>posted_at</code>; null means not posted. Use that field for a posted indicator without exposing unposted scores. Treat inaccessible or absent data as unknown rather than guessing.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>以只读模拟构造两条有 <code>graded_at</code> 的提交，其中一条 <code>posted_at</code> 为空、另一条有时间，期望内部已评分 2、已发布 1。可在合成课程由负责教师手动发布首条并再读验证；不要接触真实成绩。</p>
+<p>Mock two graded submissions, one with <code>posted_at</code> null and the other with a timestamp. Expect two graded and one posted. Optionally have the authorized teacher release the first in a synthetic course and re-read; do not use live grades.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/resources/submissions">Canvas REST API：Submission object, graded_at and posted_at</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo Move Entire Packages option is set by operation type / 转移包裹时内部商品位置未同步 | AI知道</title><meta name="description" content="Issue #2289 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo Move Entire Packages option is set by operation type / 转移包裹时内部商品位置未同步"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2289.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo Move Entire Packages option is set by operation type / 转移包裹时内部商品位置未同步</h1><p class="meta">Issue #2289 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2289">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2289">
+<!-- AIK-DOC:ECOM-ODOO-014 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>内部移动包裹后，包裹位置变化但内容物位置同步流程没有按预期工作，配置遗漏。</p>
+<p>An internal package move updates the package location but the expected entire-content movement workflow is not configured.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档提供 Move Entire Packages 操作类型设置，使内部移动包裹时更新所含商品位置。核对当前实际 Operation Type 是否启用该功能，以及包裹真实内容；不要只设置一个其他操作类型就以为全局生效。未经授权不执行实际移动。</p>
+<p>The Move Entire Packages setting on the operation type supports updating contained product locations during internal package moves. Verify the actual operation type and contents; enabling it on another operation does not establish global behavior. Do not execute real stock movements without authorization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟内部移动类型 T1 开启、T2 未开启，以及P内A/B。T1计划应核对 A/B目标位置，T2提示配置不匹配，不执行真实移动。</p>
+<p>Mock operation types T1 enabled and T2 disabled, package P with A/B. T1 plan checks both content destinations; T2 flags a configuration mismatch without live execution.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/configure/package.html">Move Entire Packages</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

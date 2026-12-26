@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy 大写 X 和小写 x 数值不同 | Raw LAS integer dimensions differ from scaled views | AI知道</title><meta name="description" content="Issue #2926 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy 大写 X 和小写 x 数值不同 | Raw LAS integer dimensions differ from scaled views"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2926.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy 大写 X 和小写 x 数值不同 | Raw LAS integer dimensions differ from scaled views</h1><p class="meta">Issue #2926 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2926">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2926">
+<!-- AIK-DOC:GEO-LAS-001 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一虚构点文件导出两次数值不同，代码一处用 X 另一处用 x。</p>
+<p>Two exports of a synthetic point file disagree because one reads X and the other x.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 文档；仅本地无地理用途的合成点和数据格式验证。</p>
+<p>laspy 2.5.0 documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>大写维度 X/Y/Z 是原始有符号整数，小写 x/y/z 提供经头部比例与偏移计算后的值。明确导出契约是原始码还是解码值，保留元数据，并避免对小写视图再次应用比例。</p>
+<p>Uppercase X/Y/Z expose stored signed integers, whereas lowercase x/y/z expose the decoded values after header scale and offset. Declare whether the interface exports raw codes or decoded values, preserve metadata, and do not scale the lowercase values again.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造无实际地理意义的玩具 X=12，scale=0.5，offset=3；应读回大写12、小写9，并与文件头元数据一致。</p>
+<p>Use an artificial X=12 with scale 0.5 and offset 3. The uppercase value should be 12 and lowercase 9, consistent with header metadata.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/complete_tutorial.html">laspy complete example</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

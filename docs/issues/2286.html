@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo lot and unique serial number tracking have different inventory grain / 序列号不是批次号 | AI知道</title><meta name="description" content="Issue #2286 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo lot and unique serial number tracking have different inventory grain / 序列号不是批次号"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2286.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo lot and unique serial number tracking have different inventory grain / 序列号不是批次号</h1><p class="meta">Issue #2286 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2286">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2286">
+<!-- AIK-DOC:ECOM-ODOO-011 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步器将同一序列号用于多件商品，像共用批号一样出库，失去单件追踪。</p>
+<p>A sync tool reuses one serial number across multiple pieces as if it were a shared batch number, breaking individual traceability.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>批号标识同一批货，序列号用于区分单件。依据产品实际跟踪方式记录正确粒度、核对单件唯一性；不要把商品总量复制到同一唯一序列号或生成虚假序列号。</p>
+<p>A lot identifies a batch, while a serial number distinguishes individual items. Preserve the configured tracking grain and check individual uniqueness. Never attach a multi-item quantity to one unique serial by mistake or generate fictitious serials.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两件序列商品映射 S1/S2 各1；重复 S1 夹具拒绝。普通批次 LOT1=2 的夹具可作为批次记录而非序列数据。</p>
+<p>Mock two serialized units S1/S2 each one; reject duplicate S1. A lot-tracked LOT1=2 fixture remains a batch record, not serial data.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/product_tracking.html">Product tracking concepts</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

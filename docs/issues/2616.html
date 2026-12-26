@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archicad JSON 属性颜色档案用整数索引跨项目匹配错：Guid 映射 / Scope attribute-index mappings to the project | AI知道</title><meta name="description" content="Issue #2616 · AI建筑与设计 · BIM项目数据与图纸目录 · 有文档依据，本站未实测 · Archicad JSON 属性颜色档案用整数索引跨项目匹配错：Guid 映射 / Scope attribute-index mappings to the project"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2616.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Archicad JSON 属性颜色档案用整数索引跨项目匹配错：Guid 映射 / Scope attribute-index mappings to the project</h1><p class="meta">Issue #2616 · AI建筑与设计 · BIM项目数据与图纸目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2616">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2616">
+<!-- AIK-DOC:AEC-ARCHI-016 -->
+<p>AI建筑与设计 · BIM项目数据与图纸目录 / BIM project data and documentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个模板各有不同视觉材料定义却恰有相同索引，导出器按索引合并。</p>
+<p>Two project templates have different presentation attributes at the same numeric index.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Graphisoft Archicad 28 b3001 Python wrapper文档；只用合成项目元数据与展示图纸，不作实际建筑判断。</p>
+<p>Graphisoft Archicad 28 b3001 Python wrapper documentation; synthetic project metadata and visualization files only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>读取当前项目的GetAttributesIndices结果，保留attribute GUID、类型及项目身份。不要把数字槽直接当跨项目通用标识；需要跨库时建立明确映射。</p>
+<p>Use the current project's GUID/index correspondence with its type and project identity, not a global meaning for a numeric slot.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成项目A和B索引7指不同Guid，预期输出两条映射不合并；需要重用时必须提供已验证匹配。</p>
+<p>Use two fixtures with index 7 pointing to different GUIDs; ensure they remain distinct without a confirmed mapping.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://archicadapi.graphisoft.com/archicadPythonPackage/archicad.releases.ac28.html#archicad.releases.ac28.b3001commands.Commands.GetAttributesIndices">Graphisoft official command/type reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

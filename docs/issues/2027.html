@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 设定新变量后旧变量变 undefined：are 替换变量表 | Context variables are replaces, add extends | AI知道</title><meta name="description" content="Issue #2027 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 设定新变量后旧变量变 undefined：are 替换变量表 | Context variables are replaces, add extends"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2027.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 设定新变量后旧变量变 undefined：are 替换变量表 | Context variables are replaces, add extends</h1><p class="meta">Issue #2027 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2027">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2027">
+<!-- AIK-DOC:EDU-WEBWORK-CONTEXT-VARIABLE-ARE-REPLACES -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>题目文本同时用 x、t，作者调用 variables-&gt;are 定义 t 后公式 x 被拒绝。</p>
+<p>A mock formula that uses x stops parsing after the author calls variables-&gt;are with only t.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects，作者控制的合成练习预览。</p>
+<p>WeBWorK PG MathObjects preview using an author-owned synthetic question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>明确区分 are（替换已有变量集合）和 add（追加）。若两变量均符合题目定义，则用新增或明确列出完整集合，不把变量默认放开。</p>
+<p>Use add to extend or are to replace the declared variable set. Retain precisely the variables the original author intends.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编表达式 x+t，比较先有 x 后 add(t) 与只 are(t) 的解析状态；后一种提示 x 未定义。</p>
+<p>Parse an original x+t fixture after extending x with t versus replacing the set with t; the replacement should reject x.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/pod/doc/UsingMathObjects.html">WeBWorK Using MathObjects: context variables</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

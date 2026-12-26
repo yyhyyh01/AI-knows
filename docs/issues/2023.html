@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge 测验题干图片在目标 LMS 丢失：嵌入路径标记处理错误 | CC filebase token identifies relocatable embedded references | AI知道</title><meta name="description" content="Issue #2023 · AI教育 · 课件媒体路径 · 有文档依据，本站未实测 · Common Cartridge 测验题干图片在目标 LMS 丢失：嵌入路径标记处理错误 | CC filebase token identifies relocatable embedded references"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2023.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge 测验题干图片在目标 LMS 丢失：嵌入路径标记处理错误 | CC filebase token identifies relocatable embedded references</h1><p class="meta">Issue #2023 · AI教育 · 课件媒体路径</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2023">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2023">
+<!-- AIK-DOC:EDU-CC14-EMBEDDED-QTI-FILEBASE-TOKEN -->
+<p>AI教育 · 课件媒体路径</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入含嵌入图片的合成试题后文本正常而图像缺失；解析器把文件基准标记当实际文件夹名。</p>
+<p>Imported mock question text shows but the embedded image is missing because the parser treats the filebase marker as a directory.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按描述文件所在目录解析标记后的相对路径，并检查依赖资源声明。导入器应识别 CC 文件路径标记，目标系统重新组织文件时重写映射；标记本身不代表包中实际目录。</p>
+<p>Resolve the relative suffix against the descriptor folder and check resource dependencies. Interpret the CC marker as a relocatable-path signal rather than a literal directory name.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用虚构题干引用带 CC 标记的本地小图，模拟迁移到另一目录；预期标记感知映射能找对应资源，字面路径方案报找不到。</p>
+<p>Mock a question with the CC filebase marker and a local test image. Relocate resources in the simulator; marker-aware mapping resolves the image.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §5.3.2–5.3.3</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

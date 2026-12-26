@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Fix geometries 后 M 量测字段从几何里消失 | Geometry repair drops M ordinates | AI知道</title><meta name="description" content="Issue #2824 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS Fix geometries 后 M 量测字段从几何里消失 | Geometry repair drops M ordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2824.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Fix geometries 后 M 量测字段从几何里消失 | Geometry repair drops M ordinates</h1><p class="meta">Issue #2824 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2824">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2824">
+<!-- AIK-DOC:GEO-QGV-024 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>对带 M 的虚构线执行 Fix geometries，结果无法读取原几何 M 值。</p>
+<p>Repairing a fictional measured line removes its original M ordinates.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方 3.40 手册警告 Fix geometries 结果会丢弃 M，且采用 multi 类型。先保存源 M 信息和稳定 ID；若下游必须保留 M，不将该工具输出直接覆盖源，需选经独立验证的专用流程。</p>
+<p>QGIS 3.40 documents M loss and multipart output from Fix geometries. Preserve input M records and stable IDs; never replace an M-dependent source with this output without a separately verified workflow.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建 LINESTRING M 的合成样本，检查输入及修复副本的 WKB 类型/M 标志；记录差异并确认原件未更改。</p>
+<p>Use a synthetic LINESTRING M and inspect the source and repaired-copy WKB dimension flags; record any M loss and verify the original remains unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#fix-geometries">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

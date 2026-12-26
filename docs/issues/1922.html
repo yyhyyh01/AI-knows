@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H5P 新内容类型在旧站点运行时报缺方法：检查 coreApi 版本要求 | Declare the required H5P Core API | AI知道</title><meta name="description" content="Issue #1922 · AI教育 · 互动教材部署 · 有文档依据，本站未实测 · H5P 新内容类型在旧站点运行时报缺方法：检查 coreApi 版本要求 | Declare the required H5P Core API"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1922.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>H5P 新内容类型在旧站点运行时报缺方法：检查 coreApi 版本要求 | Declare the required H5P Core API</h1><p class="meta">Issue #1922 · AI教育 · 互动教材部署</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1922">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1922">
+<!-- AIK-DOC:EDU-H5P-LIBRARY-COREAPI-COMPATIBILITY -->
+<p>AI教育 · 互动教材部署</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>在新开发环境功能正常的教师自编内容类型，迁移到旧测试 LMS 后遇到核心接口不存在。library 定义没声明所需 Core 版本。</p>
+<p>An instructor-owned content type works on the new development setup but fails on an older sandbox LMS because a required Core API method is absent. Its library definition did not declare the requirement.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>H5P library.json coreApi 声明与目标站点的已安装核心 API，所有测试使用授权自编内容库。</p>
+<p>H5P library.json coreApi requirement and installed target Core API, using authorized instructor-owned content.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>根据实际调用设置 coreApi major/minor，省略按官方默认1.0，不能省掉声明仍依赖更晚功能。发布前对账目标版本，旧站点不满足则阻断并按维护计划选择兼容内容/升级；不盲目修改版本号或伪造兼容。</p>
+<p>Declare the required Core API major/minor based on actual calls. Omission assumes version 1.0, so do not rely on a newer feature while hiding that requirement. Preflight the target version and use an approved compatible build or upgrade rather than changing the label to bypass compatibility.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个合成环境 Core A/B，内容库明确要求 B，A 缺模拟的测试方法。预检 A 阻断，B 进入运行验收；默认未声明的测试库不得调用 B-only 方法。</p>
+<p>Mock Core capabilities A/B and a content library requiring B, with A lacking a test method. A fails compatibility preflight; B proceeds to runtime checks. A default-undeclared library must not use B-only behavior.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://h5p.org/library-definition">H5P Library Definition：coreApi requirement</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

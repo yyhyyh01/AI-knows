@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI AGS 缺失 scoreGiven 不是保留旧分：可能清空既有成绩 | Do not send absent score as an ordinary heartbeat | AI知道</title><meta name="description" content="Issue #1910 · AI教育 · 成绩数据安全 · 有文档依据，本站未实测 · LTI AGS 缺失 scoreGiven 不是保留旧分：可能清空既有成绩 | Do not send absent score as an ordinary heartbeat"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1910.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI AGS 缺失 scoreGiven 不是保留旧分：可能清空既有成绩 | Do not send absent score as an ordinary heartbeat</h1><p class="meta">Issue #1910 · AI教育 · 成绩数据安全</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1910">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1910">
+<!-- AIK-DOC:EDU-LTI-AGS2-MISSING-SCORE-CAN-CLEAR-PREVIOUS -->
+<p>AI教育 · 成绩数据安全</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>工具的重试队列把只表示状态变化的空分数对象当无操作；此前平台已有测试成绩，发送后可能产生清空语义。</p>
+<p>A retry queue treats a score object without a scoreGiven value as a harmless no-op even though the platform already has a grade.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI AGS 2.0 Score publish，合法教学系统；禁止在正式课程测试清分。</p>
+<p>LTI AGS 2.0 score publication in an authorized education system; do not test score clearing on live courses.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范明确缺 scoreGiven 或为 null 可表示当前没有分，平台应清除先前成绩。将无变更、确实零分、经批准撤回评分明确区分，不发送空 payload 作为心跳。清分意图必须由负责教师明确确认，错误数据保留在待处理队列。</p>
+<p>An absent or null scoreGiven represents no current score and can clear a previous one. Separate no change, a genuine zero, and an authorized score withdrawal. Do not use an empty grade payload as a heartbeat; retain pending errors without touching a prior grade.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 平台已有70/100，状态查询无分数字段时不发 score mutation，原分保留。另有明确0分的合成事件验证保留0，而空值撤回计划未经专门授权应被阻断。</p>
+<p>Mock an existing 70/100. A health/read response with no score sends no mutation and preserves 70. A genuine zero fixture remains numeric zero; a withdrawal plan without specific approval fails preflight.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti-ags/v2p0">1EdTech LTI AGS 2.0：Score absence semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

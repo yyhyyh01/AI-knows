@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 材质颜色在新工具变灰：明确图像与常量各自色彩空间 / Texture and constant need scoped color spaces | AI知道</title><meta name="description" content="Issue #2676 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 材质颜色在新工具变灰：明确图像与常量各自色彩空间 / Texture and constant need scoped color spaces"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2676.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 材质颜色在新工具变灰：明确图像与常量各自色彩空间 / Texture and constant need scoped color spaces</h1><p class="meta">Issue #2676 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2676">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2676">
+<!-- AIK-DOC:AEC-MTLX-001 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一装饰材质交给另一渲染器，sRGB纹理和线性颜色常数被一律当线性值，颜色改变。</p>
+<p>A decorative material exchange interprets both encoded image pixels and linear constants as the same color space.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 规范，合成室内色卡及授权测试渲染器；不使用商业渲染额度。</p>
+<p>MaterialX 1.39 specification, synthetic interior swatches and permitted local renderer.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在根指定工作颜色空间，并给非同空间的图像文件/常量输入明确colorspace。颜色按各自标记转换到当前工作空间，不把已有线性值再做一次sRGB解码；报告后端支持。</p>
+<p>Declare the working space and explicit per-input color-space metadata where needed. Convert each color from its own encoding exactly once and verify renderer support.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成sRGB 0.5色块与等效线性色值，给正确空间标记后在同一工作空间比较，另做错误标记对照；预期等效输入结果相近。</p>
+<p>Prepare an encoded 0.5 swatch and equivalent linear value, check matching output after appropriate conversion, and include a deliberately misdeclared control.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.Specification.md#color-spaces-and-color-management-systems">MaterialX 1.39 core specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

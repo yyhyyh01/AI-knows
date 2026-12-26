@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf bbox text approximation is not exact glyph geometry / MTEXT包围盒不能当精确排版宽度 | AI知道</title><meta name="description" content="Issue #2459 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf bbox text approximation is not exact glyph geometry / MTEXT包围盒不能当精确排版宽度"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2459.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf bbox text approximation is not exact glyph geometry / MTEXT包围盒不能当精确排版宽度</h1><p class="meta">Issue #2459 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2459">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2459">
+<!-- AIK-DOC:AEC-DXF-009 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>用 bbox 测量中文装饰文字，直接按结果自动挤压版面，却因字形近似导致重叠。</p>
+<p>A presentation layout compresses CJK labels based on bbox text estimates, leading to overlaps because glyph metrics are approximate.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ezdxf 文档明确文字边界使用近似字度量，MTEXT 复杂排版精度无法等同专业CAD应用。对标题排版保留适当空间并使用实际授权字体及目标渲染、必要时人工检查；不要用近似值作精确排版通过证明。</p>
+<p>The library documents approximate text boundary metrics; rich MTEXT cannot match a dedicated CAD renderer's exact typography. Reserve layout space and verify using actual authorized fonts/renderer when precise appearance matters; do not call approximate bounds exact.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成短宽文字与窄字，bbox近似夹具标为估算；精确验收需目标字体实际渲染的边界记录。</p>
+<p>Mock texts with different glyph widths. Mark bbox estimates approximate and require target-font rendering evidence for exact acceptance.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/bbox.html">Bounding boxes</a></li>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/disassemble.html">Disassemble text limitations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

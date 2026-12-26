@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathJax 动态数学题不断换页，旧公式对象留下来 | Clear MathJax math items before replacing lesson DOM | AI知道</title><meta name="description" content="Issue #1847 · AI教育 · 互动数学课件 · 有文档依据，本站未实测 · MathJax 动态数学题不断换页，旧公式对象留下来 | Clear MathJax math items before replacing lesson DOM"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1847.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>MathJax 动态数学题不断换页，旧公式对象留下来 | Clear MathJax math items before replacing lesson DOM</h1><p class="meta">Issue #1847 · AI教育 · 互动数学课件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1847">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1847">
+<!-- AIK-DOC:EDU-MATHJAX-V4-DYNAMIC-NODE-TYPESET-CLEAR -->
+<p>AI教育 · 互动数学课件</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学网页的练习面板切换题目时直接换掉 innerHTML，公式看起来能显示，但 MathJax 仍记住旧容器里的数学对象，后续重绘或可访问性变更异常。</p>
+<p>A math lesson replaces a question panel's innerHTML. New formulas draw, but MathJax retains old math objects and later renderer or accessibility updates behave unexpectedly.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MathJax 4 动态网页，某个具体题目 DOM 容器会被重建，其他课程公式必须保留。</p>
+<p>MathJax 4 in a dynamic lesson where a specific problem container is replaced while the rest of the lesson remains intact.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在修改或移除旧容器内容之前，调用 <code>MathJax.typesetClear([container])</code> 让 MathJax 忘掉这部分旧数学记录；再换入授权的新公式 HTML，等待 <code>typesetPromise([container])</code> 完成。不要无参清理整个页面，避免其他依旧显示的公式失去内部记录。</p>
+<p>Call <code>MathJax.typesetClear([container])</code> before removing or replacing the old content, then insert authorized lesson content and await <code>typesetPromise([container])</code>. Avoid clearing every tracked item when only one panel is changing.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成页面固定课程说明区有公式 A，可换练习区有 B。循环替换 B→C→B 驱动局部清理和排版；验证说明 A 保留、当前面板只有一份有效排版，切换渲染器/可访问设置时仍正确作用于当前和固定公式。</p>
+<p>In a synthetic page, keep formula A in a fixed explanation and alternate B/C in a question panel. Clear and re-typeset that panel each time. A remains tracked, the panel shows only the current formula, and switching renderer/accessibility settings still applies to the current and fixed math.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.mathjax.org/en/latest/web/typeset.html">MathJax 4 documentation：Typesetting Math, removing math from a portion of the page</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

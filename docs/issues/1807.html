@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 上传 SCORM ZIP 找不到 imsmanifest.xml，解压明明能看见 | Put the SCORM manifest at ZIP root | AI知道</title><meta name="description" content="Issue #1807 · AI教育 · 课件导入 · 有文档依据，本站未实测 · Moodle 上传 SCORM ZIP 找不到 imsmanifest.xml，解压明明能看见 | Put the SCORM manifest at ZIP root"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1807.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 上传 SCORM ZIP 找不到 imsmanifest.xml，解压明明能看见 | Put the SCORM manifest at ZIP root</h1><p class="meta">Issue #1807 · AI教育 · 课件导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1807">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1807">
+<!-- AIK-DOC:EDU-MOODLE-SCORM-ZIP-MANIFEST-ROOT -->
+<p>AI教育 · 课件导入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>IMS manifest 文件存在，但 Moodle 导入报告找不到它。压缩包展开后先出现一个课程文件夹，清单其实是 <code>demo/imsmanifest.xml</code>。</p>
+<p>The manifest is visible after extracting the archive, but Moodle reports that it cannot find it. The ZIP has an outer course folder, so the entry is <code>demo/imsmanifest.xml</code>.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 SCORM activity，上传本地 SCORM 1.2 ZIP；不是远程 AICC 或仅有 HTML 的压缩包。</p>
+<p>Moodle LMS 5.3 SCORM activity importing a local SCORM 1.2 ZIP, not remote AICC or a ZIP of arbitrary HTML.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在构建产物上先列 ZIP 条目，要求根级准确有 <code>imsmanifest.xml</code>。压缩导出目录里面的文件而不是目录本身；保留 manifest 指向的资源路径及大小写，不把资源目录全部拍平。若根级清单已存在，再排查它的语法与路径。</p>
+<p>List archive entries before upload and require exactly named <code>imsmanifest.xml</code> at the root. Zip the export directory's contents instead of wrapping its directory, preserving manifest-relative resource paths and case. If the root manifest is present, check manifest syntax and resource paths separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用同一份最小已知有效课件生成两个 ZIP：甲把整体包进 <code>demo/</code>，乙仅去掉外层目录。先断言路径，后在空的沙盒课程分别导入，乙应能识别清单和启动页，甲不应通过根级清单校验。</p>
+<p>Make two ZIPs from the same known-valid minimal package: one wrapped in <code>demo/</code>, one with only that prefix removed. Assert entry paths first, then import both into an empty sandbox course. Only the flattened wrapper should pass the manifest-root check and start the launch page.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/SCORM_FAQ">Moodle 5.3 SCORM FAQ：Structure of a SCORM package</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

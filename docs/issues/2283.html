@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo lot/serial inventory records are split by actual lot and storage location / 总盘点数不能覆盖所有批次行 | AI知道</title><meta name="description" content="Issue #2283 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo lot/serial inventory records are split by actual lot and storage location / 总盘点数不能覆盖所有批次行"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2283.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo lot/serial inventory records are split by actual lot and storage location / 总盘点数不能覆盖所有批次行</h1><p class="meta">Issue #2283 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2283">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2283">
+<!-- AIK-DOC:ECOM-ODOO-008 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一 SKU 有多个批次，导入将 SKU 总量填入每个批次盘点行，库存翻倍。</p>
+<p>A SKU spans multiple lots; the importer inserts its SKU total into each lot-count row and duplicates inventory.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Odoo 盘点针对不同批/序列号及实际位置分别展示记录。使用真实商品、位置、lot/serial 等足以区分的键对账，先保留分行数量，再按需要汇总；没有批次分配依据时不要等量复制总数。</p>
+<p>Physical inventory has separate records for relevant lots/serials and locations. Reconcile using item, location and tracked lot/serial identity, preserving individual quantities before aggregating. Do not replicate a product total when per-lot allocation is unknown.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 SKU-A 在 L1 2件/LOT-X 与 L2 3件/LOT-Y，总5，导入保留2+3，不把5分别给两行。</p>
+<p>Mock SKU-A at L1 with LOT-X=2 and L2 with LOT-Y=3. Preserve 2+3, not five on each line.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/management/inventory_adjustments.html">Inventory lot rows</a></li>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/product_tracking/lots.html">Lot tracking</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster 退班日期当天仍显示已入班：endDate 是排除端点 | Enrollment end date is exclusive | AI知道</title><meta name="description" content="Issue #1984 · AI教育 · 教学名单有效期 · 有文档依据，本站未实测 · OneRoster 退班日期当天仍显示已入班：endDate 是排除端点 | Enrollment end date is exclusive"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1984.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster 退班日期当天仍显示已入班：endDate 是排除端点 | Enrollment end date is exclusive</h1><p class="meta">Issue #1984 · AI教育 · 教学名单有效期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1984">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1984">
+<!-- AIK-DOC:EDU-ONEROSTER-ENROLLMENT-END-EXCLUSIVE -->
+<p>AI教育 · 教学名单有效期</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>计算虚拟班级每日有效成员时，离开日期当天仍被统计。</p>
+<p>A daily roster counts a mock enrollment on its stated end date.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster CSV 1.2 enrollments.csv 明确起止日期，合成学期。</p>
+<p>OneRoster CSV 1.2 enrollments.csv with explicit dates in a mock academic term.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>明确按半开日期区间计算：开始日有效，结束日不再有效；同时核日期是否与班级关联学期一致。不要擅自补造未知日期。</p>
+<p>Use a half-open date interval and check consistency with the class term. Do not invent missing boundaries.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟入班 9月1日、结束9月3日，期待1、2日有效而3日无效；用清晰的日历日期比较，不引入时区截断。</p>
+<p>Mock start Sep 1 and end Sep 3: include Sep 1/2 but exclude Sep 3. Compare calendar dates without timezone truncation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §3.9</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

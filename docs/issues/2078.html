@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud CreateRegistration 失败后 LMS 留下本地已注册记录 | Reconcile failed remote registration creation | AI知道</title><meta name="description" content="Issue #2078 · AI教育 · 培训名单事务状态 · 有文档依据，本站未实测 · SCORM Cloud CreateRegistration 失败后 LMS 留下本地已注册记录 | Reconcile failed remote registration creation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2078.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud CreateRegistration 失败后 LMS 留下本地已注册记录 | Reconcile failed remote registration creation</h1><p class="meta">Issue #2078 · AI教育 · 培训名单事务状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2078">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2078">
+<!-- AIK-DOC:EDU-SCORMCLOUD-REGISTRATION-ID-PHANTOM-LOCAL -->
+<p>AI教育 · 培训名单事务状态</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地数据库先标为已注册，但 Cloud 创建失败，下一次打开课程却使用不存在的注册 ID。</p>
+<p>A local registration is marked created even after the remote creation failed, leaving an unusable launch record.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SCORM Cloud v2 接口语义，纯本地 mock；不创建真实注册、调用付费 API 或使用真实学习者资料。</p>
+<p>SCORM Cloud v2 documented behavior, local mocks only; no live registration, paid call or real learner data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>维护本地生命周期 pending/confirmed/failed。确定远端拒绝时恢复本地一致状态；返回不确定时先查已有 ID，再决定安全重试，不能盲目创建第二笔。</p>
+<p>Do not expose a pending registration as confirmed. Reconcile an explicitly failed creation locally; for uncertain outcomes, check the existing ID before any retry.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 远端明确失败及成功但客户端超时两种情景，预期本地分别标失败或待核对，不出现两笔虚构注册。</p>
+<p>Mock a definite create failure and an ambiguous timeout after creation; reconcile the stable registration ID rather than duplicating entries.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/knowledge_base/lms_integration/">SCORM Cloud LMS Integration: Creating Registrations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

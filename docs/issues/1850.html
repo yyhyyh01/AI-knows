@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathJax 4 自定义打包后公式可见，但无法逐部分探索 | Include MathJax 4 accessibility components in a custom bundle | AI知道</title><meta name="description" content="Issue #1850 · AI教育 · 无障碍数学教材 · 有文档依据，本站未实测 · MathJax 4 自定义打包后公式可见，但无法逐部分探索 | Include MathJax 4 accessibility components in a custom bundle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1850.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>MathJax 4 自定义打包后公式可见，但无法逐部分探索 | Include MathJax 4 accessibility components in a custom bundle</h1><p class="meta">Issue #1850 · AI教育 · 无障碍数学教材</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1850">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1850">
+<!-- AIK-DOC:EDU-MATHJAX-V4-CUSTOM-A11Y-EXPLORER -->
+<p>AI教育 · 无障碍数学教材</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>将教学页面从 MathJax 标准组合组件换成手选最小组件后，公式视觉正常，但键盘用户不再能按子表达式浏览，并且辅助技术体验变化。</p>
+<p>A math lesson switches from a standard combined MathJax component to a custom minimal bundle. Equations remain visible, but keyboard exploration of subexpressions is lost and the assistive experience changes.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MathJax 4，自定义 loader/component 组合，浏览器、屏幕阅读器类型和版本明确；不将自动可见性作为无障碍符合证明。</p>
+<p>MathJax 4 with a custom loader/component configuration and a known browser and assistive-technology version. Visual rendering alone is not proof of accessibility.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>MathJax 4 标准组合包含并启用语音与探索组件，但自定义组合不能依赖该默认项。按官方配置包含 <code>a11y/explorer</code>（它会加载 <code>a11y/speech</code>），需要上下文菜单时确认 <code>ui/menu</code>。保留键盘操作和屏幕阅读器实机验收；不要仅加隐藏重复文本充当可访问修复。</p>
+<p>MathJax 4 standard combined components include speech and expression exploration, but custom builds must account for those components. Include the documented <code>a11y/explorer</code>, which loads <code>a11y/speech</code>, and check <code>ui/menu</code> when a context menu is needed. Verify keyboard and screen-reader behavior rather than assuming visual rendering or duplicate hidden text solves accessibility.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成分数和根式，与官方组合组件对照，自定义版可用键盘进入并探索表达式，焦点不断裂，退出后回到正常文档顺序。至少记录测试浏览器和辅助工具版本；没有实测工具时标待人工验收。</p>
+<p>Compare a synthetic fraction and radical against the standard combined component. In the custom build, keyboard users should enter and explore the expression, keep coherent focus, and return to document order. Record browser and assistive tool versions, and mark manual acceptance pending if unavailable.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.mathjax.org/en/latest/basic/accessibility.html">MathJax 4 documentation：Accessibility features and custom configurations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify JSON template section and per-section block limits / 过多页面模块超模板限制 | AI知道</title><meta name="description" content="Issue #2391 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify JSON template section and per-section block limits / 过多页面模块超模板限制"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2391.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify JSON template section and per-section block limits / 过多页面模块超模板限制</h1><p class="meta">Issue #2391 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2391">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2391">
+<!-- AIK-DOC:ECOM-THEME-016 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>页面编辑生成了26个 section 或某个 section 51个 block，实际模板无法符合限制。</p>
+<p>A theme generator creates 26 sections or 51 blocks inside one section, exceeding the documented JSON-template limits.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档说明 JSON templates 可渲染最多25 sections，每个 section 最多50 blocks。预检查每份模板和每个 section；根据真实商品页面结构合理组织模块，不用隐藏内容或制作重复页面规避限制。</p>
+<p>JSON templates can render up to 25 sections and 50 blocks per section. Preflight each template and section; reorganize genuine page content appropriately without hidden or duplicate pages to bypass constraints.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造合成25个section/每个50块边界与26/51超限夹具，前者通过此规则，后者具体报位置。</p>
+<p>Mock boundary 25 sections/50 blocks and exceedance 26/51. The first passes this rule; the second pinpoints violating locations.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates">JSON template limits</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

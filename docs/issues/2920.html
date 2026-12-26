@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landsat SR_QA_AEROSOL 插值标记不等同有效检索标记 | Keep retrieval and interpolation flags distinct | AI知道</title><meta name="description" content="Issue #2920 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Landsat SR_QA_AEROSOL 插值标记不等同有效检索标记 | Keep retrieval and interpolation flags distinct"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2920.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Landsat SR_QA_AEROSOL 插值标记不等同有效检索标记 | Keep retrieval and interpolation flags distinct</h1><p class="meta">Issue #2920 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2920">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2920">
+<!-- AIK-DOC:GEO-EOQA-020 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成 aerosol QA 报告只留一个布尔值，无法分清是否插值与是否有效检索。</p>
+<p>A fixture aerosol report combines retrieval validity and interpolation into one Boolean.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>USGS Landsat Collection 2 产品手册；离线虚构数值与质量标志，不使用实际地点。</p>
+<p>USGS Landsat Collection 2 documentation; offline fictional values and flags only, no actual locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>8-9 Aerosol QA 用不同字段记录 valid retrieval 和 interpolated aerosol。分别解码和保存，不能把两项互为反义，也不应把未设置插值直接当成检索成功。</p>
+<p>Landsat 8–9 uses separate fields for retrieval validity and interpolated aerosol. Decode independently; neither is necessarily the negation of the other.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构两个标志组合 valid=true,interpolated=false 与 valid=false,interpolated=false；报告应保持两者区别。</p>
+<p>Use two synthetic flag combinations with interpolation false in both but retrieval validity different; the report must distinguish them.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS official Landsat documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce REST 规格海关数据 view 有值、edit 为 null | View resolves inherited attributes; edit exposes stored value | AI知道</title><meta name="description" content="Issue #2168 · AI电商与营销 · 商品物流元数据来源 · 有文档依据，本站未实测 · WooCommerce REST 规格海关数据 view 有值、edit 为 null | View resolves inherited attributes; edit exposes stored value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2168.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce REST 规格海关数据 view 有值、edit 为 null | View resolves inherited attributes; edit exposes stored value</h1><p class="meta">Issue #2168 · AI电商与营销 · 商品物流元数据来源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2168">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2168">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CUSTOMS-META-VIEW-EDIT-INHERITED -->
+<p>AI电商与营销 · 商品物流元数据来源</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>继承父商品的自定义清关描述在 view 响应非空，而 edit 返回 null，迁移脚本误以为丢数据。</p>
+<p>A variation's inherited customs description appears in view but is null in authorized edit context, confusing raw-data migration.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce REST API v3 文档，本地 mock；不访问真实店铺数据。</p>
+<p>WooCommerce REST API v3 using local mocked products.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分生效值与变体独立存储值；要迁移继承关系，读取拥有权限的 edit 表示并保留 null 及父商品来源。仅讨论数据结构，真实申报内容须按商家合法资料核实。</p>
+<p>Distinguish effective inherited values from stored variation overrides. Use authorized edit context when preserving raw inheritance; never invent customs declarations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 父描述 X，子A未覆盖，子B自定义Y，view显示X/Y、edit显示null/Y；导入模型保留继承与明确值。</p>
+<p>Mock inherited X and explicitly stored Y; effective and raw contexts must retain distinct inheritance provenance.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.woocommerce.com/docs/apis/rest-api/v3/product-variations/">WooCommerce REST API v3 Product variations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

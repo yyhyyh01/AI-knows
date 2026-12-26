@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge manifest 内联描述被错误判文件丢失 | Inline descriptor resources need not have a separate XML file | AI知道</title><meta name="description" content="Issue #2025 · AI教育 · 课件解析兼容性 · 有文档依据，本站未实测 · Common Cartridge manifest 内联描述被错误判文件丢失 | Inline descriptor resources need not have a separate XML file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2025.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge manifest 内联描述被错误判文件丢失 | Inline descriptor resources need not have a separate XML file</h1><p class="meta">Issue #2025 · AI教育 · 课件解析兼容性</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2025">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2025">
+<!-- AIK-DOC:EDU-CC14-INLINE-DESCRIPTOR-FILE-ASSUMPTION -->
+<p>AI教育 · 课件解析兼容性</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>解析器假设每个 Web Link 或讨论描述都在外部 XML，读到完整内联描述后仍报告缺文件。</p>
+<p>An importer reports a missing descriptor file although the resource description is included inline in manifest.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>CC 1.4 支持适用资源的独立 XML 与内联描述两种表示。按类型和版本解析，确认内联 XML 命名空间及结构，不强行猜出虚拟文件路径。</p>
+<p>Handle standalone and inline descriptors according to the resource type and supported version; validate embedded structure and namespaces without inventing a file reference.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用同一合成无害 Web Link 做独立 XML/内联两包，核解析后标题和 URL 一致；不发外部网络请求。</p>
+<p>Parse equivalent sandbox Web Link resources in standalone and inline forms. Expect identical extracted title and URL, without network calls.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §6.4</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

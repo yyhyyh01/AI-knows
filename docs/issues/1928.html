@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 闪卡 `&lt;br&gt;` 显示成文字或公式尖括号被解析：检查导入 HTML 模式 | Treat trusted card markup and literal text differently | AI知道</title><meta name="description" content="Issue #1928 · AI教育 · 学习卡片富文本 · 有文档依据，本站未实测 · Anki 闪卡 `&lt;br&gt;` 显示成文字或公式尖括号被解析：检查导入 HTML 模式 | Treat trusted card markup and literal text differently"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1928.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 闪卡 `&lt;br&gt;` 显示成文字或公式尖括号被解析：检查导入 HTML 模式 | Treat trusted card markup and literal text differently</h1><p class="meta">Issue #1928 · AI教育 · 学习卡片富文本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1928">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1928">
+<!-- AIK-DOC:EDU-ANKI-IMPORT-HTML-MODE-LITERAL-ANGLES -->
+<p>AI教育 · 学习卡片富文本</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚拟词卡导入后 <code>&lt;br&gt;</code> 不换行，切换 HTML 后另一道包含尖括号的代码示例却被解释为 HTML。</p>
+<p>A synthetic flashcard displays <code>&lt;br&gt;</code> literally. Enabling HTML makes another card's literal angle-bracket code get interpreted as markup.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop 文本导入，可选择 Allow HTML in fields，数据均为作者有权使用的教材。</p>
+<p>Anki Desktop text import with optional HTML field mode and authorized lesson content.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>需要富文本换行时使用文档支持的 HTML 模式和可信 HTML；数据含字面尖括号则选纯文本或正确转义，不能裸把未知输入当 HTML 插入。对混合数据先确定每个字段编码并预览实际卡样。</p>
+<p>Use the documented HTML mode for intended trusted formatting and line breaks. Literal angle brackets require plain text or proper escaping; do not render arbitrary untrusted input as markup. Define each field's intended encoding and preview mixed-content cards.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成文本一个字段 <code>Line1&lt;br&gt;Line2</code> 需要分行，一个字段字面 <code>&lt;demo&gt;</code> 要显示完整。按目标模式及转义生成两种 fixture，确认渲染后各自语义不变。</p>
+<p>Use one synthetic field with intended HTML line breaks and another literal <code>&lt;demo&gt;</code> code string. Import using the intended mode and escaping, and verify both displayed meanings survive.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/importing/text-files">Anki Manual：Text import, HTML mode</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

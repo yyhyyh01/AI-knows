@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rioxarray from_disk 裁剪边缘差一像元 | Memory and disk clip paths may differ at borders | AI知道</title><meta name="description" content="Issue #2882 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · rioxarray from_disk 裁剪边缘差一像元 | Memory and disk clip paths may differ at borders"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2882.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>rioxarray from_disk 裁剪边缘差一像元 | Memory and disk clip paths may differ at borders</h1><p class="meta">Issue #2882 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2882">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2882">
+<!-- AIK-DOC:GEO-XRIO-007 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一仿真边框，from_disk=True 与默认裁剪输出边缘数量略不同。</p>
+<p>The same fictional mask gives slightly different edge cells between from_disk and default clipping.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>rioxarray 0.22 文档及 xarray；本地合成栅格。</p>
+<p>rioxarray 0.22 documentation and xarray; local synthetic raster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档明确两条路径使用不同底层函数，边界可能出现单像元差别。固定选取路径并以合成边界验收；内存受限时可先 clip_box 再 clip；不要未经验证混用结果作为严格像元对照。</p>
+<p>The two clip paths use different internals and can disagree by a border cell. Fix the chosen method and test edge semantics; clip_box followed by clip can be an alternative for constrained memory. Do not compare mixed paths as if they were identical.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>本地写 10×10 编号栅格，边界恰好穿过或贴近格点，默认与 from_disk 分别执行并记录形状、变换和差异像元。</p>
+<p>Use a 10×10 numbered fixture with a mask close to cell edges; compare shape, transform and differing cells between both methods.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://corteva.github.io/rioxarray/stable/examples/clip_geom.html">rioxarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

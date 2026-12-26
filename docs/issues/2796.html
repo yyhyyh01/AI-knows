@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas to_file schema 参数换 Pyogrio 后不支持 | Explicit schema belongs to Fiona engine | AI知道</title><meta name="description" content="Issue #2796 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas to_file schema 参数换 Pyogrio 后不支持 | Explicit schema belongs to Fiona engine"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2796.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas to_file schema 参数换 Pyogrio 后不支持 | Explicit schema belongs to Fiona engine</h1><p class="meta">Issue #2796 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2796">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2796">
+<!-- AIK-DOC:GEO-GPD-021 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>既有脚本用 schema 指定字段类型，切换写文件引擎后报不支持。</p>
+<p>An explicit field schema used by an export script fails after switching its file engine.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>schema 参数由 Fiona 支持而 Pyogrio 不支持。若需要该机制且已安装 Fiona，明确 engine='fiona'；否则以实际支持的数据类型建立表并读回验证字段。</p>
+<p>The schema argument is supported by Fiona, not Pyogrio. Select Fiona explicitly when available and that mechanism is required, or construct supported dtypes and verify a round trip.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用一个带整数字段的合成面，采用已安装的 Fiona 和明确 schema 写临时数据，读回确认字段类型和值；不得把 Pyogrio 参数接受当必然。</p>
+<p>Export one synthetic polygon with an integer field using installed Fiona and an explicit schema; verify the read-back type and value.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_file.html">geopandas.GeoDataFrame.to_file</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Merge vector layers 顺序改变时输出 CRS 也变 | Set destination CRS rather than inheriting the first layer | AI知道</title><meta name="description" content="Issue #2815 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS Merge vector layers 顺序改变时输出 CRS 也变 | Set destination CRS rather than inheriting the first layer"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2815.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Merge vector layers 顺序改变时输出 CRS 也变 | Set destination CRS rather than inheriting the first layer</h1><p class="meta">Issue #2815 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2815">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2815">
+<!-- AIK-DOC:GEO-QGV-015 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个虚构数据层调换输入顺序后，合并文件坐标系不同。</p>
+<p>Swapping the input order of two fictional layers changes the merged file's CRS.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>若未提供目标 CRS，合并采用第一图层 CRS 并让其他层转换到它。指定明确的输出 CRS 并记录原始图层，以避免文件顺序决定接口；检查实际输出元数据。</p>
+<p>If no destination CRS is specified, the first layer determines it. Set an explicit output CRS and retain source provenance so file order does not define the interface; inspect the output metadata.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个包含合成图形的不同 CRS 文件，交换顺序分别合并；指定同一目标 CRS 时应得到一致的 CRS 元数据和相同要素数。</p>
+<p>Merge two different-CRS synthetic layers in both orders; with an explicit destination CRS, both results should have the same CRS and count.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#merge-vector-layers">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce partial shipment should leave reservation for unshipped units / 部分发货不能把整个订单的预留清空 | AI知道</title><meta name="description" content="Issue #2337 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce partial shipment should leave reservation for unshipped units / 部分发货不能把整个订单的预留清空"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2337.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce partial shipment should leave reservation for unshipped units / 部分发货不能把整个订单的预留清空</h1><p class="meta">Issue #2337 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2337">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2337">
+<!-- AIK-DOC:ECOM-MAGENTO-012 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>订单5件，先发2件后客户端把全部预留撤消，网站可售虚增3。</p>
+<p>An order has five units; after shipping two, a sync clears the entire hold and overstates availability by three.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>部分发货对已发的数量执行 source 扣减与预留补偿，未发数量的预留应保留。将订单行、发出量、剩余量对账，不把首个发货误判完成，不手工清除合法预留。</p>
+<p>Partial shipments deduct the shipped amount and compensate the corresponding reservation only; unshipped reservations remain. Reconcile order line, shipped and remaining amounts. Never treat first shipment as completion or manually erase legitimate holds.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成初始预留 -5，发2后补偿+2，剩余预留 -3；检查器不标0。</p>
+<p>Mock initial reservation -5, shipment compensation +2, resulting hold -3; reject zero-hold assumption.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/order-status">Partial shipment reservation lifecycle</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

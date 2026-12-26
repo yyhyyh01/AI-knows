@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy convert 改回旧格式不会自动降 LAS 版本 | Explicitly verify file version after conversion | AI知道</title><meta name="description" content="Issue #2934 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy convert 改回旧格式不会自动降 LAS 版本 | Explicitly verify file version after conversion"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2934.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy convert 改回旧格式不会自动降 LAS 版本 | Explicitly verify file version after conversion</h1><p class="meta">Issue #2934 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2934">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2934">
+<!-- AIK-DOC:GEO-LAS-009 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成输出从 format6 转回 format0 后，头部仍为1.4，旧阅读器不认。</p>
+<p>Converting a fixture from format 6 back to format 0 still leaves version 1.4, which a legacy reader rejects.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>laspy 2.5.0 official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>convert 在需要时升级版本，但默认不会自动降版本。需要旧版本时显式提出兼容目标并审查不支持的字段，不认为格式 ID 较低就等于旧文件版本。</p>
+<p>convert upgrades as needed but does not automatically downgrade the file version. Declare a compatible legacy target explicitly and audit unsupported fields rather than inferring version from a lower format ID.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建1.2 format0无额外字段测试对象，转换为6应升级1.4，再默认转0仍1.4；检查显式请求目标版本的结果。</p>
+<p>Convert an artificial 1.2 format-0 object without extra fields to 6 and back; default version stays 1.4, so verify a separately requested compatible version.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/api/laspy.lib.html">laspy official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

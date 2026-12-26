@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce configurable variation attribute scope must be Global / 商店视图属性不能直接作配置商品轴 | AI知道</title><meta name="description" content="Issue #2343 · AI电商与营销 · 商品规格与目录 · 有文档依据，本站未实测 · Adobe Commerce configurable variation attribute scope must be Global / 商店视图属性不能直接作配置商品轴"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2343.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce configurable variation attribute scope must be Global / 商店视图属性不能直接作配置商品轴</h1><p class="meta">Issue #2343 · AI电商与营销 · 商品规格与目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2343">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2343">
+<!-- AIK-DOC:ECOM-MAGENTO-018 -->
+<p>AI电商与营销 · 商品规格与目录 / Product variants and catalog</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品 Color 属性为 Store View scope，配置商品设置中无法按预期作为变体属性。</p>
+<p>Color is scoped to Store View and does not work as a configurable product's variation attribute.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方要求用于 configurable 的变体属性为 Global、客户必须选择值，并在对应属性集内。先检查属性范围、必要性和所属集合；现有属性变更可能影响所有商品，拟议变更先审计和授权。</p>
+<p>Variation attributes for configurables must have Global scope, require a shopper selection and be in the applicable attribute set. Check these constraints before use; changes to existing attributes may affect other products and need review.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 Color=Store View scope、未在目标set，预检提示两项缺陷；Global且在属性集中，并必须选值的夹具通过此门槛。</p>
+<p>Mock Color store-view scope/not in target set, reporting both problems. Global, required and in-set fixture passes this preflight.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/types/product-create-configurable">Configurable attribute requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

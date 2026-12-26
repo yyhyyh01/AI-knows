@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify option_values deep link can resolve to no variant / 无实际组合时selected_or_first_available_variant可能为null | AI知道</title><meta name="description" content="Issue #2377 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify option_values deep link can resolve to no variant / 无实际组合时selected_or_first_available_variant可能为null"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2377.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify option_values deep link can resolve to no variant / 无实际组合时selected_or_first_available_variant可能为null</h1><p class="meta">Issue #2377 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2377">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2377">
+<!-- AIK-DOC:ECOM-THEME-002 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品 URL指定某颜色与尺寸，但该组合实际上不存在，主题直接读 current_variant.price/id 导致空或错误购买项。</p>
+<p>A product URL selects a color/size combination that does not exist; a theme reads current_variant.price/id as if a variant were available.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>完整 option_values 深链按照产品选项次序提供 ID。组合无真实变体时，文档明确 selected_variant 和 selected_or_first_available_variant 可能为 null，即使选项显示已选。显式处理无变体状态、显示无此组合，并禁用相关购买控件，不能默默换成其他规格。</p>
+<p>A complete option_values deep link supplies IDs in option order. If no actual variant exists for that combination, both selection fields may be null even though options remain selected. Handle the unavailable combination explicitly and disable the related purchase control rather than silently substituting another item.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成商品红S存在、蓝S不存在。选择蓝S时 ID空、控件不可提交；红S显示真实合成ID。</p>
+<p>Mock red-S exists and blue-S absent. Blue-S has no variant ID and cannot submit; red-S displays the intended mock ID.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/product-merchandising/variants">Variant deep links</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

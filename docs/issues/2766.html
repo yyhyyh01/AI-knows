@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rasterio 掩膜边缘像元数量异常：all_touched覆盖政策 / Pixel-center versus touched-pixel coverage | AI知道</title><meta name="description" content="Issue #2766 · AI地理与资源工程 · Python栅格分析与环境专题图 · 有文档依据，本站未实测 · Rasterio 掩膜边缘像元数量异常：all_touched覆盖政策 / Pixel-center versus touched-pixel coverage"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2766.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Rasterio 掩膜边缘像元数量异常：all_touched覆盖政策 / Pixel-center versus touched-pixel coverage</h1><p class="meta">Issue #2766 · AI地理与资源工程 · Python栅格分析与环境专题图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2766">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2766">
+<!-- AIK-DOC:GEO-RIO-016 -->
+<p>AI地理与资源工程 · Python栅格分析与环境专题图 / Python raster analysis and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>极细的虚构环境边缘线形区域生成栅格，包含像元数随all_touched改变。</p>
+<p>A narrow synthetic region burns a different number of pixels depending on edge semantics.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Rasterio 1.4.4 文档，记录GDAL/NumPy版本；只用合成环境栅格，无实际地理定位用途。</p>
+<p>Rasterio 1.4.4 docs; record GDAL/NumPy versions and use only synthetic environmental grids.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>all_touched=False使用中心/线绘制规则，True包含所有触及像元。按分析定义选择并在元信息标明，不把两种像元计数直接比较成真实面积差。</p>
+<p>Select a documented coverage rule intentionally and label it; edge-pixel counts under different rules are not directly comparable.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>一窄合成多边形跨两格边缘但不一定包含中心，对照两种模式的像元掩码和数量。</p>
+<p>Compare touched-pixel and default masks for a narrow fictional polygon that crosses cell edges.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://rasterio.readthedocs.io/en/stable/api/rasterio.features.html#rasterio.features.geometry_mask">Rasterio official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

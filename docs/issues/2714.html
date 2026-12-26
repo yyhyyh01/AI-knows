@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 编码温度原始整数未解码：RasterBand scale/offset / RasterIO leaves scale and offset to the caller | AI知道</title><meta name="description" content="Issue #2714 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL 编码温度原始整数未解码：RasterBand scale/offset / RasterIO leaves scale and offset to the caller"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2714.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL 编码温度原始整数未解码：RasterBand scale/offset / RasterIO leaves scale and offset to the caller</h1><p class="meta">Issue #2714 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2714">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2714">
+<!-- AIK-DOC:GEO-GDALR-014 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>栅格记录原始整数1000，元数据比例0.1和偏移-10，统计却当1000。</p>
+<p>An environmental variable stored as encoded integers is summarized without its scale and offset.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>读取GetScale/GetOffset与单位；先处理原始NoData标记，再按raw*scale+offset解码有效像素。保留原编码，同时防止重复解码已转换文件。</p>
+<p>Apply documented scale and offset to valid raw samples once, keeping the raw no-data marker and output unit explicit.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成1000、-9999缺测、scale=.1 offset=-10，预期有效值90且缺测不参与统计。</p>
+<p>Use encoded 1000 with scale .1 and offset -10 plus a raw missing sentinel; expect 90 for valid data only.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/api/gdalrasterband_cpp.html#_CPPv4N14GDALRasterBand8GetScaleEPi">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

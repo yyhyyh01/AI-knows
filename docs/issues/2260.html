@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google ProductGroup variesBy accepts documented full Schema.org property URLs / 变体轴写成内部字段名 | AI知道</title><meta name="description" content="Issue #2260 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google ProductGroup variesBy accepts documented full Schema.org property URLs / 变体轴写成内部字段名"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2260.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google ProductGroup variesBy accepts documented full Schema.org property URLs / 变体轴写成内部字段名</h1><p class="meta">Issue #2260 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2260">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2260">
+<!-- AIK-DOC:ECOM-STRUCT-010 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成器把 variesBy 写为自定义短码 CLR_ID 和 SIZE_CODE，搜索标记无法按规定解析规格轴。</p>
+<p>The generator emits internal column names CLR_ID and SIZE_CODE in variesBy instead of supported property identifiers.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按文档列出的支持属性使用完整 Schema.org URL，如 color、size、material、pattern 等。如内部分类并非所支持的实际变体轴，保留为自己的数据字段，不冒充其他含义。Product 层仍提供真实相应规格。</p>
+<p>Use the documented supported full Schema.org property URLs in variesBy, such as color, size, material or pattern. Keep unsupported internal categories in the internal model rather than mislabeling them. Populate truthfully corresponding Product-level fields.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成交叉映射 CLR_ID→<a href="https://schema.org/color、SIZE_CODE→.../size，检查生成完整URL；未知代码未有明确映射时拒绝输出。">https://schema.org/color、SIZE_CODE→.../size，检查生成完整URL；未知代码未有明确映射时拒绝输出。</a></p>
+<p>Mock verified mappings from CLR_ID to the color URL and SIZE_CODE to size. Emit full URLs and reject unmapped codes rather than guessing.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">variesBy supported properties</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

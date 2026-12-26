@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Badges VC-JWT 内部没有 proof 被错误拒绝 | External JWT proof is not an embedded proof field | AI知道</title><meta name="description" content="Issue #1995 · AI教育 · 电子徽章读取 · 有文档依据，本站未实测 · Open Badges VC-JWT 内部没有 proof 被错误拒绝 | External JWT proof is not an embedded proof field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1995.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open Badges VC-JWT 内部没有 proof 被错误拒绝 | External JWT proof is not an embedded proof field</h1><p class="meta">Issue #1995 · AI教育 · 电子徽章读取</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1995">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1995">
+<!-- AIK-DOC:EDU-OPENBADGES-EXTERNAL-PROOF-JSON-PROPERTY -->
+<p>AI教育 · 电子徽章读取</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>验证器看到解码后的徽章 JSON 没有 proof 字段立即拒绝，未检查传入的完整 JWS。</p>
+<p>A verifier rejects a JWT-based badge solely because the decoded JSON lacks an embedded proof property.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open Badges 3.0.3 JSON Web Token Proof Format。</p>
+<p>Open Badges 3.0.3 JWT proof format; public verifier test vectors.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>不能把嵌入式 proof 的要求套到 VC-JWT。保存完整签名封装并通过实现的签名验证流程；仅剩解码 JSON 时不能承认证书证明有效。</p>
+<p>Recognize external JWT proof form and verify the intact signed envelope. Do not treat bare decoded JSON without verified proof as authentic.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>读取规范实现的合规公开 JWT 样本与其只含 JSON 的无签名副本，前者按算法核签，后者不得被当作已验证。</p>
+<p>Process a published compliant JWT fixture and a detached unsigned JSON copy. Only the intact envelope can undergo its original signature verification.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/ob/v3p0">1EdTech Open Badges §8.2.2, §9.1</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

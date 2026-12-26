@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>buildingSMART IDS 适用范围把待检字段过滤掉：applicability 不应藏要求 / Requirement hidden in applicability | AI知道</title><meta name="description" content="Issue #2652 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · buildingSMART IDS 适用范围把待检字段过滤掉：applicability 不应藏要求 / Requirement hidden in applicability"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2652.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>buildingSMART IDS 适用范围把待检字段过滤掉：applicability 不应藏要求 / Requirement hidden in applicability</h1><p class="meta">Issue #2652 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2652">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2652">
+<!-- AIK-DOC:AEC-BIM-002 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>想检查所有展柜是否有陈设编号，却把有编号作为适用性筛选，未填柜子被排除。</p>
+<p>An IDS intended to check all display cabinets filters for already-labeled objects, excluding the failures.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IDS 1.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>IDS 1.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>适用性按实体类或已知独立分类定义集合；待检编号写在requirements中。输出匹配数和失败数，避免用自证条件缩小集合。</p>
+<p>Define applicability using an independent class/category, then put the required label in requirements; report how many objects matched.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两个同类柜子，仅A有标签，验收适用2个且B未通过，而不是只匹配A。</p>
+<p>Use two same-class cabinets, only one labeled. Expect two applicable objects and the unlabeled one to fail.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/IDS/blob/development/Documentation/UserManual/specifications.md">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

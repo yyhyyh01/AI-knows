@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Liquid product.variants returns only first 250 variants for high-variant products / 商品规格超过250时主题枚举不全 | AI知道</title><meta name="description" content="Issue #2376 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify Liquid product.variants returns only first 250 variants for high-variant products / 商品规格超过250时主题枚举不全"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2376.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify Liquid product.variants returns only first 250 variants for high-variant products / 商品规格超过250时主题枚举不全</h1><p class="meta">Issue #2376 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2376">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2376">
+<!-- AIK-DOC:ECOM-THEME-001 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>主题遍历 product.variants 生成全部下单规格输入，但商品有超过250个实际变体时后面的规格无法选择。</p>
+<p>A theme iterates product.variants to build all purchase-variant inputs, but products with over 250 actual variants lose the later choices.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify storefront theme Liquid / high-variant product documentation；离线合成主题数据，不修改在线店铺或产生真实购物车。</p>
+<p>Shopify storefront Liquid themes and high-variant product documentation; offline fixtures, no live store modifications or cart activity.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>当前高变体指南明确 Liquid product.variants 只能返回前250项；不要用一次完整遍历当所有可售组合。使用 product.options_with_values 及 product_option_value 的适用字段，必要时用官方 Section Rendering API 按选择加载对应状态，避免对全量规格预载。</p>
+<p>The high-variant guide documents a first-250 limit for Liquid product.variants. Do not assume that one full iteration covers every option. Use product.options_with_values and applicable product_option_value fields, loading relevant state via the supported Section Rendering API as needed rather than enumerating all variants.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线合成商品含300个真实规格，旧模板250项截断；新选择器需能处理第251个合成规格并正确填指定variant ID，不能宣称通过真实下单。</p>
+<p>Mock a 300-variant product with legacy 250-item truncation. Require the revised picker to handle fictional variant 251 and its exact variant ID, without any live cart submission.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products">Support high-variant products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

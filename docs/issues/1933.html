@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 启用 FSRS 后仍带跨日旧学习步骤：重新核对 preset | FSRS recommends same-day learning steps | AI知道</title><meta name="description" content="Issue #1933 · AI教育 · 间隔学习配置 · 有文档依据，本站未实测 · Anki 启用 FSRS 后仍带跨日旧学习步骤：重新核对 preset | FSRS recommends same-day learning steps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1933.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 启用 FSRS 后仍带跨日旧学习步骤：重新核对 preset | FSRS recommends same-day learning steps</h1><p class="meta">Issue #1933 · AI教育 · 间隔学习配置</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1933">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1933">
+<!-- AIK-DOC:EDU-ANKI-FSRS-LEARNING-STEPS-SAME-DAY -->
+<p>AI教育 · 间隔学习配置</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学习包迁移到 FSRS 计划时保留较长的手工学习步骤。用户发现学习阶段的旧规则与新调度目标不一致。</p>
+<p>A study bundle switches to FSRS while retaining long manual learning steps. Its training-phase schedule no longer matches the intended new scheduling configuration.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop 官方 FSRS 实现及相关 Deck Options preset，测试使用自编卡。</p>
+<p>Anki Desktop FSRS with its documented deck option presets, tested using synthetic cards.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方建议 FSRS 学习/重学步骤短于一天且当天可完成。检查每个实际生效 preset，区分 FSRS 调度参数与短学习阶段；调整前保存设置/集合备份，并经使用者同意。不为追求某个保留率强制重排整个真实集合。</p>
+<p>The manual recommends learning and relearning steps shorter than one day and completable the same day. Inspect the active preset and keep these initial steps separate from FSRS scheduling settings. Back up and agree on changes before touching a real collection.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒复制两个 preset，测试含 1d、23h 与短 10m/30m 步骤，配置审查应标前者不符合当天完成方向；短步长 fixture 验证同日学习阶段的呈现。</p>
+<p>Mock presets containing one-day, 23-hour, and short 10/30-minute steps. Flag the long ones against the same-day recommendation and inspect behavior with a short-step sandbox preset.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/deck-options">Anki Manual：Deck Options, FSRS</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

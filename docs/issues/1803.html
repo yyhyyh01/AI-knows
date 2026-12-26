@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 作业文件已上传，名单还是 Draft (not submitted) | Moodle assignment draft files are not submissions | AI知道</title><meta name="description" content="Issue #1803 · AI教育 · 作业提交 · 有文档依据，本站未实测 · Moodle 作业文件已上传，名单还是 Draft (not submitted) | Moodle assignment draft files are not submissions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1803.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 作业文件已上传，名单还是 Draft (not submitted) | Moodle assignment draft files are not submissions</h1><p class="meta">Issue #1803 · AI教育 · 作业提交</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1803">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1803">
+<!-- AIK-DOC:EDU-MOODLE-ASSIGNMENT-DRAFT-NOT-SUBMITTED -->
+<p>AI教育 · 作业提交</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自动巡检看见附件就标成已交，教师端却还有 Draft (not submitted)；作业页面上的最后修改时间也已经更新。</p>
+<p>A checker counts an attached file as handed in, yet the teacher sees Draft (not submitted). The Last modified timestamp has already changed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Assignment，启用 Require students click submit button，在线文本或文件提交。</p>
+<p>Moodle LMS 5.3 Assignment with Require students click submit button enabled for online text or uploads.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>把“已保存内容”和“已提交评分”拆成两个状态。该设置开启时，由学生在 Moodle 点 Submit assignment 并完成该课要求的确认才算正式交。报表按提交状态统计，不用附件存在或更新时间推断；保留草稿提示但不代学生提交。</p>
+<p>Keep content saved and submitted for grading separate. With this setting on, the learner must choose Submit assignment and complete any required confirmation. Count the platform's submission state rather than file presence or modification time, and show a draft reminder instead of submitting for the learner.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用一个合成学生上传无个人信息的 <code>demo.txt</code> 并保存，检查文件存在但计数为 0；再由测试学生点正式提交，确认状态变为 Submitted for grading、计数为 1，不把同一份草稿与正式记录重复计数。</p>
+<p>Save a synthetic <code>demo.txt</code> with one test learner. Confirm the file exists but the submitted count is 0. Have that test learner submit it and confirm Submitted for grading and count 1, with no separate counted draft.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Using_Assignment">Moodle 5.3 Using Assignment：Submission status</a></li>
+<li><a href="https://docs.moodle.org/503/en/Creating_an_assignment">Moodle 5.3 Assignment settings</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

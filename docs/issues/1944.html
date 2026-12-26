@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarto 教材数据文件改了，全项目渲染仍用旧图：freeze auto 不跟外部数据变化 | Re-execute frozen lessons after external input changes | AI知道</title><meta name="description" content="Issue #1944 · AI教育 · 可执行数字教材 · 有文档依据，本站未实测 · Quarto 教材数据文件改了，全项目渲染仍用旧图：freeze auto 不跟外部数据变化 | Re-execute frozen lessons after external input changes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1944.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Quarto 教材数据文件改了，全项目渲染仍用旧图：freeze auto 不跟外部数据变化 | Re-execute frozen lessons after external input changes</h1><p class="meta">Issue #1944 · AI教育 · 可执行数字教材</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1944">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1944">
+<!-- AIK-DOC:EDU-QUARTO-LESSON-FREEZE-EXTERNAL-INPUT -->
+<p>AI教育 · 可执行数字教材</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>更新教学用 demo.csv 后全书渲染成功，但章节计算图仍是旧结果。源 qmd 没改变，设置 freeze:auto。</p>
+<p>A teaching demo.csv changes and a global book render succeeds, but the chapter still shows an old plot because its QMD source is unchanged and freeze:auto is on.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Quarto project 中实际启用计算执行的 qmd 文档，global render 采取 freeze:auto。</p>
+<p>Quarto project using executable QMD content with freeze:auto for global project renders.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>freeze 管的是全局渲染是否再执行计算，不是完整数据依赖追踪。数据或软件环境改变时，对受影响章节在授权环境单独执行渲染，并按课程发布计划验证最新输出；不把生成成功当数据新鲜。</p>
+<p>Freeze controls execution at whole-project render time, not a comprehensive tracking of external data changes. When input or software changes, intentionally re-execute affected authorized lessons and verify fresh outputs before delivery.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编 qmd 绘图从值1的 demo.csv 读取。全书 render 后改文件为2但不碰 qmd；验证冻结对照可能保留旧1，显式执行章节后输出2并核对最终交付图。</p>
+<p>Use an authored chapter plotting a synthetic CSV value 1. After a global build, change that file to 2 without touching QMD. The frozen control can retain 1; intentional chapter execution must produce and verify 2.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://quarto.org/docs/projects/code-execution.html">Quarto：Managing Execution, freeze and external input</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

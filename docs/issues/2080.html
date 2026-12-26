@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud 刚退出课程看到旧结果：postback 可能有队列延迟 | Read authoritative progress when freshness is essential | AI知道</title><meta name="description" content="Issue #2080 · AI教育 · 培训状态时效 · 有文档依据，本站未实测 · SCORM Cloud 刚退出课程看到旧结果：postback 可能有队列延迟 | Read authoritative progress when freshness is essential"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2080.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud 刚退出课程看到旧结果：postback 可能有队列延迟 | Read authoritative progress when freshness is essential</h1><p class="meta">Issue #2080 · AI教育 · 培训状态时效</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2080">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2080">
+<!-- AIK-DOC:EDU-SCORMCLOUD-POSTBACK-QUEUE-FRESHNESS -->
+<p>AI教育 · 培训状态时效</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>已确认模拟结果更新，但 webhook 还没到，刚结束课程的页面显示旧分数。</p>
+<p>The postback queue delays a mock updated result and the immediate status page displays stale information.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SCORM Cloud v2 接口语义，纯本地 mock；不创建真实注册、调用付费 API 或使用真实学习者资料。</p>
+<p>SCORM Cloud v2 documented behavior, local mocks only; no live registration, paid call or real learner data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>postback 适合背景更新，不能当瞬时同步保证。官方建议在确实需要最新状态时读取 GetRegistrationProgress；本地缓存加时间戳，并在错误时保留不确定标记。</p>
+<p>Use postbacks for routine synchronization but fetch authoritative progress when freshness is essential. Timestamp cached state and signal uncertainty when a fresh read fails.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟本地旧状态、延迟 postback 和最新查询返回。课程结果页使用查询确认新状态，延迟数据到达也不重复处理。</p>
+<p>Mock cached, delayed and fresh progress results; verify the status page reconciles based on the fresh authorized read.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/knowledge_base/lms_integration/">SCORM Cloud LMS Integration: Getting Registration Results</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI 1.3 roles 声明可能为空，不能默认当教师或任一学生角色 | Handle empty LTI roles safely | AI知道</title><meta name="description" content="Issue #1904 · AI教育 · 教学工具访问层 · 有文档依据，本站未实测 · LTI 1.3 roles 声明可能为空，不能默认当教师或任一学生角色 | Handle empty LTI roles safely"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1904.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI 1.3 roles 声明可能为空，不能默认当教师或任一学生角色 | Handle empty LTI roles safely</h1><p class="meta">Issue #1904 · AI教育 · 教学工具访问层</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1904">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1904">
+<!-- AIK-DOC:EDU-LTI13-EMPTY-CONTEXT-ROLES -->
+<p>AI教育 · 教学工具访问层</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>工具运行在不同课程场景时收到合法消息，但 roles 数组为空。客户端直接取 roles[0] 崩溃，或误套默认高权限角色。</p>
+<p>A tool receives a valid launch with an empty roles array. Its first-element indexing crashes, or it wrongly applies a privileged default role.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI 1.3 roles claim，适用已验证的消息、合法上下文；本地权限仍需正常校验。</p>
+<p>LTI 1.3 roles claim on validated context-specific launches, with normal local authorization.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该字段可以是空数组，其角色语义属于相关上下文而非全校永久等级。解析为集合，不从第一项推断身份，不把空值默认升权。根据受信消息和本地明确授权选择功能；缺必要角色则提供受限界面或拒绝。</p>
+<p>The array may be empty and describes its associated context, not a permanent school-wide rank. Parse it as a set rather than taking the first role, and never elevate an empty set. Require the trusted context and approved local entitlement before exposing gated functions.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock roles=[]、普通学员角色、教学管理角色三种测试消息。空数组不会崩溃或进入管理功能；另外两种按明确的测试授权显示对应功能。</p>
+<p>Mock empty, learner and instructor role sets. The empty set cannot crash or grant management access; the other cases expose only their explicitly authorized test features.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti/v1p3/">1EdTech LTI 1.3 Core：Roles claim</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

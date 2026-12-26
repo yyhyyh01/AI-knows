@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_CollectionHomogenize 单元素集合变回原子几何 | Homogenization may return an atomic geometry | AI知道</title><meta name="description" content="Issue #2859 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_CollectionHomogenize 单元素集合变回原子几何 | Homogenization may return an atomic geometry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2859.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_CollectionHomogenize 单元素集合变回原子几何 | Homogenization may return an atomic geometry</h1><p class="meta">Issue #2859 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2859">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2859">
+<!-- AIK-DOC:GEO-PGIS-009 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>清理只有一块面的集合后结果是 Polygon，而目标类型要求 MultiPolygon。</p>
+<p>Homogenizing a collection containing one polygon returns Polygon where the output expects MultiPolygon.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该函数返回最简单形式，单一原子成员可能直接返回该成员。输出类型契约要求 Multi 时在验证类型后显式 ST_Multi；仍需独立检查有效性。</p>
+<p>Homogenization returns the simplest representation and a one-element collection may become atomic. For a MULTI-type contract, validate the type and promote explicitly; validity is a separate check.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>单方形 GeometryCollection 经 homogenize 后预期 Polygon，再 ST_Multi 应为 MultiPolygon，几何范围不变。</p>
+<p>A GeometryCollection with one square should yield Polygon; wrap it as MultiPolygon and verify unchanged geometry.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_CollectionHomogenize.html">ST_CollectionHomogenize</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

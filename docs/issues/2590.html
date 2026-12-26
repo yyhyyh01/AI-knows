@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 方向箭头前后都朝同方向：marker orient 方向 / Use marker orientation appropriate to each end | AI知道</title><meta name="description" content="Issue #2590 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 方向箭头前后都朝同方向：marker orient 方向 / Use marker orientation appropriate to each end"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2590.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 方向箭头前后都朝同方向：marker orient 方向 / Use marker orientation appropriate to each end</h1><p class="meta">Issue #2590 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2590">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2590">
+<!-- AIK-DOC:AEC-SVG-015 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展示图中的两端指示箭头复用一个marker，起点和终点都指向同一侧。</p>
+<p>A two-ended decorative callout shows both arrowheads facing the same way.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按设计在起止使用合适marker。SVG2支持auto-start-reverse让起始marker与自动方向相反；需兼容性时使用明确独立起点模板并验证所用渲染器。</p>
+<p>Use the appropriate marker orientation at each endpoint; auto-start-reverse can handle the start direction, or use explicitly separate marker templates.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>水平线两端同marker，比较orient=auto与auto-start-reverse，期望第二版箭头分别向两外端；核对导出支持。</p>
+<p>Render a horizontal callout with auto then auto-start-reverse, checking both arrows face the intended outward ends.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/painting.html#MarkerElement">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

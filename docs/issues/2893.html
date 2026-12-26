@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray to_netcdf mode=&#x27;a&#x27; 并非自动追加时间记录 | Existing variables can be overwritten | AI知道</title><meta name="description" content="Issue #2893 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · xarray to_netcdf mode=&#x27;a&#x27; 并非自动追加时间记录 | Existing variables can be overwritten"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2893.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>xarray to_netcdf mode=&#x27;a&#x27; 并非自动追加时间记录 | Existing variables can be overwritten</h1><p class="meta">Issue #2893 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2893">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2893">
+<!-- AIK-DOC:GEO-XRIO-018 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>想向已存在的合成 NetCDF 增加一期，使用 mode='a' 后旧变量被覆盖或维度冲突。</p>
+<p>Trying to append one fictional time period with mode='a' overwrites an existing variable or triggers a dimension conflict.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xarray stable Dataset.to_netcdf API。</p>
+<p>xarray stable Dataset.to_netcdf API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>mode='a' 允许写入已有文件，但同名变量会覆盖，不是自动沿时间轴扩展。对小型数据先在内存构造经校验的合并对象，写不同临时文件并完整验收，再由授权流程替换。</p>
+<p>Append mode permits writing into an existing file, but existing variable names can be overwritten; it does not imply time-axis extension. For small data create a validated combined object and write a separate temporary file for review.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>初始两期数字 1、2，另有一期 3。将三期显式组合写到新临时文件，读回期数3、值1,2,3；原始文件仍两期。</p>
+<p>Combine two initial periods 1,2 with period 3 into a new file; expect all three values and keep original two-period file intact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_netcdf.html">xarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

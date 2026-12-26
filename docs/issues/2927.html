@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy 直接改 header.scales 后原有编码含义改变 | Use change_scaling to update stored values consistently | AI知道</title><meta name="description" content="Issue #2927 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy 直接改 header.scales 后原有编码含义改变 | Use change_scaling to update stored values consistently"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2927.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy 直接改 header.scales 后原有编码含义改变 | Use change_scaling to update stored values consistently</h1><p class="meta">Issue #2927 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2927">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2927">
+<!-- AIK-DOC:GEO-LAS-002 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>希望更改合成文件的编码比例而不改变逻辑数值，但只改头部后读回不一致。</p>
+<p>Changing only a fixture header scale alters interpreted values instead of just the storage encoding.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>laspy 2.5.0 official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>change_scaling 会重新计算内部原始整数并更新头部，保留解码值至舍入误差。对合成副本用该 API，检查编码/解码一致及原件完整；不能只改 metadata。</p>
+<p>change_scaling recomputes stored integers along with header values, preserving decoded values within rounding. Use this on a copy and verify both representations without mutating the original.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>人工逻辑值 4、原始 scale=1；副本 change_scaling 为0.5 后原始整数应8、解码仍4，原文件不变。</p>
+<p>Use artificial value 4 at scale 1; after change_scaling to 0.5, expect stored 8 and decoded 4, with original unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/api/laspy.lasdata.html">laspy official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

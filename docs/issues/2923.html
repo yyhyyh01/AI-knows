@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landsat ST 反复出现同位置缺测并非文件必然坏了 | Missing auxiliary emissivity can create persistent gaps | AI知道</title><meta name="description" content="Issue #2923 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Landsat ST 反复出现同位置缺测并非文件必然坏了 | Missing auxiliary emissivity can create persistent gaps"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2923.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Landsat ST 反复出现同位置缺测并非文件必然坏了 | Missing auxiliary emissivity can create persistent gaps</h1><p class="meta">Issue #2923 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2923">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2923">
+<!-- AIK-DOC:GEO-EOQA-023 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚构多期温度栅格同样有缺失区，脚本把它解释成每日下载损坏。</p>
+<p>Several fixture temperature periods share missingness and are incorrectly labeled damaged downloads.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>USGS Landsat Collection 2 产品手册；离线虚构数值与质量标志，不使用实际地点。</p>
+<p>USGS Landsat Collection 2 documentation; offline fictional values and flags only, no actual locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>USGS 记录因 ASTER GED 发射率数据缺失会产生 ST 产品数据空洞。保留官方产品限制和原生缺失，不把持续缺失自动当错误或用0补上；源完整性需另验。</p>
+<p>USGS documents temperature gaps from missing ASTER GED emissivity. Preserve native missingness and the product caveat instead of assuming corruption or filling zero; verify file integrity independently.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟三个日期数组具有同一 NoData 位置并附辅助受限标记，质量报告分类为缺失需审查而非三次文件损坏。</p>
+<p>Use three fictional time slices sharing a missing cell and a synthetic auxiliary-limitation flag; report coverage limitations separately from file integrity.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature-data-gaps-due-missing-aster-ged">USGS official Landsat documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

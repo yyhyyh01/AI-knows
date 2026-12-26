@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 SAFE 仅复制 JP2 后缺少产品元数据 | Keep the package manifest and metadata alongside raster assets | AI知道</title><meta name="description" content="Issue #2901 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 SAFE 仅复制 JP2 后缺少产品元数据 | Keep the package manifest and metadata alongside raster assets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2901.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 SAFE 仅复制 JP2 后缺少产品元数据 | Keep the package manifest and metadata alongside raster assets</h1><p class="meta">Issue #2901 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2901">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2901">
+<!-- AIK-DOC:GEO-EOQA-001 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成 SAFE 风格文件包提取出图像后，质量检查无法关联图像属于哪个产品和处理版本。</p>
+<p>Extracting image files from a fictional SAFE-style package leaves a QA reader unable to associate the files with a product and processing version.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品规范说明；仅离线虚构目录和元数据，不处理真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional folders and metadata only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SAFE 产品的产品级 XML、manifest.safe、GRANULE 及其质量材料承担互相关联的元数据职责。归档时保留原包清单和可追溯的相对路径；处理副本若只含图像，要同时有来源记录和缺失元数据提示。</p>
+<p>SAFE packages associate imagery with product XML, manifest.safe, granule and quality materials. Preserve the original package manifest and traceable relative paths; if a working copy contains only images, retain provenance and explicitly report missing metadata.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造虚拟目录 manifest、安全产品级 XML、一个无真实内容的影像占位及质量标识。分别检查完整目录和只剩占位图的目录，后者应报告元数据缺失。</p>
+<p>Use a fictional manifest, product XML, inert image placeholder and quality identifier. QA should accept the complete fixture structure and report missing metadata in the image-only copy.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

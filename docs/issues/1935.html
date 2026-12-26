@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 清掉一笔记字段后旧卡仍为空白：不会立即自动删卡 | Empty front sides affect generation, not immediate deletion | AI知道</title><meta name="description" content="Issue #1935 · AI教育 · 卡片生成 · 有文档依据，本站未实测 · Anki 清掉一笔记字段后旧卡仍为空白：不会立即自动删卡 | Empty front sides affect generation, not immediate deletion"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1935.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 清掉一笔记字段后旧卡仍为空白：不会立即自动删卡 | Empty front sides affect generation, not immediate deletion</h1><p class="meta">Issue #1935 · AI教育 · 卡片生成</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1935">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1935">
+<!-- AIK-DOC:EDU-ANKI-EMPTY-FRONT-GENERATION-RETAINED-CARDS -->
+<p>AI教育 · 卡片生成</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>生成新笔记时空字段的反向卡不会出现；后来将已有反向卡的关键字段清空，旧卡没有立刻删除，预览仍有空白卡。</p>
+<p>An empty reverse field suppresses a new reverse card. Clearing an existing reverse card's field later leaves the old blank card present.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop Card generation 的前侧条件字段，测试为独立集合可备份。</p>
+<p>Anki Desktop card generation with a front-side conditional field in a disposable backed-up collection.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分新卡生成与已经存在卡片的保护。Anki 不生成前侧为空的新卡，但不会因字段后来变空立刻丢弃旧卡。先检查笔记字段是否误改；确实需移除时由用户审阅 Empty Cards 列表后决定，避免静默丢历史。</p>
+<p>Separate initial generation from protection of existing cards. A blank front prevents new card generation, but blanking a previously valid card does not delete it immediately. Inspect the underlying field first, then use the reviewed Empty Cards workflow only if removal is intentional.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建一个可产生两卡的合成笔记与一个反向字段缺失的笔记。前者2卡、后者1卡；在副本清空前者反向字段，空卡检测应发现但不自动删除旧卡，用户核对后才处理。</p>
+<p>Create one synthetic note producing two cards and one with a blank reverse field producing one. Empty the first note's reverse field in a copy. The empty-card check finds the old blank card without silently deleting its history.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/templates/generation">Anki Manual：Card Generation and Empty Cards</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 限制函数但等效运算符仍可用 | Supported syntax restrictions span functions and operators | AI知道</title><meta name="description" content="Issue #2039 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 限制函数但等效运算符仍可用 | Supported syntax restrictions span functions and operators"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2039.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 限制函数但等效运算符仍可用 | Supported syntax restrictions span functions and operators</h1><p class="meta">Issue #2039 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2039">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2039">
+<!-- AIK-DOC:EDU-WEBWORK-CONTEXT-FUNCTION-OPERATOR-RESTRICTIONS -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自制计算练习只允许基础数值输入；作者禁用部分函数后，预览仍允许相同类型的运算符形式。</p>
+<p>Removing named functions alone fails to enforce the requested restricted numeric input syntax in a mock exercise.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects，作者控制的合成练习预览。</p>
+<p>WeBWorK PG MathObjects preview using an author-owned synthetic question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按已批准的教学格式需求选择内置受限 Context，并查看函数、运算符、括号各自定义。测试许可语法与禁止语法，避免任意禁掉必要符号。</p>
+<p>Use an appropriate predefined limited context or review its function/operator/delimiter rules together. Validate the allowed syntax instead of merely hiding function names.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>纯作者测试一个仅需成品数值的自创练习，确认普通数值可以解析，而不允许的运算表达形式由 parser 拒绝；不涉及学生真实测验。</p>
+<p>Preview an original number-only item; plain numbers parse, and disallowed operations fail according to the intended format.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/pod/doc/MathObjectsAnswerCheckers.html">WeBWorK MathObjects Answer Checkers: The Context and Answer Checkers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

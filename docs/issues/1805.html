@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 解锁并保存活动完成条件，手动打勾记录不会自动回来 | Moodle completion condition changes reset manual history | AI知道</title><meta name="description" content="Issue #1805 · AI教育 · 活动进度 · 有文档依据，本站未实测 · Moodle 解锁并保存活动完成条件，手动打勾记录不会自动回来 | Moodle completion condition changes reset manual history"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1805.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 解锁并保存活动完成条件，手动打勾记录不会自动回来 | Moodle completion condition changes reset manual history</h1><p class="meta">Issue #1805 · AI教育 · 活动进度</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1805">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1805">
+<!-- AIK-DOC:EDU-MOODLE-COMPLETION-UNLOCK-MANUAL-HISTORY -->
+<p>AI教育 · 活动进度</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>已有人打勾完成的活动，老师解锁并保存新条件后，进度表变了；手动完成项没有像可重新计算的条件那样恢复。</p>
+<p>After a teacher unlocks and saves new conditions on an activity with completions, the progress report changes. Manual check-offs do not return like conditions the platform can recalculate.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3，课程已启用完成跟踪，活动有既存完成记录，且允许编辑完成条件。</p>
+<p>Moodle LMS 5.3 with course completion tracking enabled, existing activity completions, and permission to edit the conditions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>不要把解锁保存当作只改后续规则。保存会清除该活动的完成信息，只在可行时重算；手动完成没有证据供重算。先在合成副本验证影响；已开课要保留记录时，优先考虑保留原活动并设计新活动，或由课程负责人批准迁移方案，而不是直接改生产记录。</p>
+<p>Unlock-and-save is not prospective only. It clears activity completion data and recalculates it where possible; manual check-offs cannot be recalculated. Validate in a synthetic copy first. If live history must be preserved, prefer keeping the old activity and adding a replacement, or obtain the course owner's approved migration plan.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒让合成学生手动标完活动。以另一未编辑活动的勾选为控制，解锁并保存被测活动的完成设置，确认它的原手动完成状态不会被自动重建，控制不变。正式环境不执行本对照。</p>
+<p>Have a test learner mark an activity complete. Keep another checked-off activity untouched as a control. Unlock and save the test activity's completion settings; the prior manual state should not be rebuilt automatically, while the control is unchanged. Never run this experiment on a live course.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/activity_completion_settings">Moodle 5.3 Activity completion settings：locked completion options</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

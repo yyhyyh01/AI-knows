@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 L2A 20m 文件夹找不到 B8 | Do not alias B8A to B8 in a band manifest | AI知道</title><meta name="description" content="Issue #2905 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 L2A 20m 文件夹找不到 B8 | Do not alias B8A to B8 in a band manifest"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2905.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 L2A 20m 文件夹找不到 B8 | Do not alias B8A to B8 in a band manifest</h1><p class="meta">Issue #2905 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2905">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2905">
+<!-- AIK-DOC:GEO-EOQA-005 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚构文件清单要求 20m 目录同时存在 B8 与 B8A，却发现缺 B8。</p>
+<p>A fixture manifest expects B8 and B8A in the 20m folder but cannot find B8.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>产品文档说明 20m L2A 目录有 B8A 而省略 B8。按波段名和分辨率建立不同资产字段，缺少预期资产时报告，不将 B8A 偷换成 B8。</p>
+<p>The L2A 20m product folder contains B8A but omits B8. Inventory assets by exact band and resolution, and report missing expectations rather than silently substituting B8A.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 manifest 含 R20m/B8A、R10m/B8；验证 R20m/B8 不存在应按产品规范标记，不发生错误别名。</p>
+<p>Use placeholders R20m/B8A and R10m/B8; verify the missing R20m/B8 is handled under the format contract without an alias.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

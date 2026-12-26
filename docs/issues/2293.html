@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo replenishment order multiple can exceed configured maximum / 整箱补货向上取整突破Max | AI知道</title><meta name="description" content="Issue #2293 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo replenishment order multiple can exceed configured maximum / 整箱补货向上取整突破Max"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2293.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo replenishment order multiple can exceed configured maximum / 整箱补货向上取整突破Max</h1><p class="meta">Issue #2293 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2293">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2293">
+<!-- AIK-DOC:ECOM-ODOO-018 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>规则 Max=25、预计库存4、采购倍数6，程序把补货目标当绝不会超过25，报28异常。</p>
+<p>A rule has Max=25, forecast 4 and order multiple six. A client expects max never exceeded and flags resulting stock 28.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Odoo 补货倍数可向上取整到能达到或略超过 Max 的最近倍数。区分逻辑目标、实际批量增量和预测库存，不为了强制 Max 直接截断采购包装约束。只计算合成计划，不执行买入。</p>
+<p>A replenishment multiple rounds upward to the nearest multiple meeting or slightly exceeding Max. Distinguish target, rounded replenishment and resulting forecast; do not silently break package multiples by clipping to Max. Calculate plans offline without ordering.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 Max25、预测4，差21，倍数6，预期补24、得到28。保留舍入原因，实际采购量待授权。</p>
+<p>Mock Max 25, forecast 4, deficit 21, multiple six. Proposed quantity 24 and resulting 28, with rounding disclosed; no actual purchase.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html">Quantity multiple rule</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell schema validation checks formal data rules, not physical engineering safety / IFC校验通过不等于施工验收 | AI知道</title><meta name="description" content="Issue #2425 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell schema validation checks formal data rules, not physical engineering safety / IFC校验通过不等于施工验收"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2425.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell schema validation checks formal data rules, not physical engineering safety / IFC校验通过不等于施工验收</h1><p class="meta">Issue #2425 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2425">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2425">
+<!-- AIK-DOC:AEC-IFC-025 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>装饰家具IFC结构校验无报错，导出助手随即将整个模型标记为满足建筑工程验收。</p>
+<p>A decorative-furniture IFC passes structural schema validation, and an exporter incorrectly labels it as construction-approved.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>IfcOpenShell validation 检查实体/属性、数据类型、基数和适用规则等 schema层面。记录具体校验版本、模式和结果；格式有效性不表示真实尺寸、业务要求、建筑规范、承载或施工安全已经审核。面向工程验收应由合格专业人员使用独立依据，本案例仅文件格式验证。</p>
+<p>IfcOpenShell validation checks schema-level entities, attributes, types, cardinality and rules. Record validator version/mode/outcome. Formal format validity is not verification of actual dimensions, user requirements, codes, structural capacity or construction safety; those require appropriately qualified independent review.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成合法 IFC家具交换文件通过schema测试时只标格式通过；缺必填字段的夹具列错误。不产生任何施工合格证明。</p>
+<p>If a mock furniture exchange file passes schema validation, label format-valid only. Report missing required attribute in an invalid fixture; issue no construction approval.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/ifcopenshell-python/validation.html">IFC validation scope</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas 空间连接后同一地块出现多行 | Spatial join is not one row per left feature | AI知道</title><meta name="description" content="Issue #2776 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas 空间连接后同一地块出现多行 | Spatial join is not one row per left feature"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2776.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas 空间连接后同一地块出现多行 | Spatial join is not one row per left feature</h1><p class="meta">Issue #2776 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2776">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2776">
+<!-- AIK-DOC:GEO-GPD-001 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>对一块合成样区连接两张重叠的分类面后，统计表里的原始样区 ID 被重复。</p>
+<p>A fictional plot appears twice after joining to two overlapping classification polygons.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API，sjoin 进行多对多空间匹配。</p>
+<p>GeoPandas 1.2.1 API with sjoin and a many-to-many spatial match.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>空间连接返回符合谓词的匹配关系，不负责选唯一分类。保留原样区稳定 ID，先计算每个 ID 的匹配数，明确规则后才聚合或保留多行；不要无条件 drop_duplicates。</p>
+<p>A spatial join represents matching pairs, rather than picking one classification. Retain a stable source ID, count matches and apply an explicit aggregation or multi-match rule instead of blindly dropping duplicates.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一个点位于两个重叠方形内，两个分类 ID 分别为 A、B。连接后检查同一源 ID 有两个匹配；多值聚合应保留 A、B。</p>
+<p>Put one point inside two overlapping squares with labels A and B. Expect two matching rows for its source ID; a multivalue aggregation should retain both labels.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin.html">GeoPandas spatial join</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

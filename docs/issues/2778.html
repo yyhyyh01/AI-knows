@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas 空间匹配混入不同调查批次的样区 | sjoin on_attribute adds an equality restriction | AI知道</title><meta name="description" content="Issue #2778 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas 空间匹配混入不同调查批次的样区 | sjoin on_attribute adds an equality restriction"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2778.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas 空间匹配混入不同调查批次的样区 | sjoin on_attribute adds an equality restriction</h1><p class="meta">Issue #2778 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2778">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2778">
+<!-- AIK-DOC:GEO-GPD-003 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两张同位置但年份代号不同的合成分类图层被交叉配对。</p>
+<p>Two fictional classification layers at the same location but with different year labels become cross-paired.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>空间谓词本身不比较普通字段。版本支持时使用 on_attribute='survey_batch'，两表均需有该字段；不支持时先按相同批次分组再连接。</p>
+<p>Spatial predicates alone ignore attribute values. Where supported, use on_attribute='survey_batch' with the column present in both inputs, or group by batch before joining.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>点与位置相同的两个面分别标 A、B，左点标 A。默认连接可出现两匹配，附加字段限制仅保留 A。</p>
+<p>Match an A-labeled point to coincident A and B polygons; assert the additional attribute restriction retains A only.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin.html">geopandas.sjoin</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

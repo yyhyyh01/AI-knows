@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Microsoft Graph 教学作业增量首屏成功，但保存了 nextLink 当下次检查点 | Commit assignment deltaLink only after traversal | AI知道</title><meta name="description" content="Issue #1844 · AI教育 · 课程数据增量同步 · 有文档依据，本站未实测 · Microsoft Graph 教学作业增量首屏成功，但保存了 nextLink 当下次检查点 | Commit assignment deltaLink only after traversal"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1844.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Microsoft Graph 教学作业增量首屏成功，但保存了 nextLink 当下次检查点 | Commit assignment deltaLink only after traversal</h1><p class="meta">Issue #1844 · AI教育 · 课程数据增量同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1844">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1844">
+<!-- AIK-DOC:EDU-MSGRAPH-ASSIGNMENT-DELTA-NEXT-VS-DELTA-LINK -->
+<p>AI教育 · 课程数据增量同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步器每次调 assignments/delta 打一页就保存下一次 token 结束。遇到分页更新时，有些变更长期未纳入，断点恢复也可能跳过一页。</p>
+<p>An assignment delta sync processes just one response and saves its next token as though the cycle completed. Paginated changes are repeatedly missed or skipped on restart.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph Education v1.0 educationAssignment delta API；初始或后续增量查询返回 OData 链接。</p>
+<p>Microsoft Graph Education v1.0 assignment delta API with OData links in initial or subsequent change rounds.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p><code>@odata.nextLink</code> 表示本轮还有响应页；跟完并成功提交应用侧变更后才持久化终止响应的 <code>@odata.deltaLink</code>，用于下轮增量。未读完可以保存本轮恢复游标但不能标为完整快照；幂等合并同一作业 ID。</p>
+<p><code>@odata.nextLink</code> means the current round has more pages. Follow it, and commit the terminal <code>@odata.deltaLink</code> for later rounds only after successfully persisting the changes. A mid-round resume cursor may be saved separately, but isn't a completed snapshot. Upsert changes by assignment identity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟第1、2页各有 nextLink，末页 deltaLink；应用三页后提交一个终止检查点。第二页失败时不覆盖上轮 deltaLink，恢复后不漏且不重复应用记录。</p>
+<p>Mock two pages carrying nextLink and a terminal response with deltaLink. Apply all three before committing the terminal checkpoint. A failure on page two must leave the last completed deltaLink intact; resumed processing should neither omit nor duplicate records.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/educationassignment-delta?view=graph-rest-1.0">Microsoft Graph：educationAssignment delta</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

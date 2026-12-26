@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads GAQL segmented all-zero rows are omitted / 明细无行不应填成已测零指标 | AI知道</title><meta name="description" content="Issue #2317 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads GAQL segmented all-zero rows are omitted / 明细无行不应填成已测零指标"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2317.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads GAQL segmented all-zero rows are omitted / 明细无行不应填成已测零指标</h1><p class="meta">Issue #2317 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2317">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2317">
+<!-- AIK-DOC:ECOM-ADS-017 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>广告商品聚合按日期分组后，某日没返回行；导入程序自行补全0并声称 API明确返回零。</p>
+<p>A date-segmented aggregate omits a day, and the importer fills all measures with zero claiming they were explicitly returned.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>当选定指标全为零时，分段报表可能省略行；缺行本身也不能排除其他原因，如范围不覆盖或权限/保留条件。区分返回的数值0与无记录状态，展示已知查询范围和完整性。不得通过分拆推断受保护指标。</p>
+<p>Segmented reports exclude rows when all selected metrics are zero; absent records can also have other causes, such as scope or retention. Distinguish explicit zero from missing, retaining query coverage and completeness. Never reconstruct suppressed metrics.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟A日有明确 clicks0/impressions2，B日无返回，显示A=0点击、B=无记录，而不是给B宣称实测零。</p>
+<p>Mock A with clicks 0/impressions 2 and B absent. Display A's reported zero separately from B's unreported status.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/reporting/zero-metrics">Zero metrics behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

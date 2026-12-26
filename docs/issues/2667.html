@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCF API 3.0 大量例外列表拖慢审阅读取：使用较短的可见性集合 / Choose the smaller visibility exception set | AI知道</title><meta name="description" content="Issue #2667 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · BCF API 3.0 大量例外列表拖慢审阅读取：使用较短的可见性集合 / Choose the smaller visibility exception set"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2667.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>BCF API 3.0 大量例外列表拖慢审阅读取：使用较短的可见性集合 / Choose the smaller visibility exception set</h1><p class="meta">Issue #2667 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2667">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2667">
+<!-- AIK-DOC:AEC-BIM-017 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>项目几乎所有装饰物都可见，却把每个可见项全部列成例外，回放慢。</p>
+<p>A viewpoint enumerates thousands of visible objects even though only a few are hidden.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BCF API 3.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>BCF API 3.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按BCF建议比较可见与隐藏集合规模，选择较短者为exceptions并设置合适默认可见性；超过大列表阈值向用户显示范围确认。不能省略实体来改变真实选择。</p>
+<p>Choose the shorter equivalent exception representation and preserve the exact intended visible set.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成100项，隐藏2项，把可见98项改为default=true、exceptions=2，验证逻辑可见集合相同。</p>
+<p>Compare both encodings of a 100-prop fixture with two hidden objects; expect equivalent visibility with the shorter exception list.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/BCF-API/blob/release_3_0/README.md#35212-visibility">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

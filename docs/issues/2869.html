@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_NDims 三维坐标不一定有高度 Z | A measured XYM geometry also has three ordinates | AI知道</title><meta name="description" content="Issue #2869 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_NDims 三维坐标不一定有高度 Z | A measured XYM geometry also has three ordinates"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2869.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_NDims 三维坐标不一定有高度 Z | A measured XYM geometry also has three ordinates</h1><p class="meta">Issue #2869 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2869">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2869">
+<!-- AIK-DOC:GEO-PGIS-019 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>根据 ST_NDims=3 把第三维当高度，合成 XYM 数据语义错了。</p>
+<p>A three-ordinate XYM fixture is incorrectly interpreted as having elevation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ST_NDims=3 可为 XYZ 或 XYM，不能单独区分。明确几何维度契约，按点类型读 M/Z，并为缺失对应维度准备不同处理。</p>
+<p>A coordinate dimension of three can mean XYZ or XYM. Use an explicit geometry dimensionality contract and the appropriate M/Z accessor, handling absent ordinates distinctly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>比较 POINT Z (1 2 3) 和 POINT M (1 2 9)，两者 ST_NDims=3，M 仅后者为 9。</p>
+<p>Compare POINT Z (1 2 3) and POINT M (1 2 9); both have three ordinates, but only the latter has M=9.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_NDims.html">ST_NDims</a></li>
+<li><a href="https://postgis.net/docs/ST_M.html">ST_M</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

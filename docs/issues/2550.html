@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grasshopper 空或负数路径进入树：检查 GH_Path.Valid / Reject invalid path construction | AI知道</title><meta name="description" content="Issue #2550 · AI建筑与设计 · 数字设计与曲线几何 · 有文档依据，本站未实测 · Grasshopper 空或负数路径进入树：检查 GH_Path.Valid / Reject invalid path construction"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2550.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Grasshopper 空或负数路径进入树：检查 GH_Path.Valid / Reject invalid path construction</h1><p class="meta">Issue #2550 · AI建筑与设计 · 数字设计与曲线几何</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2550">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2550">
+<!-- AIK-DOC:AEC-RHINO-025 -->
+<p>AI建筑与设计 · 数字设计与曲线几何 / Digital design and curve geometry</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>从房间编号生成路径时，未分配编号的-1或空数组被传入结构，后续排序/查找异常。</p>
+<p>Unassigned room IDs produce negative or zero-length paths and break later tree operations.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Grasshopper 1 SDK 官方 API；版本以安装环境为准，合成装饰模型，非施工或安全判断。</p>
+<p>Grasshopper 1 SDK official API; verify installed version, synthetic decorative models only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>构造前检查业务编号及维度，使用 GH_Path.Valid 核对，不用负值作为路径哨兵；无法映射的记录单独报告。</p>
+<p>Validate path dimensions and nonnegative indices before insertion; isolate unmapped records rather than encoding them as invalid paths.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>对{0;3}、{-1}及空路径读取 Valid，预期仅第一有效；失败项保留在错误清单而不加入树。</p>
+<p>Check valid {0;3}, negative {-1} and empty fixtures; only valid path enters the tree.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.rhino3d.com/api/gh1/type/grasshopper.kernel.data.gh-path/">McNeel official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

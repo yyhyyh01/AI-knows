@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCF API 3.0 正交审阅放大倍率解释反了：view_to_world_scale / Orthogonal scale describes full vertical span | AI知道</title><meta name="description" content="Issue #2670 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · BCF API 3.0 正交审阅放大倍率解释反了：view_to_world_scale / Orthogonal scale describes full vertical span"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2670.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>BCF API 3.0 正交审阅放大倍率解释反了：view_to_world_scale / Orthogonal scale describes full vertical span</h1><p class="meta">Issue #2670 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2670">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2670">
+<!-- AIK-DOC:AEC-BIM-020 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>接收软件把正交相机世界高度值当比例倍率或半高，构图变两倍。</p>
+<p>An orthogonal review viewport interprets the vertical world span as a magnification factor or half-span.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BCF API 3.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>BCF API 3.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按BCF字段view_to_world_scale的整个竖直尺度语义和宽高比复原显示范围；不将其当透视FOV。用各工具定义转换。</p>
+<p>Restore the complete vertical world-scale and the view aspect ratio rather than interpreting the orthographic field as a perspective angle.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成正交高度10与宽高比2，应展示20宽、10高，核对预览边界。</p>
+<p>Use a synthetic orthographic view with vertical span 10 and aspect 2; expect a 20-by-10 visual window.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/BCF-API/blob/release_3_0/README.md#3523-orthogonal-camera">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

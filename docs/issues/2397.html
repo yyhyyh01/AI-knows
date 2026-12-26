@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify collection.filters may be empty for more than 5000 products / 超大集合不要把空filters误判店铺设置清空 | AI知道</title><meta name="description" content="Issue #2397 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify collection.filters may be empty for more than 5000 products / 超大集合不要把空filters误判店铺设置清空"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2397.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify collection.filters may be empty for more than 5000 products / 超大集合不要把空filters误判店铺设置清空</h1><p class="meta">Issue #2397 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2397">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2397">
+<!-- AIK-DOC:ECOM-THEME-022 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>大集合 <code>collection.filters</code> 返回空，而小集合正常，主题报过滤器配置被删除。</p>
+<p>A very large collection returns empty collection.filters while smaller collections show filters; the theme reports removed configuration.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Liquid collection 文档明确超过5000商品时 filters 为空。先核查真实集合规模与支持限制，显示符合实际的搜索/浏览替代方案或在商家批准下整理分类，不伪造过滤器值或宣称设置丢失。</p>
+<p>The documented collection.filters field is empty for collections over 5,000 products. Check actual size and limitations; offer truthful browsing/search alternatives or authorized taxonomy revisions, without fabricating filter values or claiming configuration deletion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟集合5001项、filters=[]，显示过滤不可用原因；合成小集合有真实filters时正常渲染。</p>
+<p>Mock 5,001-item collection with no filters, explain limitation; a small fixture with provided filters renders them.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/liquid/objects/collection">Collection filters limitation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

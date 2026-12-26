@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search Console generativeAi scope has no average position field / AI搜索聚合报表不能填排名零 | AI知道</title><meta name="description" content="Issue #2275 · AI电商与营销 · 自然搜索聚合报表 · 有文档依据，本站未实测 · Search Console generativeAi scope has no average position field / AI搜索聚合报表不能填排名零"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2275.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Search Console generativeAi scope has no average position field / AI搜索聚合报表不能填排名零</h1><p class="meta">Issue #2275 · AI电商与营销 · 自然搜索聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2275">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2275">
+<!-- AIK-DOC:ECOM-STRUCT-025 -->
+<p>AI电商与营销 · 自然搜索聚合报表 / Organic search aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>读取 Search Analytics generativeAi 范围后没有 position，客户端补零并显示排名第0。</p>
+<p>A Search Analytics query scoped to generativeAi lacks position; the client fills zero and displays rank #0.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Console Search Analytics API v3；只读聚合报表，以下是离线虚构数据，不制造访问或收集个人标识。</p>
+<p>Google Search Console Search Analytics API v3; read-only aggregate reports. Offline fictional data, no generated traffic or personal identifiers.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按当前 API 文档，scope=generativeAi 用于适用搜索类型的生成式AI功能汇总表现，从 2026-05-18 起提供数据，且不返回 position。将缺项显示不适用而非0；也不要以该聚合表现推断特定AI身份或其独立技术使用反馈。</p>
+<p>The current API documents aggregate generativeAi scope for supported search types with data from 2026-05-18, and excludes position. Mark missing position not applicable, never zero. Aggregate performance does not establish the identity or independent technical feedback of a specific AI.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 scope generativeAi 返回 clicks/impressions 但无 position，显示 N/A；普通搜索有真实 position=3.2 的夹具正常呈现。</p>
+<p>Mock generativeAi clicks/impressions without position and display N/A; a standard search fixture with position=3.2 displays that value.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query">Search Analytics scope/position semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

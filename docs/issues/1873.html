@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brightspace 作业已经设置截止，日历里却没有事件 | DisplayInCalendar controls calendar entry | AI知道</title><meta name="description" content="Issue #1873 · AI教育 · 作业日历与提醒 · 有文档依据，本站未实测 · Brightspace 作业已经设置截止，日历里却没有事件 | DisplayInCalendar controls calendar entry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1873.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Brightspace 作业已经设置截止，日历里却没有事件 | DisplayInCalendar controls calendar entry</h1><p class="meta">Issue #1873 · AI教育 · 作业日历与提醒</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1873">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1873">
+<!-- AIK-DOC:EDU-BRIGHTSPACE-DROPBOX-DISPLAY-CALENDAR-DATE-PRIORITY -->
+<p>AI教育 · 作业日历与提醒</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>配置好的作业含到期日，课程日历却没对应事件；或没有 due date 而日历上的日期来自结束时间。</p>
+<p>A configured assignment has a due date but its calendar entry is absent. Alternatively, the calendar entry displays the end date when due date is missing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Brightspace LE Dropbox folder，教学项目有 StartDate、EndDate 或 DueDate，官方 DisplayInCalendar 属性可用。</p>
+<p>Brightspace LE Dropbox folder with start, end or due date and the documented calendar-display property.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该属性默认 false；允许在日历展示时服务按 due→end→start 的优先级选日期，而且至少要有一个日期。只为课程负责人已授权的作业设置展示，报告区分课堂截止与日历回退日期，不创建重复人工日历事件。</p>
+<p>The calendar flag defaults off. When on, the service chooses due, then end, then start, and needs at least one date. Enable it only as approved, and label calendar fallback dates separately from actual deadlines rather than creating duplicate manual events.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成四例：展示关且有 due、开启且三种日期都有、开启且无 due、开启却三种均空。预期分别无事件、取 due、取 end（若有）、预检阻断；仅做模拟。</p>
+<p>Mock four cases: flag off with due, on with all three dates, on without due, and on with all dates absent. Expect no event, due selected, end selected when present, and invalid preflight respectively.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.valence.desire2learn.com/res/dropbox.html">Brightspace Developer Platform：Dropbox folder, DisplayInCalendar and date priority</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

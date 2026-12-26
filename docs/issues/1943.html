@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPUB 旁白在播放但高亮错误章节：Media Overlay 文本锚点和音频片段不一致 | Match SMIL text targets and audio clip offsets | AI知道</title><meta name="description" content="Issue #1943 · AI教育 · 有声电子教材同步 · 有文档依据，本站未实测 · EPUB 旁白在播放但高亮错误章节：Media Overlay 文本锚点和音频片段不一致 | Match SMIL text targets and audio clip offsets"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1943.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>EPUB 旁白在播放但高亮错误章节：Media Overlay 文本锚点和音频片段不一致 | Match SMIL text targets and audio clip offsets</h1><p class="meta">Issue #1943 · AI教育 · 有声电子教材同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1943">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1943">
+<!-- AIK-DOC:EDU-EPUB33-SMIL-TEXT-ANCHOR-MEDIA-OVERLAY -->
+<p>AI教育 · 有声电子教材同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自录教学音频与两段自编教材配套，阅读器播放正常但高亮始终指向上一段；打包器错用了 SMIL 文本 fragment ID。</p>
+<p>An original narrated lesson plays its audio, but the reader highlights the previous paragraph because the SMIL text fragment ID points to the wrong range.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>EPUB 3.3 Media Overlays，自己录制或合成的无版权音频，SMIL <code>par</code> 中 text/audio 引用。</p>
+<p>EPUB 3.3 media overlays with original narration or synthetic nonmusic sound, using text and audio references in SMIL par elements.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>逐段对账 text.src 指向实际 XHTML 片段、audio.src 对应授权音频、clipBegin/clipEnd 表示正确偏移。检查锚点存在及各教学段落顺序，不能只凭音频可播放宣布文字同步完成。</p>
+<p>Reconcile each text reference with the correct XHTML fragment and each audio reference with its approved file and offsets. Validate targets and lesson sequence; playable audio alone is not evidence of synchronized text.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两句短句 A/B，分别配置两个自录片段 0–1秒、1–2秒。阅读时第一段高亮 A，第二段 B；将第二段锚点故意改为 A 的负例应被同步检测发现。</p>
+<p>Use two original short phrases A/B with own narration intervals 0–1 and 1–2 seconds. Verify the matching highlights in sequence; a deliberately wrong second anchor should be caught.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/epub-33/">W3C EPUB 3.3：Media overlay structure and text/audio elements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

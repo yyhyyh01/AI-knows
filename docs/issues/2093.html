@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blackboard Original 转 Ultra 后深层文件夹内容上移 | Course nesting is flattened in Ultra conversion | AI知道</title><meta name="description" content="Issue #2093 · AI教育 · LMS 旧课程迁移 · 有文档依据，本站未实测 · Blackboard Original 转 Ultra 后深层文件夹内容上移 | Course nesting is flattened in Ultra conversion"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2093.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Blackboard Original 转 Ultra 后深层文件夹内容上移 | Course nesting is flattened in Ultra conversion</h1><p class="meta">Issue #2093 · AI教育 · LMS 旧课程迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2093">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2093">
+<!-- AIK-DOC:EDU-BLACKBOARD-ORIGINAL-TO-ULTRA-NESTING-FLATTEN -->
+<p>AI教育 · LMS 旧课程迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧版课程深层目录转换后若干章节出现在更高层，迁移人员误判为内容被删。</p>
+<p>Deeply nested Original course items appear at different levels after conversion rather than their original locations.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Blackboard LMS Ultra Course View（2026版官方文档），授权沙盒与虚拟内容。</p>
+<p>Blackboard LMS Ultra Course View as documented in 2026, using authorized sandbox content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Ultra 有机构配置的层级上限，转换会重排超深项目。核目标层级策略与转换报告，再依据批准目录设计建立导航；不按旧路径直接计算遗失数量。</p>
+<p>Ultra limits nesting depth by institutional configuration and may relocate deeper content. Reconcile item identities and the conversion report before judging loss.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>制作一个多层虚拟目录链，目标机构限制较少层级，核文档所述扁平化将对象移动至支持位置，标题与内容清单可核对。</p>
+<p>Use a synthetic deep hierarchy and a mock target depth limit. Verify relocated content identities and actual navigable paths separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.anthology.com/blackboard/instructor/en/course-and-content-management/reuse-content/copy-content-from-other-courses/copy-from-the-original-course-view.html">Blackboard Copy from Original Course View</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

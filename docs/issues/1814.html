@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 同一个人有两条选课记录，按 user_id 去重漏掉班级 | Canvas enrollment identity is not the user ID | AI知道</title><meta name="description" content="Issue #1814 · AI教育 · 名单与课程数据 · 有文档依据，本站未实测 · Canvas 同一个人有两条选课记录，按 user_id 去重漏掉班级 | Canvas enrollment identity is not the user ID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1814.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas 同一个人有两条选课记录，按 user_id 去重漏掉班级 | Canvas enrollment identity is not the user ID</h1><p class="meta">Issue #1814 · AI教育 · 名单与课程数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1814">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1814">
+<!-- AIK-DOC:EDU-CANVAS-ENROLLMENTS-USER-IS-NOT-ROW-KEY -->
+<p>AI教育 · 名单与课程数据</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一个学生参加同一门课的两个 section，课程总人数对了，班级名单却漏掉一个；导入器按 <code>user_id</code> 保留最后一行。</p>
+<p>A learner belongs to two sections of the same Canvas course. The course headcount is right but one section misses the learner because the importer keeps only the last row per <code>user_id</code>.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS REST Enrollments API；需要同时生成全课程去重人数和分 section 名单。</p>
+<p>Canvas LMS REST Enrollments API, producing both a distinct course headcount and per-section rosters.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>原始选课表以 enrollment <code>id</code> 为键，保留 <code>user_id</code>、<code>course_section_id</code>、角色和状态；同一用户多条选课是允许的。课程级人数在所需角色与状态过滤之后才按人去重，班级指标按各 section 独立。需要仅 Active 时显式指定过滤，不借用调用身份的默认行为。</p>
+<p>Key the raw enrollment table by enrollment <code>id</code>, retaining <code>user_id</code>, <code>course_section_id</code>, role and state. A user can legitimately have multiple enrollments. Deduplicate people only after the relevant role and state filters for the course aggregate; generate each section independently. Request the intended active-state filter explicitly instead of using caller-dependent defaults.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成三个 enrollment：甲在 A、B 两班都是学生，乙只在 B。原始行数 3，全课程不同学生数 2，A/B 班分别 1/2；另给一个非学生角色作负对照。所有样本用虚拟 ID。</p>
+<p>Create three synthetic enrollments: X is a student in A and B, and Y only in B. Expect three rows, two distinct course learners, and A/B counts of one and two. Add a non-student role as a negative control and use synthetic IDs throughout.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/resources/enrollments">Canvas REST API：List enrollments and enrollment fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

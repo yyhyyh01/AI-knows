@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CadQuery 圆滑设计出网格变成棱角：线性/角度离散容差 / Mesh export accuracy differs from parametric source | AI知道</title><meta name="description" content="Issue #2647 · AI建筑与设计 · 参数化装饰设计 · 有文档依据，本站未实测 · CadQuery 圆滑设计出网格变成棱角：线性/角度离散容差 / Mesh export accuracy differs from parametric source"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2647.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>CadQuery 圆滑设计出网格变成棱角：线性/角度离散容差 / Mesh export accuracy differs from parametric source</h1><p class="meta">Issue #2647 · AI建筑与设计 · 参数化装饰设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2647">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2647">
+<!-- AIK-DOC:AEC-CQ-022 -->
+<p>AI建筑与设计 · 参数化装饰设计 / Parametric decorative modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>圆形展示模型在CAD界面平滑，但网格输出轮廓明显分段。</p>
+<p>A smooth source decoration appears faceted in its visualization mesh.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>CadQuery 官方 latest API；核实实际安装版本及OCCT版本，只测试无功能合成装饰设计。</p>
+<p>CadQuery official API; confirm installed CadQuery/OCCT version, synthetic decorative visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>细分受线性和角度偏差参数影响，按画面允许误差选择并检查网格大小；不要用极小值无限增加文件体积。仅用于视觉显示。</p>
+<p>Tune linear and angular meshing deflection for the visual requirement and measure file complexity alongside appearance.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成圆球以两套tolerance/angularTolerance输出显示网格，读取三角数量和轮廓误差；报告实际测量，不预报性能倍数。</p>
+<p>Export a synthetic sphere with two deflection settings and measure triangle count and sampled outline error.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cadquery.readthedocs.io/en/latest/importexport.html#exporting-tjs">CadQuery official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

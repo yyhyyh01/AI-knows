@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 模块有内容，API 却没返回 items 字段 | Canvas module inline items may be omitted | AI知道</title><meta name="description" content="Issue #1816 · AI教育 · 课程结构导出 · 有文档依据，本站未实测 · Canvas 模块有内容，API 却没返回 items 字段 | Canvas module inline items may be omitted"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1816.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas 模块有内容，API 却没返回 items 字段 | Canvas module inline items may be omitted</h1><p class="meta">Issue #1816 · AI教育 · 课程结构导出</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1816">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1816">
+<!-- AIK-DOC:EDU-CANVAS-MODULES-INCLUDE-ITEMS-OMITTED -->
+<p>AI教育 · 课程结构导出</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导出课程结构时，小模块的条目齐全，大模块标题存在但程序写成空模块；检查发现有 <code>items_count</code>，却没有 <code>items</code> 键。</p>
+<p>Small modules export correctly but a large one appears empty despite having a title and <code>items_count</code>. Its response has no <code>items</code> key.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS REST API List Modules，调用带 <code>include[]=items</code> 的模块列表。</p>
+<p>Canvas LMS REST API List Modules with <code>include[]=items</code>.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p><code>include[]=items</code> 只请求尽可能内联，并不是完整性承诺。区分“键缺失”和“空数组”；缺失时调用该模块的 List Module Items 并读完分页。把抓取失败与确实无条目分开输出；若需要锁定详情，按官方参数另行验证。</p>
+<p><code>include[]=items</code> requests inline items when practical; it is not a completeness guarantee. Distinguish an absent key from an empty array. For omitted items, call List Module Items for that module and follow all pages. Keep failed retrieval separate from a confirmed empty module; verify the documented parameters separately if lock details are needed.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟甲 <code>items: []</code> 且计数为 0、乙 <code>items_count: 3</code> 但没有 <code>items</code>。给乙的独立列表两页 2+1 条，预期报告甲 0、乙 3；让乙补查失败时应标未取齐，而不是写 0。</p>
+<p>Mock module A with <code>items: []</code> and count 0, and B with <code>items_count: 3</code> but no <code>items</code> key. Return two fallback pages with 2+1 items. Expect A=0 and B=3. If B's fallback fails, report incomplete instead of zero.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/resources/modules">Canvas REST API：Modules、include[] 与 List Module Items</a></li>
+<li><a href="https://developerdocs.instructure.com/services/canvas/basics/file.pagination">Canvas REST API：Pagination</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

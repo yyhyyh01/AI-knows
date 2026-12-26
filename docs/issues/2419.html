@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell unassign_type does not automatically drop mapped representations / 解除家具类型关联后旧网格仍在 | AI知道</title><meta name="description" content="Issue #2419 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell unassign_type does not automatically drop mapped representations / 解除家具类型关联后旧网格仍在"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2419.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell unassign_type does not automatically drop mapped representations / 解除家具类型关联后旧网格仍在</h1><p class="meta">Issue #2419 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2419">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2419">
+<!-- AIK-DOC:AEC-IFC-019 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>解绑某展品类型后，应用期待关联类型网格和材质同时清除，然而原映射仍保留。</p>
+<p>After unassigning an exhibition item's type, a client expects its previous mapped geometry and material usage to disappear, but they remain.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方类型API说明 unassign_type 不会自动删除此前关联的 mapped representations/material usages。将解除类型关系与表示/材质清理分别核查，若需要移除必须确认对象用途和共享引用，禁止直接删共享表示。</p>
+<p>The type API states unassign_type does not automatically remove earlier mapped representations or material usages. Audit the relation removal and retained representation/material separately; any cleanup requires checking legitimate usage/shared references.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成家具解绑类型后，检查关系为空而映射仍存在，报告两种状态；不把仍有几何当解绑失败。</p>
+<p>Mock furniture with its type link removed but representation preserved. Report both states; retained geometry alone is not proof unassignment failed.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/type/index.html">Type operations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

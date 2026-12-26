@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce REST like filter percent wildcard must be URL encoded / 模糊商品搜索百分号未转义 | AI知道</title><meta name="description" content="Issue #2347 · AI电商与营销 · 商品目录接口 · 有文档依据，本站未实测 · Adobe Commerce REST like filter percent wildcard must be URL encoded / 模糊商品搜索百分号未转义"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2347.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce REST like filter percent wildcard must be URL encoded / 模糊商品搜索百分号未转义</h1><p class="meta">Issue #2347 · AI电商与营销 · 商品目录接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2347">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2347">
+<!-- AIK-DOC:ECOM-MAGENTO-022 -->
+<p>AI电商与营销 · 商品目录接口 / Catalog API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品名模糊搜索直接在 URL 拼接裸 %，HTTP 客户端或服务解析异常。</p>
+<p>A product-name search concatenates bare % wildcards into the URL, causing parsing or encoding errors.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>REST 查询参数应通过 HTTP 客户端正确编码；官方示例 <code>%25</code> 在服务器解析后为 <code>%</code> SQL 模糊匹配符。不要手工重复编码成 <code>%2525</code>，也不要把非授权搜索条件混入查询。先离线检查编码/解码一次的结果。</p>
+<p>Encode query parameters through a proper HTTP client. The documented <code>%25</code> form decodes to the <code>%</code> wildcard server-side. Avoid double encoding <code>%2525</code> or injecting unauthorized filters. Verify offline that decoding once restores the intended pattern.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成模糊匹配 <code>%Blue%</code>，URL编码应为 <code>%25Blue%25</code>（按客户端规则）；解码一次回到原模式。</p>
+<p>Mock pattern <code>%Blue%</code>; parameter encoding yields <code>%25Blue%25</code> under standard encoding and one decode restores the pattern.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.adobe.com/commerce/webapi/rest/use-rest/performing-searches">REST logical OR search examples</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

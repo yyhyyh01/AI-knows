@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google UnitPriceSpecification priceType and validForMemberTier are mutually exclusive / 会员价与划线价不能混在同一规格 | AI知道</title><meta name="description" content="Issue #2262 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google UnitPriceSpecification priceType and validForMemberTier are mutually exclusive / 会员价与划线价不能混在同一规格"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2262.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google UnitPriceSpecification priceType and validForMemberTier are mutually exclusive / 会员价与划线价不能混在同一规格</h1><p class="meta">Issue #2262 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2262">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2262">
+<!-- AIK-DOC:ECOM-STRUCT-012 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>会员价节点同时标记 StrikethroughPrice 和会员等级，解析不能按预期显示。</p>
+<p>One membership-price node contains both StrikethroughPrice and a member tier, so interpretation differs from intended.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档说明同时带 priceType 与 validForMemberTier 的价格规格会被忽略；现价、真实划线价和真实会员价按各自独立角色表述，确保会员条件公开且有效，不能编造原价或会员优惠。</p>
+<p>The guide says price specifications containing both priceType and validForMemberTier are ignored. Represent actual active, truthful strikethrough and actual member prices separately, with real publicly disclosed eligibility; never invent discounts.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成会员价格8同时含 priceType 和 validForMemberTier，校验失败；独立真实会员节点仅有 validForMemberTier 时该规则通过。</p>
+<p>Mock member price 8 carrying both properties; reject. A separate mock member node with validForMemberTier only passes this rule.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing">Price specification roles</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 自增字段分组后出现重复编号 | Grouped sequences are not globally unique IDs | AI知道</title><meta name="description" content="Issue #2818 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS 自增字段分组后出现重复编号 | Grouped sequences are not globally unique IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2818.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 自增字段分组后出现重复编号 | Grouped sequences are not globally unique IDs</h1><p class="meta">Issue #2818 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2818">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2818">
+<!-- AIK-DOC:GEO-QGV-018 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>想创建全局 ID，但按类别 Group values 后两组都出现编号 1。</p>
+<p>An intended global ID repeats across groups when an auto-increment field is grouped.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GROUP_FIELDS 会为每个组合独立计数，MODULUS 也可让计数重启。全局唯一编号不要设分组或重启；组内编号则用组键加序号并检查唯一性。</p>
+<p>GROUP_FIELDS creates separate sequences and MODULUS can restart them. For global uniqueness avoid resets and grouping; for local sequences use the composite group/sequence key and validate it.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>A、B 两组各两条，START=1 分组产生各自 1、2；不分组、不重启时应有四个不重复编号。</p>
+<p>Use two rows each in groups A and B; grouped sequences start 1,2 in both; ungrouped without restart should yield four unique integers.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/vectortable.html#add-autoincremental-field">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

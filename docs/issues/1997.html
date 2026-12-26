@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Badges refreshService 重复出现在更新结果：递归刷新不应继续 | Verify before one refresh only | AI知道</title><meta name="description" content="Issue #1997 · AI教育 · 电子徽章验证流程 · 有文档依据，本站未实测 · Open Badges refreshService 重复出现在更新结果：递归刷新不应继续 | Verify before one refresh only"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1997.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open Badges refreshService 重复出现在更新结果：递归刷新不应继续 | Verify before one refresh only</h1><p class="meta">Issue #1997 · AI教育 · 电子徽章验证流程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1997">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1997">
+<!-- AIK-DOC:EDU-OPENBADGES-REFRESH-ONCE-VERIFY-FIRST -->
+<p>AI教育 · 电子徽章验证流程</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>读取某徽章时，刷新后的响应仍包含 refreshService，客户端反复刷新直到超时。</p>
+<p>A refreshed mock credential still contains a refresh service and the verifier loops until timeout.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open Badges 3.0.3 规范的 1EdTechCredentialRefresh，完全模拟服务。</p>
+<p>Open Badges 3.0.3 credential refresh in a mocked verifier.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先验证原凭证证明；最多刷新一次。新版本重新做结构与证明检查。刷新失败按规范继续核原凭证，但不等于原凭证自动通过。拒绝不可信的服务地址。</p>
+<p>Verify the original proof before refresh, refresh at most once, and check structure and proof of the returned record. On refresh failure, continue validating the original; never declare automatic success or contact an untrusted endpoint.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用模拟服务返回仍含 refreshService 的对象，期待只调用一次；原证明失败的路径期待零刷新请求。</p>
+<p>Mock a response still declaring refresh; expect one refresh only. For an invalid original proof, expect zero refresh requests.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/ob/v3p0">1EdTech Open Badges §9.1 step 3</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

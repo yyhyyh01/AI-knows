@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas 重命名 geometry 后活动几何访问错误 | Use rename_geometry for active geometry names | AI知道</title><meta name="description" content="Issue #2792 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas 重命名 geometry 后活动几何访问错误 | Use rename_geometry for active geometry names"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2792.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas 重命名 geometry 后活动几何访问错误 | Use rename_geometry for active geometry names</h1><p class="meta">Issue #2792 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2792">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2792">
+<!-- AIK-DOC:GEO-GPD-017 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>改普通列名操作把 geometry 改为 outline 后，后续 gdf.geometry 不再指向预期列。</p>
+<p>A generic column rename changes geometry to outline but the active geometry reference is no longer as intended.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.1 系列及相应 API。</p>
+<p>GeoPandas 1.1 series and its API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>使用 rename_geometry('outline') 同步活动列名字，并接住返回对象（默认不就地改）；不要只检查 columns 字符串。</p>
+<p>Use rename_geometry('outline') to update the active geometry name and capture the returned object unless modifying in place; inspect the active geometry reference, not just column labels.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一个方形行，改名后断言 geometry.name 为 outline，geom_type 与 CRS 保持不变。</p>
+<p>Rename one synthetic polygon column and assert the active name is outline while geometry type and CRS stay the same.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.rename_geometry.html">geopandas.GeoDataFrame.rename_geometry</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

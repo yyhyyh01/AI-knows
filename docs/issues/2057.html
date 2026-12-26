@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 需要检查因式形式但 PRT 简化掉了原始形态 | Form assessment needs appropriate simplification settings | AI知道</title><meta name="description" content="Issue #2057 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 需要检查因式形式但 PRT 简化掉了原始形态 | Form assessment needs appropriate simplification settings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2057.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 需要检查因式形式但 PRT 简化掉了原始形态 | Form assessment needs appropriate simplification settings</h1><p class="meta">Issue #2057 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2057">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2057">
+<!-- AIK-DOC:EDU-STACK-PRT-SIMP-FORM-CHECK -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者把输入经过会简化的反馈变量后再检查书写形式，形态信息已改变。</p>
+<p>The author evaluates a transformed feedback variable instead of the original expression when testing a required representation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>问题级和树级简化影响各自计算；输入并不因为问题简化选项自动被简化。测试书写形式时使用原输入或按官方控制树级简化，数值等价另检。</p>
+<p>Distinguish question and tree simplification. Inspect original input or an appropriately non-simplified tree for representation-dependent tests; assess mathematical equivalence separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编两个数学等价但书写形式不同的作者测试向量，核形式条件按教学要求区分且等价测试本身不误拒。</p>
+<p>Use two equivalent original expressions in different forms and verify separate representation/equivalence test outcomes.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/Authoring/Answer_Tests/">STACK Answer Tests</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

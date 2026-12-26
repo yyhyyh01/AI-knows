@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai 修改 Question Pool 后已有随机抽题内容没更新 | An assessment draw must be refreshed before publication | AI知道</title><meta name="description" content="Issue #2014 · AI教育 · 测验题库版本 · 有文档依据，本站未实测 · Sakai 修改 Question Pool 后已有随机抽题内容没更新 | An assessment draw must be refreshed before publication"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2014.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai 修改 Question Pool 后已有随机抽题内容没更新 | An assessment draw must be refreshed before publication</h1><p class="meta">Issue #2014 · AI教育 · 测验题库版本</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2014">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2014">
+<!-- AIK-DOC:EDU-SAKAI-QUESTION-POOL-RANDOM-DRAW-STALE -->
+<p>AI教育 · 测验题库版本</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>老师改了题库项，已有未发布测验中的随机题仍显示旧生成时间。</p>
+<p>A corrected question pool does not alter the previously generated random draw in an unpublished assessment automatically.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai 25 测试课程，仅虚拟内容。</p>
+<p>Sakai 25 sandbox course with synthetic content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在未发布副本检查该抽题部分的 generated 日期，按官方界面更新随机抽题。已发布或正在进行的测试不直接改，避免损坏真实提交数据。</p>
+<p>Review the generation time and refresh the random draw in the unpublished copy. Do not alter an active assessment.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建只有虚构示例题的题库和未发布随机抽题，改题干后查看生成记录并执行官方刷新，核新副本包含批准内容。</p>
+<p>Use an unpublished mock draw with original sample questions; edit one pool item, refresh the draw and inspect the new generation state.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/m/127913/l/1917264-how-do-i-edit-an-assessment-to-update-the-questions-from-a-question-pool">Sakai 25: Update questions from a question pool</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

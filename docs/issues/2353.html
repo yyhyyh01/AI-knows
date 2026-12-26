@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce base variant is projection of a simple product / 简单商品与base variant不可重复计库存 | AI知道</title><meta name="description" content="Issue #2353 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce base variant is projection of a simple product / 简单商品与base variant不可重复计库存"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2353.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce base variant is projection of a simple product / 简单商品与base variant不可重复计库存</h1><p class="meta">Issue #2353 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2353">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2353">
+<!-- AIK-DOC:ECOM-BC-003 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同时将简单产品与其 base variant 作为独立可售记录导入，库存重复。</p>
+<p>A simple product and its base variant are imported as two independent sellable entities, duplicating stock.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>无选项商品自动具有 base variant，作为父商品的虚拟表示。识别 base 与真正带选项子款；对单品将 product_id 与 base variant ID 作为同一商品的映射，不把二者相加。</p>
+<p>A product without options automatically has a base variant, a projection of the parent. Distinguish base from actual option-bearing children. Link product and base variant IDs as one item rather than summing them.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 productP stock8、baseV stock8，规范记录1条8，不生成16库存。另真实子款用其独立键。</p>
+<p>Mock product P stock eight, base V stock eight; normalize to one eight-unit item, not 16. Actual variants retain own keys.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/api-reference/rest/admin/catalog/product-variants">Base variant behavior</a></li>
+<li><a href="https://docs.bigcommerce.com/developer/learn/courses/catalog-rest-api/options/options">Base versus child</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify product_option_value.available is contextual to previous selections / 单选项可用不等于所有组合可用 | AI知道</title><meta name="description" content="Issue #2379 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify product_option_value.available is contextual to previous selections / 单选项可用不等于所有组合可用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2379.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify product_option_value.available is contextual to previous selections / 单选项可用不等于所有组合可用</h1><p class="meta">Issue #2379 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2379">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2379">
+<!-- AIK-DOC:ECOM-THEME-004 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>主题把蓝色值 available=true 理解为蓝色所有尺寸均有库存，部分不存在组合仍可提交。</p>
+<p>A theme interprets available=true for blue as every blue size being available; missing combinations can still be selected as purchasable.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>高变体文档中可用性与前序选项选择的上下文有关；禁止将单个 option value 的布尔值视为所有组合状态。渲染时按当前选项上下文请求对应状态并核对实际 selected variant，再启用购买控件。</p>
+<p>High-variant option-value availability is contextual to previous selections. It does not prove every combination exists or is available. Request the current selection context and verify the actual selected variant before enabling the purchase control.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成蓝有M但无S；先选S后蓝的组合不可提交，而选择M后蓝可显示对应ID。</p>
+<p>Mock blue-M available and blue-S nonexistent. With S selected, blue-S cannot submit; selecting M resolves the proper ID.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/product-merchandising/variants/support-high-variant-products">High variant option value context</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

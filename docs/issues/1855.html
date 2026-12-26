@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 单个长耗时教学单元超时，不是整份 notebook 已完整验收 | nbgrader cell execution timeout is per-cell | AI知道</title><meta name="description" content="Issue #1855 · AI教育 · 自动评分运行 · 有文档依据，本站未实测 · nbgrader 单个长耗时教学单元超时，不是整份 notebook 已完整验收 | nbgrader cell execution timeout is per-cell"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1855.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 单个长耗时教学单元超时，不是整份 notebook 已完整验收 | nbgrader cell execution timeout is per-cell</h1><p class="meta">Issue #1855 · AI教育 · 自动评分运行</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1855">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1855">
+<!-- AIK-DOC:EDU-NBGRADER-EXECUTEPREPROCESSOR-PER-CELL-TIMEOUT -->
+<p>AI教育 · 自动评分运行</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一份合成练习平常可评分，加入高耗时单元后出现 timeout；界面只记录前几个输出，不能用文件存在判断完整运行。</p>
+<p>A normally valid synthetic exercise times out after adding an expensive cell. Earlier output exists, but the notebook file does not establish complete execution.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6 execute preprocessing; 教材中由教师自编的无害测试单元，运行资源已有明确上限。</p>
+<p>nbgrader 0.9.6 execution preprocessing for instructor-authored harmless fixtures with a bounded resource budget.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查是哪一个单元超时；<code>ExecutePreprocessor.timeout</code> 可配置单元执行上限。区分确实合理的慢单元和未结束的执行，不以取消所有限制当作修复。按受控预算调整课程专用阈值，记录失败路径，评分报告需确认需要的单元均完成。</p>
+<p>Identify the timed-out cell. <code>ExecutePreprocessor.timeout</code> controls the cell timeout. Distinguish legitimate long computations from unfinished execution rather than disabling all limits. Use an approved course-specific bounded setting and verify required cell execution before claiming completion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个教师生成的无害 sleep 测试单元，一个短于测试阈值，一个超过阈值；应确认快单元正常而长单元标超时，不能将该次自动评分全标成功。另给缩短后的单元作为对照。</p>
+<p>Use two harmless instructor-authored sleep fixtures, one shorter than the bounded timeout and one longer. Confirm the first succeeds and the second records timeout; the whole run is not marked passed. Compare a shortened second cell as a control.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Execution time limit</a></li>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/configuration/config_options.html">nbgrader 0.9.6 Configuration options</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

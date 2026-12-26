@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 作业过了 dueDateTime 还可交，关闭时间不是同一个字段 | Graph due and close dates are separate | AI知道</title><meta name="description" content="Issue #1842 · AI教育 · 截止时间配置 · 有文档依据，本站未实测 · Teams 作业过了 dueDateTime 还可交，关闭时间不是同一个字段 | Graph due and close dates are separate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1842.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 作业过了 dueDateTime 还可交，关闭时间不是同一个字段 | Graph due and close dates are separate</h1><p class="meta">Issue #1842 · AI教育 · 截止时间配置</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1842">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1842">
+<!-- AIK-DOC:EDU-MSGRAPH-ASSIGNMENT-DUE-VS-CLOSE -->
+<p>AI教育 · 截止时间配置</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>看板过了一般到期时间就显示所有学生不可提交，实际测试课程仍允许晚交，因为另设了关闭时间。</p>
+<p>The dashboard reports submission closed as soon as the due time passes, but the test class still allows late submission because a later closing time is configured.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph Education v1.0 assignment，读取 <code>dueDateTime</code>、<code>closeDateTime</code> 与 <code>allowLateSubmissions</code>；学校负责人决定晚交规则。</p>
+<p>Microsoft Graph Education v1.0 assignment using <code>dueDateTime</code>, <code>closeDateTime</code>, and <code>allowLateSubmissions</code>; late policy comes from the course owner.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>将预计到期、迟交许可与关闭分别建模。<code>allowLateSubmissions</code> 指到期后能否交，显式 <code>closeDateTime</code> 不能早于 <code>dueDateTime</code>；若它可空，不编造一个具体关闭时刻。显示允许晚交与真正关闭的状态，并以平台接受条件为准。</p>
+<p>Model due time, late permission, and closing separately. <code>allowLateSubmissions</code> controls availability after the due date; an explicit close cannot be earlier than due. Do not invent a closing timestamp when the optional field is null. Show late-allowed and closed separately, reconciling with actual platform acceptance.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>假定 UTC 10:00 到期、12:00 关闭且允许晚交。11:00 应显示逾期但尚可交，12:01 已关；再用不许晚交的对照，11:00 不能显示可交。不改真实课表。</p>
+<p>Mock a 10:00 UTC due time, 12:00 close, and late submission enabled. At 11:00 show overdue but still available, and at 12:01 closed. For a no-late control, 11:00 must not show available. Do not change a live schedule.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/educationassignment?view=graph-rest-1.0">Microsoft Graph：educationAssignment property definitions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

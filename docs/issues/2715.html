@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL gdal_translate缩放范围外值未截断：需要-exponent 1 / Scale ranges don&#x27;t imply input clipping | AI知道</title><meta name="description" content="Issue #2715 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL gdal_translate缩放范围外值未截断：需要-exponent 1 / Scale ranges don&#x27;t imply input clipping"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2715.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL gdal_translate缩放范围外值未截断：需要-exponent 1 / Scale ranges don&#x27;t imply input clipping</h1><p class="meta">Issue #2715 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2715">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2715">
+<!-- AIK-DOC:GEO-GDALR-015 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>图示预览设0至10映射0至100，原-5仍产生负值，误以为区间自动裁剪。</p>
+<p>A visualization range specifies endpoints but values outside the range extrapolate.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>gdal_translate -scale自身不把源值裁剪到输入范围。需要仅裁剪且线性映射可加-exponent 1。使用浮点输出做明确验证，源分析数据不被替换。</p>
+<p>Use the documented -exponent 1 behavior for linear mapping with clipping when intended; preserve raw data for analysis.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成[-5,0,10,20]浮点值，scale 0 10 0 100有和无-exponent 1对比，预期裁剪版在0..100内。</p>
+<p>Map a floating fixture [-5,0,10,20] from 0..10 to 0..100, compare with and without explicit clipping.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/gdal_translate.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

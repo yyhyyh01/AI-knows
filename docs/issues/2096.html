@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blackboard Ultra 删除前置课程对象后后续内容一直锁定 | Deleted prerequisite references break release conditions | AI知道</title><meta name="description" content="Issue #2096 · AI教育 · 课堂发布依赖 · 有文档依据，本站未实测 · Blackboard Ultra 删除前置课程对象后后续内容一直锁定 | Deleted prerequisite references break release conditions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2096.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Blackboard Ultra 删除前置课程对象后后续内容一直锁定 | Deleted prerequisite references break release conditions</h1><p class="meta">Issue #2096 · AI教育 · 课堂发布依赖</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2096">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2096">
+<!-- AIK-DOC:EDU-BLACKBOARD-ULTRA-DELETED-PREREQUISITE-REFERENCE -->
+<p>AI教育 · 课堂发布依赖</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>调整课程结构后旧活动不再存在，依赖它的后续模块持续显示不能访问。</p>
+<p>A dependent content item remains unavailable after its prerequisite activity was removed during course restructuring.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Blackboard LMS Ultra Course View（2026版官方文档），授权沙盒与虚拟内容。</p>
+<p>Blackboard LMS Ultra Course View as documented in 2026, using authorized sandbox content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>查看 Course Content 警示与 Release Conditions 面板，按照已批准替代活动修正失效引用；不要直接解除所有条件或反复补建同名项目。</p>
+<p>Locate the broken predecessor reference and update it to the approved replacement or rule. Avoid removing all gates or recreating arbitrary same-named content.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟活动 A 引用到 B 门槛，替换 A 的测试副本导致失效，核预检指出孤立引用。修正为批准新活动后按状态验收。</p>
+<p>Mock a removed prerequisite and an approved replacement in a sandbox; confirm the orphaned reference and restored intended evaluation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.anthology.com/blackboard/instructor/en/course-and-content-management/content-release-conditions.html">Blackboard Ultra Content Release Conditions: Warning</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

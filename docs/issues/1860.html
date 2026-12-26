@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 复制题目单元后评分 ID 重复：分值和记录可能无法一一对应 | Keep graded cell IDs unique | AI知道</title><meta name="description" content="Issue #1860 · AI教育 · 课件模板与单元标识 · 有文档依据，本站未实测 · nbgrader 复制题目单元后评分 ID 重复：分值和记录可能无法一一对应 | Keep graded cell IDs unique"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1860.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 复制题目单元后评分 ID 重复：分值和记录可能无法一一对应 | Keep graded cell IDs unique</h1><p class="meta">Issue #1860 · AI教育 · 课件模板与单元标识</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1860">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1860">
+<!-- AIK-DOC:EDU-NBGRADER-GRADE-CELL-ID-COLLISION -->
+<p>AI教育 · 课件模板与单元标识</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师把一段已有评分规则的 notebook 单元复制为另一题，编辑内容后两个评分单元 ID 相同。发布前检查出现标识冲突。</p>
+<p>An instructor duplicates an already-graded notebook cell to create another question. The contents change, but both cells still have the same grading ID.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6 从教师 notebook 构建学生作业的发布前步骤；检查自己拥有的源课件。</p>
+<p>nbgrader 0.9.6 pre-release authoring workflow for an instructor-owned source notebook.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>每个有评分身份的单元需要独一的名称。新题目在教师源中分配新的稳定 grade ID，检查分数与 ID 映射后再生成发布件；已有正式成绩的题目标识不能随意重命名，应先核课程迁移策略。</p>
+<p>Each graded cell requires a unique ID. Assign a new stable ID to a newly authored question, validate score-to-ID mapping, then generate the release. Do not rename established identities in already graded work without a reviewed migration plan.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>教具合成两个评分单元，预检先输入重复 <code>demo-cell</code> 应阻断；改为 demo-a/demo-b 后，两项独立得分和合计分都应正确映射。</p>
+<p>Use two synthetic graded cells. Preflight rejects a repeated <code>demo-cell</code> identifier. Give them demo-a/demo-b and verify both individual and aggregate scores map independently.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Naming graded cells</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

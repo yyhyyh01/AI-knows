@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 同一纹理渐变在不同形状位置不统一：gradientUnits / Object bounds vs shared user-space gradient | AI知道</title><meta name="description" content="Issue #2584 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 同一纹理渐变在不同形状位置不统一：gradientUnits / Object bounds vs shared user-space gradient"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2584.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 同一纹理渐变在不同形状位置不统一：gradientUnits / Object bounds vs shared user-space gradient</h1><p class="meta">Issue #2584 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2584">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2584">
+<!-- AIK-DOC:AEC-SVG-009 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两块不同宽度展示面使用同一渐变，希望跨面连续却各自从头开始。</p>
+<p>A shared gradient restarts within each presentation panel instead of flowing across them.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认渐变坐标通常按各对象包围盒；跨多个对象共享画布方向与距离时用明确userSpaceOnUse及同一坐标值，检查对象变换。</p>
+<p>Use a shared user-space coordinate definition when the gradient should span multiple shapes rather than normalize to each object's box.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>相邻宽20和40矩形，以全画布0到60为渐变，比较objectBoundingBox与userSpaceOnUse预览，后者跨界应连续。</p>
+<p>Use adjacent rectangles of widths 20 and 40 with a visual gradient over x=0..60; compare per-object and shared user-space colors.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/pservers.html#GradientUnitsAttribute">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

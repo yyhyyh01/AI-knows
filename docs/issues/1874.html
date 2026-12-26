@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brightspace 课程目录缺一级模块：ParentModuleId=null 本来就是根模块 | Null module parent means course root | AI知道</title><meta name="description" content="Issue #1874 · AI教育 · 课程结构树导出 · 有文档依据，本站未实测 · Brightspace 课程目录缺一级模块：ParentModuleId=null 本来就是根模块 | Null module parent means course root"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1874.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Brightspace 课程目录缺一级模块：ParentModuleId=null 本来就是根模块 | Null module parent means course root</h1><p class="meta">Issue #1874 · AI教育 · 课程结构树导出</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1874">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1874">
+<!-- AIK-DOC:EDU-BRIGHTSPACE-MODULE-NULL-PARENT-ROOT -->
+<p>AI教育 · 课程结构树导出</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>目录生成器把 ParentModuleId 为空的行认为找不到父节点而丢弃，一级目录全没了，二级节点也成了孤儿。</p>
+<p>A table-of-contents generator drops rows whose ParentModuleId is null as broken references. Top-level modules disappear and descendants become orphans.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Brightspace Course Content API 模块树，同一课程 org unit 下，根模块的父是课程而不是另一模块。</p>
+<p>Brightspace Course Content API module tree within one course org unit, whose top-level parent is the owning course rather than another module.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>把 <code>ParentModuleId=null</code> 映到所属课程根；只有非空 ID 不存在、跨出课程范围或形成循环时才报结构异常。递归遍历保留模块 ID；不以标题作为树身份或随意重挂未知项。</p>
+<p>Map a null parent to the owning course root. Report missing non-null parents, cross-course references or cycles as separate errors. Traverse with stable module IDs instead of title keys and do not arbitrarily attach unresolved nodes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成课程根有模块 10（父 null）、其子 20（父10）、异常 30（父99 不存在）。期望根树包含 10→20，30 单独标异常而不是把 10 丢掉。</p>
+<p>Mock module 10 with null parent, child 20 pointing to 10, and invalid module 30 pointing to unknown 99. The tree contains 10→20 and reports 30 separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.valence.desire2learn.com/res/content.html">Brightspace Developer Platform：Course content, ParentModuleId</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

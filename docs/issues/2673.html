@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCF API 3.0 审阅事件只看第一页导致遗漏：分页参数 / Paginated event reads need all intended pages | AI知道</title><meta name="description" content="Issue #2673 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · BCF API 3.0 审阅事件只看第一页导致遗漏：分页参数 / Paginated event reads need all intended pages"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2673.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>BCF API 3.0 审阅事件只看第一页导致遗漏：分页参数 / Paginated event reads need all intended pages</h1><p class="meta">Issue #2673 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2673">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2673">
+<!-- AIK-DOC:AEC-BIM-023 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>对照审阅记录仅取前五条，报告遗漏较早状态变更。</p>
+<p>An audit reads only one recent event page and misses prior review changes.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BCF API 3.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>BCF API 3.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>BCF提供事件分页，按支持的$top/$skip及过滤排序查询范围；保存事件ID去重，记录读取时间窗口，不把一个页面当完整历史。</p>
+<p>Page through the intended query range with supported filtering and sorting, deduplicate events and report snapshot boundaries.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟12事件，每页5，检查请求5、5、2项，期望12唯一；中途异常报告不完整。</p>
+<p>Mock twelve events across pages of five, five and two; verify twelve unique records and explicitly flag an interrupted read.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/BCF-API/blob/release_3_0/README.md#310-events-service">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

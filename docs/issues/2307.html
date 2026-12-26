@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads GAQL selected core date segment needs finite date range / 日期分组未限制查询时段 | AI知道</title><meta name="description" content="Issue #2307 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads GAQL selected core date segment needs finite date range / 日期分组未限制查询时段"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2307.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads GAQL selected core date segment needs finite date range / 日期分组未限制查询时段</h1><p class="meta">Issue #2307 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2307">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2307">
+<!-- AIK-DOC:ECOM-ADS-007 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>SELECT segments.date,metrics.impressions FROM campaign 没有 WHERE 日期，查询无效。</p>
+<p>SELECT segments.date,metrics.impressions FROM campaign lacks a date range and fails validation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>选择核心日期段时，WHERE 必须含由核心日期字段构成的有限范围。根据授权分析日期明确起止，避免无边界历史请求；按当前 API 数据保留范围与时区校验。</p>
+<p>Selecting a core date segment requires a finite date range in WHERE using core date fields. Set the authorized reporting interval explicitly and validate retention and timezone, avoiding unbounded requests.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成有 segments.date 无时段，标错；增加有效固定7日范围后通过该语法条件。</p>
+<p>Mock selected segments.date without a date filter; reject. Add a valid fixed seven-day range to pass this condition.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/query/structure">Core date segment constraint</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

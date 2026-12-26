@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rasterio 生成的矢量坐标变成默认全球坐标：dataset_features geographic参数 / Choose native vs geographic output explicitly | AI知道</title><meta name="description" content="Issue #2772 · AI地理与资源工程 · Python栅格分析与环境专题图 · 有文档依据，本站未实测 · Rasterio 生成的矢量坐标变成默认全球坐标：dataset_features geographic参数 / Choose native vs geographic output explicitly"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2772.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Rasterio 生成的矢量坐标变成默认全球坐标：dataset_features geographic参数 / Choose native vs geographic output explicitly</h1><p class="meta">Issue #2772 · AI地理与资源工程 · Python栅格分析与环境专题图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2772">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2772">
+<!-- AIK-DOC:GEO-RIO-022 -->
+<p>AI地理与资源工程 · Python栅格分析与环境专题图 / Python raster analysis and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地环境图想保留原坐标框架，dataset_features默认输出地理坐标，接收端误用原投影。</p>
+<p>A feature export unexpectedly returns geographic coordinates while the consumer labels them as the source CRS.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Rasterio 1.4.4 文档，记录GDAL/NumPy版本；只用合成环境栅格，无实际地理定位用途。</p>
+<p>Rasterio 1.4.4 docs; record GDAL/NumPy versions and use only synthetic environmental grids.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>dataset_features默认geographic=True，意图使用原CRS时明确False，并保存实际输出坐标参考信息；未建立可靠CRS时不虚构。</p>
+<p>Select the output-coordinate policy explicitly and label the resulting geometry accordingly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>使用合法已知CRS的合成示意栅格（无真实观测位置），比较True/False返回坐标及预期元信息，禁止将一者标签套另一者。</p>
+<p>Use a synthetic CRS-tagged grid and validate output coordinates against the chosen native/geographic policy without real location use.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://rasterio.readthedocs.io/en/stable/api/rasterio.features.html#rasterio.features.dataset_features">Rasterio official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

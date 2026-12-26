@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce configurable child membership applies globally across sites / 移除某站子规格会影响其他商店 | AI知道</title><meta name="description" content="Issue #2344 · AI电商与营销 · 商品规格与目录 · 有文档依据，本站未实测 · Adobe Commerce configurable child membership applies globally across sites / 移除某站子规格会影响其他商店"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2344.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce configurable child membership applies globally across sites / 移除某站子规格会影响其他商店</h1><p class="meta">Issue #2344 · AI电商与营销 · 商品规格与目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2344">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2344">
+<!-- AIK-DOC:ECOM-MAGENTO-019 -->
+<p>AI电商与营销 · 商品规格与目录 / Product variants and catalog</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>只想从网站X取消父商品关联子SKU，应用执行解除关联导致所有网站/商店视图变化。</p>
+<p>An intended website-X-only child removal unassigns the configurable child everywhere.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明 configurable 的 child assignment/unassignment 是全局操作，各网站、store、store view同时适用。不要用解除父子关联实施单一网站的需求；先明确现有关系和目标站点，检查实际支持的作用域控制方式，任何全局修改须明确授权。</p>
+<p>Child assignment/unassignment for a configurable product is global across websites/stores/store views. Do not use global unlinking for a site-only goal; inspect actual scoped controls and require explicit authorization for global edits.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟X/Y共用父G及子A，针对X的计划若包含全局 unlink=A，预检阻止并列出Y影响。</p>
+<p>Mock shared parent G/child A on X/Y. A proposed global unlink for X-only intent is blocked and identifies Y impact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/types/product-create-configurable">Global child assignment</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

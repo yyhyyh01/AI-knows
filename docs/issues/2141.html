@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center additional_image_link 内 URL 含逗号被拆成错误多图 | Encode commas inside image URLs | AI知道</title><meta name="description" content="Issue #2141 · AI电商与营销 · 商品图片 feed 格式 · 有文档依据，本站未实测 · Merchant Center additional_image_link 内 URL 含逗号被拆成错误多图 | Encode commas inside image URLs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2141.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center additional_image_link 内 URL 含逗号被拆成错误多图 | Encode commas inside image URLs</h1><p class="meta">Issue #2141 · AI电商与营销 · 商品图片 feed 格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2141">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2141">
+<!-- AIK-DOC:ECOM-GMC-ADDITIONAL-IMAGE-LINK-COMMA-ENCODING -->
+<p>AI电商与营销 · 商品图片 feed 格式</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>附图列表分隔符为逗号，某个文件名内也含逗号，导入后多出无法访问的片段 URL。</p>
+<p>A comma inside an additional-image URL is misparsed as a separator between URLs.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按文档对 URL 内部逗号进行 percent encoding 或使用支持的单值引用格式；保留真正的列表分隔符，注意外层 CSV 转义另算。</p>
+<p>Encode commas belonging to URLs or use the documented quoting form while preserving actual list delimiters. Distinguish inner URL encoding from outer CSV syntax.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两个附图 URL，其中一个文件名内含逗号；检查序列化再解析仍产生两个完整 URL，不访问外网。</p>
+<p>Round-trip two synthetic URLs, one containing a comma in its path; recover exactly two complete values.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/6324370">Google Merchant Center Additional image link</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

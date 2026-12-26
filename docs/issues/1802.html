@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle CSV 用户建好了却没进课：course1 不能填课程全名 | Moodle CSV enrollment requires the course short name | AI知道</title><meta name="description" content="Issue #1802 · AI教育 · 名单与课程开通 · 有文档依据，本站未实测 · Moodle CSV 用户建好了却没进课：course1 不能填课程全名 | Moodle CSV enrollment requires the course short name"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1802.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle CSV 用户建好了却没进课：course1 不能填课程全名 | Moodle CSV enrollment requires the course short name</h1><p class="meta">Issue #1802 · AI教育 · 名单与课程开通</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1802">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1802">
+<!-- AIK-DOC:EDU-MOODLE-UPLOAD-USERS-COURSE-SHORTNAME -->
+<p>AI教育 · 名单与课程开通</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入学生 CSV 后能查到新账号，但目标课名单为空；<code>course1</code> 填的是界面上完整的课程名称。</p>
+<p>The CSV creates learner accounts, but the course roster stays empty. Its <code>course1</code> value was the full title displayed in the course UI.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 管理员的 Upload users；目标课程已存在，采用该工具支持的课程注册配置。仅讨论课程注册列。</p>
+<p>Moodle LMS 5.3 administrator's Upload users workflow, with an existing target course and supported enrollment configuration. This concerns the course enrollment column only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在目标课设置取准确的 Short name，在 CSV 的 <code>course1</code> 填它，不填 Full name 或猜测的数据库 ID。确需指定角色时用同一后缀的 <code>role1</code>，并核对确为预期角色；先预览并逐行确认导入回执的账号和选课结果，两者分开对账。</p>
+<p>Read the course's exact Short name and use it in <code>course1</code>, not its Full name or a guessed database ID. If a role is necessary, pair it with <code>role1</code> and confirm the role is the intended one. Preview and reconcile account creation and enrollment separately from per-row results.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒建全名“演示课程 A”、简称 <code>DEMO-A</code>。用两条不同虚拟用户做对照：<code>course1</code> 分别填全名和简称，预览再执行。简称行应出现在该课程名单；全名行不得误记为选课成功。</p>
+<p>Create a test course named “Demo Course A” with short name <code>DEMO-A</code>. Use two different synthetic users, one with the full name and one with the short name in <code>course1</code>. Preview and run only in the sandbox. The short-name row should appear in the roster; do not count the full-name row as an enrollment success.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Upload_users">Moodle 5.3 Upload users：Enrollment fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

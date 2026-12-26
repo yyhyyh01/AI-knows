@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf layer rename may leave references in opaque extensions / 第三方扩展中的旧图层名不一定自动更新 | AI知道</title><meta name="description" content="Issue #2466 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf layer rename may leave references in opaque extensions / 第三方扩展中的旧图层名不一定自动更新"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2466.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf layer rename may leave references in opaque extensions / 第三方扩展中的旧图层名不一定自动更新</h1><p class="meta">Issue #2466 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2466">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2466">
+<!-- AIK-DOC:AEC-DXF-016 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>给装饰层改名后常规图元正常，某第三方XDATA/扩展记录仍保留旧名，外部应用显示不一致。</p>
+<p>A decorative layer rename updates ordinary references but opaque third-party data still contains the old name.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档提示图层引用位置并非完整公开，第三方对象和XRECORD中可能内含层名，rename不能保证全部同步。复制模型做变化审计并对重要扩展重新打开验证；不擅自改未知私有数据结构或声称全引用已更新。</p>
+<p>Layer reference locations are not fully known; third-party/extended records may still hold old names after rename. Verify a copy and relevant extensions with the target app. Do not rewrite undocumented opaque content or claim all references migrated.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成常规 layer 引用Old改New，opaque记录仍Old，检查结果标未核实扩展，而不是自动替换所有字符串。</p>
+<p>Mock ordinary Old→New layer references and an opaque record holding Old. Flag unresolved extension reference instead of blind string replacement.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/tables/layer_table_entry.html">Layer rename caveat</a></li>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/tutorials/layers.html">Layers tutorial</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

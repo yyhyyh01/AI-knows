@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rioxarray rio.clip 无相交可能因为漏传掩模 CRS | Clip geometries are assumed to match the raster CRS | AI知道</title><meta name="description" content="Issue #2881 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · rioxarray rio.clip 无相交可能因为漏传掩模 CRS | Clip geometries are assumed to match the raster CRS"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2881.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>rioxarray rio.clip 无相交可能因为漏传掩模 CRS | Clip geometries are assumed to match the raster CRS</h1><p class="meta">Issue #2881 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2881">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2881">
+<!-- AIK-DOC:GEO-XRIO-006 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚构掩模数据与栅格的 CRS 不同，调用 clip 后没有预期像元。</p>
+<p>A fictional mask and raster use different CRS metadata, and clipping does not retain expected cells.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>rioxarray 0.22 文档及 xarray；本地合成栅格。</p>
+<p>rioxarray 0.22 documentation and xarray; local synthetic raster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>rio.clip 默认认为 geometry 与栅格 CRS 一致。传入已核实的 geometry CRS 或事先转换到一致 CRS，核验同一合成范围的像元与边界，而不是猜测坐标单位。</p>
+<p>rio.clip assumes the geometry is already in the raster CRS unless its CRS is supplied. Pass verified mask metadata or transform it explicitly, then compare expected fixture cells and bounds rather than guessing units.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成栅格和同一区域的另一 CRS 掩模，明确传掩模 CRS 后与预先统一 CRS 的掩模输出比较。</p>
+<p>Clip a fictional raster with equivalent masks in separate CRS representations; explicitly passing mask CRS should agree with the harmonized-mask result.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://corteva.github.io/rioxarray/stable/examples/clip_geom.html">rioxarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGC API Features alternate 链接媒体类型：不要将所有表示都按 GeoJSON 解析 / Use link media type to select representation | AI知道</title><meta name="description" content="Issue #2999 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · OGC API Features alternate 链接媒体类型：不要将所有表示都按 GeoJSON 解析 / Use link media type to select representation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2999.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>OGC API Features alternate 链接媒体类型：不要将所有表示都按 GeoJSON 解析 / Use link media type to select representation</h1><p class="meta">Issue #2999 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2999">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2999">
+<!-- AIK-DOC:GEO-OGC-024 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>元数据链接列表同时含 HTML 与 GeoJSON，读取器总取第一项导致 JSON 解析失败。</p>
+<p>Metadata links include both HTML and GeoJSON, but selecting the first entry causes JSON parse failure.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Core 的响应链接包含关系和媒体类型。选择与业务目的及接受类型相符的本地模拟链接；同时检查响应实际 Content-Type，不依据链接顺序猜格式。</p>
+<p>Core response links identify relation and media type. Select a matching representation in the local mock, and confirm response Content-Type rather than guessing from ordering.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>将人工 alternate 列表顺序颠倒，仍能选出 GeoJSON 表示；仅 HTML 的列表返回无可用 JSON，而不是解析故障。</p>
+<p>Reverse a mock alternate-link list; GeoJSON is still selected. An HTML-only list reports no usable JSON representation rather than a parse crash.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ogc.org/is/17-069r4/17-069r4.html">OGC API Features Part 1 Core</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

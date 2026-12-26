@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads ShoppingPerformanceView historical product attributes reflect event-time values / 当前商品分类不能覆盖历史报表归类 | AI知道</title><meta name="description" content="Issue #2325 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads ShoppingPerformanceView historical product attributes reflect event-time values / 当前商品分类不能覆盖历史报表归类"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2325.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads ShoppingPerformanceView historical product attributes reflect event-time values / 当前商品分类不能覆盖历史报表归类</h1><p class="meta">Issue #2325 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2325">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2325">
+<!-- AIK-DOC:ECOM-ADS-025 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品改了品牌或类目映射后，历史 ShoppingPerformanceView 仍保留旧值；导入器用现在的目录强行覆盖，使历史分组改变。</p>
+<p>A catalog attribute changes, but historical ShoppingPerformanceView retains its prior value. The importer joins current product data over history and changes historical grouping.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明 Merchant Center 维度反映事件记录时的状态，包括品牌、类目等。保存返回的事件时维度与日期，当前目录作为单独维度；需要按当前分类重述时应显式注明，不混同原历史。</p>
+<p>Merchant Center product dimensions reflect their values at the event time, including brand/category. Retain returned historical dimensions with dates and keep current catalog attributes separate. Any intentional current-classification restatement must be labeled.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟同 SKU D1类别Old、D2类别New，原历史报表分开，当前目录New不覆盖D1历史。</p>
+<p>Mock same SKU with category Old on D1 and New on D2. Historical report preserves both; current catalog New does not overwrite D1.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/fields/v26/shopping_performance_view">Shopping product dimension event-time semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

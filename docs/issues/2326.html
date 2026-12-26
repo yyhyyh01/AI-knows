@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce Inventory Management SourceItem quantity differs from stock salable quantity / 物理库存来源数与网站可售量不是一回事 | AI知道</title><meta name="description" content="Issue #2326 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce Inventory Management SourceItem quantity differs from stock salable quantity / 物理库存来源数与网站可售量不是一回事"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2326.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce Inventory Management SourceItem quantity differs from stock salable quantity / 物理库存来源数与网站可售量不是一回事</h1><p class="meta">Issue #2326 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2326">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2326">
+<!-- AIK-DOC:ECOM-MAGENTO-001 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>后台把某物理仓库的 SourceItem.quantity 用作某网站可售库存；网站库存可能同时来自多个仓库并有预留与阈值。</p>
+<p>A backend displays one physical SourceItem.quantity as a website's salable stock, ignoring the channel's other sources, reservations and threshold.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）；离线虚构普通商品与网站库存数据，不修改真实库存或订单。</p>
+<p>Adobe Commerce/Magento Open Source Inventory Management (MSI); offline mock ordinary products and website stock, no live stock or order writes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SourceItem 代表 SKU+实际来源位置的库存；Stock 将网站销售渠道映射至多个来源并计算可售量。网站展示或校验应解析实际 website 的 stock ID 后读取相应 SKU salable quantity；保留物理库存与可售库存各自口径，不用其任一数字直接覆盖另一个。</p>
+<p>SourceItem describes inventory at a physical source for a SKU. Stock links sales-channel websites with sources and calculates salable quantity. Resolve the site's stock ID and obtain the appropriate SKU salable quantity for channel reporting; preserve physical and salable measures separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成网站W对应来源 A=4、B=6，模拟预留2及阈值1、可售回读7；报表分开显示物理数量10与可售7，不直接用A的4。</p>
+<p>Mock site W with sources A=4/B=6, reserved 2 and threshold 1, and a mocked live salable response of 7. Display physical total 10 versus salable 7; do not substitute source A's four.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.adobe.com/commerce/webapi/rest/inventory/">Inventory Management concepts</a></li>
+<li><a href="https://developer.adobe.com/commerce/webapi/rest/inventory/check-salable-quantity">Check salable quantities</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

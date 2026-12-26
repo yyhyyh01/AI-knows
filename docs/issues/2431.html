@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit ElementId is document-scoped; use appropriate UniqueId and document identity / 多链接模型元素ID冲突 | AI知道</title><meta name="description" content="Issue #2431 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit ElementId is document-scoped; use appropriate UniqueId and document identity / 多链接模型元素ID冲突"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2431.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit ElementId is document-scoped; use appropriate UniqueId and document identity / 多链接模型元素ID冲突</h1><p class="meta">Issue #2431 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2431">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2431">
+<!-- AIK-DOC:AEC-REVIT-006 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>多个室内模型合并展品清单，使用整数 ElementId作全局主键，两文件同ID项被覆盖。</p>
+<p>An integrated furniture schedule uses numeric ElementId as a global key across linked projects and overwrites same-numbered objects.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明 ElementId 适合单一工程内识别；跨工程可用 UniqueId 以及明确文档/实例来源上下文。不要将整数ID视为全局标识，也不要把用户复制的模型版本不加区分合并。</p>
+<p>ElementId identifies elements within one project; for cross-project exchange use suitable UniqueId and document/instance provenance. Do not assume numeric IDs are globally unique or merge copied model versions without context.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成文档D1与D2的 ElementId42，两个不同 UniqueId，导出保留二项不覆盖；同链接多实例也区分实例来源。</p>
+<p>Mock documents D1/D2 each with ElementId42 but different UniqueIds. Keep both records and distinguish repeated link instances where needed.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Elements_Essentials/Revit_API_Revit_API_Developers_Guide_Introduction_Elements_Essentials_General_Properties_html.html">Element general properties and identity</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

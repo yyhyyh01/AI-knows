@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 名单接口把归档旧班也返回：courseStates 要显式过滤 | Classroom courses.list defaults to all states | AI知道</title><meta name="description" content="Issue #1829 · AI教育 · 课程档案 · 有文档依据，本站未实测 · Google Classroom 名单接口把归档旧班也返回：courseStates 要显式过滤 | Classroom courses.list defaults to all states"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1829.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 名单接口把归档旧班也返回：courseStates 要显式过滤 | Classroom courses.list defaults to all states</h1><p class="meta">Issue #1829 · AI教育 · 课程档案</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1829">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1829">
+<!-- AIK-DOC:EDU-GCLASSROOM-COURSE-LIST-INCLUDES-ARCHIVED -->
+<p>AI教育 · 课程档案</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>“本期授课班级”工具在课程归档后仍显示上期班。调用 <code>courses.list</code> 省略状态过滤，接口确实返回归档项目。</p>
+<p>The current-teaching roster still shows last term's class after archival. <code>courses.list</code> was called without a status filter and includes archived entries.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 courses.list，授权课程范围已确定；需求明确只看 ACTIVE 班。</p>
+<p>Google Classroom API v1 courses.list within the authorized course scope, with a dashboard intended to include only ACTIVE courses.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>明确目标状态，课程列表使用 <code>courseStates[]=ACTIVE</code>，并读完列表分页。在另一个档案页可保留归档数据；不要把从当前视图移除误当成删除课程或撤销学员记录。</p>
+<p>Request <code>courseStates[]=ACTIVE</code> explicitly and complete pagination. An archive view can still retain historical courses. Removing a row from the active dashboard is not authorization to delete a course or change enrollment records.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 ACTIVE、ARCHIVED、PROVISIONED 三条课程对象。无状态过滤的基线应覆盖所有允许查看的状态；当前班视图只保留 ACTIVE，档案页应仍能按其自身规则看到 ARCHIVED。</p>
+<p>Mock ACTIVE, ARCHIVED and PROVISIONED courses. An unrestricted baseline includes the allowed states; the current-class view retains only ACTIVE, while an archive view still sees ARCHIVED under its own rule.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses/list">Google Classroom API：List courses，courseStates</a></li>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses">Google Classroom API：CourseState</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo inventory count recorded is not applied stock adjustment / 盘点保存未生效不可标为已调整 | AI知道</title><meta name="description" content="Issue #2280 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo inventory count recorded is not applied stock adjustment / 盘点保存未生效不可标为已调整"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2280.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo inventory count recorded is not applied stock adjustment / 盘点保存未生效不可标为已调整</h1><p class="meta">Issue #2280 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2280">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2280">
+<!-- AIK-DOC:ECOM-ODOO-005 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>盘点表录入 Counted 后系统即将账面库存改为该值，但 Odoo 尚未 Apply。</p>
+<p>An integration updates its book-stock view as soon as Counted is entered, before the Odoo adjustment is applied.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分录入盘点、等待应用和实际应用三个状态；录入不等于库存账已改变。应用调整会生成 Moves History 的库存移动记录。只在获授权实况核验已应用后更新账面镜像，草稿继续标待处理。</p>
+<p>Separate recorded count, pending apply and applied states. Entering a count does not itself update book stock; applying creates a move in Moves History. Update book-stock mirror only on verified authorized completion, not on draft entry.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 Counted=8、On Hand=10 仍未应用，账面镜像保留10；应用结果夹具含差额移动和最终8，才更新显示。</p>
+<p>Mock Counted 8 and On Hand 10 pending application; mirror remains 10. Only the fixture with applied move and resulting stock 8 updates the mirror.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.html">Recording versus applying counts</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

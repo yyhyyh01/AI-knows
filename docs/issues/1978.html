@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster bulk 文件每行都填 active 后校验失败 | Status fields differ in bulk and delta mode | AI知道</title><meta name="description" content="Issue #1978 · AI教育 · SIS/LMS 名单同步 · 有文档依据，本站未实测 · OneRoster bulk 文件每行都填 active 后校验失败 | Status fields differ in bulk and delta mode"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1978.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster bulk 文件每行都填 active 后校验失败 | Status fields differ in bulk and delta mode</h1><p class="meta">Issue #1978 · AI教育 · SIS/LMS 名单同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1978">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1978">
+<!-- AIK-DOC:EDU-ONEROSTER-BULK-DELTA-STATUS-FIELDS -->
+<p>AI教育 · SIS/LMS 名单同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把增量导出程序输出的 active 和时间戳直接用在全量包中，校验拒绝。</p>
+<p>A full export reuses the populated status and timestamp fields of a delta export and fails validation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster CSV 1.2.1 的 bulk/delta 导入。</p>
+<p>OneRoster CSV 1.2.1 bulk/delta import.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>根据 manifest 中各文件的模式生成行：bulk 保留规定列但两值为空，delta 才填写合法状态及修改时间。不要让生成器把模式和行内容独立配置。</p>
+<p>Generate row fields from manifest mode: bulk retains the columns with blank values; delta carries valid state and modification time. Validate both together.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>同一虚拟课程记录做两份，bulk 两值空、delta 有 active 与合规 UTC 时间；交叉交换模式时应报错。</p>
+<p>Use one mock course in both valid modes. Swap the declared modes while keeping row values; the validator should reject the mismatches.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §3</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

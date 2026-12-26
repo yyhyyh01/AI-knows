@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rioxarray 读取 NetCDF 时 grid_mapping 没进入坐标，rio.crs 为 None | Decode all coordinates to preserve CRS metadata | AI知道</title><meta name="description" content="Issue #2876 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · rioxarray 读取 NetCDF 时 grid_mapping 没进入坐标，rio.crs 为 None | Decode all coordinates to preserve CRS metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2876.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>rioxarray 读取 NetCDF 时 grid_mapping 没进入坐标，rio.crs 为 None | Decode all coordinates to preserve CRS metadata</h1><p class="meta">Issue #2876 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2876">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2876">
+<!-- AIK-DOC:GEO-XRIO-001 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>测试 NetCDF 包括 CRS 映射变量，读出 DataArray 后却识别不到空间参考。</p>
+<p>A fixture NetCDF contains a CRS mapping variable, yet extracting its DataArray leaves rio.crs unavailable.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>rioxarray 0.22 文档与 xarray NetCDF 读取器；本地合成栅格。</p>
+<p>rioxarray 0.22 documentation and xarray NetCDF reader; local synthetic raster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>用 xarray.open_dataset(..., decode_coords='all') 把 CF grid_mapping 变量读入坐标，随后核对提取变量上的 rio.crs。不要凭文件名或 x/y 坐标数量猜测 CRS。</p>
+<p>Open using decode_coords='all' so the CF grid_mapping variable becomes a coordinate; then verify rio.crs on the extracted variable. Do not infer the CRS from a filename or coordinate count.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>生成 2×2 合成数据和显式 CF spatial_ref 坐标，写临时 NetCDF，重开时对比默认和 decode_coords='all'；后者应保留 grid_mapping 坐标并识别写入的 CRS。</p>
+<p>Write a 2×2 fixture with explicit CF spatial_ref coordinate to a temporary NetCDF; compare default and decode_coords='all'. The latter should retain the mapping coordinate and identify the recorded CRS.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://corteva.github.io/rioxarray/stable/getting_started/crs_management.html">rioxarray CRS Management</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

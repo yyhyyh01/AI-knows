@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay legacy listings may not appear in Inventory API until migration / 旧刊登查询不到并不等于商品不存在 | AI知道</title><meta name="description" content="Issue #2223 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay legacy listings may not appear in Inventory API until migration / 旧刊登查询不到并不等于商品不存在"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2223.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay legacy listings may not appear in Inventory API until migration / 旧刊登查询不到并不等于商品不存在</h1><p class="meta">Issue #2223 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2223">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2223">
+<!-- AIK-DOC:ECOM-EBAY-023 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商店后台可看到旧 Trading API 刊登，Inventory API 查不到相应 SKU，客户端计划重复创建。</p>
+<p>An existing legacy listing is visible in the seller dashboard but absent in Inventory API lookup, prompting a duplicate-create plan.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>旧刊登与 Inventory API 对象模型不天然相同；合法迁移成功才产生对应 location/inventory item/offer 等记录。先核实来源及既有刊登，不以某 API 未找到为由直接创建重复商品。迁移本身需检查卖家授权和适用条件。</p>
+<p>Legacy listings do not necessarily exist in the Inventory API object model. Successful eligible migration creates the corresponding location, inventory item and offer objects. Verify the underlying listing before proposing creation; migration requires separate authorization and eligibility checks.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构旧后台 listing L 已存在、Inventory 查无对应项，系统提示需要核对迁移状态，禁止自动走创建重复刊登。</p>
+<p>Mock existing legacy listing L with no current Inventory object. Require migration-status reconciliation rather than automatic duplicate listing creation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/migrating-listings.html">Migration model</a></li>
+<li><a href="https://developer.ebay.com/support/knowledge-base/5276">Knowledge base on missing inventory listings</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

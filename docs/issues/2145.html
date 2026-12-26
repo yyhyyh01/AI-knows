@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center 促销价提早或延后生效：sale_price_effective_date 时间区错误 | Specify the intended sale time zone | AI知道</title><meta name="description" content="Issue #2145 · AI电商与营销 · 商品促销价格有效期 · 有文档依据，本站未实测 · Merchant Center 促销价提早或延后生效：sale_price_effective_date 时间区错误 | Specify the intended sale time zone"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2145.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center 促销价提早或延后生效：sale_price_effective_date 时间区错误 | Specify the intended sale time zone</h1><p class="meta">Issue #2145 · AI电商与营销 · 商品促销价格有效期</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2145">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2145">
+<!-- AIK-DOC:ECOM-GMC-SALEPRICE-WINDOW-EXPLICIT-TIMEZONE -->
+<p>AI电商与营销 · 商品促销价格有效期</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地促销时间已确定，但导出日期没有明确时区，外部显示促销价切换时刻偏移。</p>
+<p>An unqualified local promotion date is interpreted in a different timezone than the shop's intended sale window.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>用明确批准时区与 ISO日期区间格式同步 sale_price_effective_date，同时核页面可见价、结构化价、结账及 feed 切换。不要根据当前机器的默认时区猜。</p>
+<p>Encode the approved sale window with explicit timezone and reconcile price states consistently. Do not infer an omitted offset from worker location.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock UTC+8 2027-01-01计划零点开始，转换绝对时刻为上一 UTC 日16点；比较缺时区版本，报告不确定而不自动发布促销。</p>
+<p>For a mock midnight UTC+8 start, verify the equivalent prior-day 16:00 UTC instant; reject ambiguous scheduler input.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/6324460">Google Merchant Center Sale price effective date</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

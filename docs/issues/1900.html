@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 论坛 Count of ratings 并不是把评分值求和 | Count aggregation differs from sum of points | AI知道</title><meta name="description" content="Issue #1900 · AI教育 · 课堂讨论成绩 · 有文档依据，本站未实测 · Moodle 论坛 Count of ratings 并不是把评分值求和 | Count aggregation differs from sum of points"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1900.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 论坛 Count of ratings 并不是把评分值求和 | Count aggregation differs from sum of points</h1><p class="meta">Issue #1900 · AI教育 · 课堂讨论成绩</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1900">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1900">
+<!-- AIK-DOC:EDU-MOODLE-RATINGS-COUNT-AGGREGATION-SEMANTICS -->
+<p>AI教育 · 课堂讨论成绩</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成论坛的帖子有评分，报表把数值之和当论坛最终得分，但配置使用 Count of ratings，课程总分比预期低。</p>
+<p>A synthetic forum has rated posts. The report sums rating values although Count of ratings is selected, causing a grade mismatch.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Ratings，普通点值量表，论坛最高分已设，非不支持的特殊/custom scale。</p>
+<p>Moodle LMS 5.3 Ratings with an ordinary points scale and a configured forum maximum, not an unsupported custom scale.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先取 aggregate type。Count of ratings 计算符合规则的已评分条目数量，并受论坛最高分约束；它不是 Sum 或 Average。报告按实际聚合语义计算，不改评分明细或批量虚构评分。</p>
+<p>Read the configured aggregation type first. Count uses rated-entry counts subject to the configured maximum instead of summed or average rating values. Report according to that actual rule without inventing ratings or rewriting marks.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成同一虚拟学生两条均有一个评分的帖子，值为3和4，论坛上限10。Count 预期2而按 Sum 的语义是7；重复读不增加帖子数，并另测最高分限制。</p>
+<p>Use two test posts for one learner rated 3 and 4, with forum maximum 10. Count expects two while sum would be seven. Repeated reads do not increase count; test the configured maximum separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Ratings">Moodle 5.3 Ratings：Aggregation types</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

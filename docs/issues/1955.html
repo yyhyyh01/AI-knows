@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn generate() 返回 NumPy ndarray，变体保存失败 | Variant data must be JSON serializable | AI知道</title><meta name="description" content="Issue #1955 · AI教育 · 题目生成数据契约 · 有文档依据，本站未实测 · PrairieLearn generate() 返回 NumPy ndarray，变体保存失败 | Variant data must be JSON serializable"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1955.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn generate() 返回 NumPy ndarray，变体保存失败 | Variant data must be JSON serializable</h1><p class="meta">Issue #1955 · AI教育 · 题目生成数据契约</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1955">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1955">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-QUESTION-DATA-JSON-SERIALIZATION -->
+<p>AI教育 · 题目生成数据契约</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自编数学习题 Python 已成功生成数组，页面渲染或变体保存时却报对象不能 JSON 序列化。</p>
+<p>A Python-generated math exercise creates an array correctly, but variant storage or rendering fails because the object is not JSON serializable.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn question server.py，持久 <code>data</code> 字典，使用纯合成输入。</p>
+<p>PrairieLearn question server.py persistent data dictionary on synthetic inputs.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>持久变体数据按 JSON 保存。将 ndarray、复杂对象、DataFrame 等显式转成约定的可序列化表示，或者只持久计算需要的基础参数，再按官方方式在服务器临时重建；不用不安全的任意对象反序列化替代 JSON。</p>
+<p>Variant data is stored as JSON. Convert unsupported objects to documented serializable representations, or persist only needed primitive parameters and reconstruct transient values server-side. Do not replace JSON with arbitrary-object deserialization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成2×2数组作为非序列化对照，然后使用标准 JSON 数组列表。正常 payload 应往返解析保持形状及数值；重新创建活动输出也一致。</p>
+<p>Use a synthetic 2×2 array as a rejected raw object, then a JSON list representation. Round-trip the supported payload with its shape and values intact and verify a reconstructed display.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/question/server/">PrairieLearn：server.py, persistent data and JSON serialization</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

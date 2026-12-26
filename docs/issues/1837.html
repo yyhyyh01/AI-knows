@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 给两名测试学生建作业，创建计划却是 ALL_STUDENTS | Set Classroom assigneeMode explicitly for individual assignment | AI知道</title><meta name="description" content="Issue #1837 · AI教育 · 差异化教学投放 · 有文档依据，本站未实测 · Google Classroom 给两名测试学生建作业，创建计划却是 ALL_STUDENTS | Set Classroom assigneeMode explicitly for individual assignment"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1837.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 给两名测试学生建作业，创建计划却是 ALL_STUDENTS | Set Classroom assigneeMode explicitly for individual assignment</h1><p class="meta">Issue #1837 · AI教育 · 差异化教学投放</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1837">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1837">
+<!-- AIK-DOC:EDU-GCLASSROOM-COURSEWORK-ASSIGNEE-MODE-DEFAULT -->
+<p>AI教育 · 差异化教学投放</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学工具计划只给小组中两名学员安排练习，但请求缺少 <code>assigneeMode</code>，在预检时显示默认将面向全班。</p>
+<p>A tool plans an exercise for two learners, but omits <code>assigneeMode</code>; preflight reveals the default audience is the entire class.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 CourseWork 创建，课程负责人已明确目标受众；验证仅使用虚拟 ID 和沙盒。</p>
+<p>Google Classroom API v1 CourseWork creation with a course owner-defined audience; verify only with synthetic IDs in a sandbox.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>创建请求不指定时默认 <code>ALL_STUDENTS</code>。针对个人投放必须明确 <code>INDIVIDUAL_STUDENTS</code> 并设置相应 <code>individualStudentsOptions</code>；核对名单去重、属于指定课程及是否确为计划人数。不能靠作业标题限定受众，也不发给全班后再修正。</p>
+<p>The default is <code>ALL_STUDENTS</code>. For an explicitly individual audience, set <code>INDIVIDUAL_STUDENTS</code> and the corresponding <code>individualStudentsOptions</code>. Validate distinct recipients, course membership and intended count. Do not rely on a title or publish widely and correct later.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒模拟五名虚拟学员，计划受众为 A/B，预检时缺 assigneeMode 直接阻断；设置个人模式及两个目标 ID 之后，模拟回读的受众恰好 A/B。不要向实际班级发布。</p>
+<p>Mock five sandbox learners and intended recipients A/B. Block preflight when the mode is absent. With the individual mode and two IDs, the mock read-back must report exactly A/B. Do not publish to a real class.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork">Google Classroom API：CourseWork assigneeMode and individualStudentsOptions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDAL writers.las 默认不会保留所有自定义点字段 | Request extra_dims explicitly | AI知道</title><meta name="description" content="Issue #2946 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · PDAL writers.las 默认不会保留所有自定义点字段 | Request extra_dims explicitly"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2946.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PDAL writers.las 默认不会保留所有自定义点字段 | Request extra_dims explicitly</h1><p class="meta">Issue #2946 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2946">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2946">
+<!-- AIK-DOC:GEO-LAS-021 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>人工 pipeline 中有 custom_score 字段，写出 LAS 后找不到。</p>
+<p>A synthetic pipeline contains custom_score but the written LAS lacks the field.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PDAL stable 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>PDAL stable official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>标准 point record 之外的字段须以 extra_dims 明确声明名称和类型（或审查后选择 all）。使用兼容文件版本，重读验证列和数值；不要认为 reader 能读即 writer 默认全部写。</p>
+<p>Declare dimensions beyond standard point records using extra_dims with their types (or audited all). Use a compatible version and verify columns and values on reread; reader visibility does not guarantee writer preservation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>输入人工记录 custom_score=7，分别按默认和显式 extra_dims 配置写临时文件；核对后者保留指定字段和数值。</p>
+<p>Write a synthetic custom_score=7 fixture with default and explicit extra_dims; verify the explicitly configured output retains the field and value.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://pdal.io/en/stable/stages/writers.las.html">PDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

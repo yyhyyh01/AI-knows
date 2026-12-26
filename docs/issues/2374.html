@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce Price Lists bulk upsert parallel requests cause HTTP 429 / 同店多价表批量写应串行 | AI知道</title><meta name="description" content="Issue #2374 · AI电商与营销 · 真实商品定价展示 · 有文档依据，本站未实测 · BigCommerce Price Lists bulk upsert parallel requests cause HTTP 429 / 同店多价表批量写应串行"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2374.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce Price Lists bulk upsert parallel requests cause HTTP 429 / 同店多价表批量写应串行</h1><p class="meta">Issue #2374 · AI电商与营销 · 真实商品定价展示</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2374">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2374">
+<!-- AIK-DOC:ECOM-BC-024 -->
+<p>AI电商与营销 · 真实商品定价展示 / Catalog price presentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一商店并行多个 Price Lists Records bulk upsert，服务器返回429，调度不断重试。</p>
+<p>Concurrent Price Lists Records bulk upserts in one store return 429, and the scheduler repeatedly retries.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档明确同店只允许一个 bulk upsert 同时运行。计划层按 store 维度串行且结果核验后继续；429正常停止/退避，不通过更换账号或重新分片规避。真实报价更新仅在已授权情况下执行，此条只离线测试调度。</p>
+<p>The guide explicitly allows one bulk upsert at a time per store. Serialize by store and verify results; on 429 pause/back off rather than bypassing via alternate credentials or partition tricks. This case tests scheduling offline; live price changes require authorization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟任务P1/P2同store，P2等待P1核验；模拟429时暂停并记录状态，不产生并发重试。</p>
+<p>Mock P1/P2 targeting the same store; P2 waits for verified completion of P1. Mock 429 and pause without concurrent retries.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/api-reference/rest/admin/management/price-lists">Bulk upsert limit</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce Any attribute 规格比具体规格先匹配导致显示错值 | Sort more specific variations before wildcard fallbacks | AI知道</title><meta name="description" content="Issue #2162 · AI电商与营销 · 商品规格匹配 · 有文档依据，本站未实测 · WooCommerce Any attribute 规格比具体规格先匹配导致显示错值 | Sort more specific variations before wildcard fallbacks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2162.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce Any attribute 规格比具体规格先匹配导致显示错值 | Sort more specific variations before wildcard fallbacks</h1><p class="meta">Issue #2162 · AI电商与营销 · 商品规格匹配</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2162">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2162">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-VARIATION-ANY-FIRST-MATCH -->
+<p>AI电商与营销 · 商品规格匹配</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>变量商品选定蓝色大号，实际返回 Any size 蓝色的价格/图片，而具体版本也存在。</p>
+<p>Selecting a specific size/color matches an earlier wildcard variant instead of the exact variant.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core Variable Products，隔离合成数据。</p>
+<p>WooCommerce core Variable Products in a sandbox.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明重叠规格按后台排序自上而下先匹配。优先明确指定每项属性；确实需要 Any fallback 时核排序从具体到通用，实际规格不要出现冲突价库存。</p>
+<p>Use explicit variant attributes where possible. If a wildcard fallback is intentional, sort specific rows before broader rows and test matching.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock exact (L, blue) 和 wildcard (Any, blue)，按两种次序检查第一个匹配项；批准方案只使用预期规格。</p>
+<p>Mock exact and wildcard blue variants; test ordering and confirm the intended specific variant wins.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/variable-product/">WooCommerce Variable Products: duplicate variations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

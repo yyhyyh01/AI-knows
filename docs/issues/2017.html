@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge 基础校验通过却不满足 K-12 Profile | K-12 requires additional metadata | AI知道</title><meta name="description" content="Issue #2017 · AI教育 · 教育内容元数据 · 有文档依据，本站未实测 · Common Cartridge 基础校验通过却不满足 K-12 Profile | K-12 requires additional metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2017.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge 基础校验通过却不满足 K-12 Profile | K-12 requires additional metadata</h1><p class="meta">Issue #2017 · AI教育 · 教育内容元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2017">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2017">
+<!-- AIK-DOC:EDU-CC14-K12-METADATA-PROFILE-MISMATCH -->
+<p>AI教育 · 教育内容元数据</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>普通 CC 包能导入，但 K-12 检查报告缺典型年龄、课程标题或目标用户角色等元数据。</p>
+<p>A core cartridge passes validation but the K-12 profile check reports missing required educational metadata.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按目标选定 profile 并在 manifest/相关资源层逐项核要求；K-12 需要额外字段，例如关键词、标题、目标用户角色和典型年龄。仅补来自已批准课程说明的元数据，不编造适龄性。</p>
+<p>Check the selected profile at both manifest and applicable resource levels. Populate additional K-12 fields only from approved course metadata.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>分别验证一个符合 core 的教学示例和带真实合成元数据的 K-12 示例；核心校验通过不自动表示 K-12 校验通过。</p>
+<p>Validate a core fixture and one with the required synthetic K-12 metadata; core success alone must not satisfy the K-12 gate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §2.2.2, §8.4</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

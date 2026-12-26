@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 标记 Practice lesson，学生仍不能再做一次：还要查 Re-takes allowed | Practice mode and retake permission are separate | AI知道</title><meta name="description" content="Issue #1899 · AI教育 · 互动练习设置 · 有文档依据，本站未实测 · Moodle 标记 Practice lesson，学生仍不能再做一次：还要查 Re-takes allowed | Practice mode and retake permission are separate"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1899.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 标记 Practice lesson，学生仍不能再做一次：还要查 Re-takes allowed | Practice mode and retake permission are separate</h1><p class="meta">Issue #1899 · AI教育 · 互动练习设置</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1899">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1899">
+<!-- AIK-DOC:EDU-MOODLE-LESSON-PRACTICE-RETAKES -->
+<p>AI教育 · 互动练习设置</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>练习活动设为 Practice lesson，维护员预期学员可反复进入完整练习，但测试身份完成第一次后不能重新尝试。</p>
+<p>A lesson is marked for practice, yet a test learner cannot begin another attempt after the first. The course team had expected practice mode to allow unlimited retakes.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Lesson activity，尤其是从较老备份恢复或升级的合成练习。</p>
+<p>Moodle LMS 5.3 Lesson activity, including synthetic practice lessons restored from older backups.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Practice lesson 不是自动允许重复尝试。官方当前设置要求需要重复练习时确认 Re-takes allowed，升级或恢复的旧课件也要检查该字段。根据教师批准的学习政策配置，不用重置真实学员尝试记录当临时修复。</p>
+<p>Practice status does not automatically authorize retakes. Check the current Re-takes allowed setting, including restored and upgraded lessons, and align it with the course owner's intended practice policy rather than resetting learner history.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在两个相同沙盒 practice lesson 中只改变 Re-takes allowed。虚拟学员第一次完成后，允许重复的活动应可启动新尝试，关闭的控制保持限制；两份首次完成记录仍可核对。</p>
+<p>Use two equivalent sandbox practice lessons differing only in retake permission. After a test learner completes once, verify a new attempt is available only where allowed; retain the initial attempt records.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Lesson_settings">Moodle 5.3 Lesson settings：Practice lesson and re-takes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

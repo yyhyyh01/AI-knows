@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CadQuery 后续设计定位漂移：明确返回父 Workplane / Use tagged planes for an earlier reference | AI知道</title><meta name="description" content="Issue #2632 · AI建筑与设计 · 参数化装饰设计 · 有文档依据，本站未实测 · CadQuery 后续设计定位漂移：明确返回父 Workplane / Use tagged planes for an earlier reference"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2632.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>CadQuery 后续设计定位漂移：明确返回父 Workplane / Use tagged planes for an earlier reference</h1><p class="meta">Issue #2632 · AI建筑与设计 · 参数化装饰设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2632">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2632">
+<!-- AIK-DOC:AEC-CQ-007 -->
+<p>AI建筑与设计 · 参数化装饰设计 / Parametric decorative modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>链式选择并调整展台多个面后，后续装饰本想回到基准平面，却继续在当前平面生成。</p>
+<p>A series of operations unintentionally leaves the next ornament on a later workplane instead of the agreed base.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>CadQuery 官方 latest API；核实实际安装版本及OCCT版本，只测试无功能合成装饰设计。</p>
+<p>CadQuery official API; confirm installed CadQuery/OCCT version, synthetic decorative visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在基准步骤tag，后续通过workplaneFromTagged取得被标记父级平面，显式复核原点、轴方向，不依赖链式深度猜测。</p>
+<p>Tag the intended workplane and resolve it explicitly at the later operation, verifying coordinate axes and origin.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成XY基准和偏移平面各放一标记，回到tag后新标记应回基准坐标，验证位置而非仅返回成功。</p>
+<p>Tag a base XY plane, move to an offset plane, then resolve the tagged plane and confirm marker coordinates.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cadquery.readthedocs.io/en/latest/classreference.html#cadquery.Workplane.workplaneFromTagged">CadQuery official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

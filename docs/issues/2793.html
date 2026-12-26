@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas set_precision 后细窄测试面变空 | Precision reduction can collapse narrow geometries | AI知道</title><meta name="description" content="Issue #2793 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas set_precision 后细窄测试面变空 | Precision reduction can collapse narrow geometries"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2793.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas set_precision 后细窄测试面变空 | Precision reduction can collapse narrow geometries</h1><p class="meta">Issue #2793 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2793">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2793">
+<!-- AIK-DOC:GEO-GPD-018 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把虚构制图边界放到粗网格后，有窄面不见了。</p>
+<p>A thin fictional cartographic polygon disappears after applying a coarse precision grid.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.1 系列精度 API。</p>
+<p>GeoPandas 1.1 series precision API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认 valid_output 模式会移除坍缩的面和线，而非保证每个源要素存在。以数据精度契约选 grid_size，独立记录空结果和面积变化；不能把点对点模式视为可靠保面。</p>
+<p>The default valid_output mode removes collapsed polygonal or linear components rather than guaranteeing every source feature survives. Choose the grid under a data precision contract, record empty results and area changes, and do not assume pointwise output is valid.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造宽度 0.1 的合成条形，边位于 0 和 0.1；使用 1 的网格，然后检查是否变空并记录其源 ID。</p>
+<p>Construct a synthetic strip spanning x=0 to 0.1 and apply grid size 1; check collapse and preserve its source identifier.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.set_precision.html">geopandas.GeoSeries.set_precision</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

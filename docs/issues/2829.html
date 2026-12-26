@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 估计 min/max 没抓到单个极值 | Statistics accuracy is not always exact | AI知道</title><meta name="description" content="Issue #2829 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS 估计 min/max 没抓到单个极值 | Statistics accuracy is not always exact"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2829.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 估计 min/max 没抓到单个极值 | Statistics accuracy is not always exact</h1><p class="meta">Issue #2829 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2829">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2829">
+<!-- AIK-DOC:GEO-QGR-004 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>显示伸缩范围的估计最大值与人工读出的孤立高值不同。</p>
+<p>An estimated display maximum differs from a manually inspected isolated high fixture value.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Min/max 的 Accuracy 可选 Estimate 或 Actual；精确颜色范围验收用实际统计或明确指定数值，并记录 statistics extent。不要用估计显示值作为精确数据质量证明。</p>
+<p>Accuracy controls estimated versus actual statistics. Use actual statistics or explicit bounds for an exact display-range gate and record the chosen extent; approximation is not proof of data extrema.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在合成 100×100 常量图放一个高值，先确认全量像元最大值，再分别记录估计和实际设置；实际整图范围应匹配全量检查。</p>
+<p>Put one high value in a 100×100 fixture, compute the full pixel maximum, and compare estimated versus actual whole-raster limits.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_raster/raster_properties.html#setting-the-min-and-max-values">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

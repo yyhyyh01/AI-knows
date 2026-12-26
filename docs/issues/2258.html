@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google multi-page product variants need self-contained structured data / 多页规格仅引用外页实体而缺少本页信息 | AI知道</title><meta name="description" content="Issue #2258 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google multi-page product variants need self-contained structured data / 多页规格仅引用外页实体而缺少本页信息"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2258.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google multi-page product variants need self-contained structured data / 多页规格仅引用外页实体而缺少本页信息</h1><p class="meta">Issue #2258 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2258">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2258">
+<!-- AIK-DOC:ECOM-STRUCT-008 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>单独打开某规格详情，JSON-LD 只引用另一页的 ProductGroup/Offer，当前页的价格或属性不能独立理解。</p>
+<p>A standalone variant page contains only references to ProductGroup/Offer on another page, leaving current details incomplete.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>多页设计中，本页定义的实体需要完整、自包含标记，不能依赖离页实体才能理解本页。将必要的真实组关系与当前规格商品、Offer 字段放在同一页，外部链接可作辅助而不是替代。</p>
+<p>In multi-page designs, entities defined on a page need full self-contained markup. Include truthful group relationship, current variant Product and needed Offer fields on that page; links to another page are supplementary, not required to interpret the current entity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 SKU-B 页面断开其他页访问后仍能解析 B 的名称、唯一键及添加的真实 Offer；仅跨页引用而缺少字段的夹具不通过。</p>
+<p>Mock SKU-B page; with other pages unavailable it still provides its own name, ID and real intended offer fields. A reference-only incomplete fixture fails.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">Multi-page markup guidelines</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

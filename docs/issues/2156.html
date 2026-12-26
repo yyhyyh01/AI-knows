@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce CSV Parent 写商品标题导致 variation 无法关联 | Parent uses SKU or id-prefixed ID | AI知道</title><meta name="description" content="Issue #2156 · AI电商与营销 · 商品规格关系 · 有文档依据，本站未实测 · WooCommerce CSV Parent 写商品标题导致 variation 无法关联 | Parent uses SKU or id-prefixed ID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2156.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce CSV Parent 写商品标题导致 variation 无法关联 | Parent uses SKU or id-prefixed ID</h1><p class="meta">Issue #2156 · AI电商与营销 · 商品规格关系</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2156">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2156">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-VARIANT-PARENT-REFERENCE-FORMAT -->
+<p>AI电商与营销 · 商品规格关系</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>供应表的 Parent 列填了显示名称，多个同名商品或标题改动后变体匹配失败。</p>
+<p>A supplier feed writes parent display names into Parent, producing missing or ambiguous variation mappings.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core CSV 导入器（依实际版本），合成测试商品；只做预检，不写正式店铺。</p>
+<p>Version-matched WooCommerce core CSV importer with synthetic local catalog only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>使用真实目标父SKU或官方 id:数字 格式，保证它已存在且是 variable；不以标题猜归属。核子SKU/真实全球标识和属性对应。</p>
+<p>Use the existing destination parent SKU or documented id-prefixed identifier; verify type and identity before planning the variation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两父同名不同SKU，子行标题引用不能唯一解析；使用明确目标P2 SKU后只关联P2。</p>
+<p>Mock same-named parent products with different SKUs; reject ambiguous name matching and require the exact parent identity.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce built-in CSV importer Parent schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

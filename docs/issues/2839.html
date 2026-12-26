@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Raster Reclassify 区间外保留原连续值 | Missing ranges keep original values by default | AI知道</title><meta name="description" content="Issue #2839 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS Raster Reclassify 区间外保留原连续值 | Missing ranges keep original values by default"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2839.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Raster Reclassify 区间外保留原连续值 | Missing ranges keep original values by default</h1><p class="meta">Issue #2839 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2839">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2839">
+<!-- AIK-DOC:GEO-QGR-014 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>输出应只有类别 1、2，却还存在原始数值 99。</p>
+<p>A classification expected to contain only codes 1 and 2 still has source value 99.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>未匹配区间时 NODATA_FOR_MISSING 默认 False，原值被保留。若输出要求只含有效类别和缺失，显式开启缺区间设 NoData，选择兼容的输出类型及哨兵并读回验证。</p>
+<p>Unmatched values are preserved by default. For a strict class-code output, enable missing-range NoData, choose a compatible sentinel/type and verify the stored output.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成值 5、15、99，定义两个区间映射为 1、2；默认 99 保留，开启后应被标为 NoData。</p>
+<p>Use values 5,15,99 and two ranges mapped to 1,2. Default retains 99; enabling the missing-range policy should mark it as NoData.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#reclassify-by-table">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

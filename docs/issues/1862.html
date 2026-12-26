@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教学 JupyterHub 更新存储设置后，新学生生效而老学生仍用旧卷 | Existing learner PVCs are retained | AI知道</title><meta name="description" content="Issue #1862 · AI教育 · 学生实验数据存储 · 有文档依据，本站未实测 · 教学 JupyterHub 更新存储设置后，新学生生效而老学生仍用旧卷 | Existing learner PVCs are retained"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1862.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>教学 JupyterHub 更新存储设置后，新学生生效而老学生仍用旧卷 | Existing learner PVCs are retained</h1><p class="meta">Issue #1862 · AI教育 · 学生实验数据存储</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1862">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1862">
+<!-- AIK-DOC:EDU-Z2JH-EXISTING-USER-PVC-STORAGE-CONFIG -->
+<p>AI教育 · 学生实验数据存储</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程 Hub 修改 dynamic storage 配置，首次建环境的测试学生使用新配置，旧学生重启服务器后仍挂载历史存储卷。</p>
+<p>A teaching hub changes dynamic storage configuration. New learners get the new settings, but an existing test learner still mounts the old volume after restarting.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Zero to JupyterHub with Kubernetes 的动态持久化存储，用户已有 PVC；具体扩容能力以 StorageClass 和管理策略为准。</p>
+<p>Zero to JupyterHub with Kubernetes dynamic persistent storage, with existing user PVCs; expansion support depends on the storage backend and policy.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>已有 PVC 重启会复用，不会因 Helm 配置改变而自动替换。先只读查看实际 PVC、StorageClass 和绑定状态。若要升级老用户存储，应由管理员准备保留数据的迁移/受支持扩容方案并核对备份；决不能为追求新配置而直接删除学生卷。</p>
+<p>Restart reuses an existing claim instead of automatically replacing it from new Helm settings. Inspect the actual PVC, class and binding read-only. For an existing-user upgrade, prepare a supported expansion or data-preserving migration with verified backups; never delete learner storage merely to refresh settings.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个不含真实数据的虚拟用户及测试存储：旧用户卷保存文件 sentinel，改测试配置后重开旧环境，确认该卷与 sentinel 仍在；新用户获得新设置。任何扩容另行在空的测试卷验收。</p>
+<p>Use two synthetic accounts and test storage. Place a harmless sentinel in the existing user's volume and change the test configuration. Restart the existing server and verify the same claim and sentinel survive; a newly provisioned account gets the new config. Test any expansion separately on disposable storage.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://z2jh.jupyter.org/en/latest/jupyterhub/customizing/user-storage.html">Zero to JupyterHub：Customizing User Storage</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

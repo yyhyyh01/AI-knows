@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray to_netcdf compute=False 返回任务并非已写完 | Complete deferred output before handing off file | AI知道</title><meta name="description" content="Issue #2895 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · xarray to_netcdf compute=False 返回任务并非已写完 | Complete deferred output before handing off file"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2895.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>xarray to_netcdf compute=False 返回任务并非已写完 | Complete deferred output before handing off file</h1><p class="meta">Issue #2895 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2895">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2895">
+<!-- AIK-DOC:GEO-XRIO-020 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>异步导出返回对象后，下游立即读文件，数据还未完整。</p>
+<p>A downstream reader opens a fixture file immediately after receiving a deferred export object, before data is complete.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xarray stable Dataset.to_netcdf API 和 Dask。</p>
+<p>xarray stable Dataset.to_netcdf API and Dask.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>compute=False 返回 Dask delayed，实际数据写入需完成相应计算。不要以返回任务或文件存在为成功，等待任务完成并关闭文件后读回结构和像元。</p>
+<p>compute=False returns a Dask delayed object. Complete the computation and reopen the output for structural and value validation; the returned task or file existence does not prove completion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>将 2×2 Dask 合成数据 compute=False 导出，执行返回任务，结束后由新读取句柄检查 4 个值和坐标；仅此时标验收。</p>
+<p>Export a 2×2 Dask fixture with compute=False, compute the delayed object, then reopen and validate all four values and coordinates.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.to_netcdf.html">xarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

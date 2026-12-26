@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud postback body 不是直接 JSON：默认 authType=form | Parse the configured webhook content type | AI知道</title><meta name="description" content="Issue #2081 · AI教育 · 培训 webhook 数据格式 · 有文档依据，本站未实测 · SCORM Cloud postback body 不是直接 JSON：默认 authType=form | Parse the configured webhook content type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2081.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud postback body 不是直接 JSON：默认 authType=form | Parse the configured webhook content type</h1><p class="meta">Issue #2081 · AI教育 · 培训 webhook 数据格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2081">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2081">
+<!-- AIK-DOC:EDU-SCORMCLOUD-POSTBACK-FORM-VS-JSON -->
+<p>AI教育 · 培训 webhook 数据格式</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>接收器强制按 JSON 解析，合法的表单编码通知被报400。</p>
+<p>A JSON-only receiver rejects the service's default form-encoded mock postback.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SCORM Cloud v2 接口语义，纯本地 mock；不创建真实注册、调用付费 API 或使用真实学习者资料。</p>
+<p>SCORM Cloud v2 documented behavior, local mocks only; no live registration, paid call or real learner data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按配置区分 form（URL 编码的 data 内含 JSON）和 httpbasic（JSON body）。用 HTTPS、批准认证，禁止日志输出凭证。只有格式及鉴权核对均通过才接收。</p>
+<p>Parse the agreed content type: form data contains encoded JSON, whereas httpbasic uses a JSON body. Authenticate and protect credentials over an approved HTTPS endpoint.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用假数据构造两种合法类型，核解析同一 mock registration 状态；另送认证错误测试响应应拒绝，不使用真实密钥。</p>
+<p>Inject local mock form and JSON requests with synthetic credentials; verify equivalent state parsing and rejection of an unauthorized fixture.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/guides/postback/">SCORM Cloud Registration Postback Guide: authType</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

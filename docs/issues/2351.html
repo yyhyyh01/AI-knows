@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce Catalog modifier combinations do not represent separate inventory variants / 商品附加选项不是独立库存SKU | AI知道</title><meta name="description" content="Issue #2351 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce Catalog modifier combinations do not represent separate inventory variants / 商品附加选项不是独立库存SKU"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2351.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce Catalog modifier combinations do not represent separate inventory variants / 商品附加选项不是独立库存SKU</h1><p class="meta">Issue #2351 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2351">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2351">
+<!-- AIK-DOC:ECOM-BC-001 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品可选刻字或包装选项，库存同步器为每种 modifier 值生成独立库存SKU，实际应出同一商品变体。</p>
+<p>A product has engraving or packaging options, but an inventory sync generates independent stock SKUs for each modifier value even though the physical variant remains the same.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce Catalog REST API v3；仅离线合成商品和库存数据，不创建真实刊登、购物车、订单或付款。</p>
+<p>BigCommerce Catalog REST API v3; offline fictional product/inventory data only, no live listings, carts, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Variant 是可拥有独立 SKU 的实际变体，modifier 改变拿到该商品后的处理或附加选择，不改变所要拣货的 SKU；不能按 modifier 组合跟踪各个变体库存。按真实目录将变体库存与附加选项分开映射，部分商品列表 modifier 的独立库存调整语义需另查文档，不据此生成新变体。</p>
+<p>A variant identifies the actual SKU, while modifiers describe additional selections/processing without changing the variant being fulfilled. Inventory is not tracked per modifier combination. Maintain distinct stock and option models; separately check documented product-list modifier inventory semantics where applicable.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 SKU-A 红款，刻字Yes/No均指向A，不创建两个库存SKU；蓝款真实 SKU-B 单独追踪。</p>
+<p>Mock red SKU-A with engraving yes/no both mapped to A, no duplicate stock SKU; genuine blue SKU-B is separate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/learn/courses/catalog-rest-api/options/options">Variants, Variant Options and Modifiers</a></li>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/catalog-and-inventory/products-overview">Catalog overview</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster 成绩 score 为空并不等于零分 | Separate result state, text score and numerical score | AI知道</title><meta name="description" content="Issue #1987 · AI教育 · 教学成绩格式 · 有文档依据，本站未实测 · OneRoster 成绩 score 为空并不等于零分 | Separate result state, text score and numerical score"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1987.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster 成绩 score 为空并不等于零分 | Separate result state, text score and numerical score</h1><p class="meta">Issue #1987 · AI教育 · 教学成绩格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1987">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1987">
+<!-- AIK-DOC:EDU-ONEROSTER-RESULT-TEXTSCORE-STATUS-NOT-NUMBER -->
+<p>AI教育 · 教学成绩格式</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>交换成绩表里未提交、免评或文字等级都被转换成数字0。</p>
+<p>Ungraded, exempt and textual results are coerced into numeric zero by one import path.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster CSV 1.2 results.csv，虚构成绩资料。</p>
+<p>OneRoster CSV 1.2 results.csv with synthetic scores.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>分别保留 scoreStatus、可选数值 score、textScore；有文字成绩刻度时核其允许值。未提供数值时用缺失状态展示，不能自动给零分或用于实际评定。</p>
+<p>Represent status, optional number and text result separately. Validate a textual score against its mapped scale when applicable. An absent numeric value is not a zero grade.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造未提交+空score、fully graded+真实0、文字结果+空score三种合成行；期待保留三种不同状态。</p>
+<p>Mock an unsubmitted blank score, a graded zero and a text-only result; retain the distinct states.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §3.15</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

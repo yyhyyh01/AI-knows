@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landsat ST_QA 不是 ST 温度图层 | Treat temperature uncertainty as separate metadata | AI知道</title><meta name="description" content="Issue #2921 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Landsat ST_QA 不是 ST 温度图层 | Treat temperature uncertainty as separate metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2921.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Landsat ST_QA 不是 ST 温度图层 | Treat temperature uncertainty as separate metadata</h1><p class="meta">Issue #2921 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2921">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2921">
+<!-- AIK-DOC:GEO-EOQA-021 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>温度输出读取了 ST_QA，结果数据范围看起来像温度却语义错误。</p>
+<p>An export reads ST_QA instead of ST, producing plausible-looking values with the wrong meaning.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>USGS Landsat Collection 2 产品手册；离线虚构数值与质量标志，不使用实际地点。</p>
+<p>USGS Landsat Collection 2 documentation; offline fictional values and flags only, no actual locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ST_QA 表达温度不确定性而非温度本身；两个字段使用不同的变量角色，按产品清单读取并保存单位与来源，不将 ST_QA 当温度替代。</p>
+<p>ST_QA represents uncertainty, not the surface-temperature measurement. Keep roles and units distinct in the asset manifest and never use uncertainty as a substitute for the measurement.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两字段 temperature=300、uncertainty=2，验证导出变量明确不同角色且不得互换。</p>
+<p>Use synthetic temperature=300 and uncertainty=2 fields; validate roles and reject a swapped variable mapping.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS official Landsat documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

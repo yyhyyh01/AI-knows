@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API patch 目标标识正确仍报数据源不匹配 | Existing primary input must belong to the supplied source | AI知道</title><meta name="description" content="Issue #2135 · AI电商与营销 · 商品 feed 更新权限范围 · 有文档依据，本站未实测 · Google Merchant API patch 目标标识正确仍报数据源不匹配 | Existing primary input must belong to the supplied source"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2135.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API patch 目标标识正确仍报数据源不匹配 | Existing primary input must belong to the supplied source</h1><p class="meta">Issue #2135 · AI电商与营销 · 商品 feed 更新权限范围</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2135">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2135">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-PATCH-SAME-PRIMARY-SOURCE -->
+<p>AI电商与营销 · 商品 feed 更新权限范围</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步程序通过 processed Product 识别同一标识，但用另一个 primary dataSource 发部分更新而失败。</p>
+<p>A patch attempts to update an existing primary input using the wrong data-source identity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核实际 primary input 的来源，patch dataSource 应与目标一致，且必须是支持的 API 来源。只处理授权来源；不改所属账号/来源来绕过拒绝。</p>
+<p>Resolve the existing input's actual source before patching. Use the approved supported API source rather than attempting to bypass a mismatch.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 同一商品在来源S1，S2编造的 patch 预检失败；S1来源与目标匹配时才进入请求规划。</p>
+<p>Mock a product input owned by source S1. A patch referencing S2 should fail the source check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/reference/rpc/google.shopping.merchant.products.v1/Types/UpdateProductInputRequest">Google Merchant API UpdateProductInputRequest</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

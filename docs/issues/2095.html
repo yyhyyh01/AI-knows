@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blackboard Ultra 两条先修条件被错误要求全满足 | Criteria within a rule are AND, separate rules are OR | AI知道</title><meta name="description" content="Issue #2095 · AI教育 · 课堂内容发布规则 · 有文档依据，本站未实测 · Blackboard Ultra 两条先修条件被错误要求全满足 | Criteria within a rule are AND, separate rules are OR"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2095.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Blackboard Ultra 两条先修条件被错误要求全满足 | Criteria within a rule are AND, separate rules are OR</h1><p class="meta">Issue #2095 · AI教育 · 课堂内容发布规则</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2095">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2095">
+<!-- AIK-DOC:EDU-BLACKBOARD-ULTRA-RELEASE-AND-OR-RULES -->
+<p>AI教育 · 课堂内容发布规则</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学设计允许两种等效先修活动任选一项，但设置后只有同时满足两项的测试者能打开课程。</p>
+<p>An alternative prerequisite is configured as two criteria in one rule, unexpectedly requiring both.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Blackboard LMS Ultra Course View（2026版官方文档），授权沙盒与虚拟内容。</p>
+<p>Blackboard LMS Ultra Course View as documented in 2026, using authorized sandbox content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>需要 AND 时在同一规则添加条件，需任选一个时设置不同规则。按实际教学计划配置并用虚拟状态表核验，不随意取消课程门槛。</p>
+<p>Set conjunctive criteria within one rule and alternative paths as separate rules. Model the approved intended access policy and verify it in sandbox.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 A/B 两个前置状态，分别为仅A、仅B、两者、均无。在 OR 方案前3项满足，在 AND 只有两者满足；测试不真实改变权限。</p>
+<p>Use a mock four-case truth table for prerequisites A/B and compare the two intended rule arrangements.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.anthology.com/blackboard/instructor/en/course-and-content-management/content-release-conditions.html">Blackboard Ultra Content Release Conditions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

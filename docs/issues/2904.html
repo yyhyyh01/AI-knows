@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 L2A DN=0 经过偏移变负值误当有效 | Mask the reserved raw NoData code before radiometric decoding | AI知道</title><meta name="description" content="Issue #2904 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 L2A DN=0 经过偏移变负值误当有效 | Mask the reserved raw NoData code before radiometric decoding"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2904.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 L2A DN=0 经过偏移变负值误当有效 | Mask the reserved raw NoData code before radiometric decoding</h1><p class="meta">Issue #2904 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2904">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2904">
+<!-- AIK-DOC:GEO-EOQA-004 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成缺失像元为0，先套新版偏移公式后被误认为有效负反射率。</p>
+<p>A fictional missing pixel stored as zero becomes a decoded negative number and is misclassified as valid.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>产品文档明确 DN=0 保留为 NoData。先按原始 DN 做有效性判断，其他有效 DN 即使解码结果为负也不要单凭符号重新归类；应用独立质量策略。</p>
+<p>DN=0 remains reserved for NoData. Apply that validity rule in the stored-value domain before decoding, and do not infer missingness solely from the sign of valid decoded values.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构 DN=[0,500,1500] 且 offset=-1000，量化因子10000；输出缺失、-0.05、0.05，保留低有效值与缺测的区别。</p>
+<p>With DN 0,500,1500 and synthetic offset/quantification, expect missing, -0.05 and 0.05 respectively, distinguishing valid negative values from missing.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

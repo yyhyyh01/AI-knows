@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce import unchanged categories or url_key columns can regenerate URL rewrites / 大目录批量导入无关字段导致超时 | AI知道</title><meta name="description" content="Issue #2350 · AI电商与营销 · 商品目录批量导入 · 有文档依据，本站未实测 · Adobe Commerce import unchanged categories or url_key columns can regenerate URL rewrites / 大目录批量导入无关字段导致超时"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2350.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce import unchanged categories or url_key columns can regenerate URL rewrites / 大目录批量导入无关字段导致超时</h1><p class="meta">Issue #2350 · AI电商与营销 · 商品目录批量导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2350">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2350">
+<!-- AIK-DOC:ECOM-MAGENTO-025 -->
+<p>AI电商与营销 · 商品目录批量导入 / Catalog data import</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>大目录只修改普通文本属性，CSV 仍保留未变更categories/url_key，导入耗时明显上升。</p>
+<p>A large catalog import changes plain text only but includes unchanged categories/url_key columns, causing unnecessary import time.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方指出大目录导入若含 categories 或 url_key，会为文件中每个商品重生成URL rewrites，可能导致超时。明确本次不改这两字段时，将两列从更新文件省略，并保留真实SKU及必要验证字段；不是删除数据或改用户链接。</p>
+<p>The import guide notes that including categories or url_key can regenerate URL rewrites for every product and cause timeouts. If neither is intended to change, omit both columns while preserving actual SKU keys and required fields. This is not a request to delete categories or URLs.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成1万条商品只改描述，检查生成CSV含sku/description、无categories/url_key；意图明确改url_key时另列变更并核查链接影响。</p>
+<p>Mock 10,000 products with description-only edits. Generated CSV includes sku/description, not categories/url_key. An actual URL-key change requires its own reviewed diff.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/import/data-import">Import performance guidelines</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit FilteredElementCollector view scope is not exact cropped visibility / 视图收集器可能返回裁剪区外元素 | AI知道</title><meta name="description" content="Issue #2426 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit FilteredElementCollector view scope is not exact cropped visibility / 视图收集器可能返回裁剪区外元素"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2426.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit FilteredElementCollector view scope is not exact cropped visibility / 视图收集器可能返回裁剪区外元素</h1><p class="meta">Issue #2426 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2426">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2426">
+<!-- AIK-DOC:AEC-REVIT-001 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>室内家具展示图的自动对象清单使用 view-scoped FilteredElementCollector，发现部分对象在裁剪区域之外仍被返回。</p>
+<p>An interior-furniture documentation list uses a view-scoped FilteredElementCollector and encounters objects outside the crop region.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2026，离线合成家具与展示图数据；仅BIM文档/可视读写，不用于结构、机电、消防或实际施工判断。</p>
+<p>Autodesk Revit API 2026; offline synthetic furniture and presentation-view data, BIM documentation/visualization only, not structural, MEP, fire or construction decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方构造器说明，裁剪区外元素可能被返回，因为 Revit 后续显示处理才排除。将 collector 视为候选集合；若导出仅针对可视裁剪范围，需要按实际视图裁剪边界和适用几何坐标进一步筛选并记录限制，不能仅凭候选计数认定最终显示。</p>
+<p>The constructor documentation explains that elements outside crop regions can pass because later display processing removes them. Treat the collector as a candidate set; when export requires cropped visibility, verify against the actual view boundary and suitable geometry coordinates, documenting limitations rather than equating candidate count with final display.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成候选家具A位于裁剪区域内、B位于外；collector夹具返回A/B，精确可视结果夹具仅A。说明只测试抽象边界逻辑，不声称实际Revit渲染。</p>
+<p>Mock candidates A inside and B outside a crop boundary; collector fixture returns both while cropped-result fixture retains A. This tests abstract boundary logic, not actual Revit rendering.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/6359776d-915e-f8a2-4147-b31024671ee1.htm">FilteredElementCollector(Document, ElementId) constructor</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

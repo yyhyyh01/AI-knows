@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 建筑可视化引用资产为空：无 defaultPrim 时指定目标路径 / Asset reference needs a target | AI知道</title><meta name="description" content="Issue #2476 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 建筑可视化引用资产为空：无 defaultPrim 时指定目标路径 / Asset reference needs a target"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2476.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 建筑可视化引用资产为空：无 defaultPrim 时指定目标路径 / Asset reference needs a target</h1><p class="meta">Issue #2476 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2476">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2476">
+<!-- AIK-DOC:AEC-USD-001 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>装饰家具的 USD 库文件可打开，但场景只引用该文件而未指定 prim 路径时，家具未组成到预览舞台。</p>
+<p>A decorative furniture asset opens alone but is missing from the composed visualization when the reference specifies only an asset file.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 文档、Python pxr、两份本地合成 USDA；不涉及建筑安全或真实工程。</p>
+<p>OpenUSD 26.11 documentation, Python pxr, two synthetic local USDA layers.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>源层缺少 defaultPrim 时，单纯文件引用不能确定对象根。非破坏性地使用 AddReference(assetPath, primPath) 明确选中目标，或经资产所有者确认后在源层设置根 defaultPrim；检验组成错误和目标下的子 prim。</p>
+<p>If the source layer has no defaultPrim, name the intended root in AddReference(assetPath, primPath), or author the source's agreed default root. Inspect composition diagnostics and expected children.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>建根 /Furniture 下的 Cube，源层不写 defaultPrim。比较文件引用与显式 /Furniture 引用，预期后者组成 Cube；另验证设置根默认后文件引用也成功。记录实际环境和错误，未执行。</p>
+<p>Create /Furniture with a Cube child and no defaultPrim. Compare implicit vs explicit /Furniture references; the explicit reference should compose the child. Check the file-only reference again after setting the source default. Record actual version and diagnostics if tested.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/tut_referencing_layers.html">OpenUSD Referencing Layers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

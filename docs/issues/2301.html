@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads GAQL segmentation creates multiple rows per campaign / 聚合广告报表误删正常分组行 | AI知道</title><meta name="description" content="Issue #2301 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads GAQL segmentation creates multiple rows per campaign / 聚合广告报表误删正常分组行"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2301.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads GAQL segmentation creates multiple rows per campaign / 聚合广告报表误删正常分组行</h1><p class="meta">Issue #2301 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2301">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2301">
+<!-- AIK-DOC:ECOM-ADS-001 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>只读 campaign 报表加入 segments.device 后，相同 campaign ID 产生多行；ETL 用 campaign ID 唯一键去重，损失分组指标。</p>
+<p>A read-only campaign report adds segments.device and returns multiple rows per campaign ID; the ETL deduplicates by campaign ID and loses segmented metrics.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API Search/SearchStream GAQL 聚合报表；只读授权账户、离线虚构数据，不修改广告、受众或投放。</p>
+<p>Google Ads API Search/SearchStream GAQL aggregate reporting; authorized read-only and offline fictional data, no ad, audience or delivery changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>选择 segment 字段会把指标按 FROM 资源和全部分段值拆开；明细主键应包含资源身份与所有分段列。保留真实分组后按合适口径汇总可相加指标，不用单ID去重，也不基于分段数据调整用户目标。</p>
+<p>Selecting a segment splits metrics by FROM resource and all selected segment values. Use a detail key containing the resource identity plus all segments. Preserve the rows and aggregate additive measures only at the intended scope; never drop valid rows by resource ID alone.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成同 campaign C 的设备分组X=10展示、Y=20，分别保留两行；汇总展示30。只以C唯一去重的夹具必须失败。</p>
+<p>Mock campaign C with segment X=10 impressions and Y=20. Preserve two rows and total 30; reject deduplication by C alone.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/reporting/segmentation">Google Ads API segmentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

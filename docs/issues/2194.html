@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 UNNEST(items) multiplies event-level ecommerce.purchase_revenue / 展开商品重复订单营收 | AI知道</title><meta name="description" content="Issue #2194 · AI电商与营销 · 电商数据仓库 · 有文档依据，本站未实测 · GA4 UNNEST(items) multiplies event-level ecommerce.purchase_revenue / 展开商品重复订单营收"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2194.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 UNNEST(items) multiplies event-level ecommerce.purchase_revenue / 展开商品重复订单营收</h1><p class="meta">Issue #2194 · AI电商与营销 · 电商数据仓库</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2194">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2194">
+<!-- AIK-DOC:ECOM-GA4-019 -->
+<p>AI电商与营销 · 电商数据仓库 / Ecommerce data warehouse</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一笔含三种商品的 purchase 事件被展开为三行后，SUM(ecommerce.purchase_revenue) 把事件营收重复三次。</p>
+<p>A purchase containing three items becomes three rows after UNNEST(items), so summing event-level ecommerce.purchase_revenue triples revenue.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 BigQuery Export；离线虚构电商事件行，不读取个人数据或真实交易。</p>
+<p>GA4 BigQuery Export; offline mock ecommerce event rows, no personal data or live transactions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ecommerce 是事件级记录，items 是重复的商品记录。订单事件汇总在原事件粒度完成；商品维度另展开 items，累计 items.item_revenue。不要对展开行直接重复累计订单字段。对相同营收的两个真实独立事件也不能用 SUM(DISTINCT amount) 粗略去重。</p>
+<p>ecommerce is event-grain while items is repeated item-grain. Aggregate purchase revenue at the event grain; expand items separately for item-level revenue. Never blindly sum the repeated event field after flattening, nor use SUM(DISTINCT amount) to erase independent equal-valued events.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成一个 60 元事件含三个商品各20，再加一笔独立60元事件。事件总额应120；展开第一笔不得得到180。</p>
+<p>Mock one 60-unit-currency event containing three 20-unit items plus another independent 60 event. The event total is 120; flattening the first alone must not yield 180.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/7029846?hl=en">Repeated items and ecommerce fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

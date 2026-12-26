@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce CSV 促销结束只填日期，不同版本边界不同 | v11.4 date-only end defaults to end of day | AI知道</title><meta name="description" content="Issue #2167 · AI电商与营销 · 商品促销时间导入 · 有文档依据，本站未实测 · WooCommerce CSV 促销结束只填日期，不同版本边界不同 | v11.4 date-only end defaults to end of day"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2167.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce CSV 促销结束只填日期，不同版本边界不同 | v11.4 date-only end defaults to end of day</h1><p class="meta">Issue #2167 · AI电商与营销 · 商品促销时间导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2167">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2167">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-SALE-END-DATE-VERSION -->
+<p>AI电商与营销 · 商品促销时间导入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>用相同只含日期的 Date sale price ends 在升级前后测试，结束时刻存在跨午夜差异。</p>
+<p>A date-only sale end imports with a different boundary after a WooCommerce version upgrade.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core CSV importer 11.4及以后官方语义；仅合成数据。</p>
+<p>WooCommerce core CSV importer 11.4+ documented date-only semantics.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核版本。11.4+ 日期不带时间按店铺时区当天23:59:59，明确时间按输入使用；对跨版本集成推荐传已批准的明确结束时刻。避免推定服务器时间。</p>
+<p>Use version-matched semantics: 11.4+ date-only sale ends at local end of day. For controlled cross-version imports, preserve the explicit approved instant.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 店铺UTC+8结束日2027-01-10，预检11.4规则转换为当地日末而非日初；完整时间用例保持明确。</p>
+<p>Mock a UTC+8 date-only end on Jan 10 and explicit-time comparison; verify the intended endpoint under the documented version.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce Product CSV schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

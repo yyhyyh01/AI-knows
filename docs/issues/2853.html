@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_AsText 限制小数位后面变无效 | Text precision truncation is not topology-aware | AI知道</title><meta name="description" content="Issue #2853 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_AsText 限制小数位后面变无效 | Text precision truncation is not topology-aware"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2853.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_AsText 限制小数位后面变无效 | Text precision truncation is not topology-aware</h1><p class="meta">Issue #2853 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2853">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2853">
+<!-- AIK-DOC:GEO-PGIS-003 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>为了减少文件大小降低 WKT 小数位，临时窄面读回后发生折叠或无效。</p>
+<p>Reducing WKT decimal digits makes a thin fixture polygon collapse or become invalid after import.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>直接减少输出小数位可能损害几何有效性。精确存储优先保留 WKB；若业务允许降低精度，在另存副本中使用明确网格的 ST_ReducePrecision 并验证结果类型、有效性及变化，不能假设无细节丢失。</p>
+<p>Lower textual precision can break validity. Preserve binary for exact storage; if tolerance reduction is authorized, prepare a separate ST_ReducePrecision copy and verify its validity, type and changes rather than assuming detail survives.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>采用 x 宽度 0.0001 的合成矩形，WKT 设 2 位再导入，记录折叠/有效性；与未降精度的原件及网格约简副本比较。</p>
+<p>Use a rectangle 0.0001 units wide, round WKT to two decimals and inspect validity/collapse; compare with the original and grid-reduced copy.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_AsText.html">ST_AsText</a></li>
+<li><a href="https://postgis.net/docs/ST_ReducePrecision.html">ST_ReducePrecision</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

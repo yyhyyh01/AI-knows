@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas sjoin_nearest 自连接排除的是相等几何不是相同 ID | exclusive excludes equal geometry | AI知道</title><meta name="description" content="Issue #2781 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas sjoin_nearest 自连接排除的是相等几何不是相同 ID | exclusive excludes equal geometry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2781.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas sjoin_nearest 自连接排除的是相等几何不是相同 ID | exclusive excludes equal geometry</h1><p class="meta">Issue #2781 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2781">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2781">
+<!-- AIK-DOC:GEO-GPD-006 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>用 exclusive 去掉同记录时，同位置不同编号的虚构点也消失了。</p>
+<p>Using exclusive to remove self-matches also loses different fixture IDs with equal geometry.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>exclusive=True 排除与输入几何相等的候选，并非对源 ID 进行比较。若业务要保留同位置不同档案，先明确基于 ID 的关系条件；不得把 exclusive 当作主键排除。</p>
+<p>exclusive=True rejects equal geometries rather than equal source IDs. If coincident but distinct records matter, apply an explicit identifier-based matching policy.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>准备 A、B 两个不同 ID 且坐标相同的点及一个分离点 C。对比 exclusive 开关，确认等几何候选 B 被排除；记录 ID 仍不同。</p>
+<p>Create coincident points A and B with distinct IDs plus a separate point C. Compare the flag and confirm equal geometry B is excluded despite its distinct ID.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin_nearest.html">geopandas.sjoin_nearest</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

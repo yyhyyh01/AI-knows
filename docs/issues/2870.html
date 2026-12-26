@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_Dimension 对带 Z 的 Polygon 返回 2 | Topological dimension is not coordinate dimension | AI知道</title><meta name="description" content="Issue #2870 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_Dimension 对带 Z 的 Polygon 返回 2 | Topological dimension is not coordinate dimension"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2870.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_Dimension 对带 Z 的 Polygon 返回 2 | Topological dimension is not coordinate dimension</h1><p class="meta">Issue #2870 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2870">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2870">
+<!-- AIK-DOC:GEO-PGIS-020 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>带三个坐标的面拓扑维度为 2，程序认为数据丢了高度。</p>
+<p>A polygon with three ordinates has topological dimension 2, incorrectly interpreted as lost elevation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ST_Dimension 报点、线、面等拓扑维度；ST_NDims 报坐标分量。分别验收这两类属性，不将拓扑维度当作 Z/M 是否存在的证据。</p>
+<p>ST_Dimension reports topological dimension whereas ST_NDims reports coordinate dimension. Check them separately rather than using topology as proof of coordinate loss.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成三维方形所有点带 Z=5，断言 ST_Dimension=2、ST_NDims=3；普通二维面为 2、2。</p>
+<p>Use a fictional square with Z=5 at all vertices; expect topological dimension 2 and coordinate dimension 3, versus 2 and 2 in a planar square.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_Dimension.html">ST_Dimension</a></li>
+<li><a href="https://postgis.net/docs/ST_NDims.html">ST_NDims</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

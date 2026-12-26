@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas API 首屏成功却少了学生：翻页要跟 Link rel=next | Follow Canvas API pagination links | AI知道</title><meta name="description" content="Issue #1813 · AI教育 · 名单与课程数据 · 有文档依据，本站未实测 · Canvas API 首屏成功却少了学生：翻页要跟 Link rel=next | Follow Canvas API pagination links"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1813.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas API 首屏成功却少了学生：翻页要跟 Link rel=next | Follow Canvas API pagination links</h1><p class="meta">Issue #1813 · AI教育 · 名单与课程数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1813">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1813">
+<!-- AIK-DOC:EDU-CANVAS-API-PAGINATION-OPAQUE-NEXT -->
+<p>AI教育 · 名单与课程数据</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程报表请求返回 HTTP 200，第一屏也有有效选课记录，但总人数不对；客户程序把 <code>per_page</code> 当总数或自行拼下一页。</p>
+<p>The enrollment report receives a successful first page with valid rows, but loses learners. Its client treats <code>per_page</code> as the total or constructs its own next-page URL.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Instructure Canvas LMS REST API，授权读取课程数据，采用 <code>Link</code> 响应头分页的列表接口。</p>
+<p>Instructure Canvas LMS REST API, reading course data under authorization from a list endpoint that paginates with a <code>Link</code> header.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>用标准方式解析 <code>Link</code> 头，跟随 <code>rel="next"</code> 的不透明 URL，直到无 next 为止。不要猜页码、设定固定最大页数或依赖 <code>rel="last"</code>；只向预期 Canvas 主机发授权请求，若 next 失败则标记导出未完整。</p>
+<p>Parse the <code>Link</code> header and follow its opaque <code>rel="next"</code> URL until no next link remains. Do not guess page numbers or rely on <code>rel="last"</code>. Send authorized requests only to the expected Canvas host and mark the export incomplete if following a next page fails.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用假响应模拟三页 3+3+1 条记录，next 参数分别为不可按序猜出的字串，并省略 last。最终要得到 7 个唯一记录；注入第二页 503 时不得把头三条宣布为完整课程名单。</p>
+<p>Mock three pages of 3+3+1 rows, with nonsequential opaque next tokens and no last link. Require seven unique rows. Inject a 503 on the second page and check that the first three rows are never presented as a complete roster.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/basics/file.pagination">Canvas REST API：Pagination</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

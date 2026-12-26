@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 教育班加入新学生，已有作业却没跟过去 | Graph addedStudentAction controls late-enrollee assignments | AI知道</title><meta name="description" content="Issue #1838 · AI教育 · 名单与动态入班 · 有文档依据，本站未实测 · Teams 教育班加入新学生，已有作业却没跟过去 | Graph addedStudentAction controls late-enrollee assignments"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1838.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 教育班加入新学生，已有作业却没跟过去 | Graph addedStudentAction controls late-enrollee assignments</h1><p class="meta">Issue #1838 · AI教育 · 名单与动态入班</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1838">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1838">
+<!-- AIK-DOC:EDU-MSGRAPH-ASSIGNMENT-ADDED-STUDENT-ACTION -->
+<p>AI教育 · 名单与动态入班</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>管理员新增学生到教学班后，旧学生仍看到正在开放的作业，新学生没有这项任务。程序仅更新了班级名单。</p>
+<p>A new learner joins a class; existing learners still see an open assignment while the new learner does not. The integration updated only membership.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph v1.0 Education <code>educationAssignment</code>，作业已经发布、允许在开放期间补投，课程负责人决定是否给后来学员。</p>
+<p>Microsoft Graph v1.0 Education assignment, already published, with the course owner deciding whether later enrollees should receive it.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>复核作业的 <code>addedStudentAction</code>：省略时是 <code>none</code>；若教学政策是新学生入班时自动收到仍开放的作业，使用官方支持的 <code>assignIfOpen</code>。分开对账班级身份和作业分配，不对已关闭作业或整批历史作业擅自补发。</p>
+<p>Inspect <code>addedStudentAction</code>: omission means <code>none</code>. If the teaching policy requires later entrants to receive still-open assignments, use the documented <code>assignIfOpen</code>. Reconcile class membership and assignment recipients separately rather than backfilling closed or historical work indiscriminately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒准备两份仍开放的作业，一份 none、一份 assignIfOpen，之后加入虚拟学生。检查后者获得对应作业、前者不自动获得；对已关闭作业另确认不自动投放。</p>
+<p>In a sandbox, make two open assignments, one with none and the other assignIfOpen, then add a test learner. Verify only the latter is automatically assigned; check a closed assignment separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/educationassignment?view=graph-rest-1.0">Microsoft Graph educationAssignment，addedStudentAction</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

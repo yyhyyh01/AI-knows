@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 色彩调整 hue 参数填180却无预期结果：hsvadjust 用整圈比例 / Hue rotation uses normalized turns | AI知道</title><meta name="description" content="Issue #2694 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 色彩调整 hue 参数填180却无预期结果：hsvadjust 用整圈比例 / Hue rotation uses normalized turns"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2694.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 色彩调整 hue 参数填180却无预期结果：hsvadjust 用整圈比例 / Hue rotation uses normalized turns</h1><p class="meta">Issue #2694 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2694">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2694">
+<!-- AIK-DOC:AEC-MTLX-019 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>想旋转半圈颜色，参数按度数180传入，得到意外颜色。</p>
+<p>A hue shift requested in degrees is passed directly to a normalized-turn parameter.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 核心与标准节点规范；合成室内色卡和装饰表面，验证实际本地渲染器支持。</p>
+<p>MaterialX 1.39 core/standard nodes; synthetic interior swatches and local renderer support checks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>hsvadjust的amount.x为圈数，1等于整圈；amount.y/z分别乘饱和度/明度，而不是直接替换；先明确源值单位转换。</p>
+<p>Translate degrees to turns for hue and treat saturation/value controls as multipliers.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成红色调，amount=(0,1,1)与(1,1,1)预期等效，0.5产生半圈色调变化；不把180当半圈。</p>
+<p>Compare no hue shift and one full turn on a synthetic swatch; they should match, while .5 rotates half a turn.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.StandardNodes.md#node-hsvadjust">ASWF MaterialX official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo changing existing stock from untracked to lots requires controlled reconciliation / 有旧库存时不能直接启用批号并假定已追溯 | AI知道</title><meta name="description" content="Issue #2284 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo changing existing stock from untracked to lots requires controlled reconciliation / 有旧库存时不能直接启用批号并假定已追溯"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2284.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo changing existing stock from untracked to lots requires controlled reconciliation / 有旧库存时不能直接启用批号并假定已追溯</h1><p class="meta">Issue #2284 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2284">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2284">
+<!-- AIK-DOC:ECOM-ODOO-009 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>普通商品已有无批号库存，直接启用按批跟踪后报表仍出现旧无批号记录或追踪不一致。</p>
+<p>An existing item has untracked stock; changing it to lot tracking leaves unmatched old stock and inconsistent traceability.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方重新分配指南说明已有库存改跟踪可能不一致，并描述先处理无批记录、再按已核实批号重计的受控调整流程，涉及全部存放位置。不能凭空分配批号或擅自清零真实库存。先准备全位置对账与授权变更方案，在合成环境验证数量守恒。</p>
+<p>The reassignment guide warns that enabling tracking on existing stock may leave inconsistent records and describes controlled removal of old untracked records followed by re-entry with verified lot identities across all locations. Do not invent lot data or zero live stock without authorization. Plan reconciliation and verify conservation offline.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构旧普通商品10件，L1=6/L2=4。只有已知批号的映射可分成两位置相同总量；缺任一批号则标待核实，不自动调整。</p>
+<p>Mock old untracked stock 10, L1=6/L2=4. Verified lot assignments must conserve totals per location; missing evidence blocks the proposed adjustment.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/product_tracking/reassign.html">Reassign lot/serial numbers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H5P content.json 语法合法却不能正确显示：还需匹配内容类型 semantics | Content JSON must conform to its library semantics | AI知道</title><meta name="description" content="Issue #1925 · AI教育 · 课程互动数据结构 · 有文档依据，本站未实测 · H5P content.json 语法合法却不能正确显示：还需匹配内容类型 semantics | Content JSON must conform to its library semantics"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1925.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>H5P content.json 语法合法却不能正确显示：还需匹配内容类型 semantics | Content JSON must conform to its library semantics</h1><p class="meta">Issue #1925 · AI教育 · 课程互动数据结构</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1925">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1925">
+<!-- AIK-DOC:EDU-H5P-CONTENT-JSON-SEMANTICS-CONTRACT -->
+<p>AI教育 · 课程互动数据结构</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一份合成交互资源 content.json 通过普通 JSON 语法检查，但编辑器或播放器无法按预期解释字段，作者复制了另一个内容类型的数据形状。</p>
+<p>A synthetic content.json passes ordinary JSON parsing, but the editor/player misinterprets fields because the generator used another library's content shape.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>H5P 包规范，当前内容库有对应的 semantics definition 与版本。</p>
+<p>H5P package specification with a matching content-library semantics definition and version.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>JSON 可解析仅证明基本语法。content.json 结构应服从指定内容类型的 semantics，依据实际库版本检查字段、类型与素材关联；同时保留包内合法素材路径，不能仅换 library 名称假定完成跨类型转换。</p>
+<p>Parsing proves syntax only. The content shape follows the selected library's semantics. Validate fields and media relationships against that version, keeping approved resource paths intact. Changing the library label alone does not convert one interaction type into another.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编示例定义一个文本标题和项目列表，使用正确数据 fixture 能进入预览；把列表替成不符合 schema 的对象，普通 JSON 仍可解析但语义预检拒绝。</p>
+<p>Use a synthetic content-type schema with a text title and item list. A valid fixture reaches preview, while replacing the list with an invalid object still parses as JSON but fails content semantics checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://h5p.org/documentation/developers/h5p-specification">H5P：The .h5p Specification, content structure and semantics</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay self-hosted inventory images require HTTPS / HTTP 商品图片链接导致报价失败 | AI知道</title><meta name="description" content="Issue #2219 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay self-hosted inventory images require HTTPS / HTTP 商品图片链接导致报价失败"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2219.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay self-hosted inventory images require HTTPS / HTTP 商品图片链接导致报价失败</h1><p class="meta">Issue #2219 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2219">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2219">
+<!-- AIK-DOC:ECOM-EBAY-019 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自建素材服务器链接用 http://，卖家目录有图片，但报价检查失败。</p>
+<p>Self-hosted catalog image URLs use http://; images exist internally, but offer validation fails.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>eBay 文档要求自托管素材主机支持 HTTPS；也可以用其受支持的图片托管流程。检查真实图片来源和可公开访问性，保留版权授权；不能只将 URL 字符串换 https 就假定服务可用，也不使用绕过认证的手段。</p>
+<p>The workflow requires HTTPS support for self-hosted listing images, with supported image-hosting alternatives. Check authorized image origins and actual public availability; merely replacing the scheme does not prove HTTPS works, and access controls must be respected.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 <a href="http://assets.example.invalid/a.jpg">http://assets.example.invalid/a.jpg</a> 被验证器标为不合规；https 句法通过但仍需单独确认可访问性和内容类型。</p>
+<p>Mock an http URL as invalid for this path. An https-form URL passes only the scheme check, not reachability or image-content checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/inventory-item-to-offer.html">Inventory item product image requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

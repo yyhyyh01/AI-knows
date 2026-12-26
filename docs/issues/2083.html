@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud course import postbackUrl 设置了却没有学习进度推送 | Import job callback is separate from registration postback | AI知道</title><meta name="description" content="Issue #2083 · AI教育 · 培训 webhook 来源 · 有文档依据，本站未实测 · SCORM Cloud course import postbackUrl 设置了却没有学习进度推送 | Import job callback is separate from registration postback"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2083.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud course import postbackUrl 设置了却没有学习进度推送 | Import job callback is separate from registration postback</h1><p class="meta">Issue #2083 · AI教育 · 培训 webhook 来源</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2083">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2083">
+<!-- AIK-DOC:EDU-SCORMCLOUD-IMPORT-POSTBACK-NOT-REGISTRATION -->
+<p>AI教育 · 培训 webhook 来源</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>上传课件时配置了 postbackUrl，导入成功有通知，但 learner progress 不推送。</p>
+<p>An import job callback arrives, but configuring it did not activate registration progress notifications.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SCORM Cloud v2 接口语义，纯本地 mock；不创建真实注册、调用付费 API 或使用真实学习者资料。</p>
+<p>SCORM Cloud v2 documented behavior, local mocks only; no live registration, paid call or real learner data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分 course import 完成通知和 registration postback。后者通过对应层级的 ApiRollupRegistrationPostBackUrl 等配置，不将导入 callback 当作学员进度订阅。</p>
+<p>Configure registration progress postbacks separately from import-completion notifications at the appropriate authorized configuration level.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两类事件及已知 schema，导入完成只改变课件就绪状态；registration progress 更新虚拟训练状态，互不冒用。</p>
+<p>Mock course-import completion and registration-progress events. Route them to distinct state transitions and verify no cross-updates.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/guides/postback/">SCORM Cloud Registration Postback Guide: configuring at course level</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rioxarray masked=True 之后整型栅格变浮点 | Missing-value decoding can promote dtype | AI知道</title><meta name="description" content="Issue #2879 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · rioxarray masked=True 之后整型栅格变浮点 | Missing-value decoding can promote dtype"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2879.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>rioxarray masked=True 之后整型栅格变浮点 | Missing-value decoding can promote dtype</h1><p class="meta">Issue #2879 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2879">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2879">
+<!-- AIK-DOC:GEO-XRIO-004 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成整数类别栅格打开后变成浮点，某些位置是 NaN。</p>
+<p>Opening an integer category fixture produces floating-point data with NaNs.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>rioxarray 0.22 文档及 xarray；本地合成栅格。</p>
+<p>rioxarray 0.22 documentation and xarray; local synthetic raster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>masked=True 会把整数的缺失位置表示为 NaN 并更改 dtype。若需要保留原始类别码和哨兵，读取时不启用这一模式并保留有效性信息；解码层与原始码层分别处理。</p>
+<p>masked=True represents missing cells as NaN and can promote integer data to floating point. For raw categorical codes retain an unmasked read and its validity metadata; keep decoded and raw representations separate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>2×2 整型合成栅格包含一个 NoData 哨兵，比较 masked=False/True 的 dtype、缺测位置和三个有效类别码。</p>
+<p>Create a 2×2 integer fixture with one nodata sentinel, compare dtypes and missing positions, and verify the three valid category codes.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://corteva.github.io/rioxarray/stable/examples/clip_geom.html">rioxarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

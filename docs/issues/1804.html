@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 两项各100分，80和空白的平均值为什么是80？ | Moodle Exclude empty grades changes the denominator | AI知道</title><meta name="description" content="Issue #1804 · AI教育 · 成绩与学习分析 · 有文档依据，本站未实测 · Moodle 两项各100分，80和空白的平均值为什么是80？ | Moodle Exclude empty grades changes the denominator"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1804.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 两项各100分，80和空白的平均值为什么是80？ | Moodle Exclude empty grades changes the denominator</h1><p class="meta">Issue #1804 · AI教育 · 成绩与学习分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1804">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1804">
+<!-- AIK-DOC:EDU-MOODLE-GRADEBOOK-EMPTY-GRADE-DENOMINATOR -->
+<p>AI教育 · 成绩与学习分析</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导出的作业记录是一项 80 分、一项空白，报表算 40%，Moodle 分类总分却显示 80%。把空白换成真正的 0 后，两边才一致。</p>
+<p>One item is graded 80 and another is blank. An export-based report shows 40%, while the grade category shows 80%. They match only after the blank becomes a real 0.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Gradebook；两个 0–100 的等权普通项目，无额外加分或剔除规则。</p>
+<p>Moodle LMS 5.3 Gradebook with two ordinary, equal-weight 0–100 items and no extra-credit or drop rules.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核对分类的 Exclude empty grades。启用时未评分的空白不参与聚合；禁用时空白以最低分计入。报表使用该分类真实规则和权重，区分缺失与已录入 0；不要为了对齐进度报表而批量写零。</p>
+<p>Check Exclude empty grades on the category. An ungraded blank is excluded when enabled and included at the minimum grade when disabled. Match the actual category rule and weights, distinguish missing from an entered zero, and do not bulk-write zeros just to reconcile a progress report.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒用 80/空白、80/0 两组输入。启用排除空白，期望总分分别为 80%、40%；禁用后均为 40%。确认原始空白仍保留为空白，截图课程分类设置供复查。</p>
+<p>In a sandbox compare 80/blank and 80/0. With empty grades excluded, expect 80% and 40%; with exclusion off, expect both 40%. Confirm the source blank remains blank and record the category setting.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Grade_category_settings">Moodle 5.3 Grade category settings：Exclude empty grades</a></li>
+<li><a href="https://docs.moodle.org/503/en/Grade_aggregation">Moodle 5.3 Grade aggregation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

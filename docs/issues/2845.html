@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Print Layout 锁定图层后主画布改颜色仍变 | Lock layer styles separately from layer visibility | AI知道</title><meta name="description" content="Issue #2845 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS Print Layout 锁定图层后主画布改颜色仍变 | Lock layer styles separately from layer visibility"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2845.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Print Layout 锁定图层后主画布改颜色仍变 | Lock layer styles separately from layer visibility</h1><p class="meta">Issue #2845 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2845">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2845">
+<!-- AIK-DOC:GEO-QGR-020 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>锁定合成地图项图层后，在主画布改颜色，已定稿版面也跟着变。</p>
+<p>After locking the fixture layout's layer list, changing main-canvas symbology also changes the layout.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Lock layers 锁定可见图层集合，并不会冻结样式及标签；若要固定版面样式，使用 Lock styles for layers。Follow map theme 的更新语义不同，按业务选定。</p>
+<p>Lock layers freezes the visible set, not styles or labels. Lock styles for layers if a frozen visual snapshot is required; following a theme has different update semantics.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>做同一合成面两个版面，A 仅锁层、B 同时锁样式；主画布由蓝改红，更新预览后比较两者。</p>
+<p>Create two layouts of one fictional polygon, lock layers in A and both layers/styles in B; change canvas blue to red and compare refreshed previews.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/print_composer/composer_items/composer_map.html#layers">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

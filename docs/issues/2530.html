@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RhinoCommon 切割曲线用显示距离当参数：Split 需要参数域 / Split takes a curve parameter | AI知道</title><meta name="description" content="Issue #2530 · AI建筑与设计 · 数字设计与曲线几何 · 有文档依据，本站未实测 · RhinoCommon 切割曲线用显示距离当参数：Split 需要参数域 / Split takes a curve parameter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2530.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>RhinoCommon 切割曲线用显示距离当参数：Split 需要参数域 / Split takes a curve parameter</h1><p class="meta">Issue #2530 · AI建筑与设计 · 数字设计与曲线几何</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2530">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2530">
+<!-- AIK-DOC:AEC-RHINO-005 -->
+<p>AI建筑与设计 · 数字设计与曲线几何 / Digital design and curve geometry</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>计划按弧长3切开装饰线，直接传3给 Split，结果位置不对或失败。</p>
+<p>A curve is split at a requested distance by passing that distance directly as a curve parameter.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>RhinoCommon 官方 API；版本以安装环境为准，合成装饰模型，非施工或安全判断。</p>
+<p>RhinoCommon official API; verify installed version, synthetic decorative models only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先由长度求实际参数，并判断位于域内有效位置，再调用 Split；检查结果集合及 null，不误将曲线参数当物理距离。</p>
+<p>Convert the intended arc length to a valid parameter first, then split; validate returned parts rather than assuming distance and parameter are interchangeable.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>给合成直线设置非默认域[10,20]且长度6，按半长3计算参数，预期切点为15且两段长度3。</p>
+<p>Use a six-unit line with domain [10,20]. Resolve half length to parameter 15; expect two three-unit parts.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.rhino3d.com/api/rhinocommon/type/rhino.geometry.curve/">McNeel official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

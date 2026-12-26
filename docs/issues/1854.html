@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 多名助教同时评分时 SQLite 出现并发问题 | Use a supported shared gradebook for concurrent formgrading | AI知道</title><meta name="description" content="Issue #1854 · AI教育 · 教学评分系统运维 · 有文档依据，本站未实测 · nbgrader 多名助教同时评分时 SQLite 出现并发问题 | Use a supported shared gradebook for concurrent formgrading"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1854.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 多名助教同时评分时 SQLite 出现并发问题 | Use a supported shared gradebook for concurrent formgrading</h1><p class="meta">Issue #1854 · AI教育 · 教学评分系统运维</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1854">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1854">
+<!-- AIK-DOC:EDU-NBGRADER-FORMGRADER-CONCURRENT-SQLITE -->
+<p>AI教育 · 教学评分系统运维</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>单名教师评分正常，多个批阅员同时打开同一 formgrader 时，成绩保存出现数据库并发故障。</p>
+<p>Single-grader operation is normal, but concurrent formgraders accessing one gradebook encounter database concurrency problems.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6，多个有权的工作人员使用同一课的 formgrader，默认 gradebook 为 SQLite。</p>
+<p>nbgrader 0.9.6 with multiple authorized graders sharing one course and its default SQLite gradebook.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先检查数据库类型和并发访问。官方不建议多人同时评分使用 SQLite，并支持 PostgreSQL。用单独沙盒和无真实学生数据验证受支持的共享数据库配置，建立备份与迁移对账，再由维护者批准迁移；不直接替换生产文件，也不通过清掉锁文件解决。</p>
+<p>Check the gradebook backend and concurrent access. nbgrader discourages SQLite for simultaneous formgraders and supports PostgreSQL. Validate a supported shared database in an isolated synthetic course, including backup and migration reconciliation. Do not replace live files or delete lock files as a workaround.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒建两个独立测试作业记录，让虚拟批阅 A/B 同时保存不同记录。验证共享后端两次合法修改都保留，重新打开仍一致；迁移前后比较记录数和虚拟成绩。</p>
+<p>In a sandbox, have two test graders save separate synthetic records concurrently. Verify both changes persist and reopen correctly on the supported backend. Reconcile synthetic row counts and scores across any migration.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Databases and multiple graders</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CadQuery 导出 ThreeJS 文件 .json 后格式无法识别：exportType / JSON suffix does not identify TJS by itself | AI知道</title><meta name="description" content="Issue #2649 · AI建筑与设计 · 参数化装饰设计 · 有文档依据，本站未实测 · CadQuery 导出 ThreeJS 文件 .json 后格式无法识别：exportType / JSON suffix does not identify TJS by itself"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2649.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>CadQuery 导出 ThreeJS 文件 .json 后格式无法识别：exportType / JSON suffix does not identify TJS by itself</h1><p class="meta">Issue #2649 · AI建筑与设计 · 参数化装饰设计</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2649">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2649">
+<!-- AIK-DOC:AEC-CQ-024 -->
+<p>AI建筑与设计 · 参数化装饰设计 / Parametric decorative modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导出脚本以.json命名，希望得到ThreeJS几何，自动格式推断未按预期处理。</p>
+<p>A generic .json filename is not enough to select the TJS geometry exporter.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>CadQuery 官方 latest API；核实实际安装版本及OCCT版本，只测试无功能合成装饰设计。</p>
+<p>CadQuery official API; confirm installed CadQuery/OCCT version, synthetic decorative visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>根据官方示例明确exportType=exporters.ExportTypes.TJS，或使用受支持.tjs扩展；检查文件结构和目标查看器可读性，不随意改后缀假装转换。</p>
+<p>Specify the TJS export type for a generic JSON filename or use the recognized .tjs suffix, then inspect the resulting geometry representation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成盒按显式TJS导出到test.json，与.tjs自动识别对照；核对JSON几何结构及三角信息。</p>
+<p>Export a synthetic box to JSON with explicit TJS and compare a .tjs output; validate the mesh data representation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cadquery.readthedocs.io/en/latest/importexport.html#exporting-tjs">CadQuery official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

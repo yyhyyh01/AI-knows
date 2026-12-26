@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 小组作业只有部分学生不能交：检查 Require group to make submission | Group assignment requires actual membership | AI知道</title><meta name="description" content="Issue #1810 · AI教育 · 分组作业 · 有文档依据，本站未实测 · Moodle 小组作业只有部分学生不能交：检查 Require group to make submission | Group assignment requires actual membership"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1810.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 小组作业只有部分学生不能交：检查 Require group to make submission | Group assignment requires actual membership</h1><p class="meta">Issue #1810 · AI教育 · 分组作业</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1810">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1810">
+<!-- AIK-DOC:EDU-MOODLE-ASSIGN-GROUP-REQUIRED-MEMBERSHIP -->
+<p>AI教育 · 分组作业</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一份作业，对已分组学生能交，对另一个已选课学生显示不属于任何小组；教师把这当作文件格式错误。</p>
+<p>One assignment accepts work from grouped learners but tells another enrolled learner they are not a member of any group. The teacher suspects a file type error.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Assignment，启用分组提交和 Require group to make submission；可能另设该作业使用的 grouping。</p>
+<p>Moodle LMS 5.3 Assignment with group submissions and Require group to make submission enabled, possibly limited to the assignment's selected grouping.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>选课名单和分组名单分开排查。核对 Students submit in groups、作业指定的 Grouping（若有）以及对应范围内的成员。按真实教学分组补齐正确的组，不为绕过错误关闭所有分组约束。临时只有独立作业需求时，单独确认作业配置。</p>
+<p>Inspect course enrollment and group membership separately. Check Students submit in groups, the selected Grouping if specified, and membership in scope. Correct the roster to match the actual teaching groups instead of disabling every group constraint. Handle genuinely individual work through its own confirmed settings.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒中启用分组提交并要求组。让甲和乙都选课，仅甲加入该作业所用组，使用相同无个人数据的文件预览提交；预期甲可交、乙有组成员错误。给乙加入正确的另一组后应可交，而甲所在组的提交记录数不变。</p>
+<p>In a sandbox, enroll two learners with the group requirement on, but group only X. Try the same harmless file with both: X should be eligible and Y should see the membership error. Add Y to the correct separate group and verify eligibility without changing X's submission count.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/Creating_an_assignment">Moodle 5.3 Assignment settings：Group submission settings</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

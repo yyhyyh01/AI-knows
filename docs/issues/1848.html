@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MathJax 课件更新后同步 typeset 抛 retry：字体或扩展还在加载 | Await MathJax typesetPromise for dynamic content | AI知道</title><meta name="description" content="Issue #1848 · AI教育 · 电子教材预览 · 有文档依据，本站未实测 · MathJax 课件更新后同步 typeset 抛 retry：字体或扩展还在加载 | Await MathJax typesetPromise for dynamic content"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1848.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>MathJax 课件更新后同步 typeset 抛 retry：字体或扩展还在加载 | Await MathJax typesetPromise for dynamic content</h1><p class="meta">Issue #1848 · AI教育 · 电子教材预览</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1848">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1848">
+<!-- AIK-DOC:EDU-MATHJAX-V4-TYPESET-PROMISE-ASYNCHRONOUS -->
+<p>AI教育 · 电子教材预览</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>电子练习更新内容后立即调用 <code>MathJax.typeset()</code>，部分公式首次显示时抛 retry；下一次刷新偶尔才出现完整数学排版。</p>
+<p>An electronic exercise inserts fresh content and calls <code>MathJax.typeset()</code> immediately. Some expressions throw retry on the first render and appear only on a later refresh.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MathJax 4 动态教材页，所需扩展或字体数据可能尚未载入；使用已批准的本地/官方组件，不执行未知用户脚本。</p>
+<p>A MathJax 4 dynamic textbook using approved components, where required fonts or extensions can be loaded asynchronously.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>动态渲染走 <code>MathJax.typesetPromise([target])</code>，等待其完成再给界面标可读或生成截图；拒绝时保留错误与旧内容状态。不要靠固定毫秒等待或无限重试；用户连续换题时只展示仍是当前题的正确结果。</p>
+<p>For dynamic rendering, await <code>MathJax.typesetPromise([target])</code> before declaring the panel ready or capturing it. Preserve failures explicitly. Do not use fixed sleeps or unbounded retries; if the learner changes problems rapidly, only show the result for the current problem.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线用加载器 stub 模拟待加载延迟和一次拒绝。排版承诺未解决时不触发预览完成；成功后渲染已生成的目标节点，失败则提示不可用而非保存半成品截图。</p>
+<p>Stub a delayed component load and a separate rejected promise. While typesetting is pending, do not declare preview complete. On resolution, accept the intended rendered node; on failure, show an error rather than capturing a partial result.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.mathjax.org/en/latest/web/typeset.html">MathJax 4 documentation：MathJax.typeset() and typesetPromise()</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

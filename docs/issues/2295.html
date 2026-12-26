@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo manual trigger displays replenishment needs without automatic order / 手动补货看板提示不是已下采购单 | AI知道</title><meta name="description" content="Issue #2295 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo manual trigger displays replenishment needs without automatic order / 手动补货看板提示不是已下采购单"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2295.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo manual trigger displays replenishment needs without automatic order / 手动补货看板提示不是已下采购单</h1><p class="meta">Issue #2295 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2295">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2295">
+<!-- AIK-DOC:ECOM-ODOO-020 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>手工补货规则的商品出现在 Replenishment dashboard，外部看板把提示记录为已下单采购。</p>
+<p>An item appears on the replenishment dashboard for a manual rule; an external view incorrectly labels a purchase order placed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Manual trigger 在预测量小于最小值时列出补货需要；Auto 的规则才按文档条件自动生成相应订单。提示、计划和实际订单是不同对象，必须核对真实订单ID/状态后才能显示已创建，不能自行替卖家下采购。</p>
+<p>The manual trigger lists needs on the dashboard under the forecast threshold; auto triggers can generate orders under documented conditions. Need, plan and actual order are distinct. Require a real authorized order ID/state before displaying creation, and do not order on the seller's behalf.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构手工规则一条 To Reorder 提示、无 PO/MO ID，显示待处理；另一个模拟已生成订单有ID可显示独立状态。</p>
+<p>Mock one manual To Reorder entry with no PO/MO ID: pending. A separate generated-order fixture has an independent ID/status.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html">Manual and auto triggers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

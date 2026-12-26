@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 公式比较常报定义域错误：采样点落在不合法区间 | Configure author-side formula comparison domain | AI知道</title><meta name="description" content="Issue #2026 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 公式比较常报定义域错误：采样点落在不合法区间 | Configure author-side formula comparison domain"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2026.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 公式比较常报定义域错误：采样点落在不合法区间 | Configure author-side formula comparison domain</h1><p class="meta">Issue #2026 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2026">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2026">
+<!-- AIK-DOC:EDU-WEBWORK-CONTEXT-FORMULA-DOMAIN -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>授权教师编写自制教学公式题，正确类型的测试输入仍无法比较，因为默认采样可能落在表达式不定义的地方。</p>
+<p>A teacher's original mock formula question hits evaluation errors when comparison samples are outside its defined domain.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects；仅作者侧自编题预览。</p>
+<p>WeBWorK PG MathObjects in an instructor-owned test question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核对习题定义域和 MathObjects 比较采样范围；通过公式对象的 limits 或适当 context 设置合法区间并避开奇点，保留独立的数学域约束；数值采样不是一般证明。</p>
+<p>Align documented formula-object limits or context with the intended domain and avoid singularities. Preserve separate mathematical domain constraints; sampling is not a universal proof of equivalence.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编含正数域计算的示例，设置一个完全合法的测试区间，比较作者定义的等价输入及非等价输入；预览中不应因随机点落域外报错。</p>
+<p>Build an original fixture defined only on positive inputs; compare equivalent and non-equivalent author test inputs over an explicitly permitted interval.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/sampleproblems/Misc/FormulaDomain.html">WeBWorK PG sample: Formula Domain</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

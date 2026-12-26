@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGC API Features conformance 声明不等于支持所有扩展 / Inspect conformance declarations | AI知道</title><meta name="description" content="Issue #2996 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · OGC API Features conformance 声明不等于支持所有扩展 / Inspect conformance declarations"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2996.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>OGC API Features conformance 声明不等于支持所有扩展 / Inspect conformance declarations</h1><p class="meta">Issue #2996 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2996">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2996">
+<!-- AIK-DOC:GEO-OGC-021 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>客户端看到 Core 标识便假设其他扩展可用，导致不支持的能力被显示成可用。</p>
+<p>A client sees a Core declaration and assumes optional extensions are available.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按 7.10 的 conformance 资源检查声明的类；只有明确声明并经本地契约验证的能力才在界面启用，不能由 Core 推导其他扩展。</p>
+<p>Use the conformance resource defined in section 7.10 to inspect declared classes. Enable only explicitly declared, locally contract-validated capabilities; do not infer extensions from Core.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造一份仅含 Core 的 conformsTo 列表，再增加一个测试用扩展 URI；对应扩展标志仅第二份为真。</p>
+<p>Build a conformsTo fixture with only Core and one adding a mock extension URI. Only the second enables that extension flag.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ogc.org/is/17-069r4/17-069r4.html">OGC API Features Part 1 Core</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

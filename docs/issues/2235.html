@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon Product Type Definitions uses JSON Schema 2019-09 plus custom vocabulary / 通用validator通过不代表完整Amazon校验 | AI知道</title><meta name="description" content="Issue #2235 · AI电商与营销 · 产品类型与schema · 有文档依据，本站未实测 · Amazon Product Type Definitions uses JSON Schema 2019-09 plus custom vocabulary / 通用validator通过不代表完整Amazon校验"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2235.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon Product Type Definitions uses JSON Schema 2019-09 plus custom vocabulary / 通用validator通过不代表完整Amazon校验</h1><p class="meta">Issue #2235 · AI电商与营销 · 产品类型与schema</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2235">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2235">
+<!-- AIK-DOC:ECOM-SPAPI-010 -->
+<p>AI电商与营销 · 产品类型与schema / Product types and schema</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地标准 JSON Schema 校验绿色，但提交仍返回商品字段约束错误；程序没有处理 Amazon 扩展词汇。</p>
+<p>A plain JSON Schema validator passes, but submission reports catalog-constraint issues because custom vocabulary was ignored.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Amazon 产品类型 schema 基于 2019-09 并扩展自定义词汇。选能支持对应草案版本及自定义扩展的库，按官方 Meta-Schema 说明落实额外验证；未实现的扩展明确标注验证覆盖不足。校验通过是本地结构结果，不等于实际提交成功。</p>
+<p>The product-type schemas extend draft 2019-09 with Amazon-specific vocabulary. Use a compatible validator and implement relevant extension checks per the documented meta-schema. If an extension is unimplemented, expose limited validation coverage; a local pass does not prove submitted listing success.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造标准 required 检查通过但带未实现自定义关键字的 schema 夹具；界面显示标准通过/扩展未核验，不显示完整保证。</p>
+<p>Mock a standard required-field pass plus an unimplemented custom keyword. Report standard pass/custom unchecked, not complete guarantee.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/product-type-definitions-api">JSON schema support</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

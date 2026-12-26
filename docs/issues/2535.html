@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RhinoCommon 毫米转米后装饰物物理显示比例异常：单位与数值缩放分开 / AdjustModelUnitSystem scale choice | AI知道</title><meta name="description" content="Issue #2535 · AI建筑与设计 · 数字设计与曲线几何 · 有文档依据，本站未实测 · RhinoCommon 毫米转米后装饰物物理显示比例异常：单位与数值缩放分开 / AdjustModelUnitSystem scale choice"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2535.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>RhinoCommon 毫米转米后装饰物物理显示比例异常：单位与数值缩放分开 / AdjustModelUnitSystem scale choice</h1><p class="meta">Issue #2535 · AI建筑与设计 · 数字设计与曲线几何</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2535">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2535">
+<!-- AIK-DOC:AEC-RHINO-010 -->
+<p>AI建筑与设计 · 数字设计与曲线几何 / Digital design and curve geometry</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>切换单位标签后同一视觉物体比例变化1000倍。</p>
+<p>A visualization model changes scale when its unit system is switched.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>RhinoCommon 官方 API；版本以安装环境为准，合成装饰模型，非施工或安全判断。</p>
+<p>RhinoCommon official API; verify installed version, synthetic decorative models only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先决定是保持物理尺寸还是重新解释原数值。AdjustModelUnitSystem 的 scale 控制是否缩放几何；不要先自动换算又手动缩放。仅在备份的演示模型验证。</p>
+<p>Decide whether to preserve physical size or reinterpret coordinates. Set the scale option appropriately; do not apply both automatic and manual conversion.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成1000mm线段，副本以scale=true转米，预期长1；另用false对照记录数值，比较而非改真工程。</p>
+<p>Use a synthetic 1000-mm segment, convert a copy to meters with scaling and expect length 1; compare a no-scale control.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.rhino3d.com/api/rhinocommon/rhino.rhinodoc/adjustmodelunitsystem">McNeel official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

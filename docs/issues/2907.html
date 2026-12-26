@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 SAFE 质量掩膜格式随 PB 变化，旧解析器找不到 GML | Route quality masks by package version | AI知道</title><meta name="description" content="Issue #2907 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 SAFE 质量掩膜格式随 PB 变化，旧解析器找不到 GML | Route quality masks by package version"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2907.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 SAFE 质量掩膜格式随 PB 变化，旧解析器找不到 GML | Route quality masks by package version</h1><p class="meta">Issue #2907 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2907">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2907">
+<!-- AIK-DOC:GEO-EOQA-007 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同样的文件遍历程序在新合成产品中只找到 JP2，质量资料计数为0。</p>
+<p>A legacy fixture scanner sees JP2 rather than GML and reports no quality assets.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>PB 04.00 前后质量掩膜格式发生变化，文档指出从 GML 到 JP2。按实际处理基线和清单分别选择格式，XML 质量报告独立登记，不仅按旧扩展名筛选。</p>
+<p>Quality-mask representation changes around PB 04.00 from GML to JP2. Route by the documented baseline and actual manifest, and inventory XML quality reports independently.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个虚构版本分别含 GML、JP2 的质量占位，检查适配解析器均能识别相应记录，未知格式单独报错。</p>
+<p>Create two versioned fixture folders with inert GML and JP2 quality placeholders; verify both schema routes recognize their expected asset type.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

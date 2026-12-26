@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell project units differ from geometry kernel SI metres / IFC原始长度与可视网格单位混用 | AI知道</title><meta name="description" content="Issue #2407 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell project units differ from geometry kernel SI metres / IFC原始长度与可视网格单位混用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2407.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell project units differ from geometry kernel SI metres / IFC原始长度与可视网格单位混用</h1><p class="meta">Issue #2407 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2407">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2407">
+<!-- AIK-DOC:AEC-IFC-007 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>IFC 文件项目单位毫米，家具位置数值1000直接作为米使用，渲染位置巨大。</p>
+<p>An IFC file uses millimeters but a furniture coordinate of 1000 is interpreted as meters in a viewer.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>IFC原始坐标按项目单位，util.unit.calculate_unit_scale 返回项目→SI比例（按文档转换）。而默认几何输出已经使用SI米，不能对其再次乘比例。准确标注读取原始值还是 kernel 输出，避免重复换算。</p>
+<p>Raw IFC coordinates use project units. calculate_unit_scale obtains the documented project-to-SI factor, whereas default processed geometry already uses meters. Identify the source representation and avoid converting an already normalized geometry a second time.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成毫米文件原值1000→1m；kernel输出1m直接保留。对1m再次乘0.001的夹具标错。</p>
+<p>Mock millimeter coordinate 1000→1m; kernel value 1m stays 1m. Reject a second conversion to 0.001.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/util/unit/index.html">Unit scale</a></li>
+<li><a href="https://docs.ifcopenshell.org/ifcopenshell-python/geometry_processing.html">Geometry processing units</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

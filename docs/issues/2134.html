@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API 并发全量 insert 旧版本最后到达覆盖新内容 | Preserve monotonic input version numbers | AI知道</title><meta name="description" content="Issue #2134 · AI电商与营销 · 商品同步顺序 · 有文档依据，本站未实测 · Google Merchant API 并发全量 insert 旧版本最后到达覆盖新内容 | Preserve monotonic input version numbers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2134.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API 并发全量 insert 旧版本最后到达覆盖新内容 | Preserve monotonic input version numbers</h1><p class="meta">Issue #2134 · AI电商与营销 · 商品同步顺序</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2134">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2134">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-INSERT-MONOTONIC-VERSION -->
+<p>AI电商与营销 · 商品同步顺序</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个同步 worker 按先后版本写同一主商品，网络乱序导致旧数据覆盖。</p>
+<p>Two full inserts arrive out of order for the same product and a stale update risks replacing a newer one.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在官方支持的 primary insert 中按来源变化递增 versionNumber，保存真实版本序列；更低版本应拒绝。不得为强制通过旧数据随意提高数字，不用于 supplemental/patch。</p>
+<p>Use a monotonically increasing source version on supported primary inserts. Do not inflate a stale version to override current data or apply this field to unsupported requests.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock v2 先到、v1后到，预期 v1 被拒且v2保留；相同版本重插用于合法刷新并核内容一致。</p>
+<p>Mock version 2 arriving before version 1; retain the newer result and reject the lower version.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/guides/products/add-manage">Google Merchant API Add and manage products: Ordering inserts</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

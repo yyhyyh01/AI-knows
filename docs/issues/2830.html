@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Pseudocolor Exact 模式使未列出的数值透明 | Exact classification is not interpolation | AI知道</title><meta name="description" content="Issue #2830 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS Pseudocolor Exact 模式使未列出的数值透明 | Exact classification is not interpolation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2830.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Pseudocolor Exact 模式使未列出的数值透明 | Exact classification is not interpolation</h1><p class="meta">Issue #2830 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2830">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2830">
+<!-- AIK-DOC:GEO-QGR-005 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>色表只列 10 与 20，15 的合成栅格像元消失。</p>
+<p>A cell with value 15 disappears when only 10 and 20 are listed in the color map.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Exact 只显示精确匹配的值；连续数据用 Linear 或明确区间分类的 Discrete，分类边界和图例要一致。</p>
+<p>Exact renders only listed matches. For continuous values use Linear, or Discrete for defined class ranges; keep boundaries and legend consistent.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成值 10,15,20，Exact 仅两端可见；Linear 三项都可着色，15 颜色由两端插值。</p>
+<p>Use fixture values 10,15,20; exact mode shows endpoints only, while linear mode colors all three.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_raster/raster_properties.html#color-ramp-shader-classification">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

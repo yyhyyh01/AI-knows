@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf paperspace viewport scales and clips modelspace, not model geometry itself / 纸面图与模型坐标输出不能一起算实体量 | AI知道</title><meta name="description" content="Issue #2474 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf paperspace viewport scales and clips modelspace, not model geometry itself / 纸面图与模型坐标输出不能一起算实体量"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2474.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf paperspace viewport scales and clips modelspace, not model geometry itself / 纸面图与模型坐标输出不能一起算实体量</h1><p class="meta">Issue #2474 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2474">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2474">
+<!-- AIK-DOC:AEC-DXF-024 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>装饰图的数据导出把 paperspace 图框、viewport和 modelspace 图元相加，误当真实模型对象计数。</p>
+<p>A drawing export combines paper-space frames/viewports with modelspace geometry as if all were model objects.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>modelspace 表示现实尺寸的绘图对象，paperspace 组织打印/数字文档，viewport 以比例、裁剪、旋转显示模型区域。清单依据真实 modelspace对象，纸面预览按各layout/viewport处理，不重复计算同一模型对象。</p>
+<p>Modelspace contains drawing objects in real-world units; paperspace organizes sheets, with viewports scaled/clipped/rotated to display model regions. Keep actual model inventory separate from sheet presentation and avoid duplicate counts across viewports.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成modelspace一装饰物，同一对象在两个viewport出现，模型对象仍1、纸面视图2；列表不输出3个商品模型。</p>
+<p>Mock one decorative model object shown in two paper viewports. Report one model object and two sheet views, not three objects.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/concepts/paperspace.html">Paperspace viewports</a></li>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/concepts/modelspace.html">Modelspace concept</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

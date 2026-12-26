@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 临时抽查后下次复习日期改变：Reschedule 选项影响原计划 | Choose preview or scheduling in filtered decks | AI知道</title><meta name="description" content="Issue #1931 · AI教育 · 临时预习不改计划 · 有文档依据，本站未实测 · Anki 临时抽查后下次复习日期改变：Reschedule 选项影响原计划 | Choose preview or scheduling in filtered decks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1931.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 临时抽查后下次复习日期改变：Reschedule 选项影响原计划 | Choose preview or scheduling in filtered decks</h1><p class="meta">Issue #1931 · AI教育 · 临时预习不改计划</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1931">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1931">
+<!-- AIK-DOC:EDU-ANKI-FILTERED-DECK-PREVIEW-NO-RESCHEDULING -->
+<p>AI教育 · 临时预习不改计划</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>助教为了预览虚拟卡片构建过滤组，答完后原牌组的下次复习时间改变。该操作本来只想看内容。</p>
+<p>A content reviewer builds a filtered deck to preview synthetic cards. After responding, regular review scheduling changes despite the intended preview-only workflow.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop filtered deck 的 Reschedule cards based on my answers 选项。</p>
+<p>Anki Desktop filtered deck with the documented rescheduling option.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认根据过滤组中的学习表现改变返回后的计划。若目的只是审阅或临时不改学习计划，按文档关闭 reschedule，使其使用 preview mode；确认用户明确希望改变计划才保留调度功能，避免批量误改。</p>
+<p>By default, filtered study can alter scheduling. For content review or an explicitly preview-only session, turn rescheduling off as documented so cards return without schedule changes. Do not intentionally reschedule a learner collection when only preview is wanted.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>复制一个含两个虚拟卡的独立测试 profile 并记录原 due。分别用 reschedule 开与关的过滤组操作，关闭版本返回后 due 等旧调度状态应保持；不要在真实学习集合试。</p>
+<p>Record due dates for two synthetic cards in an isolated copy. Compare filter sessions with rescheduling enabled and disabled. The disabled preview should return the original scheduling values; never experiment on a live learner's collection.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/filtered-decks">Anki Manual：Filtered Decks, reschedule setting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

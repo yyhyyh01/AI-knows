@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 当前分100%，报告却显示50%：current_score 不是 final_score | Label Canvas current and final scores separately | AI知道</title><meta name="description" content="Issue #1820 · AI教育 · 成绩与学习分析 · 有文档依据，本站未实测 · Canvas 当前分100%，报告却显示50%：current_score 不是 final_score | Label Canvas current and final scores separately"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1820.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas 当前分100%，报告却显示50%：current_score 不是 final_score | Label Canvas current and final scores separately</h1><p class="meta">Issue #1820 · AI教育 · 成绩与学习分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1820">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1820">
+<!-- AIK-DOC:EDU-CANVAS-GRADES-CURRENT-VS-FINAL-SCORE -->
+<p>AI教育 · 成绩与学习分析</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学生只完成了两项等权作业中的第一项且满分，成绩页按已评分项目显示100%，数据表却把课程进度写成50%。</p>
+<p>A learner scores full marks on the first of two equal assignments. Their Grades view based on graded assignments shows 100%, but a data export labels 50% as current progress.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS 普通课程，无特殊评分期、加权或未发布成绩；授权读取 Grade 对象且两项各同分值。</p>
+<p>Ordinary Canvas LMS course without special grading periods, weighting or unposted grades, using the authorized Grade object and two equal-point assignments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>不要把 <code>current_score</code> 和 <code>final_score</code> 互相当缺失回退。前者按已评分项目算；后者依据全部作业的分母（在本范围内未评分按零）。报表明确写“按已评分”或“按全部作业”，无需把 Canvas 的暂时空白改成正式零分。角色无权读字段时另标不可用。</p>
+<p>Do not use <code>current_score</code> and <code>final_score</code> as interchangeable fallbacks. Current uses graded work; total/final uses all applicable assignments, with ungraded work counting as zero in this controlled case. Label the basis explicitly without writing official zero marks to fill blanks, and report unavailable fields separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>做一份仅有两项各 10 分的虚拟课程，第一项评分 10，第二项保持未评分。应分别显示当前 100% 和全部 50%，第二项随后评分 10 时两者都为 100%。</p>
+<p>Create a test course with exactly two ten-point items. Grade the first as 10 and leave the second ungraded. Expect 100% current and 50% total. Once the second is graded 10, both should be 100%.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/resources/enrollments">Canvas REST API：Enrollments, Grade object</a></li>
+<li><a href="https://community.canvaslms.com/html/assets/Canvas_Basics_Guide.pdf#page=157">Instructure Canvas Basics Guide：current versus total grade</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

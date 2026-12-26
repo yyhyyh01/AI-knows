@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 作业 SharePoint 文件已上传，但作业页面仍无附件 | Create the Graph assignment resource after upload | AI知道</title><meta name="description" content="Issue #1841 · AI教育 · 课程资源交付 · 有文档依据，本站未实测 · Teams 作业 SharePoint 文件已上传，但作业页面仍无附件 | Create the Graph assignment resource after upload"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1841.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 作业 SharePoint 文件已上传，但作业页面仍无附件 | Create the Graph assignment resource after upload</h1><p class="meta">Issue #1841 · AI教育 · 课程资源交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1841">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1841">
+<!-- AIK-DOC:EDU-MSGRAPH-ASSIGNMENT-FILE-STORAGE-NOT-RESOURCE -->
+<p>AI教育 · 课程资源交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学工具把课件文件传到 SharePoint，存储侧成功且有 fileUrl，作业资源页却没有附件。</p>
+<p>An integration uploads a teaching file to SharePoint and obtains its file URL successfully, but the assignment has no visible attachment.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph Education v1.0，已授权的作业文件资源；使用 assignment 对应的 resources folder。</p>
+<p>Microsoft Graph Education v1.0 file-backed assignment resource in the authorized assignment's resource folder.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>存储文件与课堂资源绑定是两步。按官方流程先 setup 对应资源目录、上传文件，然后用上传返回的文件地址创建 <code>educationAssignmentResource</code>。只认同一 assignment 的正式资源列表与文件可读性为交付确认；失败时保留诊断，不随机换公共分享权限。</p>
+<p>Uploading bytes and attaching a teaching resource are distinct. Use the documented setup call, upload into the assignment's folder, then create <code>educationAssignmentResource</code> using the returned file location. Confirm the intended assignment's resource collection and readability; do not change public sharing to address attachment failure.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟建立目录 D、上传文件 F 并返回地址，此时资源集合仍为空；关联 F 后集合应包含一项与 F、目标作业 ID 对应的资源。模拟关联失败，不能把存储上传成功报为课件交付成功。</p>
+<p>Mock folder D, then a successful file upload F while the assignment resource list remains empty. Once F is attached, the list must include one matching resource for the intended assignment. A failed association must not count as delivery.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/education-upload-resource-overview">Microsoft Graph：Upload files for education assignments and submissions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Zonal histogram 新类别出现导致下游列数变化 | Histogram columns depend on encountered raster classes | AI知道</title><meta name="description" content="Issue #2844 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS Zonal histogram 新类别出现导致下游列数变化 | Histogram columns depend on encountered raster classes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2844.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Zonal histogram 新类别出现导致下游列数变化 | Histogram columns depend on encountered raster classes</h1><p class="meta">Issue #2844 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2844">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2844">
+<!-- AIK-DOC:GEO-QGR-019 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一个虚构样区流程在更换分类栅格后多出列，固定字段模板失配。</p>
+<p>Changing the fixture classification raster adds an output column and breaks a fixed schema.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Zonal histogram 的列随相交栅格类别而生成，不是固定全局类别清单。以配置定义标准类别，按前缀检测实际列，将结果映射到稳定长表或显式补零策略，区分未出现和未知。</p>
+<p>Zonal-histogram columns follow intersected categories, not a fixed global schema. Use a declared category set, inspect actual prefixed columns and map into a stable long form or explicit zero policy while distinguishing absence from unknown.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>第一次合成栅格类别 1、2，第二次增加 3；同一合成面覆盖所有格，验证实际字段清单变化，并将分类计数映射到固定类别表。</p>
+<p>Compare rasters containing 1,2 and then 1,2,3 within a fixture polygon; detect output-field changes and map counts into a declared category table.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#zonal-histogram">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

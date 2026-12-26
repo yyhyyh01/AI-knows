@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center 主图含促销水印而被拒 | Primary product images must avoid prohibited overlays | AI知道</title><meta name="description" content="Issue #2142 · AI电商与营销 · 商品照片预检 · 有文档依据，本站未实测 · Merchant Center 主图含促销水印而被拒 | Primary product images must avoid prohibited overlays"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2142.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center 主图含促销水印而被拒 | Primary product images must avoid prohibited overlays</h1><p class="meta">Issue #2142 · AI电商与营销 · 商品照片预检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2142">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2142">
+<!-- AIK-DOC:ECOM-GMC-MAIN-IMAGE-PROMOTIONAL-OVERLAY -->
+<p>AI电商与营销 · 商品照片预检</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一商品图片加上促销价、配送口号或商家水印后，图像诊断提示 promotional overlay。</p>
+<p>A product image includes overlaid sales text or a retailer watermark and is flagged for image compliance.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>提交真实清晰的原商品图，移除不合规的额外宣传叠加（使用获授权的未加标素材），商品实际印刷包装信息不应被误删；促销事实通过正确结构化字段表达。</p>
+<p>Use an authorized clean product photograph without prohibited added promotion graphics. Keep genuine product packaging intact and communicate pricing using the appropriate data fields.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用纯原创示意商品素材做 clean/附宣传叠加两份，人工预检标出后者并保留原图作为正确候选，不实际发布。</p>
+<p>Compare mock clean artwork and one with an added promotional overlay. A review should flag the overlay before submission.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/18353079">Google Merchant Center Product image status</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

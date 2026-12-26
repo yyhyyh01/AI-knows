@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 BigQuery custom event parameter value may occupy int_value or double_value / 商品报表参数读错类型槽 | AI知道</title><meta name="description" content="Issue #2195 · AI电商与营销 · 电商数据仓库 · 有文档依据，本站未实测 · GA4 BigQuery custom event parameter value may occupy int_value or double_value / 商品报表参数读错类型槽"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2195.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 BigQuery custom event parameter value may occupy int_value or double_value / 商品报表参数读错类型槽</h1><p class="meta">Issue #2195 · AI电商与营销 · 电商数据仓库</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2195">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2195">
+<!-- AIK-DOC:ECOM-GA4-020 -->
+<p>AI电商与营销 · 电商数据仓库 / Ecommerce data warehouse</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品分析中的合成数值参数以整数或小数上传，SQL 只读取 value.double_value 导致整数记录显示空。</p>
+<p>A synthetic numeric ecommerce parameter arrives as integer or decimal; a query reads only value.double_value and loses integers.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 BigQuery Export；离线虚构电商事件行，不读取个人数据或真实交易。</p>
+<p>GA4 BigQuery Export; offline mock ecommerce event rows, no personal data or live transactions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>event_params 是每个键的重复记录；value 按类型使用 string_value/int_value/double_value 等槽。根据源契约按键提取，并对允许的数值槽做显式转换；字符串只有在契约允许并验证后转换，不能把空当零。对同一事件异常重复键先校验，不用任意取第一行隐藏数据错误。</p>
+<p>event_params repeats key/value records, with type-specific value slots. Extract by key and explicitly normalize allowed numeric slots; convert strings only when the declared contract allows and validates them. Do not conflate null with zero, or silently choose the first duplicate key.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构量参数 int_value=2、double_value=2.5、缺失、真实零四例。归一结果依次 2、2.5、空、0，不用真实交易。</p>
+<p>Mock values in int_value=2, double_value=2.5, absent and genuine zero. Require 2, 2.5, null, 0.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/7029846?hl=en">BigQuery event_params schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

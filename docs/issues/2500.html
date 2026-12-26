@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 资产读取错误未体现在空场景结果：检查 GetCompositionErrors / Composition errors need explicit reporting | AI知道</title><meta name="description" content="Issue #2500 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 资产读取错误未体现在空场景结果：检查 GetCompositionErrors / Composition errors need explicit reporting"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2500.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 资产读取错误未体现在空场景结果：检查 GetCompositionErrors / Composition errors need explicit reporting</h1><p class="meta">Issue #2500 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2500">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2500">
+<!-- AIK-DOC:AEC-USD-025 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>批量建筑预览程序打开 USD 成功，却出现空引用对象，处理记录只写打开成功。</p>
+<p>A visualization batch opens a stage but silently reports success despite unresolved referenced assets.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 参考文档；Python pxr、合成室内预览场景，不涉及建筑安全判断。</p>
+<p>OpenUSD 26.11 reference; Python pxr and synthetic interior visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>打开舞台只是第一层门禁。收集 GetCompositionErrors，并在资产清单核对必需路径和定义状态；错误条目不标记为完整。对本地测试文件修复路径再读取。</p>
+<p>Collect composition diagnostics and check required prim paths and definition state rather than treating a successful open as complete asset assembly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>USDA 引用一个不存在的本地合成资产，对照改为现存 Cube 文件；检查组成错误列表和必需根子件。</p>
+<p>Reference a deliberately missing synthetic file, then a valid cube file. Compare composition error output and expected composed child paths.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/api/class_usd_stage.html">OpenUSD official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

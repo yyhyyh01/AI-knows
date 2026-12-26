@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 realtime minute ranges are not historical daily ecommerce reports / 实时窗口不能当整日销量 | AI知道</title><meta name="description" content="Issue #2190 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 realtime minute ranges are not historical daily ecommerce reports / 实时窗口不能当整日销量"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2190.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 realtime minute ranges are not historical daily ecommerce reports / 实时窗口不能当整日销量</h1><p class="meta">Issue #2190 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2190">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2190">
+<!-- AIK-DOC:ECOM-GA4-015 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>实时看板将 runRealtimeReport 的事件数量与当天整日购买数对比，错误判断销量骤降。</p>
+<p>A realtime dashboard compares the runRealtimeReport event count with a whole day's purchases and falsely flags a collapse.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Analytics Data API v1beta；仅针对获授权的聚合报表，下面用虚构数据。</p>
+<p>Google Analytics Data API v1beta; authorized aggregate reporting only, with fictional fixtures below.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Realtime 是当前附近的分钟窗口：标准属性最多回看 30 分钟，360 属性最多 60 分钟；与 Core 历史日期范围不是一个口径。窗口标签需明确相对分钟边界，全天指标用相应历史查询且注明延迟。不要直接与日总量作等基准比较。</p>
+<p>Realtime covers a recent minute window: up to 30 minutes for Standard and 60 for 360 properties. It is not equivalent to a Core historical date report. Label the relative minute bounds, use the appropriate historical report for daily counts and disclose freshness.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构全天 100 个事件、近30分钟 4 个，界面显示两个时间范围，不将 4/100 当同比或漏数。</p>
+<p>Mock 100 events over the day and four in 30 minutes. Label both windows and do not represent 4/100 as like-for-like decline or missing data.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runRealtimeReport">Realtime report</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

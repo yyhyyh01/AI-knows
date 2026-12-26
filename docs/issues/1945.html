@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarto 子目录教材读取 data/demo.csv 报不存在：执行目录是文件所在目录 | Choose Quarto execution working directory explicitly | AI知道</title><meta name="description" content="Issue #1945 · AI教育 · 数字教材运行路径 · 有文档依据，本站未实测 · Quarto 子目录教材读取 data/demo.csv 报不存在：执行目录是文件所在目录 | Choose Quarto execution working directory explicitly"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1945.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Quarto 子目录教材读取 data/demo.csv 报不存在：执行目录是文件所在目录 | Choose Quarto execution working directory explicitly</h1><p class="meta">Issue #1945 · AI教育 · 数字教材运行路径</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1945">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1945">
+<!-- AIK-DOC:EDU-QUARTO-BOOK-EXECUTE-DIR-RELATIVE-FILES -->
+<p>AI教育 · 数字教材运行路径</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材脚本从项目根目录可读取数据集，但章节放 <code>chapters/</code> 后渲染报相对路径找不到。</p>
+<p>A lesson's code reads its dataset when run at project root, but moving that chapter into chapters/ causes a renderer-relative file-not-found error.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Quarto project 中包含子目录的可执行 qmd，资源数据均在自己项目内。</p>
+<p>Quarto project with executable chapters in subdirectories and locally authorized teaching resources.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认项目渲染中文件的运行目录是文件自身目录。决定路径规范是章节相对还是项目根相对；后者官方支持 project.execute-dir: project。统一代码数据路径，并验证单文档和全项目入口。不要硬编码作者电脑绝对目录。</p>
+<p>By default project files execute from their own directory. Choose document-relative or project-root-relative data paths; the supported project-level execute-dir setting can select the root. Apply one explicit convention and verify both chapter and project entry points.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编项目 root/data/demo.csv 与 root/chapters/week1.qmd，代码用 data/demo.csv。默认章节相对路径负例应明确找不到；项目根执行配置下应读到惟一测试数据并生成正确表格。</p>
+<p>Create root/data/demo.csv and root/chapters/week1.qmd. The intentionally mismatched default path reports missing data; a verified root-execution configuration reads the intended fixture and generates the correct table.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://quarto.org/docs/projects/code-execution.html">Quarto：Managing Execution, Working Directory</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

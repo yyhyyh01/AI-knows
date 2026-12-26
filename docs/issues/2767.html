@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rasterio rasterize重叠标签被后一形状覆盖：merge_alg / Burn order and additive rasterization differ | AI知道</title><meta name="description" content="Issue #2767 · AI地理与资源工程 · Python栅格分析与环境专题图 · 有文档依据，本站未实测 · Rasterio rasterize重叠标签被后一形状覆盖：merge_alg / Burn order and additive rasterization differ"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2767.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Rasterio rasterize重叠标签被后一形状覆盖：merge_alg / Burn order and additive rasterization differ</h1><p class="meta">Issue #2767 · AI地理与资源工程 · Python栅格分析与环境专题图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2767">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2767">
+<!-- AIK-DOC:GEO-RIO-017 -->
+<p>AI地理与资源工程 · Python栅格分析与环境专题图 / Python raster analysis and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个合成调查区重叠，期望计数2，但默认仅保留最后值1。</p>
+<p>Overlapping synthetic features produce a single label rather than the intended coverage count.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Rasterio 1.4.4 文档，记录GDAL/NumPy版本；只用合成环境栅格，无实际地理定位用途。</p>
+<p>Rasterio 1.4.4 docs; record GDAL/NumPy versions and use only synthetic environmental grids.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>rasterize默认replace后写覆盖，add则逐值累加。类别图通常需明确优先级，计数图可用add和足够dtype，勿将分类编码相加冒充新类。</p>
+<p>Use overwrite for a deliberate class priority and additive burning for a count or sum with a safe output type.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>同一像元两几何各写1，replace应1、add应2；非重叠均1。</p>
+<p>Burn two synthetic shapes of value 1 over one common cell; expect replace 1 versus add 2.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://rasterio.readthedocs.io/en/stable/api/rasterio.features.html#rasterio.features.rasterize">Rasterio official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

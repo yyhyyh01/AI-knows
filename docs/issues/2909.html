@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 相邻产品重叠部分值不完全相同 | Preserve tile provenance instead of assuming duplicate values match | AI知道</title><meta name="description" content="Issue #2909 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 相邻产品重叠部分值不完全相同 | Preserve tile provenance instead of assuming duplicate values match"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2909.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 相邻产品重叠部分值不完全相同 | Preserve tile provenance instead of assuming duplicate values match</h1><p class="meta">Issue #2909 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2909">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2909">
+<!-- AIK-DOC:GEO-EOQA-009 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个虚构相邻瓦片同一覆盖部分有不同质量类或数值，简单对账断言两者必须相等导致报错。</p>
+<p>A reconciliation test expects exact agreement in an overlapping area but fixture tiles carry different quality labels or values.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>L2A 按瓦片处理，官方说明重叠部分可能存在分类和反射率差异。数据质量报告记录瓦片来源及冲突，而不是无条件覆盖或当作重复测量。</p>
+<p>L2A processing is tile-oriented and documented overlap differences can occur. Retain source-tile provenance and report conflicts rather than automatically overwriting or asserting identical observations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构两条共同 cell_key 的记录值 0.20、0.21，各有 tile_id；验证对账保留两份来源并标冲突而不删除。</p>
+<p>Use two synthetic same-cell records with values 0.20,0.21 and distinct tile IDs; reconciliation should preserve both and flag the difference.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

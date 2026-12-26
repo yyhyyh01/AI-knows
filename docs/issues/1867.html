@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JupyterHub 学生启动页配置成某个 .ipynb 却到文件树 | Select the correct notebook launch URL | AI知道</title><meta name="description" content="Issue #1867 · AI教育 · 课程实验页导航 · 有文档依据，本站未实测 · JupyterHub 学生启动页配置成某个 .ipynb 却到文件树 | Select the correct notebook launch URL"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1867.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>JupyterHub 学生启动页配置成某个 .ipynb 却到文件树 | Select the correct notebook launch URL</h1><p class="meta">Issue #1867 · AI教育 · 课程实验页导航</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1867">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1867">
+<!-- AIK-DOC:EDU-JUPYTERHUB-SPAWNER-DEFAULTURL-NOTEBOOK-VS-TREE -->
+<p>AI教育 · 课程实验页导航</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程学生环境能启动但没有自动打开指定的入门笔记本；管理员对笔记本文件用了目录浏览器的 URL 形式。</p>
+<p>A teaching environment spawns, but the intended introductory notebook does not open automatically because the launch route was set as a directory browser.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>JupyterHub Spawner 配置，所用 notebook frontend 支持 <code>/notebooks</code> 与 <code>/tree</code> 路由，入口文件在批准的用户笔记本根目录。</p>
+<p>JupyterHub Spawner setup with a notebook frontend supporting notebook and tree routes; the entry file is within the approved learner root.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>选择默认启动位置时区分目录和 notebook 文件：官方 Spawner 文档对文件使用 <code>/notebooks/...</code>、目录使用 <code>/tree/...</code>，对于 JupyterLab 使用对应 <code>/lab</code> 入口。核查运行版本和文件存在，不为修复路径扩大用户文件系统访问范围。</p>
+<p>Distinguish a notebook file from a browse directory. The Spawner documentation uses <code>/notebooks/...</code> for a notebook and <code>/tree/...</code> for a directory, with a Lab route for JupyterLab. Verify the installed frontend and file location without widening the learner filesystem scope.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在合成用户根目录放 <code>intro.ipynb</code> 和 <code>examples/</code>，将两种受支持默认路由分别设为文件和目录，确认开出对应目标且仍在授权根目录；缺文件时显示明确错误。</p>
+<p>Place intro.ipynb and examples/ under a sandbox learner root. Configure the supported file and directory routes separately and verify each opens its intended target within that root. A missing file must yield a clear diagnostic.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://jupyterhub.readthedocs.io/en/stable/reference/api/spawner.html">JupyterHub Spawners API：default_url and notebook_dir</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

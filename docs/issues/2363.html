@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce Inventory maximum applies per product/location including variants / 子SKU各自合法但合计超过上限 | AI知道</title><meta name="description" content="Issue #2363 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce Inventory maximum applies per product/location including variants / 子SKU各自合法但合计超过上限"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2363.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce Inventory maximum applies per product/location including variants / 子SKU各自合法但合计超过上限</h1><p class="meta">Issue #2363 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2363">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2363">
+<!-- AIK-DOC:ECOM-BC-013 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>单个variant数量未超整数上限，但同商品位于一个仓的全部规格数量合计过大，更新失败。</p>
+<p>Each variant count is below the integer limit, but the product total at one location exceeds the maximum and the write fails.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档指出单位置产品总库存含所有变体不得超过2,147,483,647，单变体也有上限。验证每项及聚合合计，使用不会溢出的整数类型；Inventory API超限不保存，而 Catalog 可能截至上限，不能假定一致。</p>
+<p>The documented per-location product total including variants cannot exceed 2,147,483,647; each variant is also bounded. Validate both item and aggregate totals using nonoverflowing arithmetic. Inventory API rejects excess while Catalog may cap it; do not assume the same behavior.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构同地点两子均1500000000，单项合法、合计3000000000超限；阻止序列化写请求，不截断整数。</p>
+<p>Mock two children at one location with 1.5 billion each. Individual numbers fit, total three billion fails; reject instead of overflowing/clipping.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/catalog-and-inventory/inventory-adjustments">Inventory limits</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

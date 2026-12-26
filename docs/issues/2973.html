@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas read_parquet 只选择普通字段报 ValueError | Nonspatial reads should use pandas | AI知道</title><meta name="description" content="Issue #2973 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · GeoPandas read_parquet 只选择普通字段报 ValueError | Nonspatial reads should use pandas"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2973.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas read_parquet 只选择普通字段报 ValueError | Nonspatial reads should use pandas</h1><p class="meta">Issue #2973 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2973">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2973">
+<!-- AIK-DOC:GEO-CAT-023 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>从人工 GeoParquet 仅选 ID 和状态，geopandas 读取不出结果。</p>
+<p>Selecting only ID and status from a fixture GeoParquet fails in GeoPandas.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas API；仅离线人工目录与数据，不读取真实位置或受保护资源。</p>
+<p>GeoPandas API; offline artificial catalog and data only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GeoPandas 的 read_parquet 需要至少一个几何列。纯属性读取使用 pandas.read_parquet；若确需空间对象，选入明确的几何列并核对活动几何。</p>
+<p>GeoPandas read_parquet requires at least one geometry column. Use pandas for attribute-only reads, and explicitly select the intended geometry for a spatial object.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>人工表含 geometry、id、status，分别用两者只读 id/status；GeoPandas 应报错，而 pandas 得到属性表。</p>
+<p>With fixture geometry/id/status, select id/status only: GeoPandas should raise and pandas should return the attribute table.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.read_parquet.html">GeoPandas API</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

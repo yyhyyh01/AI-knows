@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce variant Price Record supersedes product-level bulk pricing / 已设变体价目后商品批量阶梯价失效 | AI知道</title><meta name="description" content="Issue #2373 · AI电商与营销 · 真实商品定价展示 · 有文档依据，本站未实测 · BigCommerce variant Price Record supersedes product-level bulk pricing / 已设变体价目后商品批量阶梯价失效"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2373.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce variant Price Record supersedes product-level bulk pricing / 已设变体价目后商品批量阶梯价失效</h1><p class="meta">Issue #2373 · AI电商与营销 · 真实商品定价展示</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2373">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2373">
+<!-- AIK-DOC:ECOM-BC-023 -->
+<p>AI电商与营销 · 真实商品定价展示 / Catalog price presentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>某SKU有 Price Record，报表仍按照父商品统一 bulk pricing 折扣算价，显示与实际不一致。</p>
+<p>A variant has a Price Record, but an audit applies the parent's ordinary bulk pricing tiers and gets a mismatched display price.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明变体存在 Price Record 时商品级 bulk pricing 不适用于购物车，该价目可有自身 bulk tiers；无Price Record 的变体才用适用产品批量价。核对真实已有价目范围，不自行重新计算促销以覆盖实际结果。</p>
+<p>If a variant has a Price Record, product-level bulk pricing does not apply to it; its price record can have its own tiers. Without a Price Record applicable product bulk pricing can apply. Audit actual existing pricing data, never override it with invented promotional calculations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成A有记录及其阶梯、B无记录且有父规则，审核分别使用A价目与B父规则，不给A套两层折扣。</p>
+<p>Mock A with a price record/tier and B without a record but with parent tiers. Resolve A from its record and B from parent rule; do not double-apply.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/api-reference/rest/admin/management/price-lists">Bulk pricing and Price Records</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

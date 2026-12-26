@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo product template inventory is the sum of variants, not per-SKU quantity / 母商品汇总不可复制给各规格 | AI知道</title><meta name="description" content="Issue #2297 · AI电商与营销 · 商品规格与导入 · 有文档依据，本站未实测 · Odoo product template inventory is the sum of variants, not per-SKU quantity / 母商品汇总不可复制给各规格"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2297.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo product template inventory is the sum of variants, not per-SKU quantity / 母商品汇总不可复制给各规格</h1><p class="meta">Issue #2297 · AI电商与营销 · 商品规格与导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2297">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2297">
+<!-- AIK-DOC:ECOM-ODOO-022 -->
+<p>AI电商与营销 · 商品规格与导入 / Catalog variants and imports</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品模板显示库存8，目录导出给红色、蓝色各填8，实际分别3与5。</p>
+<p>A template shows stock eight, and export assigns eight to red and blue variants individually instead of three and five.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Odoo 在模板显示所有变体库存之和，实际库存是按变体计算。对外商品 SKU 明细必须从对应变体对象读取，父级仅用于汇总。使用真实变体 barcode/internal reference 映射，避免重复计算。</p>
+<p>Odoo template inventory is the sum of variants; actual quantities are computed by individual variants. Export each real variant's inventory using its own identity and retain the template total separately. Do not copy aggregate stock to child SKUs.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成红3蓝5，模板8，生成两条商品库存行3/5，汇总8而非16。</p>
+<p>Mock red three, blue five, template eight. Export 3/5 and total 8, not 16.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/products/variants.html">Product variant inventory</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

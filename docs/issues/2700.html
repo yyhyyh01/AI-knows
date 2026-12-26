@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 只指定shader没有完成材质和几何绑定：区分三个层次 / Shader graph is not a complete look assignment | AI知道</title><meta name="description" content="Issue #2700 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 只指定shader没有完成材质和几何绑定：区分三个层次 / Shader graph is not a complete look assignment"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2700.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 只指定shader没有完成材质和几何绑定：区分三个层次 / Shader graph is not a complete look assignment</h1><p class="meta">Issue #2700 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2700">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2700">
+<!-- AIK-DOC:AEC-MTLX-025 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>交换的石材着色节点能解析，目标展台仍用默认灰材质。</p>
+<p>A material network parses successfully but the target showcase retains its gray default appearance.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 核心与标准节点规范；合成室内色卡和装饰表面，验证实际本地渲染器支持。</p>
+<p>MaterialX 1.39 core/standard nodes; synthetic interior swatches and local renderer support checks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按MaterialX模型区分节点图、shader、material，以及几何look绑定（或主机替代机制）。验证目标几何路径及实际绑定，只构建shader不等于整个场景已应用。</p>
+<p>Verify graph, material container and explicit geometry assignment through the supported host mechanism; a valid shader alone is not a complete look.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两个表面，仅给其中一个材质绑定，验收一红一默认；给另一合法绑定后对应表面才改变。</p>
+<p>Use two synthetic surfaces with only one assigned material; verify the other stays at default until its own intentional assignment.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.Specification.md#materialx-overview">ASWF MaterialX official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

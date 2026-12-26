@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas clip 用四数矩形比实际面裁剪少掉接触点 | Fast rectangle clipping may differ at degeneracies | AI知道</title><meta name="description" content="Issue #2784 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas clip 用四数矩形比实际面裁剪少掉接触点 | Fast rectangle clipping may differ at degeneracies"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2784.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas clip 用四数矩形比实际面裁剪少掉接触点 | Fast rectangle clipping may differ at degeneracies</h1><p class="meta">Issue #2784 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2784">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2784">
+<!-- AIK-DOC:GEO-GPD-009 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>线仅接触合成边框角一点，四数 bbox 的裁剪结果与面掩模不同。</p>
+<p>A line touching a fictional rectangle at one corner produces different output under numeric bounds and polygon clipping.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>四值 mask 使用快速矩形算法，退化交集可能省略，而且不保证拓扑有效。需要完整几何语义时传实际 Polygon mask，并检查结果类型与有效性。</p>
+<p>A four-value mask uses a fast rectangular clipping path that may omit degeneracies and does not guarantee valid output. Use an actual polygon mask when full geometric semantics are required and check validity/types.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造从 (-1,-1) 到 (0,0) 的合成线和 [0,0,2,2] 的框，比较快速裁剪与 Polygon 掩模是否保留接触点，不把缺失点当作完全无接触。</p>
+<p>Clip a synthetic line from (-1,-1) to (0,0) against four bounds and a polygon square; inspect whether the touching point appears and do not infer disjointness from a missing fast-path result.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.clip.html">geopandas.clip</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

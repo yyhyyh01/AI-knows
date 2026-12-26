@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API SKU 带斜杠导致资源路径 404 | Encode the complete resource identifier when reserved characters occur | AI知道</title><meta name="description" content="Issue #2129 · AI电商与营销 · 商品接口路径编码 · 有文档依据，本站未实测 · Google Merchant API SKU 带斜杠导致资源路径 404 | Encode the complete resource identifier when reserved characters occur"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2129.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API SKU 带斜杠导致资源路径 404 | Encode the complete resource identifier when reserved characters occur</h1><p class="meta">Issue #2129 · AI电商与营销 · 商品接口路径编码</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2129">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2129">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-RESOURCE-ID-BASE64URL -->
+<p>AI电商与营销 · 商品接口路径编码</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>部分 SKU 可以查询，含 / 或 % 的 SKU 被截断成 URL 路径段，找不到记录。</p>
+<p>Lookup works for simple offer IDs but fails for IDs with reserved characters in the product resource name.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在需要的情况下按官方将整个 language~feed label~offer ID 标识转为不带 padding 的 base64url，而不是拼接裸路径；优先使用 API 提供的正确名称。不要改变原始业务 SKU。</p>
+<p>Encode the complete composite identifier as documented using unpadded base64url when reserved characters require it, or use the returned resource name.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用纯虚构 sku/A 与 skuA，比对生成路径；解码后保留完整复合键，路径段不含意外斜杠。</p>
+<p>Mock offer IDs sku/A and skuA; verify one encoded path segment decodes to the intended full tuple.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/guides/products/add-manage">Google Merchant API resource name handling</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyST 隐藏教材代码不等于从源文件删掉 | hide-input is presentation, not data protection | AI知道</title><meta name="description" content="Issue #2046 · AI教育 · 教材展示与隐私 · 有文档依据，本站未实测 · MyST 隐藏教材代码不等于从源文件删掉 | hide-input is presentation, not data protection"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2046.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>MyST 隐藏教材代码不等于从源文件删掉 | hide-input is presentation, not data protection</h1><p class="meta">Issue #2046 · AI教育 · 教材展示与隐私</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2046">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2046">
+<!-- AIK-DOC:EDU-MYST-NOTEBOOK-HIDE-INPUT-NOT-PRIVACY -->
+<p>AI教育 · 教材展示与隐私</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者用 hide-input 期待敏感内容从公开教材完全消失，但源 notebook 仍包含原内容。</p>
+<p>An author hides a cell input yet the source notebook still contains it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Jupyter Book 2 / MyST，合成教程内容。</p>
+<p>Jupyter Book 2 / MyST using synthetic tutorial content.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>hide-input 控制显示；remove-input 控制渲染输出，并非对源文件实施安保。发布前审查公开源、下载、输出与生成 JSON，敏感内容必须从公开派生版及相关产物排除。</p>
+<p>Render tags are not confidentiality controls. Audit all published source, downloads, outputs and data assets; create a sanitized distribution containing no sensitive material.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自制 notebook 放无害测试标记，设 hide-input，核源码中标记仍存。随后用脱敏派生文件生成测试书，确认发布范围都无该标记。</p>
+<p>Use a harmless marker in a mock notebook to demonstrate source retention. Publish only a sanitized test copy and confirm the marker is absent from distribution artifacts.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://mystmd.org/guide/notebook-configuration">MyST: Add metadata to notebooks</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell get_psets includes type-inherited property sets by default / IFC对象属性与类型继承来源混淆 | AI知道</title><meta name="description" content="Issue #2401 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell get_psets includes type-inherited property sets by default / IFC对象属性与类型继承来源混淆"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2401.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell get_psets includes type-inherited property sets by default / IFC对象属性与类型继承来源混淆</h1><p class="meta">Issue #2401 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2401">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2401">
+<!-- AIK-DOC:AEC-IFC-001 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>BIM数据表把 get_psets 返回的全部属性标记为单个家具实例本身的写入字段，实际上可能来自共享类型。</p>
+<p>A BIM schedule labels all get_psets values as occurrence-owned attributes although some may be inherited from its shared type.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 util.element；离线合成 IFС 家具与展示对象元数据，不用于结构设计或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 util.element; offline synthetic IFC furniture/display metadata, not structural design or construction safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>get_psets 默认 should_inherit=True，会返回类型继承属性；若需实例自有属性显式设False。分别读取实例与对应类型的属性，记录实际来源，并注意继承启用时返回的 pset id 只代表 occurrence 的 id; 不据此盲写类型或共享属性。</p>
+<p>get_psets defaults should_inherit=True, including type-inherited properties. Set False for occurrence-owned property sets. Read occurrence and corresponding type separately for provenance, noting that pset id with inheritance enabled refers to the occurrence. Do not blindly overwrite shared type data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成家具类型Pset含颜色Red、实例自有属性AssetTag=A；继承查询应能看到颜色，非继承查询应仅显示实例自有内容（依据夹具）。验收导出来源分列。</p>
+<p>Mock furniture type Pset color Red and occurrence-owned AssetTag=A. Require inherited output to include color, occurrence-only output to exclude inherited-only data, and export provenance separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/util/element/index.html">IfcOpenShell util.element get_psets</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

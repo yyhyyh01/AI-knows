@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarto code-fold 隐藏代码按钮仍能展开：不等于从发布文件移除源代码 | Folded classroom code remains included | AI知道</title><meta name="description" content="Issue #1950 · AI教育 · 教师发布课件审核 · 有文档依据，本站未实测 · Quarto code-fold 隐藏代码按钮仍能展开：不等于从发布文件移除源代码 | Folded classroom code remains included"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1950.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Quarto code-fold 隐藏代码按钮仍能展开：不等于从发布文件移除源代码 | Folded classroom code remains included</h1><p class="meta">Issue #1950 · AI教育 · 教师发布课件审核</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1950">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1950">
+<!-- AIK-DOC:EDU-QUARTO-HTML-CODE-FOLD-NOT-OMISSION -->
+<p>AI教育 · 教师发布课件审核</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师把讲义的计算代码设置 code-fold，页面初看只有图，但读者点击展开还是能看到代码；这与只想简化外观不同。</p>
+<p>An instructor folds computational code in an HTML lesson. The initial view shows only output, but a reader can expand the included code.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Quarto HTML 可执行代码输出，使用合法自编教学代码，涉及教师希望明确发布范围。</p>
+<p>Quarto HTML computational lessons with instructor-owned code and a deliberate publication boundary.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>code-fold 仅在界面折叠代码，本身不是去除。若只为简洁可保留折叠；若输出不应包含源代码，按实际需求用 echo 等输出配置，并复核 HTML、Source Code、其他生成资源是否含不应发布内容。敏感信息本身不可写进将发布的工程。</p>
+<p>Folding is a presentation choice, not removal. For a cleaner UI, folding is appropriate; if code must not be included, configure output exclusion and inspect HTML and related source/resource features. Keep confidential material out of the published project in the first place.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用自编无敏感代码带 sentinel <code>DEMO_CODE_ONLY</code>，构建折叠版和不显示源码的受控版。折叠版有代码展开能力；后者应在页面及相关输出审阅中不含该 sentinel，不能只看默认界面。</p>
+<p>Use harmless synthetic code containing DEMO_CODE_ONLY. The folded fixture permits expansion. In the source-excluded fixture, audit the rendered page and associated delivery files for the sentinel rather than relying on initial visual appearance.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://quarto.org/docs/output-formats/html-code.html">Quarto：HTML Code Blocks, echo and code-fold</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

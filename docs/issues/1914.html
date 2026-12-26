@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caliper 1.2 发送一组学习事件却被拒：Envelope dataVersion 不能只写1.2 | Caliper envelopes carry the context IRI | AI知道</title><meta name="description" content="Issue #1914 · AI教育 · 学习分析互操作 · 有文档依据，本站未实测 · Caliper 1.2 发送一组学习事件却被拒：Envelope dataVersion 不能只写1.2 | Caliper envelopes carry the context IRI"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1914.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Caliper 1.2 发送一组学习事件却被拒：Envelope dataVersion 不能只写1.2 | Caliper envelopes carry the context IRI</h1><p class="meta">Issue #1914 · AI教育 · 学习分析互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1914">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1914">
+<!-- AIK-DOC:EDU-CALIPER12-ENVELOPE-DATAVERSION-IRI -->
+<p>AI教育 · 学习分析互操作</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地学习事件 JSON 能通过内部 schema，HTTP 数据接收方却拒绝整批。包装对象仅写 <code>dataVersion:"1.2"</code> 或塞入自定义顶层字段。</p>
+<p>Local event JSON passes a custom schema, yet the receiver rejects the batch because dataVersion is only a version number or the envelope contains unsupported extra top-level properties.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Caliper Analytics 1.2，授权教学数据交换，离线合成事件。</p>
+<p>1EdTech Caliper Analytics 1.2 authorized data exchange with offline synthetic events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分事件对象与 Envelope。包装须含 sensor、sendTime、dataVersion 和 data，版本值是官方 context IRI；不可在该包装层任意加自定义字段。独立校验包外层以及每条事件结构，不把事件 JSON 通过当 HTTP 合约已满足。</p>
+<p>Validate the event and its containing envelope separately. The envelope requires sensor, sendTime, the Caliper context IRI as dataVersion, and data; arbitrary extra envelope fields are not permitted. A valid inner event does not establish a valid transport payload.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 一条有效合成事件，分别用合法 IRI <code>http://purl.imsglobal.org/ctx/caliper/v1p2</code>、单独字符串1.2、额外顶层字段三种包装，预期仅第一个通过该外层校验。</p>
+<p>Wrap a valid synthetic event with the documented context IRI, then with bare 1.2, then with a nonstandard top-level property. Only the first passes the envelope-shape check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/caliper/v1p2/">1EdTech Caliper Analytics 1.2：Envelope property definitions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

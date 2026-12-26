@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landsat QA_PIXEL 信心等级的保留码不一定是中等 | Decode each confidence field using its own enumerations | AI知道</title><meta name="description" content="Issue #2917 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Landsat QA_PIXEL 信心等级的保留码不一定是中等 | Decode each confidence field using its own enumerations"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2917.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Landsat QA_PIXEL 信心等级的保留码不一定是中等 | Decode each confidence field using its own enumerations</h1><p class="meta">Issue #2917 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2917">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2917">
+<!-- AIK-DOC:GEO-EOQA-017 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>统一转换两位信心值为低、中、高，导致影子等字段保留项误标。</p>
+<p>A generic two-bit confidence decoder mislabels reserved values in some quality fields.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>USGS Landsat Collection 2 产品手册；离线虚构数值与质量标志，不使用实际地点。</p>
+<p>USGS Landsat Collection 2 documentation; offline fictional values and flags only, no actual locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>不同 confidence 字段的 2-bit 枚举含义不完全相同，例如部分字段的 <code>10</code> 为 reserved，而云信心可表示 medium。按字段分别查表，保留未知/保留枚举。</p>
+<p>The two-bit confidence meanings differ by field; some use code 10 as reserved while cloud confidence uses medium. Decode per field and retain reserved/unknown states.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 cloud_confidence=2 与 shadow_confidence=2，按 Landsat 8-9 文档分别输出 medium 与 reserved。</p>
+<p>Fixture codes cloud_confidence=2 and shadow_confidence=2 should decode to medium and reserved respectively under the Landsat 8-9 schema.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS official Landsat documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

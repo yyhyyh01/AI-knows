@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Ajax Cart API calls must preserve locale-aware paths / 国际店铺购物车路径丢语言上下文 | AI知道</title><meta name="description" content="Issue #2385 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify Ajax Cart API calls must preserve locale-aware paths / 国际店铺购物车路径丢语言上下文"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2385.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify Ajax Cart API calls must preserve locale-aware paths / 国际店铺购物车路径丢语言上下文</h1><p class="meta">Issue #2385 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2385">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2385">
+<!-- AIK-DOC:ECOM-THEME-010 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>法语店铺模板使用硬编码 <code>/cart.js</code>，请求没有沿用商店实际 locale 根路径。</p>
+<p>A localized storefront hard-codes /cart.js, dropping its actual locale-aware base path.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方要求 Ajax API 请求使用 locale-aware URLs，通过 Shopify 提供的实际 routes.root 等方式构建对应路径，注意斜杠拼接；不手工把地区猜成价格币种或绕开店铺语言/市场。这里只离线测试 URL生成，不建立真实购物车。</p>
+<p>Use the documented locale-aware URL construction based on the storefront's actual routes root. Join paths carefully and do not infer currency by language or bypass market context. Test URL building offline only.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock routes.root=/fr/ 与 /；cart.js 生成 /fr/cart.js 与 /cart.js，不出现/fr//cart.js。</p>
+<p>Mock roots /fr/ and /; produce /fr/cart.js and /cart.js, not a double slash.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/ajax/reference/cart">Cart API locale-aware URLs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

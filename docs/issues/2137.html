@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center 所有颜色共用同一个 id 只剩一条 | Variant grouping uses item_group_id with distinct offer IDs | AI知道</title><meta name="description" content="Issue #2137 · AI电商与营销 · 商品规格 feed · 有文档依据，本站未实测 · Merchant Center 所有颜色共用同一个 id 只剩一条 | Variant grouping uses item_group_id with distinct offer IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2137.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center 所有颜色共用同一个 id 只剩一条 | Variant grouping uses item_group_id with distinct offer IDs</h1><p class="meta">Issue #2137 · AI电商与营销 · 商品规格 feed</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2137">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2137">
+<!-- AIK-DOC:ECOM-GMC-VARIANT-GROUP-ID-SEPARATE-ITEM-ID -->
+<p>AI电商与营销 · 商品规格 feed</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>为表示同款多颜色，导出把所有规格 id 设置成相同产品组值，后条覆盖前条。</p>
+<p>Color/size variants reuse one offer ID because the exporter confuses variant grouping with item identity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>每个真实可销售变体独立商品 id，同款共享 item_group_id；对应颜色、尺寸、图片、价格、供应与落地页一致。不制造不存在的规格。</p>
+<p>Give every actual offer variant a unique ID and use the shared item_group_id for family grouping, with matching variant-specific details.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两色各1尺，同组标识G，两条 ID G-red/G-blue。预检保留2条，重复 id 方案报冲突。</p>
+<p>Mock two valid color variants in group G with distinct item IDs; verify both survive without identity overwrite.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/6324507">Google Merchant Center Item group ID</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

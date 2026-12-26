@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle GIFT 导入后一道题被拆成两道：题内真实空行触发分隔 | GIFT blank lines delimit question items | AI知道</title><meta name="description" content="Issue #1898 · AI教育 · 题库文本导入 · 有文档依据，本站未实测 · Moodle GIFT 导入后一道题被拆成两道：题内真实空行触发分隔 | GIFT blank lines delimit question items"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1898.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle GIFT 导入后一道题被拆成两道：题内真实空行触发分隔 | GIFT blank lines delimit question items</h1><p class="meta">Issue #1898 · AI教育 · 题库文本导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1898">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1898">
+<!-- AIK-DOC:EDU-MOODLE-GIFT-BLANK-LINE-QUESTION-SEPARATOR -->
+<p>AI教育 · 题库文本导入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自编题库文字为了排版在题干内插入空行，导入统计题数错误或反馈解析报错。</p>
+<p>A GIFT generator inserts literal blank lines into an authored question body for layout. The import produces a wrong question count or fails parsing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.0 GIFT format，使用非真实考试的自编问题文本做导入。</p>
+<p>Moodle LMS 5.0 GIFT question import, using instructor-authored synthetic questions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GIFT 的空行用于分隔题目。生成器按格式文档用转义 <code>\n</code> 表达需要的文字换行，不在同一题内部直接放未处理的空白分隔。校验题数、题干与选项，不把自动导入结果直接用于正式题库。</p>
+<p>GIFT uses blank lines as item delimiters. Emit the documented escaped newline for desired in-item line breaks rather than an unhandled blank separator. Check item count, prompts and choices before using the generated bank.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造两道各有两行说明的无害演示题：生成器对题间保留实际空行、对题内换行编码；应导入2题，且每题说明回读完整。未转义的错误 fixture 必须被差异检测拦住。</p>
+<p>Create two benign demonstration items with multiline prompts. Preserve actual blank separators between items and encode in-item newlines. Import exactly two items with complete text. Detect the wrong unescaped fixture before delivery.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/500/en/GIFT">Moodle 5.0 GIFT format：Special characters and line separation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

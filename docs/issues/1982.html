@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster UTF-8 BOM 被当成 sourcedId 列名字符 | Importers must tolerate UTF-8 BOM | AI知道</title><meta name="description" content="Issue #1982 · AI教育 · SIS/LMS 文件格式 · 有文档依据，本站未实测 · OneRoster UTF-8 BOM 被当成 sourcedId 列名字符 | Importers must tolerate UTF-8 BOM"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1982.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster UTF-8 BOM 被当成 sourcedId 列名字符 | Importers must tolerate UTF-8 BOM</h1><p class="meta">Issue #1982 · AI教育 · SIS/LMS 文件格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1982">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1982">
+<!-- AIK-DOC:EDU-ONEROSTER-CSV-HEADER-BOM-TOLERANCE -->
+<p>AI教育 · SIS/LMS 文件格式</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>相同 CSV 从不同编辑器保存后，导入器只对带 BOM 的文件报第一列名称不认识。</p>
+<p>Only a BOM-prefixed UTF-8 roster file fails with an unknown first header.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster CSV 1.2 合成文件。</p>
+<p>OneRoster CSV 1.2 synthetic input.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范要求导入端容忍 UTF-8 BOM。解码时识别并忽略文件开头的 BOM，而不是全局删除普通 Unicode 字符；随后做严格列名校验。</p>
+<p>Consume the leading UTF-8 BOM before parsing and keep strict validation of actual header spelling. Do not strip arbitrary Unicode from data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>生成同样的虚拟 CSV 两份，一份带 BOM 一份不带；期待解析后的字段、行值和引用结果一致。</p>
+<p>Compare identical mock CSV data encoded with and without BOM; both should yield the same schema, rows and references.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §3</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

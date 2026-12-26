@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge 资源依赖指向自身或重复：解析器重复处理文件 | Validate dependency identity and uniqueness | AI知道</title><meta name="description" content="Issue #2022 · AI教育 · 课件依赖图 · 有文档依据，本站未实测 · Common Cartridge 资源依赖指向自身或重复：解析器重复处理文件 | Validate dependency identity and uniqueness"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2022.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge 资源依赖指向自身或重复：解析器重复处理文件 | Validate dependency identity and uniqueness</h1><p class="meta">Issue #2022 · AI教育 · 课件依赖图</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2022">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2022">
+<!-- AIK-DOC:EDU-CC14-DEPENDENCY-SELF-DUPLICATE -->
+<p>AI教育 · 课件依赖图</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>资源导入时循环展开或同一文件重复，manifest 内有指向本 resource 的依赖或同目标重复声明。</p>
+<p>Dependency traversal loops or repeats an attachment because resource dependencies point to self or duplicate the same target.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>建立 resource identifier 映射；拒绝自身引用，对每个父资源检查依赖目标唯一性及允许的类型关系。不要通过隐藏错误强行进口。</p>
+<p>Validate resource IDs, reject self-reference and duplicate targets, and enforce the documented dependency type relationships before traversal.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 Web Content A/B，A依赖B正常；A依赖A和A重复依赖B两个负例触发校验。</p>
+<p>Mock A depending on B as a control; test A→A and repeated A→B as validation failures.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §5.6</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

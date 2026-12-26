@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caliper JSON-LD 加了自定义词表后已有字段含义被覆盖 | Put the standard Caliper context last | AI知道</title><meta name="description" content="Issue #1915 · AI教育 · 教育数据语义转换 · 有文档依据，本站未实测 · Caliper JSON-LD 加了自定义词表后已有字段含义被覆盖 | Put the standard Caliper context last"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1915.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Caliper JSON-LD 加了自定义词表后已有字段含义被覆盖 | Put the standard Caliper context last</h1><p class="meta">Issue #1915 · AI教育 · 教育数据语义转换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1915">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1915">
+<!-- AIK-DOC:EDU-CALIPER12-JSONLD-CALIPER-CONTEXT-LAST -->
+<p>AI教育 · 教育数据语义转换</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>事件发出前附加本地词表，解析出的标准字段类型却改变；本地 context 放在官方 Caliper context 之后并重定义了同名词。</p>
+<p>Adding a local vocabulary makes a standard learning-event field expand differently. The custom context appears after Caliper and redefines an overlapping term.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Caliper Analytics 1.2 JSON-LD 多 context 数组；词表来自授权本地测试集。</p>
+<p>Caliper Analytics 1.2 JSON-LD with multiple contexts and approved local test vocabularies.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方要求多 context 时 Caliper 远程 context 放最后，使标准词语的映射优先。扩展仅用于非 Caliper 词，检查同名映射冲突，不靠换顺序重定义标准语义。运行解析时限定已批准 context 源，不访问任意远程内容。</p>
+<p>Place the standard Caliper context last in a context array as required, so its vocabulary mappings take precedence. Use extension contexts for non-Caliper terms; detect conflicts and restrict remote contexts to approved sources.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线用一份固定官方 context 与一份合成扩展（含潜在同名项）。正确顺序应保留标准词含义、自定义新词仍能扩展；错误顺序的 fixture 由预检拒绝。</p>
+<p>Compare a pinned standard context with a synthetic extension containing a colliding term. Correct order preserves the standard meaning while new terms still resolve. Reject the wrong ordering during preflight.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/caliper/v1p2/">1EdTech Caliper Analytics 1.2：JSON-LD context ordering</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

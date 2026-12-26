@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 文本对齐基准点不在字块左边：text-anchor / Anchor follows the text chunk rather than a fixed left edge | AI知道</title><meta name="description" content="Issue #2595 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 文本对齐基准点不在字块左边：text-anchor / Anchor follows the text chunk rather than a fixed left edge"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2595.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 文本对齐基准点不在字块左边：text-anchor / Anchor follows the text chunk rather than a fixed left edge</h1><p class="meta">Issue #2595 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2595">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2595">
+<!-- AIK-DOC:AEC-SVG-020 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>向展区标签写x=100后实际文字左边不是100，居中和末端锚点影响测量。</p>
+<p>A caption set to x=100 does not begin at that coordinate.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>text-anchor根据文字块与书写方向决定start/middle/end锚点。核对RTL等方向，按设计锚点设置而非直接把x认作墨迹左缘。</p>
+<p>Treat x as the selected text anchor, not necessarily the painted left edge. Account for writing direction and actual bounds.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成LTR文本固定x，分别start/middle/end，比较渲染宽度、中心与选定锚点；必要时测试RTL对照。</p>
+<p>Compare start, middle and end anchors of an LTR sample at fixed x; inspect rendered bounds relative to the intended anchor.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/text.html#TextAnchorProperty">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

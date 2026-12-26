@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 不能从采集年份推定 Processing Baseline | Read the version from metadata or product-name field | AI知道</title><meta name="description" content="Issue #2908 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 不能从采集年份推定 Processing Baseline | Read the version from metadata or product-name field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2908.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 不能从采集年份推定 Processing Baseline | Read the version from metadata or product-name field</h1><p class="meta">Issue #2908 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2908">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2908">
+<!-- AIK-DOC:GEO-EOQA-008 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧采集日期的产品重处理后，程序仍按当年旧版规则解析。</p>
+<p>A reprocessed fictional product is interpreted under the older rules solely because of its acquisition year.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Processing Baseline 由产品名 Nxxxx 字段与 PROCESSING_BASELINE 元数据标识。采集日期和处理版本分开保存，二者冲突时由实际元数据校验，不从采集年硬推。</p>
+<p>Processing baseline is indicated by the Nxxxx name component and PROCESSING_BASELINE metadata. Store acquisition date separately from processing version and validate the recorded version rather than deriving it from year.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构两条相同日期但不同 N0400/N0500 版本的产品键，校验两者版本不同且处理规则不混用。</p>
+<p>Use two fictitious same-date records with N0400/N0500 markers; verify separate version IDs and parsing routes.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

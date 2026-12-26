@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 checkCompatibility prevents incompatible ecommerce dimension and metric combinations / 报表字段不兼容预检查 | AI知道</title><meta name="description" content="Issue #2179 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 checkCompatibility prevents incompatible ecommerce dimension and metric combinations / 报表字段不兼容预检查"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2179.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 checkCompatibility prevents incompatible ecommerce dimension and metric combinations / 报表字段不兼容预检查</h1><p class="meta">Issue #2179 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2179">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2179">
+<!-- AIK-DOC:ECOM-GA4-004 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报表构建器允许任意拼接商品维度、事件指标和过滤条件，执行时 API 拒绝某些组合。</p>
+<p>A report builder concatenates arbitrary item dimensions, event metrics and filters; execution rejects some combinations.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Analytics Data API v1beta；仅针对获授权的聚合报表，下面用虚构数据。</p>
+<p>Google Analytics Data API v1beta; authorized aggregate reporting only, with fictional fixtures below.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>字段各自存在不保证同一 Core 报表兼容。对计划中的 Core 查询使用 properties.checkCompatibility，查看候选字段兼容状态；如果组合不合法则删去或把它拆成语义清晰的报表，不按不安全的粒度连接。Realtime 有不同规则，不直接复用 Core 检查。</p>
+<p>A known field is not necessarily compatible with the other fields in a Core report. Check the proposed query using properties.checkCompatibility. Remove incompatible fields or use separate semantically consistent reports, rather than joining at an unsupported grain. Realtime has separate rules.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟包含一个 INCOMPATIBLE 指标的响应，构建器应在执行前显示错误并允许调整；兼容夹具才生成报表。</p>
+<p>Mock an INCOMPATIBLE metric response and require a pre-execution error; only the compatible fixture proceeds.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/checkCompatibility">checkCompatibility</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 中国时间上午9点截止写成UTC 9点，时间晚了8小时 | Classroom courseWork due time is UTC | AI知道</title><meta name="description" content="Issue #1827 · AI教育 · 课表与截止时间 · 有文档依据，本站未实测 · Google Classroom 中国时间上午9点截止写成UTC 9点，时间晚了8小时 | Classroom courseWork due time is UTC"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1827.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 中国时间上午9点截止写成UTC 9点，时间晚了8小时 | Classroom courseWork due time is UTC</h1><p class="meta">Issue #1827 · AI教育 · 课表与截止时间</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1827">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1827">
+<!-- AIK-DOC:EDU-GCLASSROOM-COURSEWORK-DUE-TIME-UTC -->
+<p>AI教育 · 课表与截止时间</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>排程器把本地 6 月 3 日 09:00 直接写入 <code>dueDate</code>、<code>dueTime</code>，目标时区的学员看到的是 17:00。</p>
+<p>The scheduler writes local June 3 at 09:00 directly into <code>dueDate</code> and <code>dueTime</code>; learners in UTC+08 see 17:00 instead.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 CourseWork，输入是有明确 IANA 时区的截止时刻，接口字段分别传 UTC 日期与时间。</p>
+<p>Google Classroom API v1 CourseWork, with an explicitly zoned intended deadline and separate UTC date and time fields.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先按课程指定时区把完整本地日期和时刻转换为 UTC，再拆成接口两字段。只填 <code>dueDate</code> 时 API 默认为该 UTC 日 23:59，不等于本地午夜；跨日转换必须同步改日期。读回并按课程时区展示，别靠固定字符串减小时。</p>
+<p>Convert the complete local date-time using the course timezone, then split its UTC components into the two fields. Omitting <code>dueTime</code> gives 23:59 UTC on the supplied date, not local midnight. Account for UTC date rollover and display the read-back value in the course timezone.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 UTC+08 两例：06-03 09:00 应变 06-03 01:00Z；06-03 01:00 应变 06-02 17:00Z。回转本地应与原输入一致。用日期-only 模拟对照，验证其接口默认值不是本地截止。</p>
+<p>Use two UTC+08 fixtures: June 3 09:00 becomes June 3 01:00Z, while June 3 01:00 becomes June 2 17:00Z. Round-trip to the original local times. Check a date-only mock separately so it cannot silently imply a local deadline.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork">Google Classroom API：CourseWork dueDate、dueTime</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

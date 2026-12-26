@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 学员已过线却没拿到证书：证书可用时间是独立配置 | Passing a course and certificate availability can differ | AI知道</title><meta name="description" content="Issue #1974 · AI教育 · 学习证书交付 · 有文档依据，本站未实测 · Open edX 学员已过线却没拿到证书：证书可用时间是独立配置 | Passing a course and certificate availability can differ"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1974.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 学员已过线却没拿到证书：证书可用时间是独立配置 | Passing a course and certificate availability can differ</h1><p class="meta">Issue #1974 · AI教育 · 学习证书交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1974">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1974">
+<!-- AIK-DOC:EDU-OPENEDX-CERTIFICATE-PASS-TIMING-SEPARATE -->
+<p>AI教育 · 学习证书交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>沙盒学员满足及格线，证书仍未出现，策略是课程结束后指定日期发放。</p>
+<p>A passing synthetic learner has no certificate yet because the course uses a future availability date.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX Verawood 已启用证书能力，合法资格与发放策略。</p>
+<p>Open edX Verawood with enabled credential capability and approved issuance policy.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>分开检查成绩、其他资格和发布时间。按批准策略未到时间标待发布，不伪造证书或擅自改变正式发放。</p>
+<p>Separate grade eligibility, other credential requirements and release timing. Pending availability must not be reported as a missing, issued or fabricated credential.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两组合成资格均满足：立即策略与未来日期策略。核前者可用、后者待发布，到期后再确认实际出现。</p>
+<p>Mock otherwise eligible passing learners under immediate and future release policies, then verify expected availability and pending states.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/release-verawood/educators/how-tos/configure_certificate_timing.html">Open edX Verawood：Configure Certificate Availability and Timing</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

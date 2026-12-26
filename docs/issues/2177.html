@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 overlapping comparison dates double-count ecommerce report days / 重叠日期区间不能合并求总 | AI知道</title><meta name="description" content="Issue #2177 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 overlapping comparison dates double-count ecommerce report days / 重叠日期区间不能合并求总"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2177.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 overlapping comparison dates double-count ecommerce report days / 重叠日期区间不能合并求总</h1><p class="meta">Issue #2177 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2177">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2177">
+<!-- AIK-DOC:ECOM-GA4-002 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>对比 1–7 日和 7–13 日的商品销量，程序把两组结果求和，7 日被计入两次。</p>
+<p>An ecommerce comparison covers days 1–7 and 7–13; summing the two returned series counts day 7 twice.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 Data API v1beta 多 dateRanges 商品汇总查询；合成日期数据。</p>
+<p>GA4 Data API v1beta multi-date-range aggregate item report with fictional dates.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>startDate/endDate 都包含端点；有重叠时两组分别包含重叠日。保留 dateRange 名称作为比较键，不把比较组当可相加分区。需要整段总值时单独查询无重叠总体范围；相对日期依据属性报告时区。</p>
+<p>Both endpoints are inclusive and overlapping dates appear in both ranges. Preserve each named dateRange as a comparison key, not an additive partition. For the overall total, request the union interval separately; relative dates use the property's reporting timezone.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造每日 1 件的 13 天数据，1–7 与 7–13 两组各 7，总和 14；整段应返回 13。验收图表显示两组比较而总体使用独立 13 件记录。</p>
+<p>Use 13 mock days with one unit each. Each overlapping range totals seven, but the union is 13. Require a separate 13-unit overall total rather than 14.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/DateRange">DateRange</a></li>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport">runReport</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

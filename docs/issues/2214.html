@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay Single aspect cardinality rejects arrays of multiple values / 单值规格不能批量填多个值 | AI知道</title><meta name="description" content="Issue #2214 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay Single aspect cardinality rejects arrays of multiple values / 单值规格不能批量填多个值"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2214.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay Single aspect cardinality rejects arrays of multiple values / 单值规格不能批量填多个值</h1><p class="meta">Issue #2214 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2214">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2214">
+<!-- AIK-DOC:ECOM-EBAY-014 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入器把一个单值商品属性设置成数组 [S,M]，返回 too many trait values。</p>
+<p>An importer uses [S,M] for a single-valued product aspect and receives a too-many-trait-values error.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>读取目标叶类的 aspectConstraint.itemToAspectCardinality：SINGLE 不允许多值，MULTI 才支持多值，其他限制仍需验证。规格对应不同商品时，应按实际 SKU 资料分离，而不是任意删除一个值或伪造。</p>
+<p>Read itemToAspectCardinality from the leaf category's aspectConstraint. SINGLE does not accept multiple values; MULTI permits multiple values subject to other constraints. If values refer to different items, resolve them at true SKU grain instead of arbitrarily dropping information.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 Size=SINGLE，输入 SKU-A Size=[S,M] 应提示冲突；SKU-A Size=[S]、SKU-B Size=[M] 是明确分开的夹具。</p>
+<p>Mock Size=SINGLE; flag SKU-A's [S,M]. Two fixture SKUs with one value each pass the cardinality check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/inventory-error-details.html">Aspect cardinality troubleshooting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

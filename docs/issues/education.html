@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI教育 / AI Education | AI知道</title><meta name="description" content="300 条可直接阅读的 Issue 正文。学习平台、课程资料、教学集成、无障碍与学习数据 / Learning platforms, course materials, teaching integrations, accessibility and learning data"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/education.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a></nav></header><main><h1>AI教育 / AI Education（300）</h1><p>学习平台、课程资料、教学集成、无障碍与学习数据 / Learning platforms, course materials, teaching integrations, accessibility and learning data</p><p><a href="index.json">机器可读索引 / JSON index</a></p><nav aria-label="板块内按主题跳转"><ul class="jump"><li><a href="#issues-1801">Moodle、Canvas 与 Open edX（25）</a></li><li><a href="#issues-1826">Google Classroom、Microsoft Graph 与 MathJax（25）</a></li><li><a href="#issues-1851">nbgrader、JupyterHub 与 Brightspace（25）</a></li><li><a href="#issues-1876">xAPI、QTI 与 Moodle（25）</a></li><li><a href="#issues-1901">LTI、Caliper 与 H5P（25）</a></li><li><a href="#issues-1926">Anki、EPUB 与 Quarto（25）</a></li><li><a href="#issues-1951">PrairieLearn 与 Open edX（25）</a></li><li><a href="#issues-1976">OneRoster、LTI NRPS 与 Open Badges（25）</a></li><li><a href="#issues-2001">Sakai 与 Common Cartridge（25）</a></li><li><a href="#issues-2026">WeBWorK、Jupyter Book 与 MyST（25）</a></li><li><a href="#issues-2051">STACK 与 DAISY（25）</a></li><li><a href="#issues-2076">SCORM Cloud 与 Blackboard Ultra（25）</a></li></ul></nav><section id="issues-1801"><h2>Moodle、Canvas 与 Open edX（25）</h2><ul class="entries">
+<li><a href="1825.html">#1825 Open edX 分了 cohort，补充材料还是全班可见 | Cohorts alone do not restrict Open edX course content</a></li>
+<li><a href="1824.html">#1824 Open edX 看完前置视频后下一节还锁住：完成度和得分是两项条件 | Open edX prerequisite score and completion are separate</a></li>
+<li><a href="1823.html">#1823 Open edX 设置尝试两次后显示答案，点击重置不算一次 | Show Answer counts submitted problem attempts</a></li>
+<li><a href="1822.html">#1822 Open edX 普通题能晚交，手填截止的 ORA 不吃宽限期 | Manual ORA deadlines do not inherit course grace</a></li>
+<li><a href="1821.html">#1821 Open edX Studio 已保存新文字，学员还看旧版 | Open edX unit draft changes are not published content</a></li>
+<li><a href="1820.html">#1820 Canvas 当前分100%，报告却显示50%：current_score 不是 final_score | Label Canvas current and final scores separately</a></li>
+<li><a href="1819.html">#1819 Canvas 上传字节成功，资源列表却没文件：确认返回的跳转 | Complete Canvas uploads after a storage redirect</a></li>
+<li><a href="1818.html">#1818 Canvas 已评分却还没发布：学生可见状态别用 graded_at | Canvas grading time does not mean a grade was posted</a></li>
+<li><a href="1817.html">#1817 Canvas API 的 due_at 在不同账号下不一样：不能拿一个日期覆盖全班 | Canvas assignment due dates can be requester-specific</a></li>
+<li><a href="1816.html">#1816 Canvas 模块有内容，API 却没返回 items 字段 | Canvas module inline items may be omitted</a></li>
+<li><a href="1815.html">#1815 Canvas SIS 只导增量，却把历史选课当缺失：别误用 batch_mode | Do not pass a Canvas SIS delta as a batch snapshot</a></li>
+<li><a href="1814.html">#1814 Canvas 同一个人有两条选课记录，按 user_id 去重漏掉班级 | Canvas enrollment identity is not the user ID</a></li>
+<li><a href="1813.html">#1813 Canvas API 首屏成功却少了学生：翻页要跟 Link rel=next | Follow Canvas API pagination links</a></li>
+<li><a href="1812.html">#1812 Moodle 备份恢复了活动却没恢复学生：无用户 .mbz 是课程模板 | Moodle course backup without users is not a roster backup</a></li>
+<li><a href="1811.html">#1811 Moodle CSV 成绩导入匹配不到学生：预览的 Map from 和 Map to 对反了 | Match CSV identifiers explicitly in Moodle grades</a></li>
+<li><a href="1810.html">#1810 Moodle 小组作业只有部分学生不能交：检查 Require group to make submission | Group assignment requires actual membership</a></li>
+<li><a href="1809.html">#1809 Moodle Workshop 已算出两项分数，课程 Gradebook 仍是空 | Moodle Workshop pushes grades when closed</a></li>
+<li><a href="1808.html">#1808 Moodle SCORM 退出后勾不了开始新尝试：上一轮只有分数，没有完成状态 | SCORM 1.2 score does not finish an attempt</a></li>
+<li><a href="1807.html">#1807 Moodle 上传 SCORM ZIP 找不到 imsmanifest.xml，解压明明能看见 | Put the SCORM manifest at ZIP root</a></li>
+<li><a href="1806.html">#1806 Moodle H5P 课程设置60分通过，尝试报告 Success 为什么仍是 No？ | H5P report success is not the activity pass grade</a></li>
+<li><a href="1805.html">#1805 Moodle 解锁并保存活动完成条件，手动打勾记录不会自动回来 | Moodle completion condition changes reset manual history</a></li>
+<li><a href="1804.html">#1804 Moodle 两项各100分，80和空白的平均值为什么是80？ | Moodle Exclude empty grades changes the denominator</a></li>
+<li><a href="1803.html">#1803 Moodle 作业文件已上传，名单还是 Draft (not submitted) | Moodle assignment draft files are not submissions</a></li>
+<li><a href="1802.html">#1802 Moodle CSV 用户建好了却没进课：course1 不能填课程全名 | Moodle CSV enrollment requires the course short name</a></li>
+<li><a href="1801.html">#1801 Moodle 测验同一学生进两个组，时限不是最后保存的那个 | Moodle quiz group and user override precedence</a></li>
+</ul></section>
+<section id="issues-1826"><h2>Google Classroom、Microsoft Graph 与 MathJax（25）</h2><ul class="entries">
+<li><a href="1850.html">#1850 MathJax 4 自定义打包后公式可见，但无法逐部分探索 | Include MathJax 4 accessibility components in a custom bundle</a></li>
+<li><a href="1849.html">#1849 MathJax 题库中的 $x+1$ 没排版：单美元符默认不是行内数学界符 | MathJax inline dollar delimiters are opt-in</a></li>
+<li><a href="1848.html">#1848 MathJax 课件更新后同步 typeset 抛 retry：字体或扩展还在加载 | Await MathJax typesetPromise for dynamic content</a></li>
+<li><a href="1847.html">#1847 MathJax 动态数学题不断换页，旧公式对象留下来 | Clear MathJax math items before replacing lesson DOM</a></li>
+<li><a href="1846.html">#1846 Teams 质性评分量表导入时 grading 为 null：不应补成 0 分 | No-points rubric levels have null grading</a></li>
+<li><a href="1845.html">#1845 Teams 教师要求返修，接口却只显示 returned | Graph Prefer header distinguishes reassigned from returned</a></li>
+<li><a href="1844.html">#1844 Microsoft Graph 教学作业增量首屏成功，但保存了 nextLink 当下次检查点 | Commit assignment deltaLink only after traversal</a></li>
+<li><a href="1843.html">#1843 Teams 内部改了分数，已发布分数仍是旧值 | Graph publishedPoints is a release-time snapshot</a></li>
+<li><a href="1842.html">#1842 Teams 作业过了 dueDateTime 还可交，关闭时间不是同一个字段 | Graph due and close dates are separate</a></li>
+<li><a href="1841.html">#1841 Teams 作业 SharePoint 文件已上传，但作业页面仍无附件 | Create the Graph assignment resource after upload</a></li>
+<li><a href="1840.html">#1840 Teams 作业批阅器拿到了学生工作区文件，不是正式提交副本 | Grade Microsoft Graph submittedResources, not working resources</a></li>
+<li><a href="1839.html">#1839 Teams 作业操作响应成功，状态还未变：不要紧接着执行下一次状态变更 | Microsoft Graph submission transitions are asynchronous</a></li>
+<li><a href="1838.html">#1838 Teams 教育班加入新学生，已有作业却没跟过去 | Graph addedStudentAction controls late-enrollee assignments</a></li>
+<li><a href="1837.html">#1837 Google Classroom 给两名测试学生建作业，创建计划却是 ALL_STUDENTS | Set Classroom assigneeMode explicitly for individual assignment</a></li>
+<li><a href="1836.html">#1836 Google Classroom rubric 能读到评分层级，但 API 不能直接回写这些字段 | Classroom rubric grades are read-only</a></li>
+<li><a href="1835.html">#1835 Google Classroom 对短答题添加附件失败：modifyAttachments 只适用于 ASSIGNMENT | Classroom modifyAttachments requires an assignment</a></li>
+<li><a href="1834.html">#1834 Google Classroom 老作业可读，换应用后 PATCH 却拒绝：检查开发项目关联 | Classroom coursework edits depend on project association</a></li>
+<li><a href="1833.html">#1833 Google Classroom 新作业有事件，但整班占位提交没有各自的通知 | A coursework event can imply new submission placeholders</a></li>
+<li><a href="1832.html">#1832 Google Classroom 发了邀请却没产生名单事件：邀请并不等于已入班 | Classroom roster feed reports actual membership</a></li>
+<li><a href="1831.html">#1831 Google Classroom 推送一段时间后静默：Registration 有 expiryTime | Renew Classroom push registrations before expiry</a></li>
+<li><a href="1830.html">#1830 Google Classroom 班级已 ACTIVE，却暂时没有 calendarId | Classroom creates course calendars asynchronously</a></li>
+<li><a href="1829.html">#1829 Google Classroom 名单接口把归档旧班也返回：courseStates 要显式过滤 | Classroom courses.list defaults to all states</a></li>
+<li><a href="1828.html">#1828 Google Classroom 未打开的作业没有 creationTime，却不能从名单过滤掉 | NEW Classroom submissions can lack timestamps</a></li>
+<li><a href="1827.html">#1827 Google Classroom 中国时间上午9点截止写成UTC 9点，时间晚了8小时 | Classroom courseWork due time is UTC</a></li>
+<li><a href="1826.html">#1826 Google Classroom 建课响应丢失后重试，生成两门同名课程 | Use a project alias to reconcile uncertain course creation</a></li>
+</ul></section>
+<section id="issues-1851"><h2>nbgrader、JupyterHub 与 Brightspace（25）</h2><ul class="entries">
+<li><a href="1875.html">#1875 Brightspace 字幕记录有文件名和语言，却没字幕正文：元数据不含文件内容 | Caption metadata is not the caption file</a></li>
+<li><a href="1874.html">#1874 Brightspace 课程目录缺一级模块：ParentModuleId=null 本来就是根模块 | Null module parent means course root</a></li>
+<li><a href="1873.html">#1873 Brightspace 作业已经设置截止，日历里却没有事件 | DisplayInCalendar controls calendar entry</a></li>
+<li><a href="1872.html">#1872 Brightspace 作业已有反馈分数却仍处于 Draft：检查 IsGraded | Separate draft and graded dropbox feedback</a></li>
+<li><a href="1871.html">#1871 Brightspace 文件型主题把 http URL 当目标文件路径，资料导入失败 | Topic URL depends on Brightspace topic type</a></li>
+<li><a href="1870.html">#1870 Brightspace 测试账号停用后从当前视图消失，不能把历史记录当作已删除 | User activation is separate from enrollments</a></li>
+<li><a href="1869.html">#1869 Brightspace 成绩项的 CategoryId=0，程序却查了不存在的分类 0 | Normalize null and zero as uncategorized</a></li>
+<li><a href="1868.html">#1868 Brightspace 分页上一页成功，下一页 Bookmark 却找不到：数据可能期间被修改 | Handle disappeared Brightspace bookmarks</a></li>
+<li><a href="1867.html">#1867 JupyterHub 学生启动页配置成某个 .ipynb 却到文件树 | Select the correct notebook launch URL</a></li>
+<li><a href="1866.html">#1866 JupyterHub 管理服务能读课程配置，学生 Notebook 里环境变量却没有 | Set learner environment variables on singleuser pods</a></li>
+<li><a href="1865.html">#1865 JupyterHub 无人用的教学服务器总不空闲：健康检查 GET 可能计入活动 | Exclude health probes from Jupyter activity tracking</a></li>
+<li><a href="1864.html">#1864 JupyterHub 给每个学生大内存 guarantee 后，同一节点却只能开少数环境 | Distinguish resource guarantees from limits</a></li>
+<li><a href="1863.html">#1863 JupyterHub 自定义课程 profile 有镜像却未预拉取，开课首位学生仍长时间等镜像 | Helm profileList informs the image pullers</a></li>
+<li><a href="1862.html">#1862 教学 JupyterHub 更新存储设置后，新学生生效而老学生仍用旧卷 | Existing learner PVCs are retained</a></li>
+<li><a href="1861.html">#1861 JupyterHub 升到5后授权学生认证成功却不能登录：检查显式 allow 配置 | JupyterHub 5 separates authentication from allowance</a></li>
+<li><a href="1860.html">#1860 nbgrader 复制题目单元后评分 ID 重复：分值和记录可能无法一一对应 | Keep graded cell IDs unique</a></li>
+<li><a href="1859.html">#1859 nbgrader 教师生成 HTML 反馈了，学生作业列表仍看不见 | Generate feedback and release feedback are separate</a></li>
+<li><a href="1858.html">#1858 nbgrader 算出迟交分钟，却没有自动扣分 | nbgrader default lateness calculation does not impose a penalty</a></li>
+<li><a href="1857.html">#1857 nbgrader 从外部收作业后迟交时间不见：提交时间需随归档导入 | Include trusted submission timestamps in offline nbgrader imports</a></li>
+<li><a href="1856.html">#1856 nbgrader 导出 CSV 成功却是另一门课程：检查 gradebook 数据库 URL | Check the gradebook URL before exporting</a></li>
+<li><a href="1855.html">#1855 nbgrader 单个长耗时教学单元超时，不是整份 notebook 已完整验收 | nbgrader cell execution timeout is per-cell</a></li>
+<li><a href="1854.html">#1854 nbgrader 多名助教同时评分时 SQLite 出现并发问题 | Use a supported shared gradebook for concurrent formgrading</a></li>
+<li><a href="1853.html">#1853 nbgrader 两门课同叫 ps1，学生下载目录冲突 | Include course identity in nbgrader exchange paths</a></li>
+<li><a href="1852.html">#1852 nbgrader 重跑自动评分后总分仍保留教师修订 | Manual grades take precedence over rerun autogrades</a></li>
+<li><a href="1851.html">#1851 nbgrader 误发 source 而非 release，作业带出教师私有内容 | Distribute generated release notebooks only</a></li>
+</ul></section>
+<section id="issues-1876"><h2>xAPI、QTI 与 Moodle（25）</h2><ul class="entries">
+<li><a href="1900.html">#1900 Moodle 论坛 Count of ratings 并不是把评分值求和 | Count aggregation differs from sum of points</a></li>
+<li><a href="1899.html">#1899 Moodle 标记 Practice lesson，学生仍不能再做一次：还要查 Re-takes allowed | Practice mode and retake permission are separate</a></li>
+<li><a href="1898.html">#1898 Moodle GIFT 导入后一道题被拆成两道：题内真实空行触发分隔 | GIFT blank lines delimit question items</a></li>
+<li><a href="1897.html">#1897 Moodle cohort sync 成员改变会联动课程选课：不是一次性导入 | Cohort synchronization follows membership</a></li>
+<li><a href="1896.html">#1896 Moodle 自助选课设30天，两名学生截止不同是正常的 | Self-enrolment duration starts at individual enrollment</a></li>
+<li><a href="1895.html">#1895 Moodle 未解锁活动有的灰显，有的完全不见：Restrict access 的眼睛设置 | Hidden and unavailable are different UI states</a></li>
+<li><a href="1894.html">#1894 Moodle 测验 Grace period 不是增加作答时间，只用于符合条件的提交 | Submission grace is not extra answering time</a></li>
+<li><a href="1893.html">#1893 Moodle 练习配置仅关闭后给总体反馈，但从未设置关闭时间 | After-close review never starts without a close date</a></li>
+<li><a href="1892.html">#1892 Moodle 改共享题库一题，另一个测验也变了：固定题目版本 | Pin the question version when a quiz needs a stable item</a></li>
+<li><a href="1891.html">#1891 QTI 3 两道题都叫“练习1”，按 title 合并丢掉一题 | QTI assessment item identity is the identifier</a></li>
+<li><a href="1890.html">#1890 QTI 3 文本题 expected-length=10 不应被当成必须截断到10字 | Expected length is a presentation hint</a></li>
+<li><a href="1889.html">#1889 QTI 3 多选交互只让选一个：max-choices 省略默认1，0不是禁选 | QTI choice limits have explicit defaults</a></li>
+<li><a href="1888.html">#1888 QTI 3 组合题套用 match_correct 预制模板，第二个响应没被正确计算 | Standard QTI response templates require specific variable conventions</a></li>
+<li><a href="1887.html">#1887 QTI 3 开了 shuffle，但有的选项不移动：fixed 约束也要尊重 | Honor fixed choices when QTI shuffles</a></li>
+<li><a href="1886.html">#1886 QTI 3 题目能够显示，答题状态却没有正确绑定：检查 response-identifier | Match interaction and response declaration IDs</a></li>
+<li><a href="1885.html">#1885 xAPI 学习进度70%被写成 scaled=70：成绩归一值与活动进度是两类字段 | xAPI scaled score bounds are −1 to 1</a></li>
+<li><a href="1884.html">#1884 xAPI 中文和英文行为名称不同，却应是同一 Verb | Group xAPI verbs by their meaning IRI, not display text</a></li>
+<li><a href="1883.html">#1883 xAPI 两个维护端同时保存 Activity Profile，直接覆盖会丢更新 | Use conditional profile writes and ETags</a></li>
+<li><a href="1882.html">#1882 xAPI since 用活动发生时间做断点，晚同步记录可能永远漏掉 | Statements since filters stored time exclusively</a></li>
+<li><a href="1881.html">#1881 xAPI StatementResult.more 是相对地址，不是页码或新域名 | Resolve xAPI more against the authorized LRS origin</a></li>
+<li><a href="1880.html">#1880 xAPI registration 相同，却包含多项活动：不能当成一条行为主键 | Registration can span multiple activities</a></li>
+<li><a href="1879.html">#1879 xAPI Agent 同时填多种身份字段，LRS 校验失败 | Use one documented inverse functional identifier per Agent</a></li>
+<li><a href="1878.html">#1878 xAPI 记录已 voided，审计里仍有原记录：作废不是物理删除 | xAPI voiding excludes invalid evidence, not erases it</a></li>
+<li><a href="1877.html">#1877 xAPI 离线学完晚上同步，日报把学习时间错记在上传时刻 | Distinguish xAPI timestamp from stored</a></li>
+<li><a href="1876.html">#1876 xAPI 重试上传同一 Statement ID，更改内容反而出现 409 | xAPI statement UUID reuse is not update</a></li>
+</ul></section>
+<section id="issues-1901"><h2>LTI、Caliper 与 H5P（25）</h2><ul class="entries">
+<li><a href="1925.html">#1925 H5P content.json 语法合法却不能正确显示：还需匹配内容类型 semantics | Content JSON must conform to its library semantics</a></li>
+<li><a href="1924.html">#1924 H5P 新小版本已发布，patch 才加入旧内容升级脚本不符合流程 | Supply upgrade scripts in the first patch of the new version line</a></li>
+<li><a href="1923.html">#1923 H5P 课件首次启动缺依赖，把必需库仅列在 dynamicDependencies | Separate required startup libraries from optional dynamic ones</a></li>
+<li><a href="1922.html">#1922 H5P 新内容类型在旧站点运行时报缺方法：检查 coreApi 版本要求 | Declare the required H5P Core API</a></li>
+<li><a href="1921.html">#1921 H5P 库文件存在，编辑器却没有新建选项：检查 runnable | Non-runnable libraries are not standalone content types</a></li>
+<li><a href="1920.html">#1920 H5P 更新同 major/minor 的 patch 后旧课件跟着变：补丁不能改变既有行为 | H5P patch releases are shared within a version line</a></li>
+<li><a href="1919.html">#1919 H5P 包导入成功但没有出现互动练习：可能是仅库包 | An H5P package can legally contain libraries without content</a></li>
+<li><a href="1918.html">#1918 Caliper anonymous Person 使用统一类型IRI，不能按它识别同一学员 | An anonymous entity ID is not a person key</a></li>
+<li><a href="1917.html">#1917 Caliper 事件 action 是有效词汇，却不一定允许与当前 Event type 配合 | Validate actions for the specific profile</a></li>
+<li><a href="1916.html">#1916 Caliper eventTime 时刻正确仍报格式不符：要求 UTC Z 加毫秒 | Serialize Caliper dates in exact UTC millisecond form</a></li>
+<li><a href="1915.html">#1915 Caliper JSON-LD 加了自定义词表后已有字段含义被覆盖 | Put the standard Caliper context last</a></li>
+<li><a href="1914.html">#1914 Caliper 1.2 发送一组学习事件却被拒：Envelope dataVersion 不能只写1.2 | Caliper envelopes carry the context IRI</a></li>
+<li><a href="1913.html">#1913 LTI AGS Result 列表可能省略尚未评分的学员：不要补零或删名单 | AGS missing result is not a zero grade</a></li>
+<li><a href="1912.html">#1912 LTI AGS 撤回到旧分值时，发送旧时间戳会造成事件乱序 | Grade state changes need increasing timestamps</a></li>
+<li><a href="1911.html">#1911 LTI AGS Completed 活动仍需教师评分：不能直接标 FullyGraded | Separate activityProgress and gradingProgress</a></li>
+<li><a href="1910.html">#1910 LTI AGS 缺失 scoreGiven 不是保留旧分：可能清空既有成绩 | Do not send absent score as an ordinary heartbeat</a></li>
+<li><a href="1909.html">#1909 LTI AGS 工具报1/3分，平台成绩栏满6应换算，而不是直接显示1 | AGS score denominator may differ from the line item scale</a></li>
+<li><a href="1908.html">#1908 LTI Deep Linking 资源选择返回缺关联数据，平台无法续上选取流程 | Preserve the opaque Deep Linking data value</a></li>
+<li><a href="1907.html">#1907 LTI Deep Linking 一次选了多个文件却插入失败：平台只批准特定类型与数量 | Respect accept_types and accept_multiple</a></li>
+<li><a href="1906.html">#1906 LTI Deep Linking 教师挑选课件返回缺 resource_link，不是启动坏了 | Deep Linking selection is not resource launch</a></li>
+<li><a href="1905.html">#1905 LTI 1.3 登录发起路径与正式启动目标不一样，工具不该按前者出资源 | Choose resources from the validated LTI launch claim</a></li>
+<li><a href="1904.html">#1904 LTI 1.3 roles 声明可能为空，不能默认当教师或任一学生角色 | Handle empty LTI roles safely</a></li>
+<li><a href="1903.html">#1903 LTI 1.3 两个学校都返回 sub=42，工具却把它们合并成一个用户 | Scope LTI subject IDs to the issuer</a></li>
+<li><a href="1902.html">#1902 LTI 1.3 课程复制后新的 placement ID，不该合并到原资源入口 | LTI copied links have different placement identities</a></li>
+<li><a href="1901.html">#1901 LTI 1.3 多个课程部署共享 client_id，工具却混用部署配置 | Scope an LTI integration by its deployment</a></li>
+</ul></section>
+<section id="issues-1926"><h2>Anki、EPUB 与 Quarto（25）</h2><ul class="entries">
+<li><a href="1950.html">#1950 Quarto code-fold 隐藏代码按钮仍能展开：不等于从发布文件移除源代码 | Folded classroom code remains included</a></li>
+<li><a href="1949.html">#1949 Quarto 书前言里有图却无法交叉引用其编号：unnumbered chapter 受限 | Unnumbered Quarto chapters do not support normal figure cross-references</a></li>
+<li><a href="1948.html">#1948 Quarto 教学站开发目录有练习 CSV，发布目录却没有 | Explicitly include additional project resources</a></li>
+<li><a href="1947.html">#1947 Quarto 单文件 HTML 已 embed-resources，离线仍有动态组件失败 | Self-contained HTML does not include every runtime-loaded asset</a></li>
+<li><a href="1946.html">#1946 Quarto 教材里的 @fig-demo 未生成图号：检查图标识 fig- 前缀 | Bind figure cross-references with valid labels</a></li>
+<li><a href="1945.html">#1945 Quarto 子目录教材读取 data/demo.csv 报不存在：执行目录是文件所在目录 | Choose Quarto execution working directory explicitly</a></li>
+<li><a href="1944.html">#1944 Quarto 教材数据文件改了，全项目渲染仍用旧图：freeze auto 不跟外部数据变化 | Re-execute frozen lessons after external input changes</a></li>
+<li><a href="1943.html">#1943 EPUB 旁白在播放但高亮错误章节：Media Overlay 文本锚点和音频片段不一致 | Match SMIL text targets and audio clip offsets</a></li>
+<li><a href="1942.html">#1942 EPUB 在线时音视频正常，断网后课件不可读：远程资源是独立依赖 | Audit remote EPUB dependencies</a></li>
+<li><a href="1941.html">#1941 EPUB 章节插图确实打包在 ZIP 中，阅读器仍报资源未声明 | List publication resources in the EPUB manifest</a></li>
+<li><a href="1940.html">#1940 EPUB 辅助页被插进默认阅读流程：区分 spine linear 属性 | Linear and auxiliary spine items have different roles</a></li>
+<li><a href="1939.html">#1939 EPUB 页面里自制目录可读，但阅读器系统目录为空 | Include the formal EPUB toc nav</a></li>
+<li><a href="1938.html">#1938 EPUB 教材能解压却打不开：mimetype 在 ZIP 首项且不压缩 | Store EPUB mimetype first and uncompressed</a></li>
+<li><a href="1937.html">#1937 Anki 修改笔记结构后提示单向同步：两端未合并的变更不能盲选覆盖 | Preserve divergent collections before one-way sync</a></li>
+<li><a href="1936.html">#1936 Anki 本机模板 logo 正常，分享牌组却丢图片：模板专用媒体要按规范命名 | Include template media in deck exports</a></li>
+<li><a href="1935.html">#1935 Anki 清掉一笔记字段后旧卡仍为空白：不会立即自动删卡 | Empty front sides affect generation, not immediate deletion</a></li>
+<li><a href="1934.html">#1934 Anki 模板显示空白而笔记有值：`{{front}}` 与 `{{Front}}` 不一样 | Anki field names are case-sensitive</a></li>
+<li><a href="1933.html">#1933 Anki 启用 FSRS 后仍带跨日旧学习步骤：重新核对 preset | FSRS recommends same-day learning steps</a></li>
+<li><a href="1932.html">#1932 Anki 界面停在60秒，答题仍可继续：Maximum answer seconds 是计时统计上限 | Recorded answer time is capped</a></li>
+<li><a href="1931.html">#1931 Anki 临时抽查后下次复习日期改变：Reschedule 选项影响原计划 | Choose preview or scheduling in filtered decks</a></li>
+<li><a href="1930.html">#1930 Anki 构建 Filtered Deck 后原牌组数量变少：卡片暂时移动不是复制删除 | Filtered deck cards retain a home deck</a></li>
+<li><a href="1929.html">#1929 Anki 给一张正向卡片加标签，逆向卡片也被筛中 | Tags belong to notes; flags are card-specific</a></li>
+<li><a href="1928.html">#1928 Anki 闪卡 `&lt;br&gt;` 显示成文字或公式尖括号被解析：检查导入 HTML 模式 | Treat trusted card markup and literal text differently</a></li>
+<li><a href="1927.html">#1927 Anki 批量导入同名词条覆盖释义：第一字段匹配配合笔记类型 | Check Anki import duplicate scope before updating notes</a></li>
+<li><a href="1926.html">#1926 Anki 导入 TSV 后词义备注列没了：首行决定字段数量 | Validate every Anki text row against the intended field count</a></li>
+</ul></section>
+<section id="issues-1951"><h2>PrairieLearn 与 Open edX（25）</h2><ul class="entries">
+<li><a href="1975.html">#1975 Open edX divided discussion 的主题各组都能看到，帖子仍按组分开 | Discussion topic visibility differs from post visibility</a></li>
+<li><a href="1974.html">#1974 Open edX 学员已过线却没拿到证书：证书可用时间是独立配置 | Passing a course and certificate availability can differ</a></li>
+<li><a href="1973.html">#1973 Open edX 自主学习课两个学员日期不同：建议期限按个人计划生成 | Self-paced suggested dates are individually scheduled</a></li>
+<li><a href="1972.html">#1972 Open edX Homework 类别设 drop lowest，导出器仍把低分计入 | Apply the documented category drop policy</a></li>
+<li><a href="1971.html">#1971 Open edX 首次作业满分，总评仍只有小比例：分母包含未发布任务 | Overall grade uses the planned end-of-course total</a></li>
+<li><a href="1970.html">#1970 Open edX 新题放进非评分小节，成绩没有计入指定类别 | Problems inherit their subsection&#x27;s assignment type</a></li>
+<li><a href="1969.html">#1969 Open edX 两个视频用了同名 transcript，前一个字幕被后一个替换 | Use unique transcript filenames by video and language</a></li>
+<li><a href="1968.html">#1968 Open edX 自建站填 Video ID 却无法播放：该字段通常依赖 edX.org 视频流程 | Use supported video source URLs on standalone Open edX</a></li>
+<li><a href="1967.html">#1967 Open edX 课程导入后按钮仍指旧课程：应使用 jump_to_id 路由 | Use portable unit identifiers in internal course links</a></li>
+<li><a href="1966.html">#1966 Open edX 导入课件不是增量合并：原课内容整体被替换 | Course import replaces the destination content</a></li>
+<li><a href="1965.html">#1965 PrairieLearn pl-figure 引用 PDF 无法显示：图片展示与文档下载是不同元素 | Use supported figure formats or file download</a></li>
+<li><a href="1964.html">#1964 PrairieLearn 两个 pl-file-editor 都 focus=true，打开页面焦点跳转混乱 | Assign at most one initial editor focus</a></li>
+<li><a href="1963.html">#1963 PrairieLearn 多选空提交的状态和开关有关：allow-blank 区分无效与答错 | Model blank responses independently from wrong choices</a></li>
+<li><a href="1962.html">#1962 PrairieLearn 数值题填了 rtol 却仍按小数位规则评分 | Set the correct number-input comparison mode</a></li>
+<li><a href="1961.html">#1961 PrairieLearn 外部评分无法解析输入，不应等同一个正常0分 | Use gradable=false for invalid submissions under the documented contract</a></li>
+<li><a href="1960.html">#1960 PrairieLearn 外部评分过程退出0，却没有 results.json | A grader must produce the documented result artifact</a></li>
+<li><a href="1959.html">#1959 PrairieLearn 动态 pl-figure 文件没在磁盘：由 file() 返回数据 | Route generated figures through the dynamic file hook</a></li>
+<li><a href="1958.html">#1958 PrairieLearn 只在 grade 验证格式，Save only 时错误仍未被发现 | Validate form errors in parse</a></li>
+<li><a href="1957.html">#1957 PrairieLearn 自定义更新一项 partial_scores，题目总分没跟着变 | Recompute the overall score after custom partial changes</a></li>
+<li><a href="1956.html">#1956 PrairieLearn 同一变体刷新出不同自编参数：随机来源应跟随 variant_seed | Reproduce a variant through the configured random seed</a></li>
+<li><a href="1955.html">#1955 PrairieLearn generate() 返回 NumPy ndarray，变体保存失败 | Variant data must be JSON serializable</a></li>
+<li><a href="1954.html">#1954 PrairieLearn 已有人作答再改 groupWork，既有工作可能丢失 | Do not convert live assessment group mode</a></li>
+<li><a href="1953.html">#1953 PrairieLearn Homework 单次3分但题目满分9：区分 autoPoints 与 maxAutoPoints | Mastery credit can accumulate across variants</a></li>
+<li><a href="1952.html">#1952 PrairieLearn Exam 设 singleVariant=false 仍不刷新同次题目变体 | Exam questions are effectively single-variant</a></li>
+<li><a href="1951.html">#1951 PrairieLearn 复制题目文件夹后同步报 UUID 重复 | Give a truly new question its own stable UUID</a></li>
+</ul></section>
+<section id="issues-1976"><h2>OneRoster、LTI NRPS 与 Open Badges（25）</h2><ul class="entries">
+<li><a href="2000.html">#2000 Open Badges 列表读取权限不能用于写入凭证 | Read-only and upsert scopes are distinct</a></li>
+<li><a href="1999.html">#1999 Open Badges getCredentials 无 X-Total-Count 不代表空结果 | Unknown total differs from zero</a></li>
+<li><a href="1998.html">#1998 Open Badges PNG 图片看起来一样，却无法提取凭证 | Image optimization can strip the badge payload</a></li>
+<li><a href="1997.html">#1997 Open Badges refreshService 重复出现在更新结果：递归刷新不应继续 | Verify before one refresh only</a></li>
+<li><a href="1996.html">#1996 Open Badges 签名通过仍不一定在有效期内 | Validity times require independent checks</a></li>
+<li><a href="1995.html">#1995 Open Badges VC-JWT 内部没有 proof 被错误拒绝 | External JWT proof is not an embedded proof field</a></li>
+<li><a href="1994.html">#1994 Open Badges JSON Schema 通过不代表徽章真实有效 | Schema validity does not establish credential authenticity</a></li>
+<li><a href="1993.html">#1993 LTI NRPS 跨课程缓存一个 memberships URL 导致名单错配 | The launch supplies a context-specific endpoint</a></li>
+<li><a href="1992.html">#1992 LTI NRPS 同课程活动名单少于全班：Resource Link 作用域不同 | A resource roster can be a subset of context roster</a></li>
+<li><a href="1991.html">#1991 LTI NRPS 缺 status 被当成 inactive：合法成员消失 | Absent membership status defaults to Active</a></li>
+<li><a href="1990.html">#1990 LTI NRPS 无 email/name 导致入班同步全失败 | Optional identity data must not be required</a></li>
+<li><a href="1989.html">#1989 LTI NRPS differences 被当成历史流水：反复更新不一定逐次返回 | Differences is a net state report</a></li>
+<li><a href="1988.html">#1988 LTI NRPS 返回人数比 limit 少却仍有下一页 | NRPS page length does not determine completion</a></li>
+<li><a href="1987.html">#1987 OneRoster 成绩 score 为空并不等于零分 | Separate result state, text score and numerical score</a></li>
+<li><a href="1986.html">#1986 OneRoster 多校任教的用户角色被覆盖：roles.csv 是多行关联 | One person may have roles in multiple organizations</a></li>
+<li><a href="1985.html">#1985 OneRoster 两位班主任都标 primary 造成交接冲突 | Primary teacher periods need disjoint validity</a></li>
+<li><a href="1984.html">#1984 OneRoster 退班日期当天仍显示已入班：endDate 是排除端点 | Enrollment end date is exclusive</a></li>
+<li><a href="1983.html">#1983 OneRoster 学科名称排序后和 subjectCodes 错配 | Parallel subject lists are positionally aligned</a></li>
+<li><a href="1982.html">#1982 OneRoster UTF-8 BOM 被当成 sourcedId 列名字符 | Importers must tolerate UTF-8 BOM</a></li>
+<li><a href="1981.html">#1981 OneRoster 自定义列插在中间：按位置读取的导入器拒绝列顺序 | Extension columns must follow standard columns</a></li>
+<li><a href="1980.html">#1980 OneRoster 名单 CSV 字段正确却有 unresolved sourcedId：全量包缺关联对象 | Bulk archives require defined referenced records</a></li>
+<li><a href="1979.html">#1979 OneRoster 只导出变动行却标 bulk：未出现的名单可能被标删除 | Incomplete bulk snapshots can tombstone unchanged records</a></li>
+<li><a href="1978.html">#1978 OneRoster bulk 文件每行都填 active 后校验失败 | Status fields differ in bulk and delta mode</a></li>
+<li><a href="1977.html">#1977 OneRoster 解压正常但导入找不到 manifest：CSV 文件被套在目录里 | ZIP members must be at the root</a></li>
+<li><a href="1976.html">#1976 OneRoster CSV 收到只有 manifest 的 ZIP：不要误判资料清空 | Manifest-only exchange denotes no updates</a></li>
+</ul></section>
+<section id="issues-2001"><h2>Sakai 与 Common Cartridge（25）</h2><ul class="entries">
+<li><a href="2025.html">#2025 Common Cartridge manifest 内联描述被错误判文件丢失 | Inline descriptor resources need not have a separate XML file</a></li>
+<li><a href="2024.html">#2024 Common Cartridge 资源 A 直接引用资源 B 的专属图片：跨对象文件范围不兼容 | Keep reusable web content at cartridge scope</a></li>
+<li><a href="2023.html">#2023 Common Cartridge 测验题干图片在目标 LMS 丢失：嵌入路径标记处理错误 | CC filebase token identifies relocatable embedded references</a></li>
+<li><a href="2022.html">#2022 Common Cartridge 资源依赖指向自身或重复：解析器重复处理文件 | Validate dependency identity and uniqueness</a></li>
+<li><a href="2021.html">#2021 Common Cartridge 题库资源不能当学习目录里的在线测验项 | Question banks are supplemental, not learner navigation entries</a></li>
+<li><a href="2020.html">#2020 Common Cartridge Web Link 把目标 URL 放 resource href 后不合规 | Web Link URL belongs in its descriptor</a></li>
+<li><a href="2019.html">#2019 Common Cartridge 网页资源有文件清单但课程目录打不开：缺 launch href | Linked web content needs a launch target</a></li>
+<li><a href="2018.html">#2018 Common Cartridge 已认证平台仍可能缺原生讨论功能 | Conformance exceptions must be surfaced</a></li>
+<li><a href="2017.html">#2017 Common Cartridge 基础校验通过却不满足 K-12 Profile | K-12 requires additional metadata</a></li>
+<li><a href="2016.html">#2016 Thin Common Cartridge 安装完没有本地 PDF：精简包以外部链接为主 | Thin CC is a link-oriented profile</a></li>
+<li><a href="2015.html">#2015 Sakai 分段测验给了额外时间，但仍被最终截止截断 | A part time limit does not extend final submission deadline</a></li>
+<li><a href="2014.html">#2014 Sakai 修改 Question Pool 后已有随机抽题内容没更新 | An assessment draw must be refreshed before publication</a></li>
+<li><a href="2013.html">#2013 Sakai 同伴评审作业的 Instructor grading 暂时禁用 | Instructor grading waits for review window completion</a></li>
+<li><a href="2012.html">#2012 Sakai Gradebook CSV 导入不更新 Assignments 来源的列 | Tool-managed grades cannot be edited via gradebook CSV import</a></li>
+<li><a href="2011.html">#2011 Sakai LTI 作业已回传分数，Gradebook 仍为空：Assignments 尚未发布成绩 | LTI assignment scores require release</a></li>
+<li><a href="2010.html">#2010 Sakai 离线批阅 ZIP 上传失败：保留作业目录和学生子目录 | Offline grading import expects the exported folder structure</a></li>
+<li><a href="2009.html">#2009 Sakai Assignments 只有任务详情没有上传口：选了 non-electronic 格式 | Submission mode can intentionally omit upload</a></li>
+<li><a href="2008.html">#2008 Sakai 组作业创建时报重复参与者：组名单有交集 | Overlapping group membership conflicts with one submission per group</a></li>
+<li><a href="2007.html">#2007 Sakai Assignments 选 Pass/Fail 后找不到自动送 Gradebook | Only Points scale can auto-link to Gradebook</a></li>
+<li><a href="2006.html">#2006 Sakai Resources 删除再上传导致 Lessons 链接失效 | Upload New Version preserves linked resource</a></li>
+<li><a href="2005.html">#2005 Sakai Resources 子文件没设隐藏却仍不可见：父目录隐藏 | Hidden folder controls descendant visibility</a></li>
+<li><a href="2004.html">#2004 Sakai Lessons 删除了子页链接，但 Index 里仍有页面 | Removing a link differs from deleting the page object</a></li>
+<li><a href="2003.html">#2003 Sakai Lessons 子页找不到 Import CC/CP | Cartridge import action is on top-level Lessons pages</a></li>
+<li><a href="2002.html">#2002 Sakai Lessons 导入后视频和图片文件存在，但页面没内嵌 | Imported media files are not automatically re-embedded</a></li>
+<li><a href="2001.html">#2001 Sakai Lessons 导入 .imscc 后原来必须完成的步骤消失 | Cartridge import removes required/prerequisite properties</a></li>
+</ul></section>
+<section id="issues-2026"><h2>WeBWorK、Jupyter Book 与 MyST（25）</h2><ul class="entries">
+<li><a href="2050.html">#2050 Jupyter Book 1 启用 run_in_temp 后教程相对 CSV 找不到 | A temporary execution directory changes relative file resolution</a></li>
+<li><a href="2049.html">#2049 MyST 配置讲义下载后默认源文件按钮消失 | Explicit downloads override the default source download</a></li>
+<li><a href="2048.html">#2048 MyST 教学章节文件在多层目录，发布 URL 却不包含相同目录 | Generated slugs differ from repository paths</a></li>
+<li><a href="2047.html">#2047 MyST remove-output 后代码仍会运行 | Rendering suppression is distinct from skipping execution</a></li>
+<li><a href="2046.html">#2046 MyST 隐藏教材代码不等于从源文件删掉 | hide-input is presentation, not data protection</a></li>
+<li><a href="2045.html">#2045 MyST 教材代码块有高亮但没生成图表 | Presentation code blocks are not executable cells</a></li>
+<li><a href="2044.html">#2044 Jupyter Book 2 xref 外部教材目标无法解析：未登记参考项目 | Register external MyST project references</a></li>
+<li><a href="2043.html">#2043 Jupyter Book 2 构建成功但教材内部引用断开 | Strict mode turns reference warnings into failures</a></li>
+<li><a href="2042.html">#2042 Jupyter Book 2 发布计算教材却保留旧结果：默认构建不执行 notebook | v2 build is not automatic execution</a></li>
+<li><a href="2041.html">#2041 Jupyter Book 2 升级后课程目录没按 _toc.yml 生效 | v2 table of contents lives in myst.yml</a></li>
+<li><a href="2040.html">#2040 WeBWorK Scaffold 初始展开和允许展开是不同条件 | Separate initial open state from allowed opening</a></li>
+<li><a href="2039.html">#2039 WeBWorK 限制函数但等效运算符仍可用 | Supported syntax restrictions span functions and operators</a></li>
+<li><a href="2038.html">#2038 WeBWorK 复数输入形式限制不起作用：用了通用 Complex context | Use the matching limited complex context</a></li>
+<li><a href="2037.html">#2037 WeBWorK 大小写敏感符号都被当成同词：字符串默认不区分大小写 | Explicit case-sensitive parser strings</a></li>
+<li><a href="2036.html">#2036 WeBWorK 原函数族比较把相差常数的自测输入判错 | upToConstant represents a specific comparison rule</a></li>
+<li><a href="2035.html">#2035 WeBWorK 插值负数后平方符号优先级错误 | Parenthesize substituted negative values</a></li>
+<li><a href="2034.html">#2034 WeBWorK 等值单位输入被普通数值检查器判不正确 | Unit-aware responses need units-aware MathObjects</a></li>
+<li><a href="2033.html">#2033 WeBWorK MultiAnswer 允许空框后数值运算报错 | Blank partial inputs need type guards</a></li>
+<li><a href="2032.html">#2032 WeBWorK 多个答案同样正确却因顺序被拒绝 | Unordered blanks need an unordered answer evaluator</a></li>
+<li><a href="2031.html">#2031 WeBWorK 正确答案显示成冗长小数：直接 Perl 运算丢了原表达式 | Compute retains an intended display expression</a></li>
+<li><a href="2030.html">#2030 WeBWorK 自定义 List checker 对 mixed type 输入调用错误方法 | Heterogeneous List entries require type checks</a></li>
+<li><a href="2029.html">#2029 WeBWorK 数值比较在零附近异常严格：zeroLevel/zeroLevelTol 与相对误差 | Configure tolerance around zero</a></li>
+<li><a href="2028.html">#2028 WeBWorK 输入括号数对被解析成区间而非坐标 | Context determines interval versus point syntax</a></li>
+<li><a href="2027.html">#2027 WeBWorK 设定新变量后旧变量变 undefined：are 替换变量表 | Context variables are replaces, add extends</a></li>
+<li><a href="2026.html">#2026 WeBWorK 公式比较常报定义域错误：采样点落在不合法区间 | Configure author-side formula comparison domain</a></li>
+</ul></section>
+<section id="issues-2051"><h2>STACK 与 DAISY（25）</h2><ul class="entries">
+<li><a href="2075.html">#2075 DAISY Ace 自动报告干净仍可能有无意义替代文本 | Manual assessment must review text-alternative quality</a></li>
+<li><a href="2074.html">#2074 DAISY SMART 手工验收导入不了 HTML 报告 | Carry forward Ace report.json for SMART</a></li>
+<li><a href="2073.html">#2073 DAISY Ace JSON 没列通过的测试：不能用断言条数推断覆盖率 | Passed tests are not individually listed</a></li>
+<li><a href="2072.html">#2072 DAISY Ace JSON 顶级文档断言没有 CFI：定位解析器不应报错 | Document-level assertions have different granularity</a></li>
+<li><a href="2071.html">#2071 DAISY Ace 元数据状态 empty 和 missing 被合并 | Distinguish empty, missing and present metadata</a></li>
+<li><a href="2070.html">#2070 DAISY Ace 开启媒体跳过后自动报告缺图：不能据此宣称读者可访问所有图 | Media-report optimization changes evidence coverage</a></li>
+<li><a href="2069.html">#2069 DAISY Ace 批处理同名教材报告冲突 | --subdir uses the input EPUB&#x27;s basename</a></li>
+<li><a href="2068.html">#2068 DAISY Ace 第二次验收发现 Output directory is not empty | Preserve prior report and use a new output directory</a></li>
+<li><a href="2067.html">#2067 DAISY Ace 运行日志有 JSON 但 report.json 文件不存在 | Explicit outdir saves report artifacts</a></li>
+<li><a href="2066.html">#2066 DAISY Ace 默认退出0却报告无障碍违规 | Successful CLI execution is not a clean accessibility report</a></li>
+<li><a href="2065.html">#2065 STACK Units 输入缺单位直接 invalid，扣分树没有执行 | Unit syntax validation happens before scoring</a></li>
+<li><a href="2064.html">#2064 STACK Equivalence input 的 PRT 收到列表而不是单个最终表达式 | Extract the relevant line from equivalence input</a></li>
+<li><a href="2063.html">#2063 STACK 输入语法允许未知函数：禁用已知函数列表不等于拒绝未知函数 | Require a bespoke validator if needed</a></li>
+<li><a href="2062.html">#2062 STACK 只测一个随机题种子，部署后某些变体失败 | Evaluate author tests on all selected variants</a></li>
+<li><a href="2061.html">#2061 STACK 不同 seed 可能对应同一 question note | Seeds are not unique variation identities</a></li>
+<li><a href="2060.html">#2060 STACK 常量题找不到部署随机变体入口 | Nonrandom questions have a single variant</a></li>
+<li><a href="2059.html">#2059 STACK 已开始遍历 PRT 才想跳过评测：不能事后 bail | Halt decisions belong to feedback variables</a></li>
+<li><a href="2058.html">#2058 STACK response summary 出现 RUNTIME_FV_ERROR 仍继续评分 | Feedback variable errors do not automatically halt PRT</a></li>
+<li><a href="2057.html">#2057 STACK 需要检查因式形式但 PRT 简化掉了原始形态 | Form assessment needs appropriate simplification settings</a></li>
+<li><a href="2056.html">#2056 STACK 输入已通过 validation 还没得分 | Syntactic validity is separate from correctness</a></li>
+<li><a href="2055.html">#2055 STACK Numerical 输入含变量外观却通过：先简化再做变量判定 | Numeric validation checks variables after simplification</a></li>
+<li><a href="2054.html">#2054 STACK 输入验证块出现后 HTML 段落自动断开 | Block-level validation element closes a paragraph</a></li>
+<li><a href="2053.html">#2053 STACK 关掉验证显示却删掉 validation 标签：系统结构不完整 | Suppressed validation still needs the tag</a></li>
+<li><a href="2052.html">#2052 STACK 多输入只靠大小写区分：部分数据库唯一键冲突 | Input IDs should not differ only by case</a></li>
+<li><a href="2051.html">#2051 STACK 导入题目显示 broken：同一个 input/validation 标签出现两次 | Each input and validation tag is unique</a></li>
+</ul></section>
+<section id="issues-2076"><h2>SCORM Cloud 与 Blackboard Ultra（25）</h2><ul class="entries">
+<li><a href="2100.html">#2100 Blackboard Ultra 修改题库题后已复用的测验题仍旧 | Reused bank questions are independent copies</a></li>
+<li><a href="2099.html">#2099 Blackboard Ultra 豁免项目的分数不进总评：最高总分也变化 | Exempt assessments alter an individual&#x27;s denominator</a></li>
+<li><a href="2098.html">#2098 Blackboard Ultra 延长可访问时间但评分册仍标 late | Extended access is not an extended due date</a></li>
+<li><a href="2097.html">#2097 Blackboard Ultra Show 能看到未来教材不等于可以打开 | Visibility and access are distinct</a></li>
+<li><a href="2096.html">#2096 Blackboard Ultra 删除前置课程对象后后续内容一直锁定 | Deleted prerequisite references break release conditions</a></li>
+<li><a href="2095.html">#2095 Blackboard Ultra 两条先修条件被错误要求全满足 | Criteria within a rule are AND, separate rules are OR</a></li>
+<li><a href="2094.html">#2094 Blackboard Ultra Document 的 Knowledge Check 经后台逐项复制未带过去 | Admin granular copy does not support knowledge checks</a></li>
+<li><a href="2093.html">#2093 Blackboard Original 转 Ultra 后深层文件夹内容上移 | Course nesting is flattened in Ultra conversion</a></li>
+<li><a href="2092.html">#2092 Blackboard Ultra 课程复制页面转圈消失未必表示所有内容成功 | Verify queued copy jobs in Course Tasks and Logs</a></li>
+<li><a href="2091.html">#2091 Blackboard Ultra 勾选全部子项仍不保留发布条件 | Selecting all individual items is not a full course copy</a></li>
+<li><a href="2090.html">#2090 SCORM Cloud 直接覆盖课件结构后旧注册无法正确恢复 | Use versioning rather than unsafe structural overwrite</a></li>
+<li><a href="2089.html">#2089 SCORM Cloud v2 查旧培训记录却总拿到最新课程/实例 | Specify the intended historical instance</a></li>
+<li><a href="2088.html">#2088 SCORM Cloud 更新版本后原课程进度看似清零 | Moving a registration creates a new instance</a></li>
+<li><a href="2087.html">#2087 SCORM Cloud 在 registration 设置 course-only 参数却不生效 | Configuration settings have level specificity</a></li>
+<li><a href="2086.html">#2086 SCORM Cloud webhook 不能还原每次训练进度变更历史 | Retries represent latest registration state</a></li>
+<li><a href="2085.html">#2085 SCORM Cloud 测试 webhook 失败未重试：测试调用不进正常队列 | TestRegistrationPostback cannot prove retry behavior</a></li>
+<li><a href="2084.html">#2084 SCORM Cloud webhook HTTP 转 HTTPS 后无进度：302 被当成功且不跟随 | Use the final HTTPS postback endpoint</a></li>
+<li><a href="2083.html">#2083 SCORM Cloud course import postbackUrl 设置了却没有学习进度推送 | Import job callback is separate from registration postback</a></li>
+<li><a href="2082.html">#2082 SCORM Cloud postback 没有互动细节：course/activity/full 是不同格式 | Request only required progress detail</a></li>
+<li><a href="2081.html">#2081 SCORM Cloud postback body 不是直接 JSON：默认 authType=form | Parse the configured webhook content type</a></li>
+<li><a href="2080.html">#2080 SCORM Cloud 刚退出课程看到旧结果：postback 可能有队列延迟 | Read authoritative progress when freshness is essential</a></li>
+<li><a href="2079.html">#2079 SCORM Cloud 学员直接关浏览器后 LMS 未更新进度 | A return redirect is not a completion event</a></li>
+<li><a href="2078.html">#2078 SCORM Cloud CreateRegistration 失败后 LMS 留下本地已注册记录 | Reconcile failed remote registration creation</a></li>
+<li><a href="2077.html">#2077 SCORM Cloud 上传成功即建注册却失败：import job 还未 finished | Wait for completion of asynchronous import</a></li>
+<li><a href="2076.html">#2076 SCORM Cloud v2 课程刚打开正常，隔天复用 launchLink 失效 | Generate a fresh short-lived launch link</a></li>
+</ul></section></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

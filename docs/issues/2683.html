@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 逐像素连接到文件名等 uniform 输入失败 / Uniform inputs cannot use arbitrary varying upstream nodes | AI知道</title><meta name="description" content="Issue #2683 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 逐像素连接到文件名等 uniform 输入失败 / Uniform inputs cannot use arbitrary varying upstream nodes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2683.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 逐像素连接到文件名等 uniform 输入失败 / Uniform inputs cannot use arbitrary varying upstream nodes</h1><p class="meta">Issue #2683 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2683">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2683">
+<!-- AIK-DOC:AEC-MTLX-008 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>希望用噪声节点每像素改变纹理路径或选项，材质验证报不兼容。</p>
+<p>A varying signal is connected to an input that requires a uniform parameter.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 核心与标准节点规范；合成室内色卡和装饰表面，验证实际本地渲染器支持。</p>
+<p>MaterialX 1.39 core/standard nodes; synthetic interior swatches and local renderer support checks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>filename/string等要求uniform。使用常量或明确标为uniform且类型兼容的输出；如需逐像素混材，用可变颜色/遮罩混合已经读取的纹理，不把文件名作为可变数据。</p>
+<p>Use compatible uniform values for file/string inputs and mix sampled image outputs for spatial changes rather than varying a path per pixel.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成uniform文件名与可变噪声连接的负面用例，验证后者在预检被拒，固定图像颜色混合合法。</p>
+<p>Check a uniform filename fixture against a varying-input connection; verify the invalid connection is flagged before rendering.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.Specification.md#nodedef-input-elements">ASWF MaterialX official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

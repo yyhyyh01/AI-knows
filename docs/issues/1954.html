@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 已有人作答再改 groupWork，既有工作可能丢失 | Do not convert live assessment group mode | AI知道</title><meta name="description" content="Issue #1954 · AI教育 · 分组作业迁移 · 有文档依据，本站未实测 · PrairieLearn 已有人作答再改 groupWork，既有工作可能丢失 | Do not convert live assessment group mode"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1954.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 已有人作答再改 groupWork，既有工作可能丢失 | Do not convert live assessment group mode</h1><p class="meta">Issue #1954 · AI教育 · 分组作业迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1954">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1954">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-GROUPWORK-CONVERSION-HISTORY -->
+<p>AI教育 · 分组作业迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学团队觉得同组练习更合适，准备将正在使用的个人作业改为小组作业；配置检查必须提示历史内容风险。</p>
+<p>A course team plans to convert an already-used individual exercise into a group exercise. Configuration review needs to detect the risk to existing student work.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn assessment configuration，individual/group-based 模式涉及既有提交。</p>
+<p>PrairieLearn assessment configuration for individual versus group mode, with existing work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方警示启动后在个人和小组间切换会导致学生工作丢失。保留原 assessment 和历史数据，另行准备经教师批准的小组活动，先在无真实记录的沙盒核验分组逻辑。不能直接修改已使用 assessment。</p>
+<p>The documented warning says changing group mode after learners have begun can lose work. Preserve the original assessment and history; prepare a separately approved group activity and test it without real submissions. Do not directly convert used assessments.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在虚拟 assessment 中准备一个合成提交，当配置 diff 改变 groupWork 时预检阻断；全新没有记录的沙盒 group assessment 可继续检测。原虚拟记录未变化。</p>
+<p>Mock an existing assessment with one submission. A proposed group-mode diff is blocked. A separate new sandbox group assignment can proceed to testing without altering the original record.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/assessment/configuration/">PrairieLearn：Assessment configuration, Group assessments</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

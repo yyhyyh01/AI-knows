@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WFS 2.0 count 与旧版 maxFeatures：配置字段沿用导致分页限制错误 / Version-specific response-size parameter | AI知道</title><meta name="description" content="Issue #2988 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · WFS 2.0 count 与旧版 maxFeatures：配置字段沿用导致分页限制错误 / Version-specific response-size parameter"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2988.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>WFS 2.0 count 与旧版 maxFeatures：配置字段沿用导致分页限制错误 / Version-specific response-size parameter</h1><p class="meta">Issue #2988 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2988">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2988">
+<!-- AIK-DOC:GEO-OGC-013 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>本地契约中的记录数限制字段升级后未被识别。</p>
+<p>A record-count limit field in a local contract is not recognized after upgrading.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>WFS 2.0 采用 count，而早期版本采用 maxFeatures。把版本作为配置验证条件，不假定不同版本的字段兼容。</p>
+<p>WFS 2.0 uses count and older versions use maxFeatures. Include the version in validation rather than assuming cross-version field compatibility.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在只读人工配置中分别填 1、2 条的限制，版本检查接受对应字段，拒绝不对应字段；不连接实际服务。</p>
+<p>Build mock read-only configuration with limits of one and two records. Validate a matching field and reject a mismatched one, without contacting services.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.geoserver.org/stable/en/user/services/wfs/basics/">GeoServer official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf HATCH overlapping paths interpretation not guaranteed by DXF reference / 多填充边界重叠结果不能凭推断 | AI知道</title><meta name="description" content="Issue #2468 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf HATCH overlapping paths interpretation not guaranteed by DXF reference / 多填充边界重叠结果不能凭推断"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2468.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf HATCH overlapping paths interpretation not guaranteed by DXF reference / 多填充边界重叠结果不能凭推断</h1><p class="meta">Issue #2468 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2468">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2468">
+<!-- AIK-DOC:AEC-DXF-018 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>装饰填充使用多个重叠轮廓，开发者假定不同 CAD 应用都给相同空洞效果，实际表现不同。</p>
+<p>An overlapping decorative hatch assumes identical hole behavior in every CAD application, but rendering differs.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档注明 hatch_style 与不同边界 flags 组合及重叠路径的结果未完全由 DXF参考说明。保留明确轮廓、避免不必要重叠歧义，选择目标CAD实际渲染确认；未知情况标候选而不是硬写跨应用兼容结论。</p>
+<p>The hatch guide notes overlapping paths and some style/flag combinations are not fully specified. Use explicit contours, avoid unnecessary overlap ambiguity and verify target-renderer behavior. Treat untested combinations as uncertain rather than claiming universal compatibility.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构两个重叠填充区域和一个清晰内洞夹具，后者按明确规则验收；重叠夹具需要指定目标应用视觉证据，不自动判完全兼容。</p>
+<p>Mock two overlapping boundaries and one clear inner-hole fixture. Validate the defined fixture; overlapping case requires target-specific render evidence instead of blanket compatibility.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/tutorials/hatch.html">Hatch path ambiguity</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

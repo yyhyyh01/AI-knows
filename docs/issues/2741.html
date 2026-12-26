@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ogr2ogr 格式转换字段由类型限制变回原类型：fieldTypeToString只改输出阶段 / Output type conversion cannot undo source parsing loss | AI知道</title><meta name="description" content="Issue #2741 · AI地理与资源工程 · 矢量地图与空间数据交换 · 有文档依据，本站未实测 · ogr2ogr 格式转换字段由类型限制变回原类型：fieldTypeToString只改输出阶段 / Output type conversion cannot undo source parsing loss"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2741.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>ogr2ogr 格式转换字段由类型限制变回原类型：fieldTypeToString只改输出阶段 / Output type conversion cannot undo source parsing loss</h1><p class="meta">Issue #2741 · AI地理与资源工程 · 矢量地图与空间数据交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2741">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2741">
+<!-- AIK-DOC:GEO-OGR-016 -->
+<p>AI地理与资源工程 · 矢量地图与空间数据交换 / Vector map and spatial data interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>来源文件内部编号已作为数字读取，fieldTypeToString后前导零仍不见。</p>
+<p>A numeric-looking environmental record code is parsed by the input driver; output casting cannot recover its original text.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版及相应矢量驱动，记录版本与能力；合成环境地图/数据表，不涉及真实位置定位、航行、开采或安全用途。</p>
+<p>GDAL stable and appropriate vector driver; record versions/capabilities, use synthetic environmental-map records only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>此选项只负责输出字段类型转换，不改变输入读取解释。需保原文字时用源驱动支持的schema/类型设置，先验证源读取，再转换目标。</p>
+<p>Set the correct source interpretation for codes needing textual preservation; destination string casting cannot recover information already lost.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成文本编号001、010，对照源读取为整数与明确字符串两种情况，输出均为字符串时只有源文本方案保留前导零。</p>
+<p>Compare synthetic code parsing as integer versus string before output conversion, then inspect preserved textual values.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/ogr2ogr.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

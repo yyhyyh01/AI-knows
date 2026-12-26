@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI Deep Linking 一次选了多个文件却插入失败：平台只批准特定类型与数量 | Respect accept_types and accept_multiple | AI知道</title><meta name="description" content="Issue #1907 · AI教育 · 教学资源插入 · 有文档依据，本站未实测 · LTI Deep Linking 一次选了多个文件却插入失败：平台只批准特定类型与数量 | Respect accept_types and accept_multiple"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1907.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI Deep Linking 一次选了多个文件却插入失败：平台只批准特定类型与数量 | Respect accept_types and accept_multiple</h1><p class="meta">Issue #1907 · AI教育 · 教学资源插入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1907">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1907">
+<!-- AIK-DOC:EDU-LTI-DL2-ACCEPT-TYPES-MULTIPLE -->
+<p>AI教育 · 教学资源插入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>选择器显示文件、链接、资源链接并可多选；当前测试平台只接受某类资源且不允许一批多件，返回内容后未正确插入。</p>
+<p>A picker offers files, links and multiple selections, although the current sandbox platform accepts only a specific type and a single item. The returned content fails insertion.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech LTI Deep Linking 2.0，选择器根据经过验证的 deep_linking_settings 构建，不自动发布真实课件。</p>
+<p>1EdTech Deep Linking 2.0 content picker based on verified deep-linking settings, without publishing live course material.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>利用 accept_types 限定可选内容类型，并在允许多件的设置得到明确支持时才提供多选。提交前再次按该请求校验响应类型、数量与支持的展示方式；不在不同平台间复用上一请求的能力缓存。</p>
+<p>Filter offered content by accept_types and enable multiple selection only when that request supports it. Recheck each response's type, count and supported presentation targets before posting. Do not reuse another platform's capabilities.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 平台仅接受 ltiResourceLink、accept_multiple=false。选项只显示此类型，一条允许，两条或文件类型预检拒绝；另一个允许多选的模拟平台独立验证。</p>
+<p>Mock a platform accepting only ltiResourceLink and multiple=false. Only that type is offered, one item passes, and two or an unrelated file type fail preflight. Verify another platform with multiple allowed separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti-dl/v2p0/">1EdTech LTI Deep Linking 2.0：Deep linking settings</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

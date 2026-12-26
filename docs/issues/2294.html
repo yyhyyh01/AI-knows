@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo 0/0/1 replenishment is not MTO order-specific reservation / 零库存规则与按单生产销售关联不同 | AI知道</title><meta name="description" content="Issue #2294 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo 0/0/1 replenishment is not MTO order-specific reservation / 零库存规则与按单生产销售关联不同"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2294.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo 0/0/1 replenishment is not MTO order-specific reservation / 零库存规则与按单生产销售关联不同</h1><p class="meta">Issue #2294 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2294">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2294">
+<!-- AIK-DOC:ECOM-ODOO-019 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>配置0/0/1补货后，认为生成的采购/生产供给一定绑定到触发销售订单。</p>
+<p>A 0/0/1 replenishment rule is expected to reserve generated supply exclusively for the sales order that triggered it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明0/0/1按预测跌到0以下触发补到0的一单位倍数，补来的商品不为某个销售单独保留；MTO 路线会把触发销售订单与对应采购/制造单自动关联。按业务确实需要的关联方式选择并检查来源链接，不能把两种等同。</p>
+<p>A 0/0/1 rule replenishes a negative forecast back toward zero in one-unit increments without reserving the replenishment for a specific sales order. MTO automatically links the sales order to the generated PO/MO. Distinguish source linkage according to actual business requirements.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 SO-A 触发0/0/1补2，标普通库存补货而非SO-A独占；模拟MTO相关联标识另列。不实际创建销售或采购。</p>
+<p>Mock SO-A triggering two units via 0/0/1: classify as generic replenishment, not exclusive to SO-A. In a separate MTO fixture preserve the linked IDs.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html">Reordering rule 0/0/1</a></li>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.html">Replenishment differences</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

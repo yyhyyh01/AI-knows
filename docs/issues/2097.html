@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blackboard Ultra Show 能看到未来教材不等于可以打开 | Visibility and access are distinct | AI知道</title><meta name="description" content="Issue #2097 · AI教育 · 课堂内容发布显示 · 有文档依据，本站未实测 · Blackboard Ultra Show 能看到未来教材不等于可以打开 | Visibility and access are distinct"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2097.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Blackboard Ultra Show 能看到未来教材不等于可以打开 | Visibility and access are distinct</h1><p class="meta">Issue #2097 · AI教育 · 课堂内容发布显示</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2097">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2097">
+<!-- AIK-DOC:EDU-BLACKBOARD-ULTRA-SHOW-VISIBLE-NOT-ACCESS -->
+<p>AI教育 · 课堂内容发布显示</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学习者测试角色能看见某未来发布项的名称和限制，但点击不开，维护者误判门槛失效。</p>
+<p>A mock learner sees a scheduled item before release and the admin assumes the access policy leaked.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Blackboard LMS Ultra Course View（2026版官方文档），授权沙盒与虚拟内容。</p>
+<p>Blackboard LMS Ultra Course View as documented in 2026, using authorized sandbox content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Show 可显示未来或已结束内容及条件，但访问仍被规则约束；Hide 改变呈现阶段。分开检查列表可见和真实合法打开状态，不探测越权。</p>
+<p>Visibility of a locked item and permission to open it are separate. Verify ordinary role behavior before/during/after the approved window.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>纯合成定时项在开课前、开放期、结束后用测试角色核目录与点击状态；Show 在窗口外可见但打不开。</p>
+<p>Check a mock timed item before, during and after release; its visible listing must not imply accessibility outside the approved period.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.anthology.com/blackboard/instructor/en/course-and-content-management/content-release-conditions.html">Blackboard Ultra Content Release Conditions: Visibility</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

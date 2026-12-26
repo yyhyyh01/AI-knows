@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai Lessons 导入 .imscc 后原来必须完成的步骤消失 | Cartridge import removes required/prerequisite properties | AI知道</title><meta name="description" content="Issue #2001 · AI教育 · LMS 迁移 · 有文档依据，本站未实测 · Sakai Lessons 导入 .imscc 后原来必须完成的步骤消失 | Cartridge import removes required/prerequisite properties"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2001.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai Lessons 导入 .imscc 后原来必须完成的步骤消失 | Cartridge import removes required/prerequisite properties</h1><p class="meta">Issue #2001 · AI教育 · LMS 迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2001">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2001">
+<!-- AIK-DOC:EDU-SAKAI-LESSONS-CC-PREREQUISITES-REMOVED -->
+<p>AI教育 · LMS 迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程复制后内容都在，但原先按顺序解锁的学习页可直接进入。</p>
+<p>Imported course content exists but its previously required completion gates are absent.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai 25 Lessons 的 Common Cartridge 导入；合成课程。</p>
+<p>Sakai 25 Lessons Common Cartridge import in a sandbox course.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Sakai 官方说明导入时会移除 required 和未完成先修不得发布等条目属性。对照原授权课程的发布规则清单，在离线副本中重新配置后再发布。不要因内容没丢就视迁移完整。</p>
+<p>The import drops required/completion-gating item settings. Reconcile the approved source rules with the imported sandbox course and reinstate them before release.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>假课程先完成入门测验才可进入下一页，导出并导入后核条件配置，恢复原规则，再确认普通测试角色按预期顺序访问。</p>
+<p>Export and import a mock two-step course; inspect the lost gate, restore approved settings and verify the expected sequence with an ordinary synthetic role.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/s/sakai_help/m/127913/l/1917028-how-do-i-import-lessons-content">Sakai 25: How do I import Lessons content?</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

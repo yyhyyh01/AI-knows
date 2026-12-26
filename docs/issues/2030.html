@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeBWorK 自定义 List checker 对 mixed type 输入调用错误方法 | Heterogeneous List entries require type checks | AI知道</title><meta name="description" content="Issue #2030 · AI教育 · 在线数学练习作者工具 · 有文档依据，本站未实测 · WeBWorK 自定义 List checker 对 mixed type 输入调用错误方法 | Heterogeneous List entries require type checks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2030.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>WeBWorK 自定义 List checker 对 mixed type 输入调用错误方法 | Heterogeneous List entries require type checks</h1><p class="meta">Issue #2030 · AI教育 · 在线数学练习作者工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2030">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2030">
+<!-- AIK-DOC:EDU-WEBWORK-CUSTOM-LIST-CHECKER-MIXED-TYPES -->
+<p>AI教育 · 在线数学练习作者工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自定义题目的 list_checker 直接对全部项进行数值运算，某合法解析为不同 MathObject 类型的输入让检查器抛错。</p>
+<p>A custom list checker assumes every parsed element is numeric and fails when a differently typed element reaches it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WeBWorK PG MathObjects，作者控制的合成练习预览。</p>
+<p>WeBWorK PG MathObjects preview using an author-owned synthetic question.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>MathObjects 列表可包含不同对象类型；作者的 list_checker 应先检查长度和各类型，再执行运算，非法情况返回清楚校验信息。</p>
+<p>Check expected list length and element types before invoking numeric operations. Report unsupported inputs rather than raising a method error.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>纯自编数值列表题，测试合法列表和含字符串/其他已允许类型的列表；后者应被明确拒绝，不使预览崩溃。</p>
+<p>Preview a synthetic list question against a valid numeric list and a type-mismatched input; the latter should yield validation instead of an exception.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openwebwork.github.io/pg/pod/doc/MathObjectsAnswerCheckers.html">WeBWorK MathObjects Answer Checkers: Custom Answer Checkers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

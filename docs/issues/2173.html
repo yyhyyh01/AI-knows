@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce Store API 价格1105 被显示成1105元 | Decode amounts using currency_minor_unit | AI知道</title><meta name="description" content="Issue #2173 · AI电商与营销 · 商品货币展示 · 有文档依据，本站未实测 · WooCommerce Store API 价格1105 被显示成1105元 | Decode amounts using currency_minor_unit"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2173.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce Store API 价格1105 被显示成1105元 | Decode amounts using currency_minor_unit</h1><p class="meta">Issue #2173 · AI电商与营销 · 商品货币展示</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2173">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2173">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-STORE-PRICE-MINOR-UNITS -->
+<p>AI电商与营销 · 商品货币展示</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>渲染器直接把 prices.price 字符串当主货币单位，或者对零小数币种也固定除100。</p>
+<p>A client interprets serialized minor units as major units or always divides by 100 regardless of currency.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce Store API v1，合成响应；不创建购物车订单或支付。</p>
+<p>WooCommerce Store API v1 local mocks; no live cart, order or payment.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>依据 currency_minor_unit 和实际 currency_code 对价格及过滤阈值做精确十进制换算。避免固定100、浮点误差或混币，不改变真实标价。</p>
+<p>Use the declared currency minor-unit scale for both amount rendering and price-filter boundaries, with exact decimal handling.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock price='1105' minor_unit=2显示11.05；同值 minor_unit=0显示1105。核过滤参数也按对应单位生成。</p>
+<p>Compare the same serialized amount under mock two-decimal and zero-decimal currency settings: 11.05 versus 1105.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.woocommerce.com/docs/apis/store-api/resources-endpoints/products/">WooCommerce Store API Products price examples and filters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray 拼接季节文件时全局属性取首文件导致来源误标 | Specify attribute-combination policy | AI知道</title><meta name="description" content="Issue #2890 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · xarray 拼接季节文件时全局属性取首文件导致来源误标 | Specify attribute-combination policy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2890.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>xarray 拼接季节文件时全局属性取首文件导致来源误标 | Specify attribute-combination policy</h1><p class="meta">Issue #2890 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2890">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2890">
+<!-- AIK-DOC:GEO-XRIO-015 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个虚构文件全局 experiment 标签不同，合并后却只有第一个标签，来源报告失真。</p>
+<p>Combining two synthetic files with different experiment attributes silently reports only the first label.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xarray stable open_mfdataset API。</p>
+<p>xarray stable open_mfdataset API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>combine_attrs 默认 override 复制首个对象属性，不检查冲突。要求一致时选择 identical 或 no_conflicts；来源本来不同则逐文件保存来源坐标/清单并采用明确合并策略。</p>
+<p>The default override copies first-object attributes without comparison. Use identical/no_conflicts when consistency is required; for intentional differences preserve per-file provenance with a deliberate combine policy.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两份合成文件分别 experiment=A、B，默认输出 A；identical 应拒绝冲突，明确的来源清单保留 A、B。</p>
+<p>With fixture attrs experiment A and B, default yields A; identical should reject the conflict while explicit provenance records both.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.open_mfdataset.html">xarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

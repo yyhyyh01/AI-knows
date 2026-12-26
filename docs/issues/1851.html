@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 误发 source 而非 release，作业带出教师私有内容 | Distribute generated release notebooks only | AI知道</title><meta name="description" content="Issue #1851 · AI教育 · 自动评分课件 · 有文档依据，本站未实测 · nbgrader 误发 source 而非 release，作业带出教师私有内容 | Distribute generated release notebooks only"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1851.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 误发 source 而非 release，作业带出教师私有内容 | Distribute generated release notebooks only</h1><p class="meta">Issue #1851 · AI教育 · 自动评分课件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1851">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1851">
+<!-- AIK-DOC:EDU-NBGRADER-RELEASE-NOTEBOOK-NOT-INSTRUCTOR-SOURCE -->
+<p>AI教育 · 自动评分课件</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程打包脚本直接把教师编写目录归档给测试学生，预览中出现本来仅用于教师的内容或旧运行输出。</p>
+<p>A course assembler packages an instructor-authoring directory directly. A test learner preview contains private instructor material or stale execution output.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6，教师维护 source、生成 release；仅以自编合成试题与占位文本验证。</p>
+<p>nbgrader 0.9.6 with separate authoring source and release artifacts; validate only with synthetic instructor-created items.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>教师源与学生发布件保持不同路径。执行官方 <code>generate_assignment</code> 生成 release 版，它按 nbgrader 约定处理教师内容与单元输出；仅批准 release 作为分发候选，并用干净的学生预览核查，不共享源目录、评分数据库或真实测试记录。</p>
+<p>Keep instructor authoring and learner delivery paths separate. Use the documented <code>generate_assignment</code> conversion to produce release artifacts and process instructor-only material and outputs according to nbgrader conventions. Approve only release for distribution, verify from a clean learner preview, and never share the source, gradebook, or real assessment records.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在合成 notebook 中放教师专用占位文本和虚构执行输出，生成 release 并静态检查分发文件。预期该教师占位内容/旧输出不进入学生包，普通教学说明仍存在；源文件保留不改。</p>
+<p>In a synthetic notebook put instructor-only sentinel text and fake prior output. Generate and inspect the release artifact. The private sentinels and old output should not be in the learner package, ordinary instructional prose should remain, and the authoring source must stay unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/what_is_nbgrader.html">nbgrader 0.9.6：workflow and generate_assignment</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo CSV import omitted field differs from field explicitly empty / 商品更新空格清空值而非保留 | AI知道</title><meta name="description" content="Issue #2300 · AI电商与营销 · 商品规格与导入 · 有文档依据，本站未实测 · Odoo CSV import omitted field differs from field explicitly empty / 商品更新空格清空值而非保留"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2300.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo CSV import omitted field differs from field explicitly empty / 商品更新空格清空值而非保留</h1><p class="meta">Issue #2300 · AI电商与营销 · 商品规格与导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2300">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2300">
+<!-- AIK-DOC:ECOM-ODOO-025 -->
+<p>AI电商与营销 · 商品规格与导入 / Catalog variants and imports</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>重复导入商品CSV时，模板留空描述列并期待原描述或默认值自动保留，导致已有字段被清空。</p>
+<p>A repeated product CSV import leaves a description column blank expecting preservation/default, but the field is set empty.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Odoo 导入文档区分未提供字段与 CSV 中明确空值：明确空值会设置空，不用默认填充。更新文件只含计划更新的字段，保留用于匹配已有记录的真实 External ID，显式清空在预览差异中标明。禁止未授权清空实际目录。</p>
+<p>Odoo distinguishes absent fields from explicitly empty CSV values: an empty value sets emptiness rather than applying a default. Include only intended fields in an update, retain actual External IDs for existing records and disclose explicit clearing in the preview diff. Do not clear live catalog data without authorization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 SKU-A 旧描述D；仅更新价格的CSV无描述列时计划保留D；描述列明确为空则显示清空意图待审核。</p>
+<p>Mock SKU-A with description D. A price-only CSV without description keeps D in the proposed change; an explicit empty description shows a removal diff for review.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/essentials/export_import_data.html">Odoo import empty values and External IDs</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center 自组套装被当作普通单品或相同件多包 | is_bundle denotes a merchant-created main product bundle | AI知道</title><meta name="description" content="Issue #2149 · AI电商与营销 · 商品组合映射 · 有文档依据，本站未实测 · Merchant Center 自组套装被当作普通单品或相同件多包 | is_bundle denotes a merchant-created main product bundle"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2149.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center 自组套装被当作普通单品或相同件多包 | is_bundle denotes a merchant-created main product bundle</h1><p class="meta">Issue #2149 · AI电商与营销 · 商品组合映射</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2149">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2149">
+<!-- AIK-DOC:ECOM-GMC-ISBUNDLE-MIXED-PRODUCT-MAIN -->
+<p>AI电商与营销 · 商品组合映射</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>列表把商家打包主商品+不同配件的实际套餐映射为 multipack，描述和价格只对应单个主商品。</p>
+<p>A custom bundle with a main item and different accessories is exported as identical-item multipack and describes only the main item.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按官方 bundle 定义区分商家自组且含主商品的不同商品组合和相同单位多包。套装售价、描述和图像真实反映整个套餐；不假造配件。</p>
+<p>Use the bundle attribute for an actual merchant-defined group of distinct products with a main item. Ensure content and price describe the full offered bundle.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两件相同配件 vs 一主商品一不同配件，校验输出区分 multipack 与 is_bundle，并核完整套餐资料。</p>
+<p>Compare an identical-item pack with a main-item-plus-accessory mock offer; classify them differently and check the complete offered content.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/6324449">Google Merchant Center Bundle</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

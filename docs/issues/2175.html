@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce Store API 同一 session 请求首次成功、后续 nonce 失效 | Keep the returned nonce for subsequent authorized requests | AI知道</title><meta name="description" content="Issue #2175 · AI电商与营销 · 电商会话接口集成 · 有文档依据，本站未实测 · WooCommerce Store API 同一 session 请求首次成功、后续 nonce 失效 | Keep the returned nonce for subsequent authorized requests"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2175.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce Store API 同一 session 请求首次成功、后续 nonce 失效 | Keep the returned nonce for subsequent authorized requests</h1><p class="meta">Issue #2175 · AI电商与营销 · 电商会话接口集成</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2175">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2175">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-STORE-NONCE-RESPONSE-ROTATE -->
+<p>AI电商与营销 · 电商会话接口集成</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自制前台固定缓存第一次获知的 nonce，后续合法调用出现验证失败。</p>
+<p>An authorized sandbox session reuses a stale nonce after a successful response supplied an updated header.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce Store API v1，合成响应；不创建购物车订单或支付。</p>
+<p>WooCommerce Store API v1 local mocks; no live cart, order or payment.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按 Store API 官方把响应发回的最新 Nonce 与同一合法 session 关联保存；使用其正常身份验证流程，不关闭 nonce 检查，不跨用户共享令牌或打日志。</p>
+<p>Keep the updated nonce scoped to the same authorized cart session. Preserve validation and never share tokens between users or disable security checks.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>纯 mock 服务在首次成功后返回新 token N2，随后用N1模拟被拒，使用本会话N2通过测试；不访问真实购物车。</p>
+<p>Mock an updated session nonce after a successful response; the local client should use N2 for the next permitted operation, without cross-session reuse.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.woocommerce.com/docs/apis/store-api/nonce-tokens/">WooCommerce Store API Nonce Tokens</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI Deep Linking 资源选择返回缺关联数据，平台无法续上选取流程 | Preserve the opaque Deep Linking data value | AI知道</title><meta name="description" content="Issue #1908 · AI教育 · 课件选择返回 · 有文档依据，本站未实测 · LTI Deep Linking 资源选择返回缺关联数据，平台无法续上选取流程 | Preserve the opaque Deep Linking data value"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1908.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI Deep Linking 资源选择返回缺关联数据，平台无法续上选取流程 | Preserve the opaque Deep Linking data value</h1><p class="meta">Issue #1908 · AI教育 · 课件选择返回</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1908">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1908">
+<!-- AIK-DOC:EDU-LTI-DL2-OPAQUE-DATA-ECHO -->
+<p>AI教育 · 课件选择返回</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>选择器返回了正确测试内容项，但平台不能把返回关联到原插入请求；集成重建 JSON 时丢弃了 request 中 data。</p>
+<p>A picker returns the intended test content, yet the platform cannot reconcile it to the originating insertion request. The response builder discarded the incoming data value.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI Deep Linking 2.0，已验证测试请求含 data；仅使用假关联值。</p>
+<p>LTI Deep Linking 2.0 with a validated test request carrying data; use a dummy correlation value only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>data 是平台提供的不透明关联内容，若请求有它，按协议在同一流程的响应中原样带回。不要解释、重新编码或与另一个并发选择请求串用；保留合法回跳与消息认证边界。</p>
+<p>The platform-provided data is opaque correlation information. If present in the request, return it unchanged in that interaction's response. Do not reinterpret, re-encode, or mix values from simultaneous requests; preserve the approved return and validation workflow.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 两个并发选择请求含不同 data 字串 A/B；返回应分别携带原值，包括特殊字符原样不变。不含 data 的请求不伪造一个，交换 A/B 预检失败。</p>
+<p>Mock concurrent selections with distinct data strings A/B. Each response echoes its original value unchanged, including special characters. No value is invented when absent; a swapped-correlator test must fail preflight.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti-dl/v2p0/">1EdTech LTI Deep Linking 2.0：data setting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

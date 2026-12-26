@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_EndPoint 对单分件 MultiLineString 仍返回 NULL | A multipart wrapper is not a LineString | AI知道</title><meta name="description" content="Issue #2867 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_EndPoint 对单分件 MultiLineString 仍返回 NULL | A multipart wrapper is not a LineString"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2867.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_EndPoint 对单分件 MultiLineString 仍返回 NULL | A multipart wrapper is not a LineString</h1><p class="meta">Issue #2867 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2867">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2867">
+<!-- AIK-DOC:GEO-PGIS-017 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>线表只含一个分件也无法读终点，旧版本同样查询曾成功。</p>
+<p>A one-part MultiLineString has no ST_EndPoint result even though older code appeared to work.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 官方 API，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x official API, offline synthetic geometries and a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>自 2.0 起，单分件 MultiLineString 仍是 multi，ST_EndPoint 对其为 NULL。按业务将单分件解包或拆分每个 LineString，保留各分件顺序；不要把所有 multi 当作一条连续线。</p>
+<p>Since 2.0, one-part MultiLineString still returns null from ST_EndPoint. Unwrap only if the one-part contract holds or inspect each dumped line separately; do not assume multi-lines are continuous.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>对 LINESTRING(0 0,1 1) 和其 MultiLineString 包装进行对比；前者终点为 (1 1)，后者为 NULL，取出唯一分件后相同。</p>
+<p>Compare a simple line and its one-part multi wrapper: endpoint (1 1) versus null; extracting the sole component restores the expected result.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_EndPoint.html">ST_EndPoint</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

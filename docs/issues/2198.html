@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 UI and BigQuery aggregates need aligned property, stream, date and metric definition / 导出对账先统一口径 | AI知道</title><meta name="description" content="Issue #2198 · AI电商与营销 · 电商数据仓库 · 有文档依据，本站未实测 · GA4 UI and BigQuery aggregates need aligned property, stream, date and metric definition / 导出对账先统一口径"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2198.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 UI and BigQuery aggregates need aligned property, stream, date and metric definition / 导出对账先统一口径</h1><p class="meta">Issue #2198 · AI电商与营销 · 电商数据仓库</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2198">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2198">
+<!-- AIK-DOC:ECOM-GA4-023 -->
+<p>AI电商与营销 · 电商数据仓库 / Ecommerce data warehouse</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>仓库汇总和 GA4 仪表板不一致，被直接认定采集漏数；实际上来源项目和日期范围未核实。</p>
+<p>Warehouse and GA4 dashboard totals disagree, prompting a lost-data alarm although source project and reporting date range were not checked.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 BigQuery Export；离线虚构电商事件行，不读取个人数据或真实交易。</p>
+<p>GA4 BigQuery Export; offline mock ecommerce event rows, no personal data or live transactions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先核验授权的 Analytics 属性与导出 BigQuery 项目/数据集是否一致，报告日期时区、过滤及指标定义是否一致，记录报表与导出可用信息不同造成的合理差别。不要直接更改生产属性配置或为了对账还原个人、阈值隐私数据；仅使用可比较的同口径聚合。</p>
+<p>Verify that the authorized Analytics property is linked to the expected BigQuery project/dataset; align report dates/timezone, filters and metric definitions. Document expected reporting/export representation differences. Do not change production settings or reconstruct individuals or threshold-protected data just to reconcile totals.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线模拟报表按 UTC+8 日界线 3 个事件，仓库 UTC 日界线仅 2 个；统一日范围后虚构日总量对上 3。若源标识不同则拒绝直接比。</p>
+<p>Mock a report containing three events under UTC+8 and two under a UTC boundary. Matching date boundaries produces three; if source identifiers differ, reject comparison.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/13578783?hl=en">Compare Analytics and BigQuery</a></li>
+<li><a href="https://support.google.com/analytics/answer/7029846?hl=en">BigQuery export schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

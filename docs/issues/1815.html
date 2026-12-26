@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas SIS 只导增量，却把历史选课当缺失：别误用 batch_mode | Do not pass a Canvas SIS delta as a batch snapshot | AI知道</title><meta name="description" content="Issue #1815 · AI教育 · 教学系统接口 · 有文档依据，本站未实测 · Canvas SIS 只导增量，却把历史选课当缺失：别误用 batch_mode | Do not pass a Canvas SIS delta as a batch snapshot"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1815.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas SIS 只导增量，却把历史选课当缺失：别误用 batch_mode | Do not pass a Canvas SIS delta as a batch snapshot</h1><p class="meta">Issue #1815 · AI教育 · 教学系统接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1815">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1815">
+<!-- AIK-DOC:EDU-CANVAS-SIS-DELTA-NOT-BATCH-SNAPSHOT -->
+<p>AI教育 · 教学系统接口</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>增量来源只输出本周变化。若把一条变化当成完整 <code>batch_mode</code> 批次，未在文件出现的旧 SIS 记录可能被当作删除对象。</p>
+<p>An incremental SIS export includes only this week's changes. Treating one changed row as a complete Canvas <code>batch_mode</code> import can put prior SIS rows missing from the file at risk of deletion.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS 官方 SIS Imports 接口，已有此前由 SIS 导入的选课。此条只在合成沙盒校验导入计划。</p>
+<p>Canvas LMS SIS Imports API with previously SIS-imported enrollments. Check proposed imports only with synthetic records in a sandbox.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先区分变更文件与范围完整的快照。普通逐条增量不要开启 <code>batch_mode</code>；只在学期等范围明确、快照已对账的批处理才考虑该选项。导入前核查计划影响的行数、范围和缺失 ID；大幅变化看成阻断信号，而不是靠成功响应证明安全。</p>
+<p>Separate a delta from a scope-complete snapshot. Do not enable <code>batch_mode</code> on an ordinary row-level delta. Consider it only for a reconciled snapshot with an explicit scope such as a term. Before import, inspect expected affected rows, scope and missing IDs; treat a large unexpected change as a blocker rather than trusting a successful response.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用内存或沙盒准备此前已导入 A/B 两笔测试选课，本次仅含 A 的字段更新。以只读计划确认普通增量模式不删除 B；把同一输入标成完整快照，应因 B 缺失触发预检阻断，不在正式环境跑删除对照。</p>
+<p>Prepare two previously imported synthetic enrollments, A and B, and a delta that changes A only. A read-only plan should show that normal delta mode leaves B alone. Labelling that same input a full snapshot should fail preflight because B is missing. Do not run a deletion control in production.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/resources/sis_imports">Canvas REST API：SIS Imports、batch_mode/term scope</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

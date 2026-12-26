@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 外部评分过程退出0，却没有 results.json | A grader must produce the documented result artifact | AI知道</title><meta name="description" content="Issue #1960 · AI教育 · 自动评分容器交付 · 有文档依据，本站未实测 · PrairieLearn 外部评分过程退出0，却没有 results.json | A grader must produce the documented result artifact"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1960.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 外部评分过程退出0，却没有 results.json | A grader must produce the documented result artifact</h1><p class="meta">Issue #1960 · AI教育 · 自动评分容器交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1960">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1960">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-EXTERNAL-GRADER-RESULT-PATH -->
+<p>AI教育 · 自动评分容器交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师自编测试评分容器正常退出并在日志打印结果，系统却没有可识别评分，因预定结果文件未生成。</p>
+<p>An author-owned grading container exits normally and prints a result to logs, but the platform cannot record the score because its expected artifact was not created.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn external grading，自编合成练习/评分器，无真实提交或其他用户数据。</p>
+<p>PrairieLearn external grading for instructor-authored synthetic exercises, not actual learner submissions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>进程退出码和平台评分产物两件事。按官方契约在 <code>/grade/results/results.json</code> 写符合格式的结果并确认可读；缺文件或非法 schema 标评分失败，而不是根据 stdout 拼出未经验证的分数。</p>
+<p>Process exit and grading-result delivery are separate. Write the documented results JSON at the required path and validate its schema/readability. Treat a missing or invalid artifact as a grading failure rather than inferring marks from stdout.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟两个无害 grader：一个打印 successful 但不写文件，另一个写合法合成结果。前者验收失败，后者仅在解析结果与输入匹配后通过。</p>
+<p>Mock two harmless graders, one printing success without a result file and the other producing valid synthetic results. The first fails acceptance; the second is accepted only after matching its parsed result against the fixture.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/externalGrading/">PrairieLearn：External grading, result file contract</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

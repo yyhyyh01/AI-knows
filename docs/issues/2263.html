@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google sale dates belong to the active Offer or PriceSpecification node / 优惠期日期填错JSON-LD层级 | AI知道</title><meta name="description" content="Issue #2263 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google sale dates belong to the active Offer or PriceSpecification node / 优惠期日期填错JSON-LD层级"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2263.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google sale dates belong to the active Offer or PriceSpecification node / 优惠期日期填错JSON-LD层级</h1><p class="meta">Issue #2263 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2263">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2263">
+<!-- AIK-DOC:ECOM-STRUCT-013 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>现价放在 UnitPriceSpecification 内，优惠结束却写到该节点的 priceValidUntil，价格有效期解析错误。</p>
+<p>A current price is in a UnitPriceSpecification, but its expiry is incorrectly placed there as priceValidUntil.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>现价在 Offer 的 price 时，优惠开始/结束可在 Offer 上用 validFrom 和 validThrough 或 priceValidUntil；现价嵌在 PriceSpecification 时有效期放对应 node，结束用 validThrough，priceValidUntil 不适用于该类型。日期用明确时区，并与实际且公开促销期一致。</p>
+<p>When the active price is on Offer.price, sale timing belongs there via validFrom and validThrough or priceValidUntil. If price is nested in PriceSpecification, date bounds belong to that node using validFrom and validThrough; priceValidUntil is not applicable there. Use explicit timezone and actual advertised sale dates.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 UnitPriceSpecification price=8 的起止日期，检查使用 validThrough；使用 priceValidUntil 的合成规格节点触发类型/字段错误。</p>
+<p>Mock a UnitPriceSpecification with price 8 and dates; require validThrough. Flag priceValidUntil on that node.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing">Sale duration placement</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

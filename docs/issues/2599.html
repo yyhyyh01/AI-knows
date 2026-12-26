@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inkscape 出图白边被自动裁掉：page 与 drawing 导出范围 / Page area versus artwork bounds | AI知道</title><meta name="description" content="Issue #2599 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · Inkscape 出图白边被自动裁掉：page 与 drawing 导出范围 / Page area versus artwork bounds"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2599.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Inkscape 出图白边被自动裁掉：page 与 drawing 导出范围 / Page area versus artwork bounds</h1><p class="meta">Issue #2599 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2599">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2599">
+<!-- AIK-DOC:AEC-SVG-024 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展板要求原画板留白，批处理输出却裁到全部图形外接框。</p>
+<p>A batch export crops away the designed board margins.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Inkscape 1.x；以所装版本帮助为准；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>Inkscape 1.x; check installed CLI or UI; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>明确输出固定page还是drawing范围；选择对应导出参数，与输入画板尺寸核对，不把画板与可见内容外接框混为一谈。</p>
+<p>Choose page area for intended margins or drawing bounds for tightly cropped artwork, and verify resulting dimensions.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>画板200×100，居中50×20矩形，比较page与drawing导出尺寸/透明或白背景边距；预期范围不同。</p>
+<p>Export a 50 by 20 rectangle on a 200 by 100 page using both area choices and compare output margins.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://inkscape.org/doc/inkscape-man.html">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

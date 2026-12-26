@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JupyterHub 无人用的教学服务器总不空闲：健康检查 GET 可能计入活动 | Exclude health probes from Jupyter activity tracking | AI知道</title><meta name="description" content="Issue #1865 · AI教育 · 课堂资源回收 · 有文档依据，本站未实测 · JupyterHub 无人用的教学服务器总不空闲：健康检查 GET 可能计入活动 | Exclude health probes from Jupyter activity tracking"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1865.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>JupyterHub 无人用的教学服务器总不空闲：健康检查 GET 可能计入活动 | Exclude health probes from Jupyter activity tracking</h1><p class="meta">Issue #1865 · AI教育 · 课堂资源回收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1865">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1865">
+<!-- AIK-DOC:EDU-JUPYTERHUB-POLL-TRACK-ACTIVITY-IDLE -->
+<p>AI教育 · 课堂资源回收</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>实验课结束后学生没有操作，但自动监控仍频繁轮询，服务器的 last activity 会被更新，资源回收策略迟迟不触发。</p>
+<p>After a lab, learners stop interacting but automated health polling continues, updating last activity and preventing the intended idle policy from taking effect.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>JupyterHub 管理的 Jupyter Server，课程管理员负责空闲策略和探针；其他真实内核/终端活动仍应被计入。</p>
+<p>A Jupyter Server managed by JupyterHub with administrator-owned monitoring and idle policy; genuine kernel and terminal activity remains relevant.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>仅对维护者批准的无交互健康读取，按文档用 <code>no_track_activity=1</code> 防止自动探针刷新 activity。不要对学生正常学习请求全局应用，也不要据此贸然停止用户仍在计算的服务。独立检查内核活跃及资源回收规则。</p>
+<p>For approved noninteractive health reads only, use the documented no-track-activity query parameter so probes do not refresh activity. Do not apply it globally to genuine learner work or use it to stop a server that is still computing. Consider kernel activity and the approved idle policy separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在空闲沙盒服务模拟普通 GET 与不计活动的健康 GET，核对普通请求刷新活动、后者不刷新；再给真实交互事件作控制，确认它仍更新活动。不要停止生产学生会话。</p>
+<p>In a disposable idle sandbox, compare a normal GET and a non-tracking health GET. The genuine request refreshes activity and the probe does not. Use a real test interaction as a positive control; never stop a live learner's session.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://jupyterhub.readthedocs.io/en/stable/explanation/idle.html">JupyterHub：JupyterHub and idleness</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

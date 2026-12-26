@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud v2 查旧培训记录却总拿到最新课程/实例 | Specify the intended historical instance | AI知道</title><meta name="description" content="Issue #2089 · AI教育 · 培训历史实例 · 有文档依据，本站未实测 · SCORM Cloud v2 查旧培训记录却总拿到最新课程/实例 | Specify the intended historical instance"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2089.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud v2 查旧培训记录却总拿到最新课程/实例 | Specify the intended historical instance</h1><p class="meta">Issue #2089 · AI教育 · 培训历史实例</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2089">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2089">
+<!-- AIK-DOC:EDU-SCORMCLOUD-GET-LATEST-INSTANCE-NOT-HISTORICAL -->
+<p>AI教育 · 培训历史实例</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报表按 registration ID 获取资料，课程有新版本/实例后历史报表取到了当前数据。</p>
+<p>A historical report reads by ID alone and unexpectedly gets the latest registration instance or course version.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SCORM Cloud v2 接口语义，纯本地 mock；不创建真实注册、调用付费 API 或使用真实学习者资料。</p>
+<p>SCORM Cloud v2 documented behavior, local mocks only; no live registration, paid call or real learner data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>v2 不指定实例或版本通常返回最近的。保存需要的版本/实例标识并调用版本/实例明确的读取接口，核时间与内容版本。</p>
+<p>Store exact version/instance identifiers for historical reporting and use explicitly scoped reads rather than the latest-default form.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 课程版本0及1，注册实例各有不同虚拟进度。按 ID-only 得最新，显式旧实例能得到历史，报表标签分开。</p>
+<p>Mock two versions and distinct instance progress. Compare default latest results with the explicitly selected historical record.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/reference/migration_guide/">SCORM Cloud v2 Migration Guide</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

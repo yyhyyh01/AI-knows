@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WFS GeoJSON id_policy 可能省略顶层 id：属性主键不能被静默替代 / Account for optional feature IDs | AI知道</title><meta name="description" content="Issue #2995 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · WFS GeoJSON id_policy 可能省略顶层 id：属性主键不能被静默替代 / Account for optional feature IDs"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2995.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>WFS GeoJSON id_policy 可能省略顶层 id：属性主键不能被静默替代 / Account for optional feature IDs</h1><p class="meta">Issue #2995 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2995">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2995">
+<!-- AIK-DOC:GEO-OGC-020 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一份数据的两种 JSON 输出有的带 id、有的不带，缓存按 id 一律合并使多条记录相互覆盖。</p>
+<p>Two JSON encodings of the same data differ in ID presence; a cache keyed unconditionally by ID overwrites missing-ID rows.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GeoServer JSON 输出策略可控制要素 ID 的产生或省略。保存 ID 存在状态；只有确认约定了稳定主键才用它去重，否则标记不可安全对齐。</p>
+<p>GeoServer JSON output policy can generate or omit feature IDs. Preserve ID presence; deduplicate by an agreed stable key only, otherwise mark records as not safely matchable.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>制作两个无 id、值不同的合成记录和一个带 id 的记录，保证缺 id 的记录不被合并成同一项。</p>
+<p>Use two distinct synthetic records with no ID and another with ID; do not merge the absent-ID records.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.geoserver.org/stable/en/user/services/wfs/outputformats/">GeoServer official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

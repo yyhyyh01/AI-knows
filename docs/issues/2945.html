@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDAL forward 合并多个头字段不同的 LAS 时会用默认值 | Conflicting forwarded values are not automatically reconciled | AI知道</title><meta name="description" content="Issue #2945 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · PDAL forward 合并多个头字段不同的 LAS 时会用默认值 | Conflicting forwarded values are not automatically reconciled"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2945.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PDAL forward 合并多个头字段不同的 LAS 时会用默认值 | Conflicting forwarded values are not automatically reconciled</h1><p class="meta">Issue #2945 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2945">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2945">
+<!-- AIK-DOC:GEO-LAS-020 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个合成输入的 software_id 头字段不同，输出不是任一输入的值。</p>
+<p>Two synthetic inputs carry different software_id fields and the output uses neither source value.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PDAL stable 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>PDAL stable official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>多个输入的待转发头字段值须一致，否则 PDAL 可忽略该字段并使用默认值。明确输出级元数据规则并单独保存源文件清单，不依赖任意一条头作为完整来源。</p>
+<p>Forwarded values must agree across inputs or PDAL may ignore them and write a default. Define output metadata and preserve per-source provenance instead of relying on a single header.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两合成文件 software_id=A、B，forward 后检查实际输出字段，并确认独立来源清单仍列出 A、B。</p>
+<p>Use synthetic headers with software_id A and B; inspect the forwarded output and retain a separate provenance list with both IDs.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://pdal.io/en/stable/stages/writers.las.html">PDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

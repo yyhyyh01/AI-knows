@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI 学习进度70%被写成 scaled=70：成绩归一值与活动进度是两类字段 | xAPI scaled score bounds are −1 to 1 | AI知道</title><meta name="description" content="Issue #1885 · AI教育 · 学习成绩数据 · 有文档依据，本站未实测 · xAPI 学习进度70%被写成 scaled=70：成绩归一值与活动进度是两类字段 | xAPI scaled score bounds are −1 to 1"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1885.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI 学习进度70%被写成 scaled=70：成绩归一值与活动进度是两类字段 | xAPI scaled score bounds are −1 to 1</h1><p class="meta">Issue #1885 · AI教育 · 学习成绩数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1885">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1885">
+<!-- AIK-DOC:EDU-XAPI-SCORE-SCALED-NOT-PROGRESS -->
+<p>AI教育 · 学习成绩数据</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入器看到原量表 70 或 70% 活动进度就统一写 <code>result.score.scaled=70</code>，校验拒绝，或报告将进度误认成真实评分。</p>
+<p>An importer writes <code>result.score.scaled=70</code> for either 70 raw points or 70% progress. Validation rejects it, or a report confuses progress with assessed performance.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Score object，源评分规则和量表明确；仅合成练习分值。</p>
+<p>xAPI 1.0.3 Score object, with a defined grading scale and synthetic exercise scores.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>scaled 是规定区间 [-1,1] 的量表变换值，raw 是原评分，min/max 按原尺度含义提供；归一公式由实际评分规则定义，不能无条件把所有百分数变成分数。未完成进度按课程协议的进度字段处理，不复用 Score 伪造考试成绩。</p>
+<p>Scaled is a normalized value with range −1 to 1; raw retains the original assessment scale, with bounds when applicable. Derive scaling from the intended grading rule, not every percentage encountered in input. Represent non-score progress separately according to the learning protocol.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>给虚构的线性 0–100 评分 70，期望 raw=70、scaled=0.7；scaled=70 应预检失败。再给一个仅有观看进度70%的无评分样本，不生成 assessment Score 对象。</p>
+<p>For a synthetic linear 0–100 grade of 70, expect raw 70 and scaled .7; scaled 70 fails validation. A viewing-progress-only fixture at 70% must not acquire a fabricated assessment score.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Data.md">ADL xAPI 1.0.3：Result and Score</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

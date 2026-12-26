@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI StatementResult.more 是相对地址，不是页码或新域名 | Resolve xAPI more against the authorized LRS origin | AI知道</title><meta name="description" content="Issue #1881 · AI教育 · 学习记录分页 · 有文档依据，本站未实测 · xAPI StatementResult.more 是相对地址，不是页码或新域名 | Resolve xAPI more against the authorized LRS origin"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1881.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI StatementResult.more 是相对地址，不是页码或新域名 | Resolve xAPI more against the authorized LRS origin</h1><p class="meta">Issue #1881 · AI教育 · 学习记录分页</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1881">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1881">
+<!-- AIK-DOC:EDU-XAPI-STATEMENTRESULT-MORE-RELATIVE -->
+<p>AI教育 · 学习记录分页</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>LRS 返回 statement 列表和 <code>more</code> 路径；导入器对其添加错 <code>/statements</code> 前缀或者将路径当完整外部地址，后续页失败。</p>
+<p>The LRS returns statements plus a <code>more</code> path. The importer prefixes a statements endpoint again or treats that path as a standalone external URL.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 StatementResult，授权 LRS 的分页结果。</p>
+<p>xAPI 1.0.3 StatementResult pages from an authorized LRS.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>more 字段是相对路径以及可选查询参数，应按原受信任 LRS 地址解析，不另拼页码或重复接口前缀；空串表示无后续。校验后续请求仍在已批准目标，不向其他主机转发凭据。错误页使本轮未完整。</p>
+<p>Resolve the documented relative path and query against the expected LRS origin, not by inventing page numbers or duplicating an endpoint prefix. Empty more means no continuation. Keep authenticated requests within the authorized origin and mark failed traversal incomplete.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 第一页 <code>more=/xapi/example-next?cursor=t</code>，预期只解析成已批准 LRS 该路径。第二页 more 为空结束；若异常值指向其他主机，预检拒绝，不发送凭据。</p>
+<p>Mock a first page carrying relative <code>/xapi/example-next?cursor=t</code>, resolving only to the approved LRS. Empty more on the next page stops. An unexpected different-host value fails validation without a credential-bearing request.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Data.md">ADL xAPI 1.0.3：StatementResult and more</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

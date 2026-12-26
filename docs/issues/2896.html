@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray 月均环境数据直接按月平均会忽略天数 | Weight seasonal means by represented month duration | AI知道</title><meta name="description" content="Issue #2896 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · xarray 月均环境数据直接按月平均会忽略天数 | Weight seasonal means by represented month duration"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2896.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>xarray 月均环境数据直接按月平均会忽略天数 | Weight seasonal means by represented month duration</h1><p class="meta">Issue #2896 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2896">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2896">
+<!-- AIK-DOC:GEO-XRIO-021 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚构季节包含长短不同月份，每月均值直接求平均与按天等权结果不同。</p>
+<p>An unweighted mean of fictional monthly means disagrees with a daily-weighted seasonal result.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xarray 官方季节月均示例；虚构常量。</p>
+<p>xarray official monthly-mean example; synthetic constants.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>如果每月至少代表完整月的平均值，季节日均应按所属日历每月天数加权。先确认月均语义和日期覆盖，缺失样本策略另行定义，不把累计量当均值。</p>
+<p>For complete monthly means, a seasonal daily mean should weight by month length under the source calendar. Verify coverage and variable semantics; accumulated totals and partial months require different handling.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 31天月均 0、28天月均 10，普通月均5，按日加权应为 280/59，核对日历天数。</p>
+<p>Use fictional complete months with 31 days at 0 and 28 days at 10; unweighted mean is 5 while day-weighted mean is 280/59.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/examples/monthly-means.html">xarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

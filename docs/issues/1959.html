@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 动态 pl-figure 文件没在磁盘：由 file() 返回数据 | Route generated figures through the dynamic file hook | AI知道</title><meta name="description" content="Issue #1959 · AI教育 · 随机题图资产 · 有文档依据，本站未实测 · PrairieLearn 动态 pl-figure 文件没在磁盘：由 file() 返回数据 | Route generated figures through the dynamic file hook"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1959.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 动态 pl-figure 文件没在磁盘：由 file() 返回数据 | Route generated figures through the dynamic file hook</h1><p class="meta">Issue #1959 · AI教育 · 随机题图资产</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1959">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1959">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-DYNAMIC-FILE-HOOK-NOT-DISK-ASSET -->
+<p>AI教育 · 随机题图资产</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自编题目配置动态绘图，查找 question 目录里的 fig.png 找不到，部署脚本误以为资源丢失。</p>
+<p>A generated teaching plot is configured dynamically. There is no physical fig.png under the question directory, so the bundler assumes an asset is missing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn question server.py file() 与 <code>pl-figure type="dynamic"</code>，原始合成图。</p>
+<p>PrairieLearn server.py file hook with a dynamic pl-figure, using original generated graphics.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方动态文件不一定写入磁盘，由 file() 根据当前变体与请求文件名返回数据。检查动态类型和路由、文件内容能读以及对应当前变体，而不是把动态名称添加成一个固定图像文件。资源仅使用无害自编数据。</p>
+<p>A documented dynamic file is produced by file() for the requested variant, not necessarily by writing it to disk. Check dynamic routing, returned bytes and variant-specific consistency rather than inserting a static placeholder.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成参数 A/B 两个变体生成自己的简单图，file() 返回对应图片字节并可读；目录无实体图不影响正常动态显示。错误文件名 fixture 应返回明确缺失而非错误图。</p>
+<p>Mock variants A/B generating different simple drawings. The hook returns the appropriate image bytes for each despite no physical file. An unknown filename should fail clearly rather than return unrelated content.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/question/server/">PrairieLearn：server.py, Generating dynamic files</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

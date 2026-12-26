@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy 自定义 VLR 写入超出 16 位 payload 限制 | Validate VLR payload size | AI知道</title><meta name="description" content="Issue #2938 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy 自定义 VLR 写入超出 16 位 payload 限制 | Validate VLR payload size"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2938.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy 自定义 VLR 写入超出 16 位 payload 限制 | Validate VLR payload size</h1><p class="meta">Issue #2938 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2938">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2938">
+<!-- AIK-DOC:GEO-LAS-013 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把较大的虚构 JSON 注释直接当普通 VLR，写入失败。</p>
+<p>A large fictional JSON annotation fails when stored in a standard VLR.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>laspy 2.5.0 official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>标准 VLR payload 长度字段为 uint16，最大65535字节。序列化前按字节长度检查；大元数据使用支持的扩展记录或独立清单，不可截断后称完整。</p>
+<p>The regular VLR has a uint16 payload length and cannot exceed 65535 bytes. Check byte length before serialization; use a supported extended record or separate manifest for larger metadata rather than silently truncating.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成注释字节数组长65535 与65536，前置检查应分别允许和拒绝普通 VLR；确保原注释未删改。</p>
+<p>Check fictional payloads of 65535 and 65536 bytes; accept the former and reject the latter for regular VLR storage.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/intro.html">laspy official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

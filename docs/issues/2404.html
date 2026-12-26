@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell edit_qto None purges quantity; IFC quantity cannot be null / 数量集不能像普通属性保留空数值 | AI知道</title><meta name="description" content="Issue #2404 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell edit_qto None purges quantity; IFC quantity cannot be null / 数量集不能像普通属性保留空数值"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2404.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell edit_qto None purges quantity; IFC quantity cannot be null / 数量集不能像普通属性保留空数值</h1><p class="meta">Issue #2404 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2404">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2404">
+<!-- AIK-DOC:AEC-IFC-004 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>数量集清单中某展品计数未知，开发者照 edit_pset 保留空节点，却发现 Qto 数量字段被移除。</p>
+<p>An exhibition item quantity is unknown; a developer expects edit_qto to retain a null value like edit_pset but it removes the quantity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档明确 edit_qto 对None总是删除，IFC 数量不能为None。未知量应在报告层明确未知或按模型协议处理，不造0；不要用普通属性的 should_purge 选项推断数量语义。</p>
+<p>edit_qto always purges quantities set to None; IFC does not permit null quantities. Represent unknown quantity explicitly in reporting or use the documented model convention rather than inventing zero. Do not generalize edit_pset's null behavior.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成Qto ExhibitCount=3，设None的候选模型期待不存在该量项；报告仍显示该量未知，不输出0。</p>
+<p>Mock Qto ExhibitCount=3. A None update removes that quantity; the report displays unknown, not zero.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/pset/index.html">edit_qto null handling</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

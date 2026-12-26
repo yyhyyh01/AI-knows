@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneRoster 多校任教的用户角色被覆盖：roles.csv 是多行关联 | One person may have roles in multiple organizations | AI知道</title><meta name="description" content="Issue #1986 · AI教育 · 教学角色互操作 · 有文档依据，本站未实测 · OneRoster 多校任教的用户角色被覆盖：roles.csv 是多行关联 | One person may have roles in multiple organizations"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1986.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>OneRoster 多校任教的用户角色被覆盖：roles.csv 是多行关联 | One person may have roles in multiple organizations</h1><p class="meta">Issue #1986 · AI教育 · 教学角色互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1986">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1986">
+<!-- AIK-DOC:EDU-ONEROSTER-USER-ROLE-MANY-ORG -->
+<p>AI教育 · 教学角色互操作</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>虚拟教员同时有机构 A/B 的合法角色，同步后只留下最后一行。</p>
+<p>A mock instructor with legitimate roles in two organizations retains only the last imported row.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OneRoster 1.2 roles.csv，两个虚拟机构。</p>
+<p>OneRoster 1.2 roles.csv with two mock organizations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按角色 sourcedId 或完整关联标识保存各行，而非以 userSourcedId 作唯一角色行键。primary 是机构内角色维度，不能推导跨机构访问权。</p>
+<p>Store each distinct role association rather than collapsing solely on user ID. Primary role is organization-specific and does not grant cross-organization access.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 U 在 A 有教师角色，在 B 有辅导员角色，导入后应保存两条独立关联，各自只用于该机构合法范围。</p>
+<p>Give mock U a teacher role at A and counselor role at B; retain two distinct scoped associations.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/oneroster/v1p2/bind/csv">1EdTech OneRoster CSV §3.18</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

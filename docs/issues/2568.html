@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCAD .NET 多行标签重复重排：MText.Contents 最后设置 / Set formatted MText contents after geometry and style | AI知道</title><meta name="description" content="Issue #2568 · AI建筑与设计 · CAD图纸自动化 · 有文档依据，本站未实测 · AutoCAD .NET 多行标签重复重排：MText.Contents 最后设置 / Set formatted MText contents after geometry and style"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2568.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>AutoCAD .NET 多行标签重复重排：MText.Contents 最后设置 / Set formatted MText contents after geometry and style</h1><p class="meta">Issue #2568 · AI建筑与设计 · CAD图纸自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2568">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2568">
+<!-- AIK-DOC:AEC-ACAD-018 -->
+<p>AI建筑与设计 · CAD图纸自动化 / CAD drawing automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>批量修改标签宽度、样式与内容后，反复重排变慢或样式难保持。</p>
+<p>A label generator repeatedly changes MText contents during other property changes, triggering unnecessary reformatting.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>AutoCAD Managed .NET API，参考2026及对应版本文档；空白合成展示图纸，非施工或安全判断。</p>
+<p>AutoCAD managed .NET API, check documented SDK release; disposable visual-design fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先确定宽度、方向、文字样式等属性，按文档建议将Contents写入安排在关闭前最后步骤。读回文本和样式验证，不以原始字符串相等保证视觉一致。</p>
+<p>Set layout/style properties first and assign formatted contents last before closing; verify rendered layout and extracted text.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成多行标签对照不同设置顺序，检查最终宽度、文本和视图行折行；仅记录实测耗时，不预先声称提速比例。</p>
+<p>Generate sample multiline labels with alternative property orders; inspect width, content and line breaks and record actual timings if tested.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-ManagedRefGuide/files/OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_MText.html">Autodesk official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

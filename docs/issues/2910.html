@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 L2A 高太阳天顶角警告未被质检处理 | Retain product-level documented quality warnings | AI知道</title><meta name="description" content="Issue #2910 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 L2A 高太阳天顶角警告未被质检处理 | Retain product-level documented quality warnings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2910.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 L2A 高太阳天顶角警告未被质检处理 | Retain product-level documented quality warnings</h1><p class="meta">Issue #2910 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2910">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2910">
+<!-- AIK-DOC:GEO-EOQA-010 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成元数据里含超出产品定量分析推荐范围的太阳角警告，但质量报告仍无警示。</p>
+<p>A fixture contains a documented solar-angle caveat, but the QA report emits no warning.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方 SentiWiki 明确对超过其定量分析适用阈值的 L2A 产品提出限制。通过读取 granule 元数据及 GENERAL_QUALITY 警告保留适用性说明；不要仅依据图像可打开判定质量通过。</p>
+<p>The official product documentation limits quantitative use for L2A above its stated solar-angle threshold. Retain granule metadata and GENERAL_QUALITY warnings, and do not equate readability with analytical suitability.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>准备两条虚构质量记录，一条含 documented_sza_warning=true，另一 false；有警告的记录应标为待审而非无条件通过。</p>
+<p>Use two fictional records with documented_sza_warning true/false; the warned record should be marked for review, not unconditional pass.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

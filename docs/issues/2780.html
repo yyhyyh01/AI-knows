@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas sjoin_nearest 超过阈值后仍保留空行 | max_distance and the left join preserve unmatched features | AI知道</title><meta name="description" content="Issue #2780 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas sjoin_nearest 超过阈值后仍保留空行 | max_distance and the left join preserve unmatched features"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2780.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas sjoin_nearest 超过阈值后仍保留空行 | max_distance and the left join preserve unmatched features</h1><p class="meta">Issue #2780 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2780">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2780">
+<!-- AIK-DOC:GEO-GPD-005 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成图层设置搜索上限后，统计表的匹配计数仍等于输入行数。</p>
+<p>After setting a search cutoff for fictional geometries, a report still counts as many rows as input.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>max_distance 限制可接受的近邻，不决定连接保留哪侧键。how='left' 时未匹配左行仍可存在；按右侧稳定标识是否为空统计命中，不按总行数。</p>
+<p>max_distance limits candidate matches, while how controls row retention. With a left join, unmatched left rows can remain; count nonnull right identifiers rather than total records.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>同一合成平面中一个左点与唯一右点相隔 10 单位，上限 1。左连接保留一空匹配、inner 无匹配行。</p>
+<p>With two fictional planar points 10 units apart and a cutoff of 1, expect an unmatched left row and no inner-join result.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin_nearest.html">geopandas.sjoin_nearest</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

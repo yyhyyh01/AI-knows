@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SketchUp Ruby 加载 SKP 与导入非 SKP 混用：DefinitionList 接口不同 / Use load for SKP, import for supported interchange | AI知道</title><meta name="description" content="Issue #2519 · AI建筑与设计 · 建筑与室内模型工具 · 有文档依据，本站未实测 · SketchUp Ruby 加载 SKP 与导入非 SKP 混用：DefinitionList 接口不同 / Use load for SKP, import for supported interchange"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2519.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SketchUp Ruby 加载 SKP 与导入非 SKP 混用：DefinitionList 接口不同 / Use load for SKP, import for supported interchange</h1><p class="meta">Issue #2519 · AI建筑与设计 · 建筑与室内模型工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2519">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2519">
+<!-- AIK-DOC:AEC-SU-019 -->
+<p>AI建筑与设计 · 建筑与室内模型工具 / Architectural and interior modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>组件导入器把 SKP 和其他格式一律交给 definitions.import，SKP 导入失败。</p>
+<p>A component importer sends both SKP and interchange files to definitions.import and fails for SKP.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SketchUp Ruby API（相关方法最低文档版本 2021.1），仅合成装饰展示模型。</p>
+<p>SketchUp Ruby API (documented method version 2021.1 or later), synthetic visualization objects only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>原生 SKP 用 definitions.load；其他受支持的格式才用 import，按扩展、实际导入器支持和返回值处理，不声称任意文件都可导入。</p>
+<p>Route native SKP to load and supported non-SKP files to import with the proper options; report missing file or unsupported importer explicitly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>本地合成 SKP 组件和当前安装支持的非SKP小样分别走匹配接口；另用不存在的文件作为失败对照。</p>
+<p>Route a tiny native SKP and one supported synthetic interchange file through their documented methods; include a deliberately missing local path as a failure control.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ruby.sketchup.com/Sketchup/DefinitionList.html">SketchUp Ruby API official reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

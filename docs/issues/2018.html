@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Cartridge 已认证平台仍可能缺原生讨论功能 | Conformance exceptions must be surfaced | AI知道</title><meta name="description" content="Issue #2018 · AI教育 · 课程迁移兼容性 · 有文档依据，本站未实测 · Common Cartridge 已认证平台仍可能缺原生讨论功能 | Conformance exceptions must be surfaced"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2018.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Common Cartridge 已认证平台仍可能缺原生讨论功能 | Conformance exceptions must be surfaced</h1><p class="meta">Issue #2018 · AI教育 · 课程迁移兼容性</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2018">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2018">
+<!-- AIK-DOC:EDU-CC14-CONFORMANCE-EXCEPTIONS-UNSUPPORTED -->
+<p>AI教育 · 课程迁移兼容性</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程包合法，但接收平台不具备某些原生教学对象，导入器却显示全部成功。</p>
+<p>A conformant target lacks a native feature and an import silently omits it while claiming complete success.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>1EdTech Common Cartridge 1.4，授权纯合成课件。</p>
+<p>1EdTech Common Cartridge 1.4 with authorized synthetic courseware.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先查对应版本进口/出口及功能认证范围。规范允许部分功能例外；不支持时需明确提示。逐类型核导入报告，而非仅以扩展名、认证标识判成功。</p>
+<p>Inspect the exact certification/profile for supported capabilities. Optional exceptions may exist; unsupported items should be flagged instead of silently omitted.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用一个 mock 含普通网页与讨论对象的包，对不支持讨论的测试适配器预期显示明确的未支持项，并保留已导入的普通对象清单。</p>
+<p>Mock a cartridge containing HTML and a discussion. An adapter without discussion support should report the unsupported item and the imported web resource separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/cc/v1p4/impl/">1EdTech CC 1.4 Implementation Guide §2.3</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

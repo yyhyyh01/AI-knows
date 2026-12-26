@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit Transaction.Commit Pending is not successful completion / 事务等待用户处理不能继续下一次修改 | AI知道</title><meta name="description" content="Issue #2439 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit Transaction.Commit Pending is not successful completion / 事务等待用户处理不能继续下一次修改"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2439.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit Transaction.Commit Pending is not successful completion / 事务等待用户处理不能继续下一次修改</h1><p class="meta">Issue #2439 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2439">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2439">
+<!-- AIK-DOC:AEC-REVIT-014 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>Transaction.Commit 返回 Pending，插件马上记录已完成并开启下一事务，导致失败处理冲突。</p>
+<p>Commit returns Pending, but an add-in marks success and starts another transaction while failure handling is unresolved.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明 Pending 表示失败处理尚未结束，等待用户动作，在最终提交前不能对此文档进一步修改或开事务。保留等待状态、由合适工作流重新确认最终 TransactionStatus；不能吞掉失败提示强行继续。</p>
+<p>Pending means failure handling is unfinished and awaits the user; do not modify the document or start another transaction until finalized. Preserve pending state and verify final status via the appropriate workflow rather than suppressing failures.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 Pending→Committed 或 Pending→RolledBack；起初均不可启动下一改动，最终仅Committed支路标成功。</p>
+<p>Mock Pending→Committed and Pending→RolledBack. Neither proceeds while pending; only the committed branch counts as success.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/view/RVT/2026/ENU/?guid=32714010-7138-f64f-8fde-a310354448e3">Transaction.Commit status</a></li>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Basic_Interaction_with_Revit_Elements/Transactions/Revit_API_Revit_API_Developers_Guide_Basic_Interaction_with_Revit_Elements_Transactions_Transaction_Classes_html.html">Transaction classes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

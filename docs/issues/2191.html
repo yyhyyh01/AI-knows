@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 BigQuery event_date uses registered timezone while event_timestamp is UTC microseconds / 跨午夜商品报表错日 | AI知道</title><meta name="description" content="Issue #2191 · AI电商与营销 · 电商数据仓库 · 有文档依据，本站未实测 · GA4 BigQuery event_date uses registered timezone while event_timestamp is UTC microseconds / 跨午夜商品报表错日"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2191.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 BigQuery event_date uses registered timezone while event_timestamp is UTC microseconds / 跨午夜商品报表错日</h1><p class="meta">Issue #2191 · AI电商与营销 · 电商数据仓库</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2191">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2191">
+<!-- AIK-DOC:ECOM-GA4-016 -->
+<p>AI电商与营销 · 电商数据仓库 / Ecommerce data warehouse</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>数据仓库按 UTC 时间戳截取日期，凌晨附近的订单被归到与 GA4 属性报表不同的一天。</p>
+<p>A warehouse truncates UTC timestamps to dates, placing ecommerce orders near midnight in a different reporting day from the GA4 property.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 BigQuery Export；离线虚构电商事件行，不读取个人数据或真实交易。</p>
+<p>GA4 BigQuery Export; offline mock ecommerce event rows, no personal data or live transactions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>event_date 是注册时区的日志日期字符串；event_timestamp 是 Analytics 接收时间的 UTC 微秒整数，不能假设接收时间等于事件发生时间。对属性日汇总，优先使用 event_date 及报告时区并核对日期范围；时间戳须按微秒解析，不直接当毫秒。不要按事件时间戳唯一键去重。</p>
+<p>event_date is the logged date in the registered timezone; event_timestamp is the UTC receipt time in microseconds, not necessarily occurrence time or a unique identifier. For property-day aggregates use the documented date field and reporting timezone, decode microseconds correctly and reconcile date ranges.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造 UTC 23:30 对应 UTC+8 次日 07:30 的记录，event_date 给次日；日期汇总使用次日，同时保留原 UTC 微秒。</p>
+<p>Mock a record received at 23:30 UTC corresponding to 07:30 next day in UTC+8, with event_date on the next day. Day aggregation follows event_date, while UTC microseconds remain intact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/7029846?hl=en">BigQuery export dates/timestamps</a></li>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/ResponseMetaData">Response metadata timezone</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

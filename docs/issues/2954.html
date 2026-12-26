@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STAC Item 有 collection 字段却缺回链 | Collection membership needs both ID and relation link | AI知道</title><meta name="description" content="Issue #2954 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · STAC Item 有 collection 字段却缺回链 | Collection membership needs both ID and relation link"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2954.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>STAC Item 有 collection 字段却缺回链 | Collection membership needs both ID and relation link</h1><p class="meta">Issue #2954 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2954">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2954">
+<!-- AIK-DOC:GEO-CAT-004 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成 Item 填了 collection='sample'，目录浏览器却无法返回 Collection。</p>
+<p>A fictional item declares a collection ID but cannot navigate back to the collection definition.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STAC 1.1.0 规范 / specification；仅离线人工目录与数据，不读取真实位置或受保护资源。</p>
+<p>STAC 1.1.0 规范 / specification; offline artificial catalog and data only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Item 作为 Collection 成员必须同时填顶层 collection ID 和 rel='collection' 链接。若不属于 Collection，两者均不得误加；校验目标 ID 与相对链接对应。</p>
+<p>Collection membership requires both the top-level collection identifier and a collection relation link. Omit both for nonmembers and verify the referenced target identity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个合成 JSON 仅属性相同，第一份缺 rel collection，第二份链接到本地对应 collection 文件；后者应满足成员关系。</p>
+<p>Create two fixtures differing by the collection relation link; the complete local linkage should satisfy membership rules.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/radiantearth/stac-spec/blob/v1.1.0/item-spec/item-spec.md">STAC 1.1.0 规范 / specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGC API Features numberMatched 缺失不是零匹配 / Missing count means unknown, not zero | AI知道</title><meta name="description" content="Issue #2997 · AI地理与资源工程 · OGC 服务协议与数据格式互操作 · 有文档依据，本站未实测 · OGC API Features numberMatched 缺失不是零匹配 / Missing count means unknown, not zero"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2997.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>OGC API Features numberMatched 缺失不是零匹配 / Missing count means unknown, not zero</h1><p class="meta">Issue #2997 · AI地理与资源工程 · OGC 服务协议与数据格式互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2997">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2997">
+<!-- AIK-DOC:GEO-OGC-022 -->
+<p>AI地理与资源工程 · OGC 服务协议与数据格式互操作 / OGC service and format interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入器把省略的 numberMatched 转成 0，页面显示无匹配，但响应里实际还有记录。</p>
+<p>An importer converts absent numberMatched to zero and shows no matches despite returned records.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoServer/OGC 官方规范，本地人工响应或授权本地模拟服务，不调用第三方服务。</p>
+<p>GeoServer/OGC official documentation; offline artificial responses or an authorized local mock only, no third-party service calls.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Core 的 numberMatched 可不提供。记录 unknown 与确定为零的区别，不用缺省值覆盖已有记录或将未知标记成完整统计。</p>
+<p>Core permits numberMatched to be absent. Distinguish an unknown count from explicitly zero; do not discard existing records or claim completeness on missing metadata.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>人工 FeatureCollection A 含两条记录并省略 numberMatched，B 无记录且显式为 0；A 显示总数未知，B 显示零。</p>
+<p>Synthetic FeatureCollection A returns two rows without numberMatched; B is empty with explicit zero. A reports unknown total and B reports zero.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ogc.org/is/17-069r4/17-069r4.html">OGC API Features Part 1 Core</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

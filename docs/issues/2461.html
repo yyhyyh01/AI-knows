@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf bbox cache with virtual entities can hold extra memory without hits / 单次边界计算滥用cache | AI知道</title><meta name="description" content="Issue #2461 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf bbox cache with virtual entities can hold extra memory without hits / 单次边界计算滥用cache"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2461.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf bbox cache with virtual entities can hold extra memory without hits / 单次边界计算滥用cache</h1><p class="meta">Issue #2461 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2461">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2461">
+<!-- AIK-DOC:AEC-DXF-011 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>单次装饰图边界遍历启用持久 Cache，虚拟图元被缓存引用，内存增加却无命中。</p>
+<p>A one-off drawing-bounds job keeps a persistent Cache and virtual entities, increasing memory with no hits.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明单次不重复使用实体的边界计算通常不值得使用Cache；对重叠查询才可能获益。限制cache作用域，评估实际命中与内存，在单次计算中避免无益持久引用。不要宣称未测速度改善。</p>
+<p>The bbox guide notes cache is not useful for a one-off computation without repeated entities, though overlapping queries can benefit. Bound cache lifetime and measure hits/memory; do not retain virtual entities unnecessarily or claim unmeasured gains.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟一次仅访问100不同实体，选择无长期cache计划；重复重叠查询夹具记录命中率和正确输出，性能需真正测。</p>
+<p>Mock one pass over 100 distinct entities without persistent cache. For repeated overlap fixtures track hits and correct bounds, measuring real performance separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/bbox.html">Caching considerations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf virtual_entities have no handle or registered layout / 虚拟图元不能按handle当原始DXF记录 | AI知道</title><meta name="description" content="Issue #2453 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf virtual_entities have no handle or registered layout / 虚拟图元不能按handle当原始DXF记录"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2453.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf virtual_entities have no handle or registered layout / 虚拟图元不能按handle当原始DXF记录</h1><p class="meta">Issue #2453 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2453">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2453">
+<!-- AIK-DOC:AEC-DXF-003 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>从装饰块展开虚拟实体后代码按 dxf.handle 查询 EntityDB，返回空并把所有项误判重复。</p>
+<p>After virtual expansion of a decorative block, code uses each handle to look up EntityDB, gets no handles and misclassifies items as duplicates.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>虚拟实体不写入 entity database、无真实handle也未分配layout。用于预览的身份需追溯来源块引用和虚拟项顺序，不把None作唯一键。若确需写入实体需用支持的layout/实体创建机制，并先在版权授权的合成副本检查资源。</p>
+<p>Virtual entities are not in the entity database, have no real handle and no layout assignment. Preview identity should retain source INSERT and virtual item context; never use null handles as unique keys. Materialization, when needed and authorized, requires supported layout/entity creation and resource validation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成一个INSERT展开3个虚拟线条，handles均None但预览保留3条；原始实体统计仍1个INSERT。</p>
+<p>Mock one INSERT expanding to three lines with null handles. Keep all three preview entities without changing original INSERT count.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/blocks/insert.html">Insert virtual entity contract</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

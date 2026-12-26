@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Section Rendering DOM queries need section scoping / 商品快速预览选择器误改另一个商品 | AI知道</title><meta name="description" content="Issue #2383 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify Section Rendering DOM queries need section scoping / 商品快速预览选择器误改另一个商品"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2383.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify Section Rendering DOM queries need section scoping / 商品快速预览选择器误改另一个商品</h1><p class="meta">Issue #2383 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2383">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2383">
+<!-- AIK-DOC:ECOM-THEME-008 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同页有主商品与快速预览商品，document.querySelector 命中第一项，给错误商品更新规格。</p>
+<p>The main product and a quick-view product share one page; a document-wide query picks the first section and updates the wrong item.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>主题动态渲染指南要求查询范围限定当前 section 容器。以发起事件关联的真实 section ID 定位输入和目标片段，不使用不带作用域的全局第一匹配，也避免包含搜索、订阅或其他表单输入。</p>
+<p>Scope DOM queries to the current section container. Resolve option inputs and replacement target from the initiating section identity, not the first document-wide match; exclude unrelated search/newsletter/quantity controls.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两个section各有选项，选B只更新B的ID/HTML，A不动，外部搜索框不参与参数。</p>
+<p>Mock sections A/B each with options; selection in B changes B only, leaving A and unrelated search fields intact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/storefronts/themes/best-practices/performance/use-section-rendering-api">Section-scoped rendering</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

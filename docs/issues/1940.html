@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPUB 辅助页被插进默认阅读流程：区分 spine linear 属性 | Linear and auxiliary spine items have different roles | AI知道</title><meta name="description" content="Issue #1940 · AI教育 · 电子教材阅读顺序 · 有文档依据，本站未实测 · EPUB 辅助页被插进默认阅读流程：区分 spine linear 属性 | Linear and auxiliary spine items have different roles"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1940.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>EPUB 辅助页被插进默认阅读流程：区分 spine linear 属性 | Linear and auxiliary spine items have different roles</h1><p class="meta">Issue #1940 · AI教育 · 电子教材阅读顺序</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1940">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1940">
+<!-- AIK-DOC:EDU-EPUB33-SPINE-LINEAR-NO-AUXILIARY -->
+<p>AI教育 · 电子教材阅读顺序</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>书的包内包含章节、参考说明和图表替代阅读页。导出器按 manifest 文件顺序列出全部内容，导致辅助页挤在连续章节中。</p>
+<p>A package contains chapters and auxiliary descriptions. An exporter uses manifest file order for the primary reader sequence, inserting auxiliary content into normal reading flow.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>EPUB 3.3 package spine 与 manifest，使用自编内容资源。</p>
+<p>EPUB 3.3 package spine and manifest using original synthetic resources.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>主阅读顺序由 spine 设定，linear 属性区分连续阅读内容和辅助内容。按规范和阅读器实际行为提供主章节导航，同时保持辅助页面可以通过适当方式访问；不把 linear=no 的内容等同于删除或禁止访问。</p>
+<p>The spine provides the reading sequence and its linear attribute distinguishes primary from auxiliary content. Preserve main chapter navigation and access to auxiliary resources as appropriate. Nonlinear does not mean deleted or prohibited.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 spine 含 Chapter-A linear=yes、辅助说明 linear=no、Chapter-B linear=yes。主阅读计划识别 A/B 两章，同时保留说明可通过其引用访问；测试实际阅读器实现差异。</p>
+<p>Mock spine entries for primary A, nonlinear note, and primary B. The main sequence recognizes A/B and retains access to the note through its reference. Verify the target reader's behavior.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/epub-33/">W3C EPUB 3.3：Spine and linear attribute</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

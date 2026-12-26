@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PostGIS ST_AsBinary 导出再读回 SRID 元数据丢失 | Standard WKB does not include SRID | AI知道</title><meta name="description" content="Issue #2851 · AI地理与资源工程 · PostGIS 空间数据库数据互操作 · 有文档依据，本站未实测 · PostGIS ST_AsBinary 导出再读回 SRID 元数据丢失 | Standard WKB does not include SRID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2851.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>PostGIS ST_AsBinary 导出再读回 SRID 元数据丢失 | Standard WKB does not include SRID</h1><p class="meta">Issue #2851 · AI地理与资源工程 · PostGIS 空间数据库数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2851">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2851">
+<!-- AIK-DOC:GEO-PGIS-001 -->
+<p>AI地理与资源工程 · PostGIS 空间数据库数据互操作 / PostGIS spatial data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>临时几何列导出 WKB，再导入另一测试表后 SRID 为 0 或与源不一致。</p>
+<p>WKB exported from a temporary geometry column returns with SRID 0 or a mismatched SRID when imported into a test table.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PostGIS 3.x 文档，离线合成几何与临时数据库。</p>
+<p>PostGIS 3.x documentation, offline synthetic geometries in a disposable database.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>标准 WKB 包含几何数值但不包含 SRID。使用支持 PostGIS EWKB 的配套读取端，或独立传输并核验明确的 SRID 元数据；不能根据几何数值猜一个 CRS。</p>
+<p>Standard WKB includes geometry coordinates but omits SRID. Use a reader that understands PostGIS EWKB or transfer verified SRID metadata separately; never infer a CRS from coordinate magnitudes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>建立 SRID 4326 的 POINT(1 2) 合成几何，对比不传 SRID 参数的 ST_GeomFromWKB(ST_AsBinary(g)) 与 ST_GeomFromEWKB(ST_AsEWKB(g))；第二种应保留 4326，坐标数值相同。</p>
+<p>Use a synthetic POINT(1 2) tagged 4326 and compare ST_GeomFromWKB(ST_AsBinary(g)) without SRID argument to the EWKB round trip; EWKB should preserve 4326 and the coordinates.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://postgis.net/docs/ST_AsBinary.html">ST_AsBinary</a></li>
+<li><a href="https://postgis.net/docs/ST_AsEWKB.html">ST_AsEWKB</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

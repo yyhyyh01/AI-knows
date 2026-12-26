@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell shared Pset edited for one occurrence affects other assigned objects / 多家具共用属性集修改串联 | AI知道</title><meta name="description" content="Issue #2405 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell shared Pset edited for one occurrence affects other assigned objects / 多家具共用属性集修改串联"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2405.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell shared Pset edited for one occurrence affects other assigned objects / 多家具共用属性集修改串联</h1><p class="meta">Issue #2405 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2405">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2405">
+<!-- AIK-DOC:AEC-IFC-005 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个展柜实例共用同一个 Pset，编辑其中一个标签后另一个也变。</p>
+<p>Two display cabinets share a Pset; editing a label for one changes the other as well.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>assign_pset 可把同一属性集分配给多个实体。要独立编辑前用 get_elements_by_pset 对共享范围做核查，根据目标使用 unshare_pset 为特定实例创建副本，随后只在该副本更新。整个操作先在合成模型和变更差异验证。</p>
+<p>assign_pset permits one Pset to be shared. Inspect users with get_elements_by_pset and, when editing one occurrence independently, use unshare_pset to copy its Pset before changing only that copy. Verify on a synthetic model and review the diff.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成家具A/B共用Pset Tag='old'，unshare A后只改A='new'，B应继续old，两Pset身份区分。</p>
+<p>Mock A/B sharing Tag='old'. After unshare A, only A becomes new, B remains old and set identities differ.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/pset/index.html">Shared property sets</a></li>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/api/pset/unshare_pset/index.html">unshare_pset</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

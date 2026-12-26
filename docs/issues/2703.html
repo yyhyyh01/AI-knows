@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 稀疏TIFF在第三方打开报损坏：SPARSE_OK兼容限制 / Implicit TIFF tiles are not universally supported | AI知道</title><meta name="description" content="Issue #2703 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL 稀疏TIFF在第三方打开报损坏：SPARSE_OK兼容限制 / Implicit TIFF tiles are not universally supported"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2703.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL 稀疏TIFF在第三方打开报损坏：SPARSE_OK兼容限制 / Implicit TIFF tiles are not universally supported</h1><p class="meta">Issue #2703 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2703">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2703">
+<!-- AIK-DOC:GEO-GDALR-003 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>环境图有大片零值块，在GDAL打开正常，接收软件却判无效文件。</p>
+<p>A mostly empty raster opens in GDAL but a different TIFF decoder rejects implicit tiles.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SPARSE_OK可省略全零或NoData块的物理数据，第三方不一定支持此形式。需要广泛交换时关闭此稀疏扩展，核对独立解码器和数据；文件系统稀疏机制另论。</p>
+<p>Disable optional TIFF implicit-tile encoding for broad interchange and verify receiver support rather than assuming every TIFF decoder understands it.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成256×256全零与一个有效块，分别写SPARSE_OK版本，比较GDAL读值和一个已有本地独立解码器的可读性（若可用）。</p>
+<p>Create a sparse synthetic tile fixture and compare reads by GDAL and an available independent local TIFF reader.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/drivers/raster/gtiff.html#sparse-files">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

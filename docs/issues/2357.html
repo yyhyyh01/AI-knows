@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce Inventory API stock updates do not change product date_modified / 商品时间戳增量漏库存变化 | AI知道</title><meta name="description" content="Issue #2357 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce Inventory API stock updates do not change product date_modified / 商品时间戳增量漏库存变化"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2357.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce Inventory API stock updates do not change product date_modified / 商品时间戳增量漏库存变化</h1><p class="meta">Issue #2357 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2357">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2357">
+<!-- AIK-DOC:ECOM-BC-007 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步器只按 product.date_modified 拉最近改动，仓库库存已变化但商品记录时间戳不变。</p>
+<p>A sync reads products changed since date_modified but misses stock updates that leave the product timestamp unchanged.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>库存和商品分开，Inventory API 的库存调整（包括某些后台改库存）不更新 product.date_modified；Catalog 路径的 inventory_level 更新行为可能不同。不要将商品修改时间当库存水位，授权环境使用对应产品与库存变更 webhook 加定期库存核对。</p>
+<p>Inventory and products are separate entities. Inventory API adjustments, including relevant control-panel edits, do not advance product date_modified; Catalog inventory_level writes may differ. Use authorized product/inventory change events plus stock reconciliation, not the product timestamp as stock watermark.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 product时间T0，库存10→6但时间仍T0；库存事件/回读收录6，商品增量不能声称库存无变化。</p>
+<p>Mock unchanged product timestamp T0 while stock changes ten to six. The inventory event/readback obtains six; product-only polling cannot assert unchanged inventory.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/docs/admin/catalog-and-inventory/inventory-adjustments">Inventory updates and product date_modified</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

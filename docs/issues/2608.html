@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archicad JSON 缺省、未计算与用户未定义被统一为零：属性状态保留 / Preserve distinct non-normal property states | AI知道</title><meta name="description" content="Issue #2608 · AI建筑与设计 · BIM项目数据与图纸目录 · 有文档依据，本站未实测 · Archicad JSON 缺省、未计算与用户未定义被统一为零：属性状态保留 / Preserve distinct non-normal property states"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2608.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Archicad JSON 缺省、未计算与用户未定义被统一为零：属性状态保留 / Preserve distinct non-normal property states</h1><p class="meta">Issue #2608 · AI建筑与设计 · BIM项目数据与图纸目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2608">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2608">
+<!-- AIK-DOC:AEC-ARCHI-008 -->
+<p>AI建筑与设计 · BIM项目数据与图纸目录 / BIM project data and documentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报告把不适用、未能计算和刻意未设置都显示0，误判已有真实测量。</p>
+<p>The metadata report converts several absent-value states into a numeric zero.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Graphisoft Archicad 28 b3001 Python wrapper文档；只用合成项目元数据与展示图纸，不作实际建筑判断。</p>
+<p>Graphisoft Archicad 28 b3001 Python wrapper documentation; synthetic project metadata and visualization files only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>处理正常、notAvailable、notEvaluated、userUndefined等明确状态；非正常项可能没有value，不访问或强制转数字。按语义列原因并保留真实0。</p>
+<p>Preserve status and type; test for normal values before accessing a scalar. Keep real zero distinct from unavailable, unevaluated and deliberately undefined.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成正常0及三种非正常状态，输出数值统计只含0一项，缺失原因三个不同；不因None崩溃。</p>
+<p>Give a true normal zero and three nonnormal property fixtures; expect one numeric result and three distinct status labels.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://archicadapi.graphisoft.com/archicadPythonPackage/archicad.releases.ac28.html#archicad.releases.ac28.b3001types.NotAvailablePropertyValue">Graphisoft official command/type reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

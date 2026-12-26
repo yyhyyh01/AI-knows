@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 发了邀请却没产生名单事件：邀请并不等于已入班 | Classroom roster feed reports actual membership | AI知道</title><meta name="description" content="Issue #1832 · AI教育 · 名单与邀请 · 有文档依据，本站未实测 · Google Classroom 发了邀请却没产生名单事件：邀请并不等于已入班 | Classroom roster feed reports actual membership"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1832.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 发了邀请却没产生名单事件：邀请并不等于已入班 | Classroom roster feed reports actual membership</h1><p class="meta">Issue #1832 · AI教育 · 名单与邀请</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1832">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1832">
+<!-- AIK-DOC:EDU-GCLASSROOM-INVITE-NOT-ROSTER-EVENT -->
+<p>AI教育 · 名单与邀请</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>发出班级邀请后，集成系统等 <code>COURSE_ROSTER_CHANGES</code> 事件更新邀请列表，可消息一直不来；课程尚未有新的正式成员。</p>
+<p>After a class invitation is created, an integration waits for a roster event to update pending invitations. No event arrives, and the class has no new actual member.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1，课程授权的 COURSE_ROSTER_CHANGES feed，另有邀请业务状态。</p>
+<p>Google Classroom API v1 with an authorized COURSE_ROSTER_CHANGES feed and a separate invitation workflow.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>把邀请与成员状态独立建模。该 feed 面向真实加入/离开，不因邀请创建或删除产生通知；接受后实际加入才是名单变化。待邀请视图用允许的邀请记录读取核对，正式人数用成员列表/名单事件。不要发送重复邀请去探测事件。</p>
+<p>Model invitations independently from membership. The roster feed concerns joins and leaves, not invitation creation or removal; accepting an invitation produces a membership change. Reconcile pending invitations with authorized invitation records and roster totals with actual membership. Do not send duplicate invitations to probe delivery.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 INVITE_CREATED、INVITE_DELETED、INVITE_ACCEPTED 三种教学系统动作，期望前两种不应凭此新增学生，第三种在成员记录确认后新增一次；重复成员事件不增加计数。</p>
+<p>Model invitation creation, deletion, and acceptance. The first two do not add a learner; after acceptance and membership confirmation, add exactly one. Duplicate membership events must not increase the count.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/registrations">Google Classroom API：Registrations FeedType, roster changes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

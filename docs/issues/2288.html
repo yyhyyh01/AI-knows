@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo packaging is not a physical package record / 商品包装规格不能代替物流包裹库存位置 | AI知道</title><meta name="description" content="Issue #2288 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo packaging is not a physical package record / 商品包装规格不能代替物流包裹库存位置"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2288.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo packaging is not a physical package record / 商品包装规格不能代替物流包裹库存位置</h1><p class="meta">Issue #2288 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2288">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2288">
+<!-- AIK-DOC:ECOM-ODOO-013 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把产品包装12件的配置当成具体已发货包裹，报表据此填写包裹位置。</p>
+<p>A product's 12-unit packaging definition is treated as an actual shipped package, and a report assigns a package location.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Odoo 区分 UoM、packaging 和实际 package：包装规格定义固定商品数量，package 才追踪具体物理容器及内容/位置。在数据库和界面用不同键和类型，不能从包装定义推断一个已存在的物流包裹或状态。</p>
+<p>Odoo distinguishes UoM, packaging and physical packages. A packaging definition groups a fixed quantity, whereas a package tracks a specific container, contents and location. Use separate keys/types and never infer live package existence or state from a pack-size definition.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成定义 PACK-12(12件)，具体箱 P-001 位于A、P-002位于B；查询 PACK-12 不返回一个虚构位置，而返回定义与关联包裹分开。</p>
+<p>Mock packaging definition PACK-12 plus two concrete containers P-001 at A and P-002 at B. Definition lookup shows pack size, not a fabricated physical location.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/configure.html">Product configuration comparison</a></li>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/configure/package.html">Packages</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

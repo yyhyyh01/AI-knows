@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce price list assignment precedence channel+group versus channel default / 报表价格上下文不一致 | AI知道</title><meta name="description" content="Issue #2372 · AI电商与营销 · 真实商品定价展示 · 有文档依据，本站未实测 · BigCommerce price list assignment precedence channel+group versus channel default / 报表价格上下文不一致"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2372.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce price list assignment precedence channel+group versus channel default / 报表价格上下文不一致</h1><p class="meta">Issue #2372 · AI电商与营销 · 真实商品定价展示</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2372">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2372">
+<!-- AIK-DOC:ECOM-BC-022 -->
+<p>AI电商与营销 · 真实商品定价展示 / Catalog price presentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>报表按渠道默认价计算，而实际已配置更具体的渠道与客户组价表，展示价格不符。</p>
+<p>A read-only price audit uses the channel-default list even though an existing more-specific channel-and-customer-group assignment applies.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方按组合匹配、组级价表、组折扣、渠道价表等优先关系确定价格。依据已有获授权配置的上下文核对具体匹配与回退，只提供价格一致性诊断；不据此创建个性化定价、用户分组或营销操控。</p>
+<p>The guide defines precedence among combined channel/group assignments, group-level price lists or discounts, and channel default. Audit existing authorized contexts and fallback behavior; do not create customer segmentation or personalized pricing.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>纯合成配置 X+G价9、X默认10，已有上下文X/G匹配9，X且无对应组按其适用默认10；不使用个人数据。</p>
+<p>Mock an existing X+G list price nine and X default ten. X/G resolves nine; applicable ungrouped X context resolves ten; no individual data.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/api-reference/rest/admin/management/price-lists">Price list precedence</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

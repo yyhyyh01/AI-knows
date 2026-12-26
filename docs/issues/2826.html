@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Raster Calculator 结果图层移到别处后失效 | Virtual raster still depends on the input files | AI知道</title><meta name="description" content="Issue #2826 · AI地理与资源工程 · QGIS 栅格制图与版面 · 有文档依据，本站未实测 · QGIS Raster Calculator 结果图层移到别处后失效 | Virtual raster still depends on the input files"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2826.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Raster Calculator 结果图层移到别处后失效 | Virtual raster still depends on the input files</h1><p class="meta">Issue #2826 · AI地理与资源工程 · QGIS 栅格制图与版面</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2826">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2826">
+<!-- AIK-DOC:GEO-QGR-001 -->
+<p>AI地理与资源工程 · QGIS 栅格制图与版面 / QGIS raster cartography and layouts</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一个合成栅格算完显示正常，移动输入文件后输出图层打开失败。</p>
+<p>A calculated synthetic raster renders in the project but fails after moving its source file.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本，核对实际安装版本），临时本地栅格。</p>
+<p>QGIS 3.40 documentation (historical release; check installed version), temporary local rasters.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>勾选 Create on-the-fly raster 生成的是计算 URI，并不独立保存像元。若要独立交付，使用 Export &gt; Save As 生成实体文件；如果仍要动态计算，归档原输入和表达式并确保引用有效。</p>
+<p>The create-on-the-fly option stores a calculation URI, not an independent pixel file. For standalone delivery, export to a physical raster; for dynamic calculation, retain the source assets and expression with valid references.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>临时 2×2 常量 A 为 2，创建 A+1 虚拟层，再另存实体副本。在测试目录临时改名输入，预期虚拟引用失效，而独立副本仍可读到四个 3。</p>
+<p>Create a 2×2 raster A=2, a virtual A+1 result and an exported copy. Temporarily rename the input in the fixture directory; the virtual reference may fail, while the physical copy should still contain four 3s.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_raster/raster_analysis.html#raster-calculator">QGIS 3.40 Raster Calculator</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

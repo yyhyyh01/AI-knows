@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 扫描几何数量漏掉实例内部：实例代理遍历 / Normal traversal omits instanced children | AI知道</title><meta name="description" content="Issue #2485 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 扫描几何数量漏掉实例内部：实例代理遍历 / Normal traversal omits instanced children"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2485.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 扫描几何数量漏掉实例内部：实例代理遍历 / Normal traversal omits instanced children</h1><p class="meta">Issue #2485 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2485">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2485">
+<!-- AIK-DOC:AEC-USD-010 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>多次引用同一个装饰资产后，扫描只返回实例根，没有家具内部组件。</p>
+<p>An inventory walker finds repeated asset roots but not their internal components.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 参考文档；Python pxr、合成室内预览场景，不涉及建筑安全判断。</p>
+<p>OpenUSD 26.11 reference; Python pxr and synthetic interior visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>默认遍历不展开实例内部组件。需要保留每个实例上下文的只读清单时使用 Usd.TraverseInstanceProxies 过滤器；不要用共享原型次数代替实例次数。</p>
+<p>Use instance-proxy traversal for a read-only per-occurrence inventory; do not count shared prototypes as occurrences.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两份实例引用含一个 Cube 子件的原型；比较普通遍历与代理遍历，预期后者提供两个各自命名路径。</p>
+<p>Reference a one-child asset twice as instances. Compare normal traversal with proxy traversal; expect two instance-context child paths.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/api/_usd__page__scenegraph_instancing.html">OpenUSD official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

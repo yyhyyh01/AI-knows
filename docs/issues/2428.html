@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit view validity check before FilteredElementCollector(Document, viewId) / 非可绘制视图不可用于元素筛选 | AI知道</title><meta name="description" content="Issue #2428 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit view validity check before FilteredElementCollector(Document, viewId) / 非可绘制视图不可用于元素筛选"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2428.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit view validity check before FilteredElementCollector(Document, viewId) / 非可绘制视图不可用于元素筛选</h1><p class="meta">Issue #2428 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2428">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2428">
+<!-- AIK-DOC:AEC-REVIT-003 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>批量视图清单混入不可用于元素迭代的视图，构造 view-scoped collector时报错。</p>
+<p>A batch view list contains a view invalid for element iteration, causing the view-scoped collector constructor to fail.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>使用 FilteredElementCollector.IsViewValidForElementIteration 核查目标 viewId，区分有效可绘制视图和未支持类型；不在错误时退化为整文档清单而仍标原视图结果。</p>
+<p>Check the intended viewId via FilteredElementCollector.IsViewValidForElementIteration. Distinguish supported views from those invalid for drawing iteration, and do not silently fall back to a full-document list while labeling it view-specific.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟View-A valid、View-B invalid，A返回候选集合，B记录不可迭代，不生成误导的全模型清单。</p>
+<p>Mock view A valid and B invalid. Read A; mark B unsupported without substituting a full-model list.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2025/ENU/Revit-API/files/Revit_API_Developers_Guide/Basic_Interaction_with_Revit_Elements/Filtering/Revit_API_Revit_API_Developers_Guide_Basic_Interaction_with_Revit_Elements_Filtering_Create_a_FilteredElementCollector_html.html">View-scoped collector validity</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

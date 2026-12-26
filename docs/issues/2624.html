@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archicad JSON 线型或笔表详情查询把ID当实际属性：再取类型详细记录 / Attribute IDs require a type-specific details lookup | AI知道</title><meta name="description" content="Issue #2624 · AI建筑与设计 · BIM项目数据与图纸目录 · 有文档依据，本站未实测 · Archicad JSON 线型或笔表详情查询把ID当实际属性：再取类型详细记录 / Attribute IDs require a type-specific details lookup"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2624.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Archicad JSON 线型或笔表详情查询把ID当实际属性：再取类型详细记录 / Attribute IDs require a type-specific details lookup</h1><p class="meta">Issue #2624 · AI建筑与设计 · BIM项目数据与图纸目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2624">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2624">
+<!-- AIK-DOC:AEC-ARCHI-024 -->
+<p>AI建筑与设计 · BIM项目数据与图纸目录 / BIM project data and documentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>装饰线型清单只有Guid却当作线型可视描述，无法还原样式。</p>
+<p>A graphic-style report exports only IDs and claims it contains line-style definitions.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Graphisoft Archicad 28 b3001 Python wrapper文档；只用合成项目元数据与展示图纸，不作实际建筑判断。</p>
+<p>Graphisoft Archicad 28 b3001 Python wrapper documentation; synthetic project metadata and visualization files only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>GetAttributesByType用于发现指定类型属性ID；用GetLineAttributes或相应合法类型接口获取详情、保留错误。未取到详情的记录只能称引用，不称完整样式。</p>
+<p>Resolve discovered IDs through the matching type-specific details endpoint, preserving unavailable entries as references, not fabricated definitions.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟线型ID L1,L2的详情，第二项error；验收仅L1有实际描述，L2列待补。</p>
+<p>Mock two line-attribute IDs and one failed details response; only the first may be marked as a complete style record.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://archicadapi.graphisoft.com/archicadPythonPackage/archicad.releases.ac28.html#archicad.releases.ac28.b3001commands.Commands.GetLineAttributes">Graphisoft official command/type reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

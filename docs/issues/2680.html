@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 旧材质重开后图结构变化：加载可能自动升级版本 / Document version upgrade is not a lossless backup | AI知道</title><meta name="description" content="Issue #2680 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 旧材质重开后图结构变化：加载可能自动升级版本 / Document version upgrade is not a lossless backup"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2680.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 旧材质重开后图结构变化：加载可能自动升级版本 / Document version upgrade is not a lossless backup</h1><p class="meta">Issue #2680 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2680">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2680">
+<!-- AIK-DOC:AEC-MTLX-005 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧材质档再次载入保存后节点定义或版本变了，团队误以为还用旧版交付。</p>
+<p>A material document read and saved by a newer library is assumed to retain its older on-disk version unchanged.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 核心与标准节点规范；合成室内色卡和装饰表面，验证实际本地渲染器支持。</p>
+<p>MaterialX 1.39 core/standard nodes; synthetic interior swatches and local renderer support checks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>MaterialX库可能在加载时自动升级旧文档。记录源版本、库版本与输出版本，保留未修改源档，逐项验证升级后内容及预览差异。</p>
+<p>Keep the old source intact and record source, runtime and written specification versions; validate upgraded appearance and connections.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>使用本地合成旧版本文档的副本，读取前后版本与写出节点结构对比，保存源哈希；只在确有差异时记录。</p>
+<p>Read a disposable older-version material fixture, inspect version and graph on export, and confirm original bytes remain intact.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.Specification.md#mtlx-file-format-definition">ASWF MaterialX official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas to_json 投影坐标直接写入 GeoJSON 网页异常 | Force WGS84 for a compatible GeoJSON export | AI知道</title><meta name="description" content="Issue #2799 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas to_json 投影坐标直接写入 GeoJSON 网页异常 | Force WGS84 for a compatible GeoJSON export"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2799.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas to_json 投影坐标直接写入 GeoJSON 网页异常 | Force WGS84 for a compatible GeoJSON export</h1><p class="meta">Issue #2799 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2799">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2799">
+<!-- AIK-DOC:GEO-GPD-024 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>将合成投影制图坐标输出 GeoJSON，却被仅支持标准经纬度的展示器解释错误。</p>
+<p>A viewer expecting standard longitude-latitude GeoJSON misinterprets projected synthetic coordinates.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.1 系列 to_json API。</p>
+<p>GeoPandas 1.1 series to_json API.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>to_json 默认不强制转 WGS84。提供正确的源 CRS 元数据，在要求 2016 GeoJSON 兼容的导出使用 to_wgs84=True，检查输出坐标和格式；不改变原表。</p>
+<p>to_json does not force WGS84 by default. With accurate source CRS metadata, use to_wgs84=True for a 2016 GeoJSON-compatible copy, and validate the result without modifying the input.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用虚构点数据在投影 CRS 下序列化，比较 to_wgs84=True 与显式 to_crs(4326) 后的输出坐标；确认原对象 CRS 不变。</p>
+<p>Serialize a projected fictional point and compare to_wgs84=True with an explicitly reprojected copy, confirming the source CRS remains unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_json.html">geopandas.GeoDataFrame.to_json</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

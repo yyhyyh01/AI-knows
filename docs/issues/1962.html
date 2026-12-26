@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 数值题填了 rtol 却仍按小数位规则评分 | Set the correct number-input comparison mode | AI知道</title><meta name="description" content="Issue #1962 · AI教育 · 数值练习容差 · 有文档依据，本站未实测 · PrairieLearn 数值题填了 rtol 却仍按小数位规则评分 | Set the correct number-input comparison mode"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1962.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 数值题填了 rtol 却仍按小数位规则评分 | Set the correct number-input comparison mode</h1><p class="meta">Issue #1962 · AI教育 · 数值练习容差</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1962">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1962">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-NUMBER-INPUT-COMPARISON-MODE -->
+<p>AI教育 · 数值练习容差</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师自编练习希望按绝对/相对误差判断，配置同时保留 comparison=decdig 与 rtol，近似答案测试不符合预期。</p>
+<p>An authored exercise retains comparison=decdig while also configuring rtol. Approximate answers are evaluated using a different rule.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn pl-number-input，只用自编测试数值。</p>
+<p>PrairieLearn pl-number-input tested on instructor-owned synthetic values.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>relabs 使用 rtol/atol；sigfig 与 decdig 使用有效位或小数位设置。选择实际教学规则对应的模式和参数，并明确近零值的绝对容差；不要只改当前模式不读取的参数。</p>
+<p>The relabs mode uses rtol/atol; sigfig and decdig use digit settings. Select the approved mode and its matching parameters, including an absolute tolerance near zero where appropriate.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>创建两个无敏感内容的数值题 fixture，分别采用 relabs 和 decdig，并用已知各自边界的合成输入。确认模式和判定一致。</p>
+<p>Create two synthetic numeric fixtures using relabs and decdig and test their respective defined boundaries. Confirm that the actual comparison matches the intended mode.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/elements/pl-number-input/">PrairieLearn：pl-number-input comparison and tolerances</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

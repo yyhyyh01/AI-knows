@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xarray SeasonGrouper 重叠季节让同一月统计两次 | Custom overlapping seasons are intentionally nonexclusive | AI知道</title><meta name="description" content="Issue #2898 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · xarray SeasonGrouper 重叠季节让同一月统计两次 | Custom overlapping seasons are intentionally nonexclusive"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2898.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>xarray SeasonGrouper 重叠季节让同一月统计两次 | Custom overlapping seasons are intentionally nonexclusive</h1><p class="meta">Issue #2898 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2898">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2898">
+<!-- AIK-DOC:GEO-XRIO-023 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>定制两季 JF、FM 后汇总月数超过实际记录数。</p>
+<p>Custom seasons JF and FM yield a total membership count above the original record count.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xarray 提供 SeasonGrouper 的版本。</p>
+<p>An xarray release providing SeasonGrouper.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SeasonGrouper 允许重叠季节。若业务要求互斥季度，先验证月份划分不重复；若用重叠移动季窗口，不可将季节合计当成原数据总量。</p>
+<p>SeasonGrouper allows overlapping definitions. Check month membership when exclusive periods are required; do not treat totals across overlapping windows as source totals.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>一、二、三月三条合成记录，JF、FM 均含二月，组计数各2，总4但原始仅3。</p>
+<p>For three monthly fixtures January–March, JF and FM each count 2, with total membership 4 despite only 3 source rows.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.xarray.dev/en/stable/generated/xarray.groupers.SeasonGrouper.html">xarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

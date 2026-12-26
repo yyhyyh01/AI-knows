@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 切换家具颜色变体无变化：强层的直接意见覆盖变体 / Local property shadows variants | AI知道</title><meta name="description" content="Issue #2477 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 切换家具颜色变体无变化：强层的直接意见覆盖变体 / Local property shadows variants"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2477.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 切换家具颜色变体无变化：强层的直接意见覆盖变体 / Local property shadows variants</h1><p class="meta">Issue #2477 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2477">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2477">
+<!-- AIK-DOC:AEC-USD-002 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>家具颜色选项确实切换，但预览一直为旧色。</p>
+<p>A furniture finish selection changes but the displayed swatch remains unchanged.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 参考文档；Python pxr、合成室内预览场景，不涉及建筑安全判断。</p>
+<p>OpenUSD 26.11 reference; Python pxr and synthetic interior visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查属性意见来源：本地直接值可能强于变体中的值。移除目标层中遮挡的颜色值，保留声明与需要的变体内容；不要把源层颜色全部删除。</p>
+<p>Inspect the property stack for a directly authored value that wins over the variant. Clear the conflicting opinion in the intended writable layer, preserving the needed variant data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成球体设置直接蓝色、红/绿颜色变体；切换时读组成颜色。清除直接值后预期红/绿切换有效。</p>
+<p>Set a sphere's local blue and red/green variants. Read composed color before and after clearing the directly authored value; expect the variant colors after clearing.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/tut_authoring_variants.html">OpenUSD official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon Listings Items PRODUCT fallback is only for documented partial support / 不支持的产品类型不能任意改PRODUCT绕过 | AI知道</title><meta name="description" content="Issue #2236 · AI电商与营销 · 产品类型与schema · 有文档依据，本站未实测 · Amazon Listings Items PRODUCT fallback is only for documented partial support / 不支持的产品类型不能任意改PRODUCT绕过"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2236.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon Listings Items PRODUCT fallback is only for documented partial support / 不支持的产品类型不能任意改PRODUCT绕过</h1><p class="meta">Issue #2236 · AI电商与营销 · 产品类型与schema</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2236">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2236">
+<!-- AIK-DOC:ECOM-SPAPI-011 -->
+<p>AI电商与营销 · 产品类型与schema / Product types and schema</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>产品类型暂未完全支持时，客户端把所有商品统一声明为 PRODUCT 并尝试完整创建。</p>
+<p>A client replaces every partially unsupported product type with PRODUCT and tries full creation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方仅明确部分未完全支持的类型可对已存在 ASIN 的 offer-only 提交和 partial updates 使用 PRODUCT。先核实目标 ASIN、操作模式与类型是否处于支持范围；超范围报待处理，不能为了绕过市场要求故意伪报类型。</p>
+<p>For partially supported types, the guide documents PRODUCT for offer-only submissions for existing ASINs and partial updates. Verify existing ASIN and operation scope, and report unsupported work rather than deliberately misclassifying a product to bypass catalog requirements.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 unsupported-T 且无现有ASIN、请求完整创建，验证器拒绝自动改 PRODUCT；合成既有ASIN的 offer-only 才进入相应检查。</p>
+<p>Mock unsupported T with no existing ASIN and full-create intent; reject automatic PRODUCT fallback. A fictional existing-ASIN offer-only request proceeds to its own checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/listings-items-api">Partially supported product types</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

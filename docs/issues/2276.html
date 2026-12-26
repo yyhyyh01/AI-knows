@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo 19 stock report Free to Use differs from On Hand / 有库存不等于未预留可用量 | AI知道</title><meta name="description" content="Issue #2276 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo 19 stock report Free to Use differs from On Hand / 有库存不等于未预留可用量"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2276.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo 19 stock report Free to Use differs from On Hand / 有库存不等于未预留可用量</h1><p class="meta">Issue #2276 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2276">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2276">
+<!-- AIK-DOC:ECOM-ODOO-001 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>仓库商品 On Hand=20，但 Free to Use=7；导出器用20作为未预留商品量，超出当前可供分配库存。</p>
+<p>Warehouse stock shows On Hand=20 and Free to Use=7, but an export reports 20 as unreserved quantity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory，离线合成普通商品库存数据；不调整真实库存或生成实际订单。</p>
+<p>Odoo 19.0 Inventory, offline synthetic ordinary-product quantities; no live inventory changes or order creation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按 Odoo Stock report 区分实际在库量 On Hand 与未因配送或生产订单被预留的 Free to Use。将两者分列，合并仓库/产品时使用同一范围和时间，另行处理渠道库存规则；不从在库量直接推断所有商品可承诺库存。</p>
+<p>The Stock report distinguishes physical On Hand from Free to Use, which excludes relevant reservations. Store separate measures at matching item/location/time scopes, handle channel rules independently and do not infer available-to-promise directly from physical quantity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟在库20、预留13，Free to Use=7，报表分别显示20和7；订单/库存操作仅用虚构夹具。</p>
+<p>Mock 20 on hand and 13 reserved. The report shows 20 physical and 7 free; no live order or stock execution.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/stock.html">Odoo 19 Stock report</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

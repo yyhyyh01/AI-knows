@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caliper eventTime 时刻正确仍报格式不符：要求 UTC Z 加毫秒 | Serialize Caliper dates in exact UTC millisecond form | AI知道</title><meta name="description" content="Issue #1916 · AI教育 · 学习事件编码 · 有文档依据，本站未实测 · Caliper eventTime 时刻正确仍报格式不符：要求 UTC Z 加毫秒 | Serialize Caliper dates in exact UTC millisecond form"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1916.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Caliper eventTime 时刻正确仍报格式不符：要求 UTC Z 加毫秒 | Serialize Caliper dates in exact UTC millisecond form</h1><p class="meta">Issue #1916 · AI教育 · 学习事件编码</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1916">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1916">
+<!-- AIK-DOC:EDU-CALIPER12-DATETIME-MILLIS-Z -->
+<p>AI教育 · 学习事件编码</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>时间字符串 <code>2026-01-01T10:00:00+08:00</code> 能由一般日期库解析，但是 Caliper 1.2 校验按更具体的格式拒绝。</p>
+<p>A generally valid ISO timestamp with offset parses in a date library, but the Caliper 1.2 validator rejects it because its lexical format is narrower.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Caliper Analytics 1.2 eventTime 或 sendTime 等 DateTime 字段，离线格式验证。</p>
+<p>Caliper Analytics 1.2 DateTime fields such as eventTime or sendTime in offline conformance validation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先将源时刻转换成 UTC，再格式化 <code>YYYY-MM-DDTHH:mm:ss.SSSZ</code>，清晰带三位毫秒和 Z。不单纯移除 offset；原时刻转换必须正确，另外保留业务所需时区显示信息。</p>
+<p>Convert the instant to UTC before serializing in the specified millisecond format with Z. Do not simply remove the input offset. Retain any context timezone needed for display separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>输入虚构 <code>2026-01-01T10:00:00+08:00</code>，期望 <code>2026-01-01T02:00:00.000Z</code>。测试已有毫秒与跨日偏移，转换前后代表同一时刻；无时区输入阻断而非猜测。</p>
+<p>Given the synthetic offset timestamp, expect <code>2026-01-01T02:00:00.000Z</code>. Verify a millisecond and a date-rollover fixture represent the original instants, and reject unzoned input requiring interpretation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/caliper/v1p2/">1EdTech Caliper Analytics 1.2：DateTime and Event property definitions</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

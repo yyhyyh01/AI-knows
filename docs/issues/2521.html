@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SketchUp Ruby 编辑场景时修改后无对应撤销步骤：2026 Page 属性 / Scene property edits are undoable in 2026 | AI知道</title><meta name="description" content="Issue #2521 · AI建筑与设计 · 建筑与室内模型工具 · 有文档依据，本站未实测 · SketchUp Ruby 编辑场景时修改后无对应撤销步骤：2026 Page 属性 / Scene property edits are undoable in 2026"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2521.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SketchUp Ruby 编辑场景时修改后无对应撤销步骤：2026 Page 属性 / Scene property edits are undoable in 2026</h1><p class="meta">Issue #2521 · AI建筑与设计 · 建筑与室内模型工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2521">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2521">
+<!-- AIK-DOC:AEC-SU-021 -->
+<p>AI建筑与设计 · 建筑与室内模型工具 / Architectural and interior modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>场景相机、坐标或渲染选项被脚本更改，撤销行为与旧插件预期不一致。</p>
+<p>A scene-property tool relies on old undo assumptions after upgrading to 2026.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SketchUp Ruby API（相关方法最低文档版本 2026.0），仅合成装饰展示模型。</p>
+<p>SketchUp Ruby API (documented method version 2026.0 or later), synthetic visualization objects only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档指出2026开始 Page 的 Camera、Axes、RenderingOptions、ShadowInfo 属性修改可进撤销记录。按版本在正常操作边界包裹这些明确修改，不能套用旧版本假设。</p>
+<p>In 2026 and later, wrap intentional edits to the listed Page property objects in a normal model operation; validate behavior on the installed release.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>测试文件新建场景，记录相机值，在一次操作内更改 Page camera 后提交，撤销并读回；核对预期的单次恢复行为。</p>
+<p>Create a scene in a test model, record camera settings, edit within one operation, then undo and inspect the previous state.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ruby.sketchup.com/Sketchup/Page.html">SketchUp Ruby API official reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

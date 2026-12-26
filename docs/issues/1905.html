@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LTI 1.3 登录发起路径与正式启动目标不一样，工具不该按前者出资源 | Choose resources from the validated LTI launch claim | AI知道</title><meta name="description" content="Issue #1905 · AI教育 · 教学工具路由 · 有文档依据，本站未实测 · LTI 1.3 登录发起路径与正式启动目标不一样，工具不该按前者出资源 | Choose resources from the validated LTI launch claim"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1905.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>LTI 1.3 登录发起路径与正式启动目标不一样，工具不该按前者出资源 | Choose resources from the validated LTI launch claim</h1><p class="meta">Issue #1905 · AI教育 · 教学工具路由</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1905">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1905">
+<!-- AIK-DOC:EDU-LTI13-RESOURCE-DISPATCH-VALIDATED-TARGET -->
+<p>AI教育 · 教学工具路由</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成课程工具先收到 login initiation 的 target_link_uri，正式验证消息指向另一测试教材目标；工具缓存前一个字符串导致显示错误资源。</p>
+<p>A teaching tool gets one target on login initiation and a different test target through its validated launch message. Caching the first string causes incorrect resource dispatch.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>LTI 1.3 Advantage 登录发起与经过合法校验的资源启动；不展示真实令牌或密钥。</p>
+<p>LTI 1.3 Advantage login initiation followed by a properly validated launch; no real tokens or secrets are involved.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>登录阶段字符串不是最终已签名资源声明。完成正常消息校验后，以可信的 target_link_uri claim 与获准资源映射决定显示目标，未通过校验或无许可映射则不加载。不要将未经验证的请求参数直接当资源跳转。</p>
+<p>The initiation URL is not the final authenticated resource claim. After normal message validation, use the trusted target resource claim and the authorized mapping to choose content. Refuse unavailable or unauthorized destinations rather than directly dispatching from an unverified parameter.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线设置发起路径 A、验证后实际目标 B，对允许的 B 展示 B；验证失败或未批准目标则拒绝。不得向实际外部站点发跳转或请求。</p>
+<p>Mock initiation target A and a verified launch target B. For allowed B, render B; a failed validation or disallowed target is refused. No live external redirects are needed.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.imsglobal.org/spec/lti/v1p3/impl">1EdTech LTI Advantage 1.3 Implementation Guide：Target link URI</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

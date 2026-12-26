@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revit UnitUtils requires proper ForgeTypeId unit not measurable spec / 单位转换把规格类型当单位标识 | AI知道</title><meta name="description" content="Issue #2437 · AI建筑与设计 · BIM模型数据与文档自动化 · 有文档依据，本站未实测 · Revit UnitUtils requires proper ForgeTypeId unit not measurable spec / 单位转换把规格类型当单位标识"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2437.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Revit UnitUtils requires proper ForgeTypeId unit not measurable spec / 单位转换把规格类型当单位标识</h1><p class="meta">Issue #2437 · AI建筑与设计 · BIM模型数据与文档自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2437">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2437">
+<!-- AIK-DOC:AEC-REVIT-012 -->
+<p>AI建筑与设计 · BIM模型数据与文档自动化 / BIM data and documentation automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成家具属性预览调用 ConvertFromInternalUnits(value, SpecTypeId.Length) 作为目标单位，参数不合法。</p>
+<p>A mock dimensional-display utility passes a length specification instead of a concrete unit identifier to ConvertFromInternalUnits.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Autodesk Revit API 2025/2026 文档指定版本；离线合成家具、装饰展陈与文档自动化数据，不接触真实模型、结构设计、机电、消防或施工安全。</p>
+<p>Autodesk Revit API 2025/2026 documented applicable versions; offline mock furniture/decorative presentation/documentation data, no live model, structural design, MEP, fire or construction safety.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>UnitUtils 方法要求实际单位标识 ForgeTypeId，而不是仅量类别；使用适用于真实字段规格的单位如目标毫米单位 ID，并校验有限数值和合法单位。仅用于模型显示/格式转换，不验证建筑物理尺寸正确。</p>
+<p>UnitUtils requires a unit identifier, not just a specification. Choose the appropriate documented unit ID for the actual measure and check finite input and valid unit type. This only concerns digital display conversion, not real engineering dimensional approval.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 unit identifier=mm 与 spec identifier=Length 两夹具，正确ID通过类型检查，Spec失败；不宣称任何施工尺寸。</p>
+<p>Mock mm unit identity versus Length spec identity. Proper unit passes type check, spec fails; no construction dimensional claim.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/60c6aac3-8306-c56e-b62f-b7011b9ad7b6.htm">ConvertFromInternalUnits requirements</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

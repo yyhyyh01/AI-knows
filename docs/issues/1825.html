@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 分了 cohort，补充材料还是全班可见 | Cohorts alone do not restrict Open edX course content | AI知道</title><meta name="description" content="Issue #1825 · AI教育 · 课程版本与分组 · 有文档依据，本站未实测 · Open edX 分了 cohort，补充材料还是全班可见 | Cohorts alone do not restrict Open edX course content"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1825.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 分了 cohort，补充材料还是全班可见 | Cohorts alone do not restrict Open edX course content</h1><p class="meta">Issue #1825 · AI教育 · 课程版本与分组</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1825">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1825">
+<!-- AIK-DOC:EDU-OPENEDX-COHORT-CONTENT-GROUP-ACCESS-INHERITANCE -->
+<p>AI教育 · 课程版本与分组</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程团队创建了甲、乙两个 cohort，把活动标题写成“甲组专属”，但乙组学生同样看得见该发布内容。</p>
+<p>A course team created cohorts A and B and labelled a published activity “for A only,” but test learners in B can also see it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX Teak，课程已开启 cohorts，使用 Studio 支持的 content groups；不把内容分组当敏感数据隔离。</p>
+<p>Open edX Teak with cohorts enabled and Studio content groups available. Do not treat course content groups as a boundary for confidential data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>cohort 是学员分组，content group 和内容 Access Settings 才控制该段内容。将预期 cohort 关联相应 content group，并显式设置待分流单元或组件的访问范围；无显式限制的适用内容仍对所有学员可见。先验证两个学员视图，不要把标题或教师预览当作权限设置。</p>
+<p>A cohort groups learners; a content group and the content's Access Settings control selective display. Map the intended cohort to the appropriate content group and explicitly restrict the unit or component in scope. Without an explicit restriction, otherwise available content remains shared. Check both learner views rather than relying on a title or staff preview.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在虚拟课程建 A/B cohort 与对应 content groups，用两个授权合成学员查看一个共享单元与一个仅 A 的无敏感内容单元。应当两人都见共享测试文案，仅 A 见专属测试文案；两者发布时间一致。</p>
+<p>In a sandbox, create cohorts and corresponding content groups A and B. Use two authorized test learners to view one shared unit and one harmless A-only unit. Expect both to see shared content and only A to see the exclusive text, with equal release dates.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/release-teak/educators/concepts/advanced_features/about_content_groups.html">Open edX Teak：About Content Groups</a></li>
+<li><a href="https://docs.openedx.org/en/release-teak/educators/how-tos/advanced_features/manage_content_groups.html">Open edX Teak：Manage Content Groups</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

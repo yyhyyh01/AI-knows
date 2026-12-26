@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify section_id returns HTML while sections returns JSON / 单片段与多片段响应解析不可混用 | AI知道</title><meta name="description" content="Issue #2382 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify section_id returns HTML while sections returns JSON / 单片段与多片段响应解析不可混用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2382.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify section_id returns HTML while sections returns JSON / 单片段与多片段响应解析不可混用</h1><p class="meta">Issue #2382 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2382">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2382">
+<!-- AIK-DOC:ECOM-THEME-007 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>切换到 <code>section_id</code> 获取单个 HTML，却仍调用 response.json()，解析报错。</p>
+<p>A client switches to section_id for one fragment but still calls response.json(), which fails.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p><code>sections</code> 返回 JSON ID→HTML映射，<code>section_id</code> 返回直接 HTML，未存在时可返回404。为两种请求定义不同解析器/失败检查，不直接将 HTML 当 JSON 或错误页注入DOM。</p>
+<p>sections yields JSON of ID→HTML; section_id returns HTML directly and can respond 404 for a nonexistent section. Separate parsers and failure checks; do not interpret an error document as a valid fragment.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 section_id 返回HTML200、sections返回JSON200、section_id404，分别正确解析前二且错误分支不替换。</p>
+<p>Mock section_id HTML 200, sections JSON 200 and missing section_id 404. Parse first two correctly and preserve DOM on failure.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/ajax/section-rendering">Single versus multi section response</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

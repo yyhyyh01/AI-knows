@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify cart/add.js response shape depends on top-level id versus items array / 单项也可能返回items数组 | AI知道</title><meta name="description" content="Issue #2386 · AI电商与营销 · 电商前端与主题工程 · 有文档依据，本站未实测 · Shopify cart/add.js response shape depends on top-level id versus items array / 单项也可能返回items数组"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2386.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify cart/add.js response shape depends on top-level id versus items array / 单项也可能返回items数组</h1><p class="meta">Issue #2386 · AI电商与营销 · 电商前端与主题工程</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2386">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2386">
+<!-- AIK-DOC:ECOM-THEME-011 -->
+<p>AI电商与营销 · 电商前端与主题工程 / Ecommerce storefront and theme engineering</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>使用 items 数组添加一件合成规格，解析器却读取根级 id，导致购物车显示更新失败。</p>
+<p>A mock add request uses an items array with one item, but the parser expects a top-level id and fails.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify Online Store theme/Liquid/Ajax 当前文档；离线 HTML、JSON和虚构商品夹具，不改生产主题、不添加真实购物车或测试访问。</p>
+<p>Shopify Online Store themes/Liquid/Ajax documented behavior; offline HTML, JSON and fictional-product fixtures, no production theme edits, live cart actions or test traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>cart/add.js 中顶层 id 请求返回单个 line item 对象，items数组请求返回含 items 的对象，即使只有一条。根据构造的请求形态正确解析并核查响应，不能简单用真假判断代表成功。测试只模拟返回，不实际添加。</p>
+<p>The top-level id form returns a line-item object, whereas items-array requests return an object with items even for a single entry. Parse according to request shape and validate response; avoid truthiness as success. Use mock responses only.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟请求形态A顶层id响应{id:123}，B items响应{items:[{id:123}]}，归一化均一行但不会将整个响应当同类型。</p>
+<p>Mock root-id response and items-array response. Normalize each to one line using the correct parser.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/ajax/reference/cart">Add response shapes</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

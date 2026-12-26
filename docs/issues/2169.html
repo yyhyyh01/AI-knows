@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce REST API 修改 variation 的 price 未保存 | Current price is a read-only derived field | AI知道</title><meta name="description" content="Issue #2169 · AI电商与营销 · 商品价格接口 · 有文档依据，本站未实测 · WooCommerce REST API 修改 variation 的 price 未保存 | Current price is a read-only derived field"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2169.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce REST API 修改 variation 的 price 未保存 | Current price is a read-only derived field</h1><p class="meta">Issue #2169 · AI电商与营销 · 商品价格接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2169">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2169">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-REST-VARIATION-PRICE-READONLY -->
+<p>AI电商与营销 · 商品价格接口</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步把 GET 返回的 price 直接作为更新字段，预期促销数值变更，但接口只读字段不更新。</p>
+<p>An integration writes the current price field and expects the effective variation price to change.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce REST API v3 文档，本地 mock；不访问真实店铺数据。</p>
+<p>WooCommerce REST API v3 using local mocked products.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方 price 为只读；批准的价格修订须按 regular_price、sale_price 与有效期字段的实际业务含义规划，回读 price 验证当前派生结果。不能因只读字段没变就重复写。</p>
+<p>Treat current price as computed/read-only. Plan only authorized updates to the appropriate writable price/date fields and verify the effective result afterward.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock GET price 与可写 regular/sale 字段组成，预检拒绝直接写只读price；从假定批准的输入生成有效价计算。</p>
+<p>Use a synthetic response schema and reject a direct price write; model the effective value from permitted underlying fields.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.woocommerce.com/docs/apis/rest-api/v3/product-variations/">WooCommerce REST API v3 Product variations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

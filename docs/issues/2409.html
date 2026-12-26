@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell get_local_placement composes parent transforms / 嵌套对象只读取RelativePlacement导致模型错位 | AI知道</title><meta name="description" content="Issue #2409 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell get_local_placement composes parent transforms / 嵌套对象只读取RelativePlacement导致模型错位"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2409.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell get_local_placement composes parent transforms / 嵌套对象只读取RelativePlacement导致模型错位</h1><p class="meta">Issue #2409 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2409">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2409">
+<!-- AIK-DOC:AEC-IFC-009 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展柜子物件相对父位移2，父整体位移10，查看器仅使用子本地偏移2。</p>
+<p>An object nested in a cabinet has local translation two and parent translation ten; the viewer uses only the local offset.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>util.placement 的 get_local_placement 从 IFC ObjectPlacement/LocalPlacement 解析组合变换，包括父关系。可视化全局位置使用组合结果，父已应用后不要再乘父矩阵；正确处理各单位、轴向、矩阵约定，保留本地与全局输出。</p>
+<p>get_local_placement resolves the composed placement including parent relationships. Use the composed result for global preview coordinates, not the relative component alone, and do not reapply the parent. Preserve local/global distinction and units.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构无旋转父+10、子局部+2，组合x=12；只显示2或重复应用变成22均失败。</p>
+<p>Mock parent +10, local child +2, no rotation. Combined x=12; reject local-only two or double-applied 22.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/autoapi/ifcopenshell/util/placement/index.html">Placement utility</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

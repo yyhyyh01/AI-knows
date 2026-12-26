@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 测验 Grace period 不是增加作答时间，只用于符合条件的提交 | Submission grace is not extra answering time | AI知道</title><meta name="description" content="Issue #1894 · AI教育 · 测验超时状态 · 有文档依据，本站未实测 · Moodle 测验 Grace period 不是增加作答时间，只用于符合条件的提交 | Submission grace is not extra answering time"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1894.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 测验 Grace period 不是增加作答时间，只用于符合条件的提交 | Submission grace is not extra answering time</h1><p class="meta">Issue #1894 · AI教育 · 测验超时状态</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1894">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1894">
+<!-- AIK-DOC:EDU-MOODLE-QUIZ-OVERDUE-GRACE-SUBMIT-ONLY -->
+<p>AI教育 · 测验超时状态</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程调度器把测验的 Submission grace period 显示成延长答题时限。合成过期尝试仍能提交已有内容，但不能继续改回答。</p>
+<p>A scheduler presents the Submission grace period as additional answering time. An overdue sandbox attempt may submit existing work, but cannot continue answering.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Quiz overdue handling，选择允许开放尝试在宽限期提交，不使用真实测验。</p>
+<p>Moodle LMS 5.3 Quiz overdue handling configured to permit submission during a grace period, tested outside live assessments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>独立计算作答截止与已有尝试的最终提交宽限。文档的 grace 选项并不允许继续答题；应用展示准确状态，不诱导学生在宽限内继续编辑。需要延长作答须教师通过正式获批的时间设置，而非混淆 grace。</p>
+<p>Model the answering cutoff separately from late submission of existing work. The documented grace option permits qualifying submissions, not further answers. Label the state accurately; any actual extension belongs in the course's approved time accommodations.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>沙盒设短计时和短宽限，模拟不再在线的开放尝试超过计时后返回，预期在宽限内只能按平台支持方式提交既有工作；超出宽限则不算允许。另用正常时间内的测试尝试作对照。</p>
+<p>Use a sandbox with a short timer and grace interval, simulating an open attempt that returns overdue. During the grace period it may only submit existing work as supported, not answer more; after grace it is no longer in that allowed period. Compare a normal before-cutoff attempt.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/mod/quiz/mod">Moodle 5.3 Quiz settings：Overdue handling</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

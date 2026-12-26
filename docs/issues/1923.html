@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H5P 课件首次启动缺依赖，把必需库仅列在 dynamicDependencies | Separate required startup libraries from optional dynamic ones | AI知道</title><meta name="description" content="Issue #1923 · AI教育 · 互动资源加载 · 有文档依据，本站未实测 · H5P 课件首次启动缺依赖，把必需库仅列在 dynamicDependencies | Separate required startup libraries from optional dynamic ones"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1923.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>H5P 课件首次启动缺依赖，把必需库仅列在 dynamicDependencies | Separate required startup libraries from optional dynamic ones</h1><p class="meta">Issue #1923 · AI教育 · 互动资源加载</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1923">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1923">
+<!-- AIK-DOC:EDU-H5P-PRELOADED-VS-DYNAMIC-DEPENDENCIES -->
+<p>AI教育 · 互动资源加载</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>内容类型在开发者缓存已有辅助库时正常，新学生浏览器首次启动却因必需方法未加载而失败；库定义只把该依赖列成动态项。</p>
+<p>A content type works with a warm developer cache but fails on a fresh learner browser because a required startup library was declared only dynamic.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>H5P library.json dependency 声明与自编内容类型初始化流程；用合法本地测试库。</p>
+<p>H5P library.json dependencies and author-owned initialization code, tested with approved local fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>启动必需库按官方约定列为 preloadedDependencies，只有运行期间可能动态接入的库归 dynamicDependencies；校对 machineName/major/minor。不能靠别人浏览器缓存掩盖依赖，清洁测试环境先验证声明和初始化。</p>
+<p>Declare dependencies required for the library to work as preloaded; runtime optional loads belong in dynamic dependencies. Match machine name and version line. Validate fresh-start behavior instead of relying on a warm browser cache.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>使用两个虚拟 helper，一个初始化必需、一个只在后续操作时可选。冷启动时确认前者先准备、后者不妨碍初始显示；错误声明负例应在依赖或渲染验收发现。</p>
+<p>Use two synthetic helpers, one needed during initialization and one used only during a later optional action. Confirm cold start has the required helper before rendering while the optional one is not a blocker; reject missing startup dependency.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://h5p.org/library-definition">H5P Library Definition：preloadedDependencies and dynamicDependencies</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

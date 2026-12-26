@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoCAD .NET 动态块清单出现匿名名称：解析 DynamicBlockTableRecord / Resolve original dynamic block definition | AI知道</title><meta name="description" content="Issue #2559 · AI建筑与设计 · CAD图纸自动化 · 有文档依据，本站未实测 · AutoCAD .NET 动态块清单出现匿名名称：解析 DynamicBlockTableRecord / Resolve original dynamic block definition"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2559.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>AutoCAD .NET 动态块清单出现匿名名称：解析 DynamicBlockTableRecord / Resolve original dynamic block definition</h1><p class="meta">Issue #2559 · AI建筑与设计 · CAD图纸自动化</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2559">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2559">
+<!-- AIK-DOC:AEC-ACAD-009 -->
+<p>AI建筑与设计 · CAD图纸自动化 / CAD drawing automation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>动态展示家具改变参数后，名称变成匿名块，统计同一款出现不同分类。</p>
+<p>A dynamic prop's anonymous representation is used as its catalog identity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>AutoCAD Managed .NET API，参考2026及对应版本文档；空白合成展示图纸，非施工或安全判断。</p>
+<p>AutoCAD managed .NET API, check documented SDK release; disposable visual-design fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>动态块以 IsDynamicBlock 判断后读取 DynamicBlockTableRecord 获取原始定义；普通BlockReference走普通记录。保留实例状态与定义名分别统计。</p>
+<p>For dynamic instances use the original dynamic definition ID when classifying assets, and retain the per-instance configuration separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用获准的合成动态块与普通块测试，改变动态参数后比较记录；预期分类按同一原始定义，实例状态独立。</p>
+<p>Compare a synthetic dynamic asset before/after a parameter change and a static block; verify stable definition classification despite representation changes.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-ManagedRefGuide/files/OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_BlockReference_DynamicBlockTableRecord.html">Autodesk official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

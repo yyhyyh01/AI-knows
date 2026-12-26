@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 Measurement Protocol 2xx does not establish event schema validity / HTTP 成功不是电商事件验收 | AI知道</title><meta name="description" content="Issue #2200 · AI电商与营销 · 电商报表数据校验 · 有文档依据，本站未实测 · GA4 Measurement Protocol 2xx does not establish event schema validity / HTTP 成功不是电商事件验收"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2200.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 Measurement Protocol 2xx does not establish event schema validity / HTTP 成功不是电商事件验收</h1><p class="meta">Issue #2200 · AI电商与营销 · 电商报表数据校验</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2200">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2200">
+<!-- AIK-DOC:ECOM-GA4-025 -->
+<p>AI电商与营销 · 电商报表数据校验 / Ecommerce report data validation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>集成测试将标准 Measurement Protocol 接口 HTTP 成功直接判为商品事件字段正确，但字段缺失时也可能没有 HTTP 错误。</p>
+<p>An integration test treats a successful HTTP response from Measurement Protocol as proof that an ecommerce event is valid, even though malformed events may not return an HTTP error.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 电商事件结构；离线虚构订单，不向实际分析属性发送任何事件。</p>
+<p>GA4 ecommerce event schema; fictional orders offline, no events sent to any actual analytics property.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>标准端点的 HTTP 状态不能替代事件结构检验。用离线请求校验或获得授权的官方验证端点 <code>/debug/mp/collect</code> 并处理 validationMessages，验证事件不进入正式报表；空消息也不证明密钥或实际采集成功，因为验证服务不校验某些凭据。避免发任何真实订单或个人数据。</p>
+<p>Normal endpoint HTTP status is not event-schema validation. Use offline schema checks or the authorized official validation endpoint <code>/debug/mp/collect</code>, inspecting validationMessages; validation events are not included in reports. An empty message array does not establish credential validity or production ingestion, because the validator does not check certain credentials. Use no real order or personal data.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 HTTP成功但 validationMessages 中 FIELD_REQUIRED 类错误的返回（任一明确非空校验错误即失败）；空数组只通过结构门槛，不显示真实采集完成。</p>
+<p>Mock a successful HTTP response with a nonempty required-field validation error; mark validation failed. An empty array passes only the schema-validation gate, not actual ingestion.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events">Validate Measurement Protocol events</a></li>
+<li><a href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce">Measure ecommerce</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

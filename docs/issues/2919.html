@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landsat SR_QA_AEROSOL 不是所有传感器都有 | QA asset expectations vary by sensor family | AI知道</title><meta name="description" content="Issue #2919 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Landsat SR_QA_AEROSOL 不是所有传感器都有 | QA asset expectations vary by sensor family"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2919.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Landsat SR_QA_AEROSOL 不是所有传感器都有 | QA asset expectations vary by sensor family</h1><p class="meta">Issue #2919 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2919">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2919">
+<!-- AIK-DOC:GEO-EOQA-019 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同一质检模板要求每个虚构 Landsat 4-7 产品有 SR_QA_AEROSOL，导致合法文件被报缺陷。</p>
+<p>A schema requiring SR_QA_AEROSOL for fictional Landsat 4–7 products reports valid packages incomplete.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>USGS Landsat Collection 2 产品手册；离线虚构数值与质量标志，不使用实际地点。</p>
+<p>USGS Landsat Collection 2 documentation; offline fictional values and flags only, no actual locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>USGS 文档区分 8-9 的 SR_QA_AEROSOL 与 4-7 的 SR_CLOUD_QA。按传感器和级别定义预期清单，不自动代替或假装缺少波段代表无异常。</p>
+<p>USGS distinguishes SR_QA_AEROSOL in Landsat 8–9 from SR_CLOUD_QA in 4–7. Use sensor/level-specific asset expectations and do not interpret absent bands as clear QA.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两个 manifest 分别标 4-7 与8-9，各含正确附属 QA 占位；验收均通过对应结构规则，交换两个文件名则报错。</p>
+<p>Use two fictional manifests for 4–7 and 8–9 containing proper QA placeholders; both should pass their respective schema, and swapping names should fail.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS official Landsat documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

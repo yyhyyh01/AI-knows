@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPUB 教材能解压却打不开：mimetype 在 ZIP 首项且不压缩 | Store EPUB mimetype first and uncompressed | AI知道</title><meta name="description" content="Issue #1938 · AI教育 · 电子教材打包 · 有文档依据，本站未实测 · EPUB 教材能解压却打不开：mimetype 在 ZIP 首项且不压缩 | Store EPUB mimetype first and uncompressed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1938.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>EPUB 教材能解压却打不开：mimetype 在 ZIP 首项且不压缩 | Store EPUB mimetype first and uncompressed</h1><p class="meta">Issue #1938 · AI教育 · 电子教材打包</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1938">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1938">
+<!-- AIK-DOC:EDU-EPUB33-MIMETYPE-FIRST-STORED -->
+<p>AI教育 · 电子教材打包</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>电子教材生成器将所有文件普通 ZIP 压缩后改名 EPUB。内部 XHTML 存在，但阅读器识别失败或合规检查报容器错误。</p>
+<p>A textbook generator zips everything normally and renames the archive EPUB. XHTML files are present, but the reader or validator rejects the container.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C EPUB 3.3 OCF ZIP container，自编电子教材，无受保护内容。</p>
+<p>W3C EPUB 3.3 OCF ZIP container, with original synthetic publication material.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按规范构建 mimetype 为 ZIP 第一项，内容精确为 <code>application/epub+zip</code>（ASCII、无多余空白或 BOM），使用不压缩、不加密的存储方式。其他资源按 OCF 规则打包；不能仅检查解压后文件夹内容。</p>
+<p>Build the container with mimetype as its first entry, exact ASCII content <code>application/epub+zip</code> without padding or BOM, stored without compression or encryption. Validate the archive structure itself before checking the remaining resources.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>做两个自编最小 EPUB fixture：合法首项未压缩、与错误将该项普通压缩的一个。读取 ZIP 首项和压缩算法、内容精确对比；再用正式 EPUB 验证器及阅读器确认合成文件。</p>
+<p>Create original minimal EPUB fixtures with a conforming stored first entry and a compressed negative control. Inspect archive order, method and exact bytes, then validate the conforming fixture in an EPUB checker and reader.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/epub-33/">W3C EPUB 3.3：OCF ZIP Container Media Type Identification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

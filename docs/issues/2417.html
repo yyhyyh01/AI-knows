@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IfcOpenShell shape geometry.id is for geometry reuse; separate element identity and placement / 共享网格缓存不能合并独立BIM对象 | AI知道</title><meta name="description" content="Issue #2417 · AI建筑与设计 · IFC/BIM数据互操作 · 有文档依据，本站未实测 · IfcOpenShell shape geometry.id is for geometry reuse; separate element identity and placement / 共享网格缓存不能合并独立BIM对象"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2417.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>IfcOpenShell shape geometry.id is for geometry reuse; separate element identity and placement / 共享网格缓存不能合并独立BIM对象</h1><p class="meta">Issue #2417 · AI建筑与设计 · IFC/BIM数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2417">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2417">
+<!-- AIK-DOC:AEC-IFC-017 -->
+<p>AI建筑与设计 · IFC/BIM数据互操作 / IFC/BIM data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>查看器用 geometry.id 去重整对象，两个有同几何的家具实例其中一个消失。</p>
+<p>A viewer deduplicates whole objects by geometry.id, so separate furniture instances sharing geometry collapse into one.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IfcOpenShell 0.9.0post1 文档所述API，纯离线合成家具、展陈和装饰CAD模型；仅数据/可视化互操作，不用于结构、机电、消防或施工安全判断。</p>
+<p>IfcOpenShell 0.9.0post1 documented APIs; offline synthetic furniture/display/decorative CAD models only, for data/visualization interoperability, not structural, MEP, fire or construction-safety decisions.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>几何处理文档说明 shape.geometry.id 可用于判断同一几何并缓存。它不是对象实例唯一标识；独立对象应依据实际 IFC identity及各自放置保留，几何资源可复用，不丢失实例记录。缓存还要包含渲染设置上下文。</p>
+<p>shape.geometry.id is useful for geometry caching, not identity of the owning product. Preserve separate IFC element identity and placement while reusing a shared mesh resource. Include relevant settings in the geometry cache context.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成家具A/B共享 geometry G、放置不同；预期一份 mesh资源、两个实例/放置，不能只剩一个。</p>
+<p>Mock A/B using geometry G at separate placements. Require one mesh resource and two instances, not one object.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ifcopenshell.org/ifcopenshell-python/geometry_processing.html">Geometry shape ID and placement</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

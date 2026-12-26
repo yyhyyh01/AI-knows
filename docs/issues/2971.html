@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoParquet covering.bbox 不是文件级 bbox | Per-row covering metadata references actual schema paths | AI知道</title><meta name="description" content="Issue #2971 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · GeoParquet covering.bbox 不是文件级 bbox | Per-row covering metadata references actual schema paths"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2971.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoParquet covering.bbox 不是文件级 bbox | Per-row covering metadata references actual schema paths</h1><p class="meta">Issue #2971 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2971">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2971">
+<!-- AIK-DOC:GEO-CAT-021 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>在 covering 中直接写四个数值当作总范围，读取器无法找到用于筛选的列。</p>
+<p>A covering object incorrectly contains numeric bounds and the reader cannot find filter columns.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoParquet 1.1.0 规范 / specification；仅离线人工目录与数据，不读取真实位置或受保护资源。</p>
+<p>GeoParquet 1.1.0 规范 / specification; offline artificial catalog and data only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>顶层列 metadata bbox 是整文件范围；covering.bbox 记录每行 bbox 的 Parquet group 字段路径。验证实际列、字段名与 null 对应关系，不能将整文件 bbox 当成逐行覆盖。</p>
+<p>File-level bbox describes the whole column, whereas covering.bbox references per-row Parquet group field paths. Verify paths, fields and null consistency instead of substituting a global box.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>人工两行各一份边界值，写真实 bbox group 和四条路径；另一个把 covering 写总数值的 fixture 应拒绝。</p>
+<p>Create two artificial row bounds with a bbox group and four schema paths; reject a fixture substituting overall numeric bounds in covering.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geoparquet.org/releases/v1.1.0/">GeoParquet 1.1.0 规范 / specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 自建站填 Video ID 却无法播放：该字段通常依赖 edX.org 视频流程 | Use supported video source URLs on standalone Open edX | AI知道</title><meta name="description" content="Issue #1968 · AI教育 · 教学视频接入 · 有文档依据，本站未实测 · Open edX 自建站填 Video ID 却无法播放：该字段通常依赖 edX.org 视频流程 | Use supported video source URLs on standalone Open edX"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1968.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 自建站填 Video ID 却无法播放：该字段通常依赖 edX.org 视频流程 | Use supported video source URLs on standalone Open edX</h1><p class="meta">Issue #1968 · AI教育 · 教学视频接入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1968">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1968">
+<!-- AIK-DOC:EDU-OPENEDX-VIDEO-ID-EDXORG-SPECIFIC -->
+<p>AI教育 · 教学视频接入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>将某平台的 Video ID 填入自建测试站，组件仍没有实际可播源。</p>
+<p>A processing-service video ID supplied to a standalone Open edX instance yields no playable source.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX 视频组件，测试只用自录教学短片。</p>
+<p>Open edX Studio video components on a standalone deployment with original media.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档指出 Video ID 特定于 edX.org 视频流程，常规自建部署不使用。按站点支持的 Video URL 与授权托管设置并验证真实播放源。</p>
+<p>The Video ID is specific to edX.org's processing arrangement. Use the site's supported, authorized video source URL and verify playback rather than guessing external asset IDs.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>获准自录视频 URL 在沙盒可播；不可解析的虚拟 Video ID 负例不得宣告可播放。</p>
+<p>Verify permitted original clip playback in a sandbox. An unresolved dummy Video ID must not pass media acceptance.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/en/latest/educators/how-tos/course_development/manage_videos.html">Open edX：Manage Video Components, Video ID</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

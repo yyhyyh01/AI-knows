@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAISY Ace 元数据状态 empty 和 missing 被合并 | Distinguish empty, missing and present metadata | AI知道</title><meta name="description" content="Issue #2071 · AI教育 · 无障碍电子教材验收 · 有文档依据，本站未实测 · DAISY Ace 元数据状态 empty 和 missing 被合并 | Distinguish empty, missing and present metadata"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2071.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>DAISY Ace 元数据状态 empty 和 missing 被合并 | Distinguish empty, missing and present metadata</h1><p class="meta">Issue #2071 · AI教育 · 无障碍电子教材验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2071">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2071">
+<!-- AIK-DOC:EDU-DAISY-ACE-JSON-METADATA-MISSING-EMPTY -->
+<p>AI教育 · 无障碍电子教材验收</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>批量分析报告把空值声明和完全无字段当成同一种，作者不知道究竟要补值还是新加声明。</p>
+<p>Analytics collapses blank accessibility metadata and absent fields into a single condition.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>DAISY Ace 1.4.6 文档，合成非 DRM 教材 EPUB 与本地检查。</p>
+<p>DAISY Ace 1.4.6 documented workflow using synthetic non-DRM EPUB fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>读取 a11y-metadata 的 missing、empty、present 三组，不只统计有无 key。按实际教材正确描述元数据，不因 present 就认定声明内容准确。</p>
+<p>Preserve the report's absent, blank and present classifications. Validate the meaning of actual metadata separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用三个合成报告模拟同字段分别缺失、空值和存在，期望显示三种状态并指出不同整改动作。</p>
+<p>Use three mock report objects for absent, empty and present values; output separate diagnostics.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://daisy.github.io/ace/docs/report-json/">Ace JSON Report: Accessibility metadata summary</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

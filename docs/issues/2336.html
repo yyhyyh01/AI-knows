@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adobe Commerce reservation on order submission is stock-level, source quantity deducted at shipment / 下单与发货两阶段库存不可重复扣 | AI知道</title><meta name="description" content="Issue #2336 · AI电商与营销 · 商品库存与多仓管理 · 有文档依据，本站未实测 · Adobe Commerce reservation on order submission is stock-level, source quantity deducted at shipment / 下单与发货两阶段库存不可重复扣"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2336.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Adobe Commerce reservation on order submission is stock-level, source quantity deducted at shipment / 下单与发货两阶段库存不可重复扣</h1><p class="meta">Issue #2336 · AI电商与营销 · 商品库存与多仓管理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2336">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2336">
+<!-- AIK-DOC:ECOM-MAGENTO-011 -->
+<p>AI电商与营销 · 商品库存与多仓管理 / Product inventory and multi-source management</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>下单已生成 reservation，外部同步器立即减物理 source 数量；随后发货正常扣减又执行一次。</p>
+<p>An order creates a reservation, and an external integration immediately deducts physical source stock; later shipment deducts it again.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Adobe Commerce/Magento Open Source Inventory Management（MSI）及文档适用版本；离线虚构普通商品，不改真实刊登、库存、订单或支付。</p>
+<p>Adobe Commerce/Magento Open Source MSI and documented applicable versions; offline mock ordinary products, no live listing, stock, order or payment changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>MSI 在提交订单时按stock记录预留调整可售；物理商品发货时才完成对应 source 扣减并补偿预留。外部报表保持两类事件各自阶段，不能把预留作为额外物理出库。仅核对合成状态，不执行任何订单/发货。</p>
+<p>MSI records a stock-level reservation on submission; physical source deduction occurs during shipment, with reservation compensation. Keep event stages distinct rather than treating a reservation as an additional physical movement. Verify offline without order/shipment execution.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构源10、下单3后物理10/hold-3，合成发货3后物理7/hold0；可售相应7，不得到4。</p>
+<p>Mock source ten; after order three physical stays ten and hold -3. After mock shipment physical seven/hold zero; do not arrive at four.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/selection-reservations">Source algorithms and reservations</a></li>
+<li><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/order-status">Order statuses</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 推送一段时间后静默：Registration 有 expiryTime | Renew Classroom push registrations before expiry | AI知道</title><meta name="description" content="Issue #1831 · AI教育 · 通知与事件同步 · 有文档依据，本站未实测 · Google Classroom 推送一段时间后静默：Registration 有 expiryTime | Renew Classroom push registrations before expiry"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1831.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 推送一段时间后静默：Registration 有 expiryTime | Renew Classroom push registrations before expiry</h1><p class="meta">Issue #1831 · AI教育 · 通知与事件同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1831">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1831">
+<!-- AIK-DOC:EDU-GCLASSROOM-PUSH-REGISTRATION-EXPIRY -->
+<p>AI教育 · 通知与事件同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学同步器之前正常接收课程变化，过一段时间后不再有事件。注册记录还留在本地，却早已超过服务器给出的 <code>expiryTime</code>。</p>
+<p>A teaching sync once receives course changes, but events stop. Its local registration record remains even though the server-provided <code>expiryTime</code> has passed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 Push notifications，原授权和通知目标由课程/项目所有者管理，非学生个人监控。</p>
+<p>Google Classroom API v1 push notifications with the original authorized scope and configured destination, not personal learner surveillance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>将服务端返回的 <code>expiryTime</code> 纳入注册健康状态，不把本地 ID 存在当成持续订阅。按注册接口在到期前续建正确 feed 的授权注册，读回新的到期时间，处理旧/新短暂重叠的事件；过期空窗要用授权的只读资源对账，不假造漏掉的事件。</p>
+<p>Use the server-provided expiry time as part of subscription health. Before it expires, create the authorized replacement for the same intended feed through the documented registration flow and store its returned expiry. Handle overlapping delivery and reconcile authorized resource state across any gap; do not invent missed events.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用模拟时钟设注册有效至 T。T 前状态有效，逼近阈值显示需续建，T 后仍保留旧 ID 但必须显示失效。模拟新注册成功和失败，后者不得把订阅状态写成健康。</p>
+<p>Set a fake registration expiration at T. Before T it is valid, becomes due for renewal near the threshold, and becomes expired after T even if the ID remains in storage. Simulate successful and failed replacement; failure must not yield a healthy state.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/registrations">Google Classroom API：Registration expiryTime</a></li>
+<li><a href="https://developers.google.com/workspace/classroom/best-practices/push-notifications">Google Classroom：Push notification best practices</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

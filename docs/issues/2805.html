@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS 属性 Join 遇重复键只带一条匹配 | Layer joins take the first fetched matching feature | AI知道</title><meta name="description" content="Issue #2805 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS 属性 Join 遇重复键只带一条匹配 | Layer joins take the first fetched matching feature"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2805.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS 属性 Join 遇重复键只带一条匹配 | Layer joins take the first fetched matching feature</h1><p class="meta">Issue #2805 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2805">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2805">
+<!-- AIK-DOC:GEO-QGV-005 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>样区关联两条同键记录，却只显示其中一条属性。</p>
+<p>A plot associated with two records sharing a key displays only one joined attribute set.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>图层属性 Join 按单字段配对，右表重复键仅取先获取的一条。需要保留一对多时用工程 Relation 或明确的一对多输出，而不是假设 Join 已经完整列出记录。</p>
+<p>A layer property join matches one field and only takes the first fetched right-side match. Use a project relation or deliberate one-to-many output if all records matter.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构样区 P 对应两条观测 a、b，普通 Join 只显示一条，设置一对多 Relation 后核对两个子记录。</p>
+<p>With plot P and related observations a and b, verify one attribute set in a join and both child records in a one-to-many relation.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_vector/joins_relations.html#joining-features-between-two-layers">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

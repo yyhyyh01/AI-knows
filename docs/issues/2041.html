@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jupyter Book 2 升级后课程目录没按 _toc.yml 生效 | v2 table of contents lives in myst.yml | AI知道</title><meta name="description" content="Issue #2041 · AI教育 · 可计算教材迁移 · 有文档依据，本站未实测 · Jupyter Book 2 升级后课程目录没按 _toc.yml 生效 | v2 table of contents lives in myst.yml"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2041.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Jupyter Book 2 升级后课程目录没按 _toc.yml 生效 | v2 table of contents lives in myst.yml</h1><p class="meta">Issue #2041 · AI教育 · 可计算教材迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2041">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2041">
+<!-- AIK-DOC:EDU-JUPYTERBOOK2-TOC-MYST-MIGRATION -->
+<p>AI教育 · 可计算教材迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧版教材有完整 _toc.yml，切换新引擎后目录排序跟旧站不一致。</p>
+<p>A legacy book's navigation order changes after upgrading despite retaining its old _toc.yml.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Jupyter Book 2 / MyST，合成教程内容。</p>
+<p>Jupyter Book 2 / MyST using synthetic tutorial content.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按当前版本的迁移指南把目录映射到 myst.yml 的 project.toc，或使用 extends 分文件维护；不要假定旧配置会原样生效。逐页比较既有教学顺序。</p>
+<p>Use the v2 TOC configuration in myst.yml or a supported extends split, rather than assuming the v1 config is applied unchanged.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成三章 A/B/C，故意文件名与教学顺序不同；核显式新目录输出的章节与层级符合批准顺序。</p>
+<p>Mock three chapters with filenames differing from lesson order; confirm explicit v2 TOC preserves intended hierarchy and ordering.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://jupyterbook.org/stable/authoring/table-of-contents/">Jupyter Book 2 Table of Contents</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

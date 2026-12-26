@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI 两个维护端同时保存 Activity Profile，直接覆盖会丢更新 | Use conditional profile writes and ETags | AI知道</title><meta name="description" content="Issue #1883 · AI教育 · 学习应用配置并发 · 有文档依据，本站未实测 · xAPI 两个维护端同时保存 Activity Profile，直接覆盖会丢更新 | Use conditional profile writes and ETags"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1883.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI 两个维护端同时保存 Activity Profile，直接覆盖会丢更新 | Use conditional profile writes and ETags</h1><p class="meta">Issue #1883 · AI教育 · 学习应用配置并发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1883">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1883">
+<!-- AIK-DOC:EDU-XAPI-PROFILE-CONDITIONAL-WRITE-ETAG -->
+<p>AI教育 · 学习应用配置并发</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>两个维护端都读取同一份合成活动配置后分别编辑，后一个写入若没有版本条件，会把前一个修改覆盖或被接口拒绝。</p>
+<p>Two authorized maintainers read the same synthetic activity profile and edit it separately. A later unconditional write can overwrite another edit or be rejected by the service.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Activity Profile 或 Agent Profile Resource，不是不可变 Statement，且应用对指定文档有维护权限。</p>
+<p>xAPI 1.0.3 Activity or Agent Profile Resource, not immutable statements, with the maintainer authorized for that document.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Profile PUT 按规范必须带 <code>If-Match</code> 或 <code>If-None-Match</code>。已有文档基于 GET 得到的 ETag 条件更新；首次创建使用适当的存在条件。冲突后读回、人工或明确策略合并，再尝试新版本，不无条件重写。</p>
+<p>Profile PUT requires the documented conditional request headers. Update an existing document using the retrieved ETag and use an appropriate existence condition for creation. On a version conflict, re-read and apply an approved merge strategy instead of overwriting unconditionally.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线模拟两个客户端读 ETag v1。甲成功保存得到 v2；乙沿旧 v1 写入应被阻断，甲内容保留。乙合并并基于 v2 重试才允许提交，验证无字段静默丢失。</p>
+<p>Mock two clients reading ETag v1. A saves and gets v2. B's stale conditional write fails without altering A's changes. Reconcile and merge against v2 before a later authorized write.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Communication.md">ADL xAPI 1.0.3：Concurrency, ETags and profile resources</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

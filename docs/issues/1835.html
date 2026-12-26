@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom 对短答题添加附件失败：modifyAttachments 只适用于 ASSIGNMENT | Classroom modifyAttachments requires an assignment | AI知道</title><meta name="description" content="Issue #1835 · AI教育 · 课件附件 · 有文档依据，本站未实测 · Google Classroom 对短答题添加附件失败：modifyAttachments 只适用于 ASSIGNMENT | Classroom modifyAttachments requires an assignment"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1835.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom 对短答题添加附件失败：modifyAttachments 只适用于 ASSIGNMENT | Classroom modifyAttachments requires an assignment</h1><p class="meta">Issue #1835 · AI教育 · 课件附件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1835">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1835">
+<!-- AIK-DOC:EDU-GCLASSROOM-ATTACHMENTS-ASSIGNMENT-WORKTYPE -->
+<p>AI教育 · 课件附件</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>客户端把“上传作品”接口统一用于所有练习。遇到 SHORT_ANSWER_QUESTION 的提交时添加附件被拒，普通 ASSIGNMENT 却可以。</p>
+<p>A client uses the same attachment operation for all exercise types. Adding an attachment to a short-answer question submission fails while a normal assignment supports that workflow.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API v1 StudentSubmission.modifyAttachments；工作类型来自父 CourseWork，项目与请求者均满足合法访问条件。</p>
+<p>Google Classroom API v1 StudentSubmission.modifyAttachments; obtain the parent CourseWork type and obey project and requester authorization.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先读父项 <code>workType</code>。此操作添加附件仅支持 ASSIGNMENT；其他问题类型按其受支持的答题表现提供 UI，不强塞文件或用新的帖子替代。对无正当编辑权限的提交保持只读。</p>
+<p>Read the parent <code>workType</code> first. Adding attachments through this method applies only to ASSIGNMENT. Other question types require their supported response representation; don't force a file or create an unrelated post as a workaround. Keep unauthorized submissions read-only.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造同一虚拟班的 ASSIGNMENT 和 SHORT_ANSWER_QUESTION 两项，选择同一无害本地素材。前者应进入已授权的正常上传流程；后者应在发请求之前给出不支持提示。只做离线模拟，不提交真实作业。</p>
+<p>Mock an assignment and a short-answer question in the same sandbox, using one harmless test asset. Only the assignment may enter the authorized upload flow; the other should be rejected locally before a request is sent. Do not submit live student work.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork.studentSubmissions/modifyAttachments">Google Classroom API：StudentSubmissions.modifyAttachments</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

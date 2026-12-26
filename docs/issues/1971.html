@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open edX 首次作业满分，总评仍只有小比例：分母包含未发布任务 | Overall grade uses the planned end-of-course total | AI知道</title><meta name="description" content="Issue #1971 · AI教育 · 成绩分析 · 有文档依据，本站未实测 · Open edX 首次作业满分，总评仍只有小比例：分母包含未发布任务 | Overall grade uses the planned end-of-course total"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1971.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Open edX 首次作业满分，总评仍只有小比例：分母包含未发布任务 | Overall grade uses the planned end-of-course total</h1><p class="meta">Issue #1971 · AI教育 · 成绩分析</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1971">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1971">
+<!-- AIK-DOC:EDU-OPENEDX-COURSE-GRADE-END-COURSE-DENOMINATOR -->
+<p>AI教育 · 成绩分析</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>测试学员首次作业满分但总体成绩远低于100%。</p>
+<p>A synthetic learner has perfect first-task performance yet a low overall percentage.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Open edX 课程总评设计有未来任务。</p>
+<p>Open edX course grading with planned future assignments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方总体分母基于课程末尾总可能值，不自动排除未发布项目。分别展示已完成项目表现和课程总评，不改未来分值配合显示。</p>
+<p>The overall denominator reflects the full course rather than only released tasks. Label completed-work performance separately from overall grade.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个合成任务各占50%，只做完并满分第一项：当前已完成表现100%，总体约50%。第二项完成后再核。</p>
+<p>Mock two equally weighted course tasks, only the first released and completed perfectly. Expect 100% for completed work and about 50% overall, then reconcile later.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.openedx.org/projects/edx-platform/en/latest/references/docs/lms/djangoapps/grades/docs/background.html">Open edX edx-platform：Grades Background</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

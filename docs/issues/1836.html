@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Classroom rubric 能读到评分层级，但 API 不能直接回写这些字段 | Classroom rubric grades are read-only | AI知道</title><meta name="description" content="Issue #1836 · AI教育 · 评分接口 · 有文档依据，本站未实测 · Google Classroom rubric 能读到评分层级，但 API 不能直接回写这些字段 | Classroom rubric grades are read-only"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1836.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Google Classroom rubric 能读到评分层级，但 API 不能直接回写这些字段 | Classroom rubric grades are read-only</h1><p class="meta">Issue #1836 · AI教育 · 评分接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1836">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1836">
+<!-- AIK-DOC:EDU-GCLASSROOM-RUBRIC-GRADE-FIELDS-READONLY -->
+<p>AI教育 · 评分接口</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师在 Classroom 界面用 rubric 打分，API 能读到 <code>draftRubricGrades</code>；集成器试图用同一字段保存新的 rubric 等级，却不应把这当作支持的更新。</p>
+<p>The teacher's rubric ratings made in the UI are readable as <code>draftRubricGrades</code>. An importer attempts to save new rubric selections back through the same fields.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Classroom API 文档中的 rubric 限制，已授权读取；功能随版本/预览可能变动，操作前再核对文档。</p>
+<p>Google Classroom API rubric behavior as documented, under read authorization; check the deployed API and preview feature contract before any write.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>这些 rubric 等级字段当前文档标明只读。可以展示经过授权的 UI 评分结果，但不应把普通数值成绩更新当成 rubric 等级写入接口。此类评分由教师通过支持的 Classroom 界面完成；应用仅提出待人工确认的结构化提示。</p>
+<p>The rubric grade properties documented here are read-only. Display authorized rubric results made in the UI, but do not substitute a numeric-grade update for writing rubric levels. Have the teacher use the supported Classroom workflow; the application can prepare reviewable suggestions, not claim it wrote ratings.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线造一条包含 criterion、level ID 的读取响应。导入器能完整展示相应等级；遇到希望变更等级的输入应输出不支持该字段写入，不发 PATCH，也不改数值成绩。</p>
+<p>Mock a read containing rubric criterion and level IDs. The importer displays them, but an input requesting a changed level should be reported unsupported; it sends no PATCH and leaves the numeric grade alone.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/workspace/classroom/rubrics/limitations">Google Classroom：Rubrics structure and known limitations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

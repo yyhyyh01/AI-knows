@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchant Center 缺 GTIN 就批量写 identifier_exists=false 会错误分类 | Unknown identifier differs from verified absence | AI知道</title><meta name="description" content="Issue #2138 · AI电商与营销 · 商品法定标识资料 · 有文档依据，本站未实测 · Merchant Center 缺 GTIN 就批量写 identifier_exists=false 会错误分类 | Unknown identifier differs from verified absence"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2138.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Merchant Center 缺 GTIN 就批量写 identifier_exists=false 会错误分类 | Unknown identifier differs from verified absence</h1><p class="meta">Issue #2138 · AI电商与营销 · 商品法定标识资料</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2138">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2138">
+<!-- AIK-DOC:ECOM-GMC-IDENTIFIER-EXISTS-FALSE-NOT-UNKNOWN -->
+<p>AI电商与营销 · 商品法定标识资料</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>接入商家表未填写某些 GTIN，导出器将所有空值自动标 identifier_exists=false，实际上生产者已有对应标识。</p>
+<p>The mapper turns every missing source GTIN into identifier_exists=false, despite some actual products having assigned IDs.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant Center 官方产品数据规范，纯虚构商品与离线基准；不创建真实商品、不投放。</p>
+<p>Google Merchant Center product data specification with local mock catalog fixtures only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>仅确认该商品确实没有分配适用的唯一识别符时才填 false。先核真实商家/制造方资料，未知状态留待核实并阻止错误发布；绝不杜撰 GTIN/MPN/品牌。</p>
+<p>Set false only when absence of applicable assigned identifiers is confirmed. Treat missing source data as unknown and obtain the legitimate product metadata.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟商品 A 的已分配标识资料缺失、B 明确没有标识；A属于待补，只有B允许标 false。</p>
+<p>Mock one incomplete identity record and one confirmed identifier-less product; only the latter should qualify for false.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/6324478">Google Merchant Center Identifier exists</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCORM Cloud 更新版本后原课程进度看似清零 | Moving a registration creates a new instance | AI知道</title><meta name="description" content="Issue #2088 · AI教育 · 培训课件版本兼容 · 有文档依据，本站未实测 · SCORM Cloud 更新版本后原课程进度看似清零 | Moving a registration creates a new instance"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2088.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>SCORM Cloud 更新版本后原课程进度看似清零 | Moving a registration creates a new instance</h1><p class="meta">Issue #2088 · AI教育 · 培训课件版本兼容</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2088">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2088">
+<!-- AIK-DOC:EDU-SCORMCLOUD-VERSION-MOVE-RESET-INSTANCE -->
+<p>AI教育 · 培训课件版本兼容</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>发布新课程结构后，部分已有注册按重启策略移动，下一次打开显示从头开始。</p>
+<p>An existing mock registration moved to a newer course version and now appears unstarted.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SCORM Cloud v2 接口语义，纯本地 mock；不创建真实注册、调用付费 API 或使用真实学习者资料。</p>
+<p>SCORM Cloud v2 documented behavior, local mocks only; no live registration, paid call or real learner data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核课程 WhenToRestartRegistration 策略和版本/实例。迁移后创建新实例，旧记录历史仍保存；不能承诺无损跨结构恢复。保留原进度的需求应按批准策略避免移动。</p>
+<p>Review the course-level restart setting and distinguish new versus historical instances. Moving to a newer version effectively resets current progress, while earlier data remains separately retrievable.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用 mock 课程v1已有进度，模拟 NEVER 与 always 授权政策；前者保持实例，后者新建v2实例，历史v1不删除。</p>
+<p>Simulate v1 progress under a never-move policy versus an always-move policy. A new v2 instance must not erase v1 history.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://cloud.scorm.com/docs/v2/guides/versioning/">SCORM Cloud Course Versioning and Overwriting</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 材质离散遮罩边界出现插值：filtertype / Choose closest for discrete mask samples | AI知道</title><meta name="description" content="Issue #2688 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 材质离散遮罩边界出现插值：filtertype / Choose closest for discrete mask samples"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2688.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 材质离散遮罩边界出现插值：filtertype / Choose closest for discrete mask samples</h1><p class="meta">Issue #2688 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2688">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2688">
+<!-- AIK-DOC:AEC-MTLX-013 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>图案分区二值遮罩的边缘出现灰值，改变了原设计边界。</p>
+<p>A binary decorative-region mask develops intermediate values because image sampling is interpolated.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 核心与标准节点规范；合成室内色卡和装饰表面，验证实际本地渲染器支持。</p>
+<p>MaterialX 1.39 core/standard nodes; synthetic interior swatches and local renderer support checks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>若要求离散标签不插值，使用closest方法并检查UV采样位置；需要柔软边界时保留linear/cubic。遮罩读作数据值，不误加颜色转换。</p>
+<p>Use closest sampling for intended discrete masks, and retain interpolation only when soft transitions are desired.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成左右0/1纹理，在像素边界附近对比closest和linear，前者只应有原离散值，后者可有中间值。</p>
+<p>Compare nearest and linear sampling around a synthetic binary-image boundary, expecting only original values from closest sampling.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.StandardNodes.md#filtertype-values">ASWF MaterialX official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

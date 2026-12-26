@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG 尖角接缝突然变成斜切边：stroke-miterlimit / Miter limit changes acute joins | AI知道</title><meta name="description" content="Issue #2579 · AI建筑与设计 · 建筑视觉图与矢量交付 · 有文档依据，本站未实测 · SVG 尖角接缝突然变成斜切边：stroke-miterlimit / Miter limit changes acute joins"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2579.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SVG 尖角接缝突然变成斜切边：stroke-miterlimit / Miter limit changes acute joins</h1><p class="meta">Issue #2579 · AI建筑与设计 · 建筑视觉图与矢量交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2579">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2579">
+<!-- AIK-DOC:AEC-SVG-004 -->
+<p>AI建筑与设计 · 建筑视觉图与矢量交付 / Architectural presentation graphics</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导视标志的尖角在某角度时不再尖锐，变成平斜切。</p>
+<p>A sign outline develops bevel-like corners where acute miters were expected.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>W3C SVG 2 规范；浏览器或矢量导出器，须核版本；仅合成展板、导视图与装饰图，不用于施工。</p>
+<p>W3C SVG 2 specification; confirm the chosen renderer's support; synthetic presentation graphics only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>尖角的斜接长度受 stroke-miterlimit 限定，miter超过阈值会回落斜切。按视觉要求选合适的join和限值，避免极长尖刺。</p>
+<p>Control join style and the miter limit intentionally; an acute join may exceed its miter threshold and fall back to a bevel.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>相同锐V形线段设 miterlimit=2、10，再用round对照，比较角部像素边界与整体不超画板。</p>
+<p>Render an acute V with two miter limits and a rounded control, inspecting corner extents.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/SVG2/painting.html#LineJoin">Official specification or project manual</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

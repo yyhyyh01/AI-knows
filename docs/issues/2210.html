@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eBay inventory item group replacement removes omitted variant SKUs / 增加一个规格不能只提交新增SKU | AI知道</title><meta name="description" content="Issue #2210 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · eBay inventory item group replacement removes omitted variant SKUs / 增加一个规格不能只提交新增SKU"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2210.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>eBay inventory item group replacement removes omitted variant SKUs / 增加一个规格不能只提交新增SKU</h1><p class="meta">Issue #2210 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2210">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2210">
+<!-- AIK-DOC:ECOM-EBAY-010 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>原商品组含红、蓝两个 SKU，增加绿色时只提交绿，红蓝变体从组内消失。</p>
+<p>A group contains red and blue SKUs. Submitting only a new green SKU during replacement drops the original members.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>eBay Sell Inventory API v1，授权目录集成的离线合成检查；不发布、更改真实商品或刊登。</p>
+<p>eBay Sell Inventory API v1; offline synthetic checks for authorized catalog integration; no live listing creation or modification.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>createOrReplaceInventoryItemGroup 的 variantSKUs 是完整成员列表，省略代表将旧成员移出。读取目标组并核对 SKU，基于明确授权的增加/删除意图生成完整集合；删除差异必须明确确认，不能误把增量当替换。</p>
+<p>variantSKUs is the complete membership list for createOrReplaceInventoryItemGroup. Omitted members are removed. Read the intended group and build the full set based on explicit add/remove intent; review unexpected removals rather than treating an additive change as replacement.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构组 R/B，增 G 的载荷应为 R/B/G；R/B 不得成为非预期删除项。</p>
+<p>Mock group R/B; adding G must produce R/B/G with neither original SKU in the removal diff.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.ebay.com/api-docs/sell/static/inventory/inventory-item-groups.html">Inventory item groups</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

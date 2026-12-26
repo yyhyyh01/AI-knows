@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Ads GAQL main FROM resource implicitly segments metrics / 未选择资源ID也不是全账户单行报表 | AI知道</title><meta name="description" content="Issue #2302 · AI电商与营销 · 广告只读聚合报表 · 有文档依据，本站未实测 · Google Ads GAQL main FROM resource implicitly segments metrics / 未选择资源ID也不是全账户单行报表"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2302.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Ads GAQL main FROM resource implicitly segments metrics / 未选择资源ID也不是全账户单行报表</h1><p class="meta">Issue #2302 · AI电商与营销 · 广告只读聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2302">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2302">
+<!-- AIK-DOC:ECOM-ADS-002 -->
+<p>AI电商与营销 · 广告只读聚合报表 / Read-only aggregate ad reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>SELECT metrics.impressions FROM ad_group 未选择资源字段，客户端假定结果是一行总展示。</p>
+<p>A SELECT metrics.impressions FROM ad_group query omits IDs; the client assumes the result is one overall impression count.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Ads API v23–v26 相关文档；仅获授权的只读聚合报表及离线虚构数据，不改广告、受众、投放或预算。</p>
+<p>Documented Google Ads API v23–v26; authorized read-only aggregate reporting and offline fictional fixtures; no campaign, audience, serving or budget changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>FROM 资源决定默认分组；即使没显式 SELECT resource_name，也返回其身份并按它组织指标。读取完整返回行，按明确的总计口径聚合；不要只取第一行或把资源级结果当账户级总计。</p>
+<p>The FROM resource determines implicit granularity. Its resource_name is returned even when not explicitly selected, with metrics segmented accordingly. Read all applicable rows and aggregate at a declared scope instead of taking the first row as the account total.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成两个 ad_group 分别展示4和6，预期两个资源行与合计10。</p>
+<p>Mock two ad-group rows with impressions 4 and 6; preserve both and calculate total 10.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/reporting/segmentation">Implicit segmentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

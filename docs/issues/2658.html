@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>buildingSMART IDS 要求属性值但省略 dataType：IDS 规则不完整 / A value restriction needs the intended data type | AI知道</title><meta name="description" content="Issue #2658 · AI建筑与设计 · BIM数据交换与信息验收 · 有文档依据，本站未实测 · buildingSMART IDS 要求属性值但省略 dataType：IDS 规则不完整 / A value restriction needs the intended data type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2658.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>buildingSMART IDS 要求属性值但省略 dataType：IDS 规则不完整 / A value restriction needs the intended data type</h1><p class="meta">Issue #2658 · AI建筑与设计 · BIM数据交换与信息验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2658">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2658">
+<!-- AIK-DOC:AEC-BIM-008 -->
+<p>AI建筑与设计 · BIM数据交换与信息验收 / BIM information exchange and checking</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>标签值约束写了数值或字符串但没声明其IFC类型，检查器对类型理解不一。</p>
+<p>An IDS value constraint omits its IFC datatype and creates ambiguous validation expectations.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>IDS 1.0 官方规范及相关说明；合成装饰模型/审阅数据，非建筑安全、合规或实地项目判断。</p>
+<p>IDS 1.0 official specification; synthetic review metadata only, no real project or safety assurance.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按属性规则文档，提供value条件时需对应dataType；只要求属性存在时根据规则配置可不限定值。明确类型，不自动将数字字符串转为数值。</p>
+<p>Declare the required IFC data type when supplying a value condition; keep presence-only requirements distinct.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成装饰编号字符串'001'与整数1，约束用IFCLABEL和'001'并验证，不将二者视等价；缺type规则报配置问题。</p>
+<p>Use label '001' and integer 1 fixtures; test a typed label requirement and reject an incomplete value constraint.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/buildingSMART/IDS/blob/development/Documentation/UserManual/property-facet.md">buildingSMART official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

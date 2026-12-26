@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ogr2ogr MakeValid后较低维部件消失：后续移除规则 / Make-valid processing can remove lower-dimensional remnants | AI知道</title><meta name="description" content="Issue #2739 · AI地理与资源工程 · 矢量地图与空间数据交换 · 有文档依据，本站未实测 · ogr2ogr MakeValid后较低维部件消失：后续移除规则 / Make-valid processing can remove lower-dimensional remnants"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2739.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>ogr2ogr MakeValid后较低维部件消失：后续移除规则 / Make-valid processing can remove lower-dimensional remnants</h1><p class="meta">Issue #2739 · AI地理与资源工程 · 矢量地图与空间数据交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2739">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2739">
+<!-- AIK-DOC:GEO-OGR-014 -->
+<p>AI地理与资源工程 · 矢量地图与空间数据交换 / Vector map and spatial data interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自交装饰区修复后部分退化边线不见，预期所有原输入部分都保留。</p>
+<p>A repair output drops collapsed geometry remnants that the workflow assumed it would preserve.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版及相应矢量驱动，记录版本与能力；合成环境地图/数据表，不涉及真实位置定位、航行、开采或安全用途。</p>
+<p>GDAL stable and appropriate vector driver; record versions/capabilities, use synthetic environmental-map records only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ogr2ogr -makevalid调用MakeValid后移除较低维子几何。修复逻辑需检查目标类型、组件组成及来源ID；如需保留线状退化结果，单独设计显式副本和报告。</p>
+<p>Inspect type and components after the documented make-valid plus lower-dimensional-removal workflow; preserve original invalid geometry for review.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成自交及退化边界样例，比较修复前后几何类型、组件数、有效性；不宣称面积或语义必然无损。</p>
+<p>Use synthetic invalid and collapsed outlines; compare component types and validity after repair without asserting unchanged semantics.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/programs/ogr2ogr.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

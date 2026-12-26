@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas 上传字节成功，资源列表却没文件：确认返回的跳转 | Complete Canvas uploads after a storage redirect | AI知道</title><meta name="description" content="Issue #1819 · AI教育 · 课程资源交付 · 有文档依据，本站未实测 · Canvas 上传字节成功，资源列表却没文件：确认返回的跳转 | Complete Canvas uploads after a storage redirect"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1819.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas 上传字节成功，资源列表却没文件：确认返回的跳转 | Complete Canvas uploads after a storage redirect</h1><p class="meta">Issue #1819 · AI教育 · 课程资源交付</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1819">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1819">
+<!-- AIK-DOC:EDU-CANVAS-FILE-UPLOAD-REDIRECT-CONFIRM -->
+<p>AI教育 · 课程资源交付</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程资源上传程序成功把文件发送到存储地址，看到 3xx 就记为成功，Canvas 文件列表却没有记录。</p>
+<p>A course-material uploader sends the bytes to storage and records the 3xx response as success, but the Canvas file listing omits the file.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS REST API 的三段式直接 POST 上传，目标课程与文件都已授权，仅用无个人数据的测试资源。</p>
+<p>Canvas LMS REST API's direct three-step POST upload with an authorized course and a synthetic nonprivate file.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>初始创建是待完成；第二步向服务返回的 <code>upload_url</code> 用 <code>upload_params</code> 与文件发送 multipart。3xx 分支需要按文档在已确认的 Canvas 域向 <code>Location</code> 发认证 GET 完成登记；Canvas API 凭据不要发给外部存储。若看到 201，登记已完成，可用 Location 查回文件对象。以返回文件 ID 和可读取状态为验收。</p>
+<p>The initial file creation is pending. Send multipart bytes to <code>upload_url</code> with the returned <code>upload_params</code>. On a 3xx, complete registration with an authenticated GET to <code>Location</code> on the verified Canvas host; do not forward Canvas API credentials to external storage. On 201, registration is complete and the location can return the file object. Verify its ID and availability.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟 POST 存储返回 303，<code>Location</code> 指向测试 Canvas；断言只在确认 GET 后记录文件已发布，且存储端请求无 Canvas token。另模拟 201 和缺失 Location 的异常分支，后者应报告未完成。</p>
+<p>Mock storage returning a 303 to the test Canvas host. Mark the file available only after the confirmation GET and assert the storage request carried no Canvas token. Also cover a documented 201 and an unexpected missing Location; the latter must not be reported complete.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/basics/file.file_uploads">Canvas REST API：File Uploads, confirmation step</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify 未激活库位有库存数字仍不可售 | Stored quantities do not replace location activation | AI知道</title><meta name="description" content="Issue #2110 · AI电商与营销 · 电商多仓库存 · 有文档依据，本站未实测 · Shopify 未激活库位有库存数字仍不可售 | Stored quantities do not replace location activation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2110.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify 未激活库位有库存数字仍不可售 | Stored quantities do not replace location activation</h1><p class="meta">Issue #2110 · AI电商与营销 · 电商多仓库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2110">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2110">
+<!-- AIK-DOC:ECOM-SHOPIFY-INVENTORY-ACTIVATE-LOCATION-LEVEL -->
+<p>AI电商与营销 · 电商多仓库存</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>新库位和库存项虽存在，甚至能存数量，但该库位关联尚未激活，不能正常用于该处销售/履约。</p>
+<p>A location may have stored quantities while the item-location association remains inactive and unavailable for fulfillment or sale there.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10 文档，纯本地 mock 商品/库存，不操作真实商店或订单。</p>
+<p>Shopify GraphQL Admin API 2026-10 with local mock catalog/inventory only; no real shop or order changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核具体 inventoryItem 与已授权 location 的激活状态，而不是仅检查数量。2026-04及以后允许未激活库位存数量；这不等于可销售。只有确实获批为备货地点时才规划 inventoryActivate。</p>
+<p>Check the item's activation at the authorized location, not only its quantities. Since 2026-04, quantity can be stored at inactive locations without making stock sellable. Activation is a separate approved action.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock A 激活且数量5，B 未激活但数量7。B 不应计为该库位可售；按批准范围拟单独激活计划，不写真实库存。</p>
+<p>Mock active A with quantity five and inactive B with stored quantity seven. B must not count as sellable at that location.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/admin-graphql/latest/objects/InventoryLevel">Shopify InventoryLevel</a></li>
+<li><a href="https://shopify.dev/docs/apps/build/inventory-management-apps/manage-quantities-states">Shopify Manage Inventory Quantities: 2026-04 behavior</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

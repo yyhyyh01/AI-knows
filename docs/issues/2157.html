@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WooCommerce CSV Stock 留空和 parent 不是同一种库存模型 | Preserve explicit inherited stock settings | AI知道</title><meta name="description" content="Issue #2157 · AI电商与营销 · 商品库存导入 · 有文档依据，本站未实测 · WooCommerce CSV Stock 留空和 parent 不是同一种库存模型 | Preserve explicit inherited stock settings"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2157.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>WooCommerce CSV Stock 留空和 parent 不是同一种库存模型 | Preserve explicit inherited stock settings</h1><p class="meta">Issue #2157 · AI电商与营销 · 商品库存导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2157">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2157">
+<!-- AIK-DOC:ECOM-WOOCOMMERCE-CSV-STOCK-BLANK-VS-PARENT -->
+<p>AI电商与营销 · 商品库存导入</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>供应表清洗把 parent 文本转成空值，导入后规格不再按原预期共享父库存。</p>
+<p>A CSV cleaner replaces the literal parent in Stock with blank, changing the intended inventory-tracking mode.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>WooCommerce core CSV 导入器（依实际版本），合成测试商品；只做预检，不写正式店铺。</p>
+<p>Version-matched WooCommerce core CSV importer with synthetic local catalog only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范区分 numeric stock、parent（变体继承父库存）和空（禁用库存跟踪）。按批准库存模型保持原值，SKU导出不得凭缺数假填0或 parent。</p>
+<p>Preserve the distinction among a numeric stock count, explicit parent inheritance, and disabled tracking. Do not coerce missing or nonnumeric values together.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock V1 Stock=parent、V2=3、V3空，预期三种模式不同且 round-trip 不出现互换。</p>
+<p>Round-trip three mock variation values: parent, numeric three and blank. Preserve the three intended modes.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce core product CSV schema</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

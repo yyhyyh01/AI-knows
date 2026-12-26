@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai 离线批阅 ZIP 上传失败：保留作业目录和学生子目录 | Offline grading import expects the exported folder structure | AI知道</title><meta name="description" content="Issue #2010 · AI教育 · 课堂离线批阅格式 · 有文档依据，本站未实测 · Sakai 离线批阅 ZIP 上传失败：保留作业目录和学生子目录 | Offline grading import expects the exported folder structure"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2010.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai 离线批阅 ZIP 上传失败：保留作业目录和学生子目录 | Offline grading import expects the exported folder structure</h1><p class="meta">Issue #2010 · AI教育 · 课堂离线批阅格式</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2010">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2010">
+<!-- AIK-DOC:EDU-SAKAI-ASSIGNMENT-OFFLINE-GRADE-ZIP-FOLDERS -->
+<p>AI教育 · 课堂离线批阅格式</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>整理离线文件时扁平化目录，Upload All 找不到成绩或反馈匹配项。</p>
+<p>Flattening the downloaded directory tree causes bulk offline feedback import to lose its mappings.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai 25 测试课程，仅虚拟内容。</p>
+<p>Sakai 25 sandbox course with synthetic content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>先从同一合成任务导出模板，用原作业文件夹与各虚拟用户子文件夹组织文件；按需勾选上传类型，先采用稍后发布，核结果再按政策处理。不上传真实身份资料作诊断。</p>
+<p>Use the assignment's export template and preserve assignment/member directory nesting. Select only intended data types and defer release until the import has been reviewed.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>给两个虚拟角色各有一个无害反馈文件，比较保留模板与扁平包的验证；正确包保留各自对应关系。</p>
+<p>Mock two assignment feedback folders and compare template-preserving versus flattened ZIPs, confirming correct record mappings in the sandbox.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/m/127913/l/1916834-how-do-i-upload-graded-assignment-submissions-and-feedback">Sakai 25: Upload graded submissions and feedback</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

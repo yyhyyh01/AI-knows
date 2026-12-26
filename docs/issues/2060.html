@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 常量题找不到部署随机变体入口 | Nonrandom questions have a single variant | AI知道</title><meta name="description" content="Issue #2060 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 常量题找不到部署随机变体入口 | Nonrandom questions have a single variant"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2060.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 常量题找不到部署随机变体入口 | Nonrandom questions have a single variant</h1><p class="meta">Issue #2060 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2060">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2060">
+<!-- AIK-DOC:EDU-STACK-RANDOM-NONRANDOM-DEPLOYMENT -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>没有随机元素的自制题尝试预部署数十套变体，系统不支持部署。</p>
+<p>A constant mock item cannot explicitly deploy a collection of random variants.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方区分随机题与确定性题。常量题本来每个测试者得到相同变体，不需要为了出现部署按钮加入无意义随机调用；只有教学需求确实需要变体时再设计。</p>
+<p>Distinguish deterministic from randomized items. Do not inject meaningless randomness merely to enable deployment controls.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>新建一个固定题和一个真正随机生成的原创新题，观察各自部署能力与测试要求。</p>
+<p>Compare an original deterministic item and one with intentional random variants; confirm deployment applies to the latter.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/STACK_question_admin/Deploying/">STACK Deploying</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

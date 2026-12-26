@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon Reports API reportId and documentId are seller-scoped / 多卖家报表主键不能仅用ID | AI知道</title><meta name="description" content="Issue #2246 · AI电商与营销 · 商品报表导入 · 有文档依据，本站未实测 · Amazon Reports API reportId and documentId are seller-scoped / 多卖家报表主键不能仅用ID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2246.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon Reports API reportId and documentId are seller-scoped / 多卖家报表主键不能仅用ID</h1><p class="meta">Issue #2246 · AI电商与营销 · 商品报表导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2246">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2246">
+<!-- AIK-DOC:ECOM-SPAPI-021 -->
+<p>AI电商与营销 · 商品报表导入 / Catalog report ingestion</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>聚合多家授权店铺的数据时，用 reportId 单列做数据库键，可能覆盖不同卖家的报表。</p>
+<p>An aggregator for authorized shops keys its database solely by reportId, causing collisions between sellers.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方文档指出 reportId 和 reportDocumentId 仅结合 seller ID 才唯一。持久化使用 seller-scoped 复合键与报告类型等必要上下文，读取授权时保持相应卖家边界，严禁跨卖家泄露资料。</p>
+<p>The report and document IDs are unique only together with seller ID. Store seller-scoped composite keys with report context, and enforce authorized seller boundaries on reads; never expose one seller's records to another.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟卖家S1/S2都收到 R-1、D-1，存储与读取必须有两条互相隔离的记录，不发生覆盖。</p>
+<p>Mock sellers S1/S2 each with R-1 and D-1. Store and retrieve two isolated records without overwrite.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/verify-that-report-processing-is-complete">Report identifier scope</a></li>
+<li><a href="https://developer-docs.amazon/sp-api/docs/retrieve-a-report">Report document identifier scope</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

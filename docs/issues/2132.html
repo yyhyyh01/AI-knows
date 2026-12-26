@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API patch updateMask 包含未赋值属性导致其被删除 | Masked omitted attributes are removed | AI知道</title><meta name="description" content="Issue #2132 · AI电商与营销 · 商品属性增量更新 · 有文档依据，本站未实测 · Google Merchant API patch updateMask 包含未赋值属性导致其被删除 | Masked omitted attributes are removed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2132.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API patch updateMask 包含未赋值属性导致其被删除 | Masked omitted attributes are removed</h1><p class="meta">Issue #2132 · AI电商与营销 · 商品属性增量更新</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2132">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2132">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-PATCH-MASK-MISSING-DELETES -->
+<p>AI电商与营销 · 商品属性增量更新</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>仅想改标题，上层同步误将描述也写入 updateMask、body 却没有值，处理后描述消失。</p>
+<p>A title-only patch accidentally lists description in its update mask without supplying a value, causing its removal.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>严格对齐 mask 与本次批准操作：有值的字段更新、mask中无值表示删除，mask之外保留。独立生成显式删除计划，保护未知字段，不用全量空对象作为补丁。</p>
+<p>Align mask and body. A masked omitted attribute is a deletion; only list intended fields and separate explicit deletions from accidental absence.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock title/description 都存在，补丁只供应 title。比较 mask只含title 与同时含description，后者预检应报告删除风险。</p>
+<p>Mock an existing description and title; compare a title-only mask with a mask also containing omitted description.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.productInputs/patch">Google Merchant API productInputs.patch</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

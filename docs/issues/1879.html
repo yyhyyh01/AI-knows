@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI Agent 同时填多种身份字段，LRS 校验失败 | Use one documented inverse functional identifier per Agent | AI知道</title><meta name="description" content="Issue #1879 · AI教育 · 学习身份标识 · 有文档依据，本站未实测 · xAPI Agent 同时填多种身份字段，LRS 校验失败 | Use one documented inverse functional identifier per Agent"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1879.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI Agent 同时填多种身份字段，LRS 校验失败 | Use one documented inverse functional identifier per Agent</h1><p class="meta">Issue #1879 · AI教育 · 学习身份标识</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1879">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1879">
+<!-- AIK-DOC:EDU-XAPI-AGENT-ONE-IFI -->
+<p>AI教育 · 学习身份标识</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导出器为了兼容多个系统同时给一个 Agent 填 <code>account</code> 和另一种 IFI，验证器拒绝该对象。</p>
+<p>An exporter fills both <code>account</code> and another identity type in one Agent to maximize compatibility, and validation rejects it.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Agent，授权提供者选择合法 IFI；只用虚拟非个人身份，禁止把学生真实资料发到公开测试。</p>
+<p>xAPI 1.0.3 Agent with a provider-approved identity scheme; only dummy nonpersonal identities in fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范要求 Agent 选择一个 IFI 类型。定义可在项目内稳定解析的唯一标识，例如授权系统的匿名 account 方案，而不是把多种标识一起塞进去。区分跨系统账号映射与发送的 Agent 对象，映射在受控端完成。</p>
+<p>An Agent takes exactly one inverse functional identifier. Use a stable approved identifier, such as a project-scoped opaque account for synthetic records, instead of combining multiple IFIs. Keep authorized identity mapping separate from the serialized object.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>验证合成的单一 account Agent，通过结构检查；再造一个同时含另一 IFI 的非法对象，预检拒绝且不发送。两个不同的虚拟账号生成不同 Agent ID 关系。</p>
+<p>Validate a synthetic Agent with one account IFI. Reject another fixture carrying two IFI types before any send. Distinct dummy accounts remain distinct in the identity map.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Data.md">ADL xAPI 1.0.3：Agent and Inverse Functional Identifier</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

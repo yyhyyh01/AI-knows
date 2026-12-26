@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 batchRunReports reduces HTTP overhead but not individual report quota charges / 批处理不是一个配额请求 | AI知道</title><meta name="description" content="Issue #2188 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 batchRunReports reduces HTTP overhead but not individual report quota charges / 批处理不是一个配额请求"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2188.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 batchRunReports reduces HTTP overhead but not individual report quota charges / 批处理不是一个配额请求</h1><p class="meta">Issue #2188 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2188">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2188">
+<!-- AIK-DOC:ECOM-GA4-013 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把 5 个商品报表放在一个 batch 中，程序只预留 1 个报告的配额及并发容量。</p>
+<p>A client packages five item reports in one batch, provisioning enough quota and concurrency for only one report.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Analytics Data API v1beta；仅针对获授权的聚合报表，下面用虚构数据。</p>
+<p>Google Analytics Data API v1beta; authorized aggregate reporting only, with fictional fixtures below.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>批处理减少往返开销，但各内部报表仍分别计入令牌及并发配额；最多 5 个报表的接口不是配额折扣。预估并限制内层报表任务数量，记录响应中实际用量并保留同属性配额余量。</p>
+<p>Batching reduces round trips, but each constituent report still counts toward token and concurrency quotas. The five-report batch limit is not a quota discount. Schedule the constituent workload, observe actual quota consumption and preserve headroom.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟单个 HTTP 批次带 5 个报告，内层消耗合成令牌 2+3+1+2+2；配额记账应为 10 而非 1。</p>
+<p>Mock one HTTP batch with five report token costs of 2+3+1+2+2. Account for 10 tokens, not one.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/quotas">Batch recommendations</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

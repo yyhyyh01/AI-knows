@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brightspace 文件型主题把 http URL 当目标文件路径，资料导入失败 | Topic URL depends on Brightspace topic type | AI知道</title><meta name="description" content="Issue #1871 · AI教育 · 模板和课程材料迁移 · 有文档依据，本站未实测 · Brightspace 文件型主题把 http URL 当目标文件路径，资料导入失败 | Topic URL depends on Brightspace topic type"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1871.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Brightspace 文件型主题把 http URL 当目标文件路径，资料导入失败 | Topic URL depends on Brightspace topic type</h1><p class="meta">Issue #1871 · AI教育 · 模板和课程材料迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1871">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1871">
+<!-- AIK-DOC:EDU-BRIGHTSPACE-CONTENT-TOPIC-URL-SEMANTICS -->
+<p>AI教育 · 模板和课程材料迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>课程模板的主题对象有 Url 字段，迁移器对所有主题都填同一种外部 URL。链接主题正常，文件型主题却没有正确放置课件。</p>
+<p>A course template uses the same external Url format for all topics. Link topics work, but file topics fail to place the teaching material correctly.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Brightspace Course content API，TopicType 1 是文件型、3 是链接型；目标为授权的合成课程资源区。</p>
+<p>Brightspace Course content API with file TopicType 1 and link TopicType 3 in an authorized synthetic course.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>解析 TopicType 再决定 Url 语义。链接主题的 Url 是目标资源 URL；文件主题对应课程内容空间内有效路径。迁移时分开准备该类型的数据、核对目标课程和资源允许使用的地址，不能把私有素材改成公开链接来绕上传。</p>
+<p>Interpret Url by TopicType. A link topic points to the target URL; a file topic uses a valid path in the course offering's content space. Prepare the correct payload for each type and verify approved resource scope rather than making private files public to sidestep upload.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟课件两项：链接类型指向管理员批准的测试 URL，文件类型指向测试课程目录内 demo.pdf。不允许用链接地址当文件路径的计划通过；正常两项回读各自类型和位置。</p>
+<p>Use two mock topics: a link to an approved test URL and a file under the sandbox course content path. Preflight rejects the external URL in a file-placement plan; valid fixtures read back with their independent types and locations.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.valence.desire2learn.com/res/content.html">Brightspace Developer Platform：Course content, topic URL fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

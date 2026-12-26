@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSD 导出方案后不能切换原选项：Stage.Export 生成扁平版本 / Stage export flattens composition | AI知道</title><meta name="description" content="Issue #2490 · AI建筑与设计 · 建筑可视化场景交换 · 有文档依据，本站未实测 · OpenUSD 导出方案后不能切换原选项：Stage.Export 生成扁平版本 / Stage export flattens composition"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2490.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>OpenUSD 导出方案后不能切换原选项：Stage.Export 生成扁平版本 / Stage export flattens composition</h1><p class="meta">Issue #2490 · AI建筑与设计 · 建筑可视化场景交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2490">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2490">
+<!-- AIK-DOC:AEC-USD-015 -->
+<p>AI建筑与设计 · 建筑可视化场景交换 / Architectural visualization interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>交付预览 USD 后，接收方只看到当下材质，不再能切换所有设计变体。</p>
+<p>The exported preview no longer offers all original design variants.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>OpenUSD 26.11 参考文档；Python pxr、合成室内预览场景，不涉及建筑安全判断。</p>
+<p>OpenUSD 26.11 reference; Python pxr and synthetic interior visualization only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分展示快照与可继续编辑的层组合。Stage.Export 写出组成后的单层；保留正式分层及引用依赖，为可编辑交付保存原有层结构另附清单。</p>
+<p>Treat Stage.Export as a composed snapshot. Preserve the editable layer structure and its dependencies separately for future design work.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个色彩变体选红导出文件，重开比较扁平文件与源文件的当前值、变体列表，预期不应把快照当完整设计。</p>
+<p>Select red in a two-variant source and export; reopen both files and compare current appearance and available variants.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://openusd.org/release/api/class_usd_stage.html">OpenUSD official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

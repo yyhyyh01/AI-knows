@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 输入语法允许未知函数：禁用已知函数列表不等于拒绝未知函数 | Require a bespoke validator if needed | AI知道</title><meta name="description" content="Issue #2063 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 输入语法允许未知函数：禁用已知函数列表不等于拒绝未知函数 | Require a bespoke validator if needed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2063.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 输入语法允许未知函数：禁用已知函数列表不等于拒绝未知函数 | Require a bespoke validator if needed</h1><p class="meta">Issue #2063 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2063">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2063">
+<!-- AIK-DOC:EDU-STACK-INPUT-UNKNOWN-FUNCTION-VALIDATOR -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自制习题预期只允许指定函数，但输入的另一未知函数通过了语法分析。</p>
+<p>An original teaching item requires a restricted function vocabulary yet unknown function notation parses successfully.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方指出某些未知函数的语法可有效。若教学需求必须限制，采用作者自定义 validator，检查允许的语义结构；不做真实考试绕过或关键词猜解。</p>
+<p>Parsing an unknown function may be valid. Use the documented bespoke validator only when the author's specification truly requires a function whitelist.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在自制函数形式测试中，各给允许、不允许的函数标识，确认合法结构与语义限制分别通过或拒绝。</p>
+<p>Use harmless mock allowed/disallowed function names; confirm the author validator enforces the intended vocabulary independently of syntax.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/Authoring/Inputs/Input_syntax/">STACK Input syntax</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

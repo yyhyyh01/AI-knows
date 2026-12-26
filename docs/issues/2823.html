@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Collect geometries 合并形状后重叠仍存在 | Collect creates multipart shapes without dissolving overlap | AI知道</title><meta name="description" content="Issue #2823 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS Collect geometries 合并形状后重叠仍存在 | Collect creates multipart shapes without dissolving overlap"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2823.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Collect geometries 合并形状后重叠仍存在 | Collect creates multipart shapes without dissolving overlap</h1><p class="meta">Issue #2823 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2823">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2823">
+<!-- AIK-DOC:GEO-QGV-023 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>集合工具输出一条虚构多面记录，但内部仍有相互叠压的分件。</p>
+<p>Collect returns one multipart fictional record whose components still overlap.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Collect 组织分件但不改变各自边界，不等于几何并集；若业务要求消除内部重叠，使用明确的 dissolve/union 流程并检查有效性。</p>
+<p>Collect assembles parts without changing their boundaries; it is not a geometric union. If internal overlaps should be removed, use a deliberate dissolve/union workflow and assess validity.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个重叠合成方形，collect 应保留两个分件；独立 dissolve 应产生不含重复重叠部分的并集。</p>
+<p>Collect two overlapping fixture squares; expect two retained parts, while a separate dissolve should represent their union.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#collect-geometries">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

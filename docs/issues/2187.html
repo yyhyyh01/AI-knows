@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 429 RESOURCE_EXHAUSTED despite modest request count / 报表令牌与 HTTP 请求数不同 | AI知道</title><meta name="description" content="Issue #2187 · AI电商与营销 · 电商聚合报表 · 有文档依据，本站未实测 · GA4 429 RESOURCE_EXHAUSTED despite modest request count / 报表令牌与 HTTP 请求数不同"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2187.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 429 RESOURCE_EXHAUSTED despite modest request count / 报表令牌与 HTTP 请求数不同</h1><p class="meta">Issue #2187 · AI电商与营销 · 电商聚合报表</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2187">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2187">
+<!-- AIK-DOC:ECOM-GA4-012 -->
+<p>AI电商与营销 · 电商聚合报表 / Ecommerce aggregate reporting</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>少量商品报表请求也触发 429，因为程序按一请求等于一配额单位估算。</p>
+<p>A small number of product reports triggers 429 because the client assumes one request equals one quota token.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Analytics Data API v1beta；仅针对获授权的聚合报表，下面用虚构数据。</p>
+<p>Google Analytics Data API v1beta; authorized aggregate reporting only, with fictional fixtures below.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>数据 API 令牌成本随查询规模、维度等变化；用 returnPropertyQuota=true 读取剩余配额，按不同桶限制调度。减少非必要维度及重复请求，低余额时暂停后台任务；429 按文档退避且有限重试，不切换项目/账号规避限制。</p>
+<p>Token costs depend on query complexity and data. Request quota state via returnPropertyQuota=true and schedule against the relevant balances. Remove unneeded dimensions and duplicate work, pause background tasks at low balance, and use bounded backoff on 429; do not evade limits using other projects or identities.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟返回剩余 3、下一任务成本未知；调度器先暂停非紧急请求。模拟 429，确保有限退避后仍失败则停止。</p>
+<p>Mock a remaining balance of 3 and an unknown next-job cost; pause nonessential jobs. A mocked 429 must trigger bounded backoff and eventual stop.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/quotas">Data API quotas</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

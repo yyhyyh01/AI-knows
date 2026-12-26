@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 构建 Filtered Deck 后原牌组数量变少：卡片暂时移动不是复制删除 | Filtered deck cards retain a home deck | AI知道</title><meta name="description" content="Issue #1930 · AI教育 · 复习牌组规划 · 有文档依据，本站未实测 · Anki 构建 Filtered Deck 后原牌组数量变少：卡片暂时移动不是复制删除 | Filtered deck cards retain a home deck"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1930.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 构建 Filtered Deck 后原牌组数量变少：卡片暂时移动不是复制删除 | Filtered deck cards retain a home deck</h1><p class="meta">Issue #1930 · AI教育 · 复习牌组规划</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1930">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1930">
+<!-- AIK-DOC:EDU-ANKI-FILTERED-DECK-TEMPORARY-HOME-DECK -->
+<p>AI教育 · 复习牌组规划</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>按照标签构建临时复习组后，原牌组显示卡片减少。导出器以为遗漏或删除了数据，打算重新导入。</p>
+<p>After building a filtered review group, the original deck shows fewer cards. An exporter interprets the change as missing records and proposes re-importing them.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop Filtered Decks，临时从现有普通牌组收集匹配卡片。</p>
+<p>Anki Desktop filtered decks temporarily selecting cards from normal decks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>过滤牌组暂时移动符合条件的已存在卡片而不是创建副本。识别其 home deck 关系，分别汇报当前显示和原归属；通过支持的 Empty/return 流程恢复，不能为校正数量导入同内容重复卡。</p>
+<p>Filtered decks temporarily move matches instead of copying them. Track home and current deck separately. Use the supported empty/return workflow rather than re-importing content to fix an apparent count difference.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟牌组 A 有3卡，筛中2卡构建过滤组，整个集合保持3个卡 ID。关闭临时筛选并使卡返回原组后仍是原3个 ID，不出现重复记录。</p>
+<p>Mock a normal deck with three cards and a filtered group selecting two. The collection keeps three distinct IDs. After returning the cards to their home deck, all original identities remain without duplication.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/filtered-decks">Anki Manual：Filtered Decks &amp; Cramming</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

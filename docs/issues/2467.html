@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf associative HATCH boundary does not update automatically after base geometry changes / 修改装饰轮廓后填充边界没有同步 | AI知道</title><meta name="description" content="Issue #2467 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf associative HATCH boundary does not update automatically after base geometry changes / 修改装饰轮廓后填充边界没有同步"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2467.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf associative HATCH boundary does not update automatically after base geometry changes / 修改装饰轮廓后填充边界没有同步</h1><p class="meta">Issue #2467 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2467">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2467">
+<!-- AIK-DOC:AEC-DXF-017 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>HATCH 与底层装饰多段线建立关联，改了多段线后填充仍是旧形状。</p>
+<p>A hatch is associated with a decorative polyline; changing the polyline leaves the original hatch shape.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档说明 ezdxf不是CAD应用，关联边界不会自动维护或验证。修改底层几何时显式检查对应 HATCH 路径和关联一致性，在合成副本中重建适用边界；仅视觉填充数据，不作面积施工验收。</p>
+<p>ezdxf does not maintain or validate associative hatch boundaries automatically. When base geometry changes, verify the hatch path and association consistency and reconstruct the appropriate boundary in a synthetic copy. This is visual fill handling, not construction area acceptance.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成矩形图标由宽2变宽3，base边界3而旧hatch2时提示失配；更新后预览一致，不伪称真实CAD已测。</p>
+<p>Mock a decorative rectangle widening from two to three. Flag base/hatch mismatch 3 vs 2, and compare matching preview after proposed update.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/tutorials/hatch.html">Hatch association warning</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

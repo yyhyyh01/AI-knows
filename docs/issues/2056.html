@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STACK 输入已通过 validation 还没得分 | Syntactic validity is separate from correctness | AI知道</title><meta name="description" content="Issue #2056 · AI教育 · 自动评测作者与运维工具 · 有文档依据，本站未实测 · STACK 输入已通过 validation 还没得分 | Syntactic validity is separate from correctness"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2056.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>STACK 输入已通过 validation 还没得分 | Syntactic validity is separate from correctness</h1><p class="meta">Issue #2056 · AI教育 · 自动评测作者与运维工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2056">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2056">
+<!-- AIK-DOC:EDU-STACK-VALIDATION-NOT-GRADING -->
+<p>AI教育 · 自动评测作者与运维工具</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>自动构建的题目工具看到 validation 正常就标为已答对，未核 response tree。</p>
+<p>An integration marks a mock response correct after syntax validation, without checking the response tree score.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>STACK / Moodle 数学练习，授权教师的自制合成题预览，不涉及真实作业。</p>
+<p>STACK / Moodle instructor-controlled preview of an original synthetic item, not live coursework.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分输入合法（可处理）和数学评定结果。只根据对应 PRT 的最终结果展示得分；未评定或无效输入单独表示，不误判为正确或错题。</p>
+<p>Separate parse validity from assessment. Use the actual response-tree scoring result; present unassessed or invalid input distinctly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在作者预览中使用语法合法但不满足自制要求的输入及无效语法，核前者能进入评测但未得分，后者不进入正常评测。</p>
+<p>Test syntactically valid but incorrect mock input versus an invalid expression; ensure validation and scoring are separate.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.stack-assessment.org/en/Authoring/Inputs/">STACK Inputs and Assessment</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

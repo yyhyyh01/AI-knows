@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo outgoing sale delivery must use existing lot numbers / 发货时不能为不存在库存新建批号 | AI知道</title><meta name="description" content="Issue #2285 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo outgoing sale delivery must use existing lot numbers / 发货时不能为不存在库存新建批号"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2285.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo outgoing sale delivery must use existing lot numbers / 发货时不能为不存在库存新建批号</h1><p class="meta">Issue #2285 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2285">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2285">
+<!-- AIK-DOC:ECOM-ODOO-010 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>配送系统发现未找到指定批次，试图在销售配送单现场创建新 lot 来通过追踪检查。</p>
+<p>A dispatch integration cannot locate a requested lot and tries to create a new lot directly on the sales delivery to pass tracking checks.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文档注明销售订单的配送只能使用已有批号；新批号不能在配送单中创建。核对目标商品、来源位置及真实已有批号和足量库存，不为缺失资料虚构号。将无法配货的行标为待核对。</p>
+<p>Sales deliveries use existing lot numbers; new lots cannot be created on the delivery order. Check the actual item, source location, existing lot and adequate stock. Do not invent identities when records are missing; mark unresolved fulfillment.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟订单需要 LOT-A，库存只存在 LOT-B；检查器报告LOT-A不存在，不调用创建批号。</p>
+<p>Mock an order requesting LOT-A while only LOT-B exists. Flag absent LOT-A and do not create a lot.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/product_management/product_tracking/lots.html">Lot selection on deliveries</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

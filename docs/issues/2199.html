@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GA4 blank or reused transaction_id collapses independent purchases / 空订单号与固定 ID 造成购买漏计 | AI知道</title><meta name="description" content="Issue #2199 · AI电商与营销 · 电商报表数据校验 · 有文档依据，本站未实测 · GA4 blank or reused transaction_id collapses independent purchases / 空订单号与固定 ID 造成购买漏计"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2199.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>GA4 blank or reused transaction_id collapses independent purchases / 空订单号与固定 ID 造成购买漏计</h1><p class="meta">Issue #2199 · AI电商与营销 · 电商报表数据校验</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2199">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2199">
+<!-- AIK-DOC:ECOM-GA4-024 -->
+<p>AI电商与营销 · 电商报表数据校验 / Ecommerce report data validation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>离线测试发现订单模板在 ID 缺失时用空字符串，多笔不同订单可能被分析层归为重复购买。</p>
+<p>An offline audit finds the order template emits an empty ID when missing; distinct purchases may be deduplicated together.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GA4 电商事件结构；离线虚构订单，不向实际分析属性发送任何事件。</p>
+<p>GA4 ecommerce event schema; fictional orders offline, no events sent to any actual analytics property.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>交易 ID 用非个人识别信息、每笔真实订单独立的稳定值。重复发送同一交易时使用同一 ID，不能给不同交易复用固定 ID/空串。缺失 ID 时先在应用校验并修复数据源，禁止伪造订单或为了数据量向生产发送测试事件。</p>
+<p>Use a stable, non-personally-identifying ID unique to each legitimate order. A retry of the same transaction retains its ID; unrelated transactions must not share a hard-coded or empty ID. Validate missing IDs upstream and fix the source without inventing orders or sending test activity to production analytics.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>只模拟三条记录 ORD-A、ORD-A重试、ORD-B；离线去重预期两笔。空 ID 夹具被校验拒绝，不进入计量。</p>
+<p>Mock ORD-A, its retry, and ORD-B; expect two distinct transactions offline. Reject an empty-ID fixture before measurement.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/12313109?hl=en">Transaction ID deduplication</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

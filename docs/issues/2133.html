@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API patch 报 INVALID_VERSION_NUMBER_NOT_SUPPORTED | versionNumber is not accepted in partial patches | AI知道</title><meta name="description" content="Issue #2133 · AI电商与营销 · 商品接口版本字段 · 有文档依据，本站未实测 · Google Merchant API patch 报 INVALID_VERSION_NUMBER_NOT_SUPPORTED | versionNumber is not accepted in partial patches"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2133.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API patch 报 INVALID_VERSION_NUMBER_NOT_SUPPORTED | versionNumber is not accepted in partial patches</h1><p class="meta">Issue #2133 · AI电商与营销 · 商品接口版本字段</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2133">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2133">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-PATCH-VERSIONNUMBER-UNSUPPORTED -->
+<p>AI电商与营销 · 商品接口版本字段</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>把 full insert 模型直接序列化为 patch，携带 versionNumber 后收到400。</p>
+<p>A partial patch reuses the full-insert model and is rejected for including versionNumber.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API v1 / Merchant Center 官方规则，虚构商品与本地校验；不发布实际商品或投放广告。</p>
+<p>Google Merchant API v1 / Merchant Center documented behavior with mock catalog fixtures; no actual listing or ad changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方明确 patch 不支持 versionNumber；按请求类型建立独立模型，局部更新使用合规字段掩码与来源。不要把去除字段当并发防护，仍需上游对账。</p>
+<p>Use a patch-specific DTO without versionNumber and the correct mask/source. Excluding the unsupported field is not an ordering guarantee; retain appropriate upstream synchronization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock full insert 合法版本号和 patch 同样字段；补丁预检应拦截 versionNumber，并保留正确字段和 mask。</p>
+<p>Mock the two request modes; validate versionNumber only where supported and reject it in partial patches.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/guides/products/frequent-updates">Google Merchant API Frequent Updates</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

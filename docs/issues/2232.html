@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amazon VALIDATION_PREVIEW is not a completed listing update / 预览校验不是生产提交 | AI知道</title><meta name="description" content="Issue #2232 · AI电商与营销 · 商品目录与库存接口 · 有文档依据，本站未实测 · Amazon VALIDATION_PREVIEW is not a completed listing update / 预览校验不是生产提交"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2232.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Amazon VALIDATION_PREVIEW is not a completed listing update / 预览校验不是生产提交</h1><p class="meta">Issue #2232 · AI电商与营销 · 商品目录与库存接口</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2232">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2232">
+<!-- AIK-DOC:ECOM-SPAPI-007 -->
+<p>AI电商与营销 · 商品目录与库存接口 / Catalog and inventory API</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>开发工具调用 patchListingsItem mode=VALIDATION_PREVIEW 后获得响应，界面提示真实商品已修改。</p>
+<p>A developer tool calls patchListingsItem in VALIDATION_PREVIEW mode and then reports that the real listing was changed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Amazon SP-API 文档所述版本，授权卖家目录集成；下面只做离线合成数据，不实际创建销售、修改库存或提交事件。</p>
+<p>Documented Amazon SP-API version; authorized seller-catalog integration. Offline synthetic data only; no live sales, stock modifications or events.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>VALIDATION_PREVIEW 用于提交前查看校验问题；其结果与实际提交及后续处理是不同阶段。把预览状态单独保存；若需要真实提交必须有明确目标和授权，再遵循正常提交及回读确认。不要把没有预览问题等同于实际已部署。</p>
+<p>VALIDATION_PREVIEW is a pre-submission validation mode. Record preview outcomes separately from actual submission and subsequent processing. A live change requires an authorized target and ordinary submission/readback; a clean preview is not deployment proof.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟预览无 issues，任务标记 preview-pass，执行次数为0；模拟预览返回问题只显示错误，不更新实际状态。</p>
+<p>Mock a clean preview; status is preview-pass and live execution count remains zero. Preview errors are displayed without changing live item status.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer-docs.amazon/sp-api/docs/preview-errors-before-partially-updating-a-listing">Preview errors before partial update</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

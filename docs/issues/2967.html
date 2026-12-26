@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoParquet geometry_types 不能把 Polygon 和 MultiPolygon 合并成一项 | The list must describe all actual geometry types | AI知道</title><meta name="description" content="Issue #2967 · AI地理与资源工程 · 环境资料目录与交换元数据 · 有文档依据，本站未实测 · GeoParquet geometry_types 不能把 Polygon 和 MultiPolygon 合并成一项 | The list must describe all actual geometry types"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2967.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoParquet geometry_types 不能把 Polygon 和 MultiPolygon 合并成一项 | The list must describe all actual geometry types</h1><p class="meta">Issue #2967 · AI地理与资源工程 · 环境资料目录与交换元数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2967">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2967">
+<!-- AIK-DOC:GEO-CAT-017 -->
+<p>AI地理与资源工程 · 环境资料目录与交换元数据 / Environmental catalog and interchange metadata</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>人工混合列只宣告 MultiPolygon，读者实际还读到 Polygon。</p>
+<p>A mixed fixture column declares MultiPolygon but also contains Polygon values.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoParquet 1.1.0 规范 / specification；仅离线人工目录与数据，不读取真实位置或受保护资源。</p>
+<p>GeoParquet 1.1.0 规范 / specification; offline artificial catalog and data only, no real locations or protected assets.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>geometry_types 应准确列出各种实际类型且无重复，三维类型加 Z 后缀；未知可以是空数组，不应为简化接口漏掉类型。</p>
+<p>geometry_types must describe all known actual types uniquely and include the Z suffix when appropriate. Use an empty array for unknown types rather than silently omitting a known type.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>人工列含一 Polygon、一 MultiPolygon，metadata 预期两项唯一类型；若只列 MultiPolygon，内容质量检查应失败。</p>
+<p>Use one Polygon and one MultiPolygon fixture; expect two distinct declarations and fail a content check if one is missing.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geoparquet.org/releases/v1.1.0/">GeoParquet 1.1.0 规范 / specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

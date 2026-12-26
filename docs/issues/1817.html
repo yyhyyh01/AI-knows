@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas API 的 due_at 在不同账号下不一样：不能拿一个日期覆盖全班 | Canvas assignment due dates can be requester-specific | AI知道</title><meta name="description" content="Issue #1817 · AI教育 · 作业时间与日历 · 有文档依据，本站未实测 · Canvas API 的 due_at 在不同账号下不一样：不能拿一个日期覆盖全班 | Canvas assignment due dates can be requester-specific"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1817.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Canvas API 的 due_at 在不同账号下不一样：不能拿一个日期覆盖全班 | Canvas assignment due dates can be requester-specific</h1><p class="meta">Issue #1817 · AI教育 · 作业时间与日历</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1817">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1817">
+<!-- AIK-DOC:EDU-CANVAS-ASSIGNMENTS-DUE-AT-REQUESTER-OVERRIDE -->
+<p>AI教育 · 作业时间与日历</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>学习提醒生成器把单次请求的 <code>due_at</code> 给全班，延时组收到错误时间。用组内外测试用户读同一作业 ID，日期还不同。</p>
+<p>A reminder generator uses one fetched <code>due_at</code> for everyone, so a section with an extension gets the wrong deadline. Test users in and out of the section see different dates for the same assignment ID.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Canvas LMS REST Assignments API，存在 section、group 或按用户的作业覆盖；只读合成测试账户。</p>
+<p>Canvas LMS REST Assignments API with section, group, or user overrides; use only authorized synthetic accounts.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>明确区分基础日期、请求者生效日期、各覆盖明细。该接口默认应用覆盖，<code>due_at</code> 等字段可能是调用者的生效值；需要课程级全量计划时按授权读适用的 <code>all_dates</code>/Assignment Overrides，受众变更后重算，不能把读到的日期作为全班常量。只读测试即可，不发真实通知。</p>
+<p>Separate the base dates, the requesting user's effective dates, and the override records. The API applies overrides by default, so <code>due_at</code> can be requester-specific. Read the permitted <code>all_dates</code> or Assignment Overrides for a course-level plan, recompute when the audience changes, and do not treat one response value as a universal deadline. Read-only testing suffices; send no live notices.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在虚拟课程设默认到期 D1、B 班覆盖 D2，分别用两名测试学生的正常上下文读同一作业；预期默认学生 D1、B 班学生 D2。再核查授权课程级查询能区分基础日期和覆盖，不向真实学员推送。</p>
+<p>Set a base date D1 and a section B override D2 in a sandbox. Read the same assignment in the normal contexts of two synthetic learners; expect D1 for the ordinary learner and D2 for B. Check that an authorized course-level read can distinguish base and override without sending any notification.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developerdocs.instructure.com/services/canvas/resources/assignments">Canvas REST API：Assignments object, all_dates and assignment overrides</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

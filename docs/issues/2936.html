@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>laspy extra dimension 类型前缀表示每点数组 | A 3u2 extra field is not a single uint16 | AI知道</title><meta name="description" content="Issue #2936 · AI地理与资源工程 · 合成点数据格式交换与质检 · 有文档依据，本站未实测 · laspy extra dimension 类型前缀表示每点数组 | A 3u2 extra field is not a single uint16"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2936.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>laspy extra dimension 类型前缀表示每点数组 | A 3u2 extra field is not a single uint16</h1><p class="meta">Issue #2936 · AI地理与资源工程 · 合成点数据格式交换与质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2936">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2936">
+<!-- AIK-DOC:GEO-LAS-011 -->
+<p>AI地理与资源工程 · 合成点数据格式交换与质检 / Synthetic point-data format exchange and QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>合成字段按单值读取，实际每条记录拥有三分量，导出表形状出错。</p>
+<p>A fixture field is read as scalar though each point has three values.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>laspy 2.5.0 官方文档；仅本地无地理用途的合成点格式验证。</p>
+<p>laspy 2.5.0 official documentation; local artificial points for file-format validation only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>ExtraBytesParams 类型 2 或3前缀表示每点数组分量数，例如 3u2 为三个无符号16位元素。按描述和 shape 解析，不简单 flatten 后丢失每点关联。</p>
+<p>A 2 or 3 type prefix denotes components per point, so 3u2 is three uint16 values. Use dimension metadata and shape, preserving point association instead of flattening blindly.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两条人工记录增加 vec 3u2，分别 [1,2,3],[4,5,6]，确认读回 shape=(2,3) 及原记录键映射。</p>
+<p>Write two synthetic vec=3u2 records with [1,2,3] and [4,5,6]; verify shape (2,3) and record associations.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://laspy.readthedocs.io/en/latest/lessbasic.html">laspy official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

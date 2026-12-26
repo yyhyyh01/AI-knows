@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anki 批量导入同名词条覆盖释义：第一字段匹配配合笔记类型 | Check Anki import duplicate scope before updating notes | AI知道</title><meta name="description" content="Issue #1927 · AI教育 · 记忆卡片去重 · 有文档依据，本站未实测 · Anki 批量导入同名词条覆盖释义：第一字段匹配配合笔记类型 | Check Anki import duplicate scope before updating notes"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1927.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Anki 批量导入同名词条覆盖释义：第一字段匹配配合笔记类型 | Check Anki import duplicate scope before updating notes</h1><p class="meta">Issue #1927 · AI教育 · 记忆卡片去重</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1927">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1927">
+<!-- AIK-DOC:EDU-ANKI-IMPORT-FIRST-FIELD-NOTE-TYPE-MATCH -->
+<p>AI教育 · 记忆卡片去重</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>作者将不同知识卡片都按单个词面作为第一列导入，同一笔记类型已有相同词面时，已有释义被新一行替换。</p>
+<p>A content author imports several concepts whose first column shares one word. A same-type existing note is matched and its other fields are updated.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Anki Desktop 文本导入，默认的重复匹配/更新设置可能生效。</p>
+<p>Anki Desktop text import using note-type matching and potentially default duplicate updates.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>检查重复处理和 match scope，而不是假定每行是新笔记。保持能区分来源语义的稳定第一字段或恰当笔记类型；已有笔记更新必须有明确意图，先在独立副本预览新增、忽略、更新计划。</p>
+<p>Inspect duplicate action and match scope instead of assuming every row is new. Use a stable first field or note type that distinguishes the intended concepts. Updating existing notes must be intentional; review add/skip/update results in a copy first.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在新测试 profile 放同类型的 demo-K1 和另一类型的同名 demo-K1。导入只打算更新第一类型的一项，核对对应字段更改且第二类型不受影响；新条目用独立测试 ID。</p>
+<p>In a fresh test profile, create demo-K1 under two note types. Import an intended update for only one type and verify the other is unchanged. A separate new concept receives a distinct test key.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/manual/importing/text-files">Anki Manual：Text import, duplicates and match scope</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

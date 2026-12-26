@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle SCORM 退出后勾不了开始新尝试：上一轮只有分数，没有完成状态 | SCORM 1.2 score does not finish an attempt | AI知道</title><meta name="description" content="Issue #1808 · AI教育 · 互动课件 · 有文档依据，本站未实测 · Moodle SCORM 退出后勾不了开始新尝试：上一轮只有分数，没有完成状态 | SCORM 1.2 score does not finish an attempt"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1808.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle SCORM 退出后勾不了开始新尝试：上一轮只有分数，没有完成状态 | SCORM 1.2 score does not finish an attempt</h1><p class="meta">Issue #1808 · AI教育 · 互动课件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1808">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1808">
+<!-- AIK-DOC:EDU-MOODLE-SCORM-12-NEXT-ATTEMPT-STATUS -->
+<p>AI教育 · 互动课件</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>一个课件进度上看似做完、报告有 90 分，但回到 Moodle 没有 Start new attempt 选项，再进入仍落在旧尝试。</p>
+<p>The package appears finished and reports 90 points, but Moodle has no Start new attempt checkbox. Re-entering resumes the previous attempt.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 SCORM 1.2，允许两次或更多尝试，未强制新尝试，使用正常学习模式并显示入口页。</p>
+<p>Moodle LMS 5.3 with SCORM 1.2, multiple allowed attempts, no forced new attempt, normal learner mode and a visible entry page.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>在沙盒看 SCORM 跟踪：<code>cmi.core.score.raw</code> 只是分数，<code>cmi.core.lesson_status</code> 为 <code>completed</code> 或 <code>passed</code> 才满足文档中的完成条件。由课件在真实完成事件写入正确状态并按播放器流程提交；不以伪造完成或全站强制新尝试来掩盖课件问题。也要核查尚未用完尝试次数。</p>
+<p>Inspect sandbox SCORM tracking. <code>cmi.core.score.raw</code> is just a score; <code>cmi.core.lesson_status</code> of <code>completed</code> or <code>passed</code> satisfies the documented completion condition. Set the appropriate status from the real completion event and commit through the player flow, rather than faking completion or forcing new attempts globally. Check that attempts are still available.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用两个合成测试活动跑同一单 SCO 课件变体：都写 90 分，甲保留 <code>incomplete</code>，乙在到达课件结束后写 <code>completed</code>。每个测试账号只用一次尝试并退出、重进；核对报告中的状态，并比较乙应出现新尝试入口而甲继续恢复。</p>
+<p>Use two sandbox activities with equivalent one-SCO variants. Both report score 90; the control remains <code>incomplete</code>, while the other writes <code>completed</code> on reaching its end. Use one attempt per test learner, exit and return, and compare reported status and new-attempt availability.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/mod/scorm/config">Moodle 5.3 SCORM settings：Attempts management</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

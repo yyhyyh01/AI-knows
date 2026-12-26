@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 复制题目文件夹后同步报 UUID 重复 | Give a truly new question its own stable UUID | AI知道</title><meta name="description" content="Issue #1951 · AI教育 · 题库资产标识 · 有文档依据，本站未实测 · PrairieLearn 复制题目文件夹后同步报 UUID 重复 | Give a truly new question its own stable UUID"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1951.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 复制题目文件夹后同步报 UUID 重复 | Give a truly new question its own stable UUID</h1><p class="meta">Issue #1951 · AI教育 · 题库资产标识</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1951">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1951">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-QUESTION-COPY-UUID-UNIQUE -->
+<p>AI教育 · 题库资产标识</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师从已有自编题复制新题，文件夹名修改了，但两个 info.json 仍共享旧 UUID，课程同步出现冲突。</p>
+<p>An instructor copies an original item as a new exercise and changes its folder name, but both info.json files retain one UUID and synchronization reports an identity conflict.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn 课程源码 questions 目录，自编内容，目标是新题不是已有题重命名。</p>
+<p>PrairieLearn course source under questions, using original authored content for a genuinely new question rather than renaming an existing item.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>文件夹 QID 与持久 UUID 作用不同。新题使用自己的唯一 UUID，并保持已有题身份不变；生成器在发布前扫描所有题的 UUID 冲突。已投入使用的题不得为规避冲突随意更换 UUID 而断开历史。</p>
+<p>Folder QID and persistent UUID serve different purposes. For a genuinely new question, generate a distinct UUID while preserving the old item's identity. Detect collisions before syncing; never change live identities just to silence conflicts.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒克隆自编题 A 为 B，首个 fixture 保留 UUID-A 应被预检拦截，改成新的 UUID-B 后合法；A 的原 UUID、资源与历史映射保持。</p>
+<p>Copy synthetic item A to B. The first fixture repeats UUID-A and fails preflight; assigning new UUID-B passes. Verify A retains its original identity and artifacts.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/faq/">PrairieLearn FAQ：Course synchronization and duplicate UUID</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

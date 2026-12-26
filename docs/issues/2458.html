@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ezdxf TEXT plain_text removes formatting codes for textual extraction / 文本搜索不应保留DXF格式转义码 | AI知道</title><meta name="description" content="Issue #2458 · AI建筑与设计 · CAD与DXF交换 · 有文档依据，本站未实测 · ezdxf TEXT plain_text removes formatting codes for textual extraction / 文本搜索不应保留DXF格式转义码"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2458.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>ezdxf TEXT plain_text removes formatting codes for textual extraction / 文本搜索不应保留DXF格式转义码</h1><p class="meta">Issue #2458 · AI建筑与设计 · CAD与DXF交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2458">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2458">
+<!-- AIK-DOC:AEC-DXF-008 -->
+<p>AI建筑与设计 · CAD与DXF交换 / CAD and DXF exchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>将 TEXT 原始内容直接索引，格式代码干扰展品标签搜索；另一流程把原文本覆盖成无格式版本。</p>
+<p>A text index uses raw DXF formatting sequences, making presentation-label search fail; another workflow overwrites rich source content with plain text.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>ezdxf 1.4.5 stable 相关官方文档；离线合成家具符号、展陈装饰和图纸版面，不用于真实建筑结构、施工或武器。</p>
+<p>ezdxf 1.4.5 stable documentation; offline synthetic furniture symbols, decorative displays and sheet layout, not real structural/construction or weapons work.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>TEXT.plain_text() 返回去除格式码的文本，适合查询/导出文字索引；同时保留原 DXF 字串用于样式往返，不为索引结果破坏原始实体。</p>
+<p>TEXT.plain_text() provides formatting-code-stripped text suitable for indexing. Retain original DXF text separately for round-trip formatting and avoid overwriting drawing data with the search representation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚构带格式码的展示标签，索引使用纯文本，原始字符串保持不变；格式码是否显示由相应渲染验证。</p>
+<p>Mock label text containing formatting codes. Index the plain value while retaining raw text unchanged; verify display separately if required.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/dxfentities/text.html">Text entity plain_text</a></li>
+<li><a href="https://ezdxf.readthedocs.io/en/stable/tasks/get_entity_content.html">Extract content</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

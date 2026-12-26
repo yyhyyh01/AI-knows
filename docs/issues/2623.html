@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archicad JSON 图纸目录仅看根节点：递归 NavigatorItem.children / Preserve nested navigator item hierarchy | AI知道</title><meta name="description" content="Issue #2623 · AI建筑与设计 · BIM项目数据与图纸目录 · 有文档依据，本站未实测 · Archicad JSON 图纸目录仅看根节点：递归 NavigatorItem.children / Preserve nested navigator item hierarchy"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2623.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>Archicad JSON 图纸目录仅看根节点：递归 NavigatorItem.children / Preserve nested navigator item hierarchy</h1><p class="meta">Issue #2623 · AI建筑与设计 · BIM项目数据与图纸目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2623">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2623">
+<!-- AIK-DOC:AEC-ARCHI-023 -->
+<p>AI建筑与设计 · BIM项目数据与图纸目录 / BIM project data and documentation</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>编目只导出NavigatorTree.rootItem的一层孩子，深层展板图纸缺失。</p>
+<p>A catalog walker reads only immediate children and drops layouts stored in deeper folders.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Graphisoft Archicad 28 b3001 Python wrapper文档；只用合成项目元数据与展示图纸，不作实际建筑判断。</p>
+<p>Graphisoft Archicad 28 b3001 Python wrapper documentation; synthetic project metadata and visualization files only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>NavigatorTree包含rootItem，沿官方NavigatorItem的数据结构递归处理孩子；保留路径和实体ID，组节点与最终图纸分类，防止同名覆盖。</p>
+<p>Traverse the root's item hierarchy while retaining folder paths and item identifiers; distinguish folder entries from deliverable sheets.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>模拟根A、子组B、孙布局C，验收深层C存在并记录完整层级；空组不假造图纸。</p>
+<p>Mock root A, child folder B and nested layout C; verify C appears with full path and no fake sheet is produced for an empty folder.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://archicadapi.graphisoft.com/archicadPythonPackage/archicad.releases.ac28.html#archicad.releases.ac28.b3001types.NavigatorTree">Graphisoft official command/type reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

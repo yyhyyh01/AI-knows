@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 重跑自动评分后总分仍保留教师修订 | Manual grades take precedence over rerun autogrades | AI知道</title><meta name="description" content="Issue #1852 · AI教育 · 自动与人工评分 · 有文档依据，本站未实测 · nbgrader 重跑自动评分后总分仍保留教师修订 | Manual grades take precedence over rerun autogrades"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1852.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 重跑自动评分后总分仍保留教师修订 | Manual grades take precedence over rerun autogrades</h1><p class="meta">Issue #1852 · AI教育 · 自动与人工评分</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1852">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1852">
+<!-- AIK-DOC:EDU-NBGRADER-MANUAL-GRADE-PRECEDENCE-RERUN -->
+<p>AI教育 · 自动与人工评分</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>维护者重新运行一份合成作业的 autograde，新的自动结果与显示总分不一致。先前教师已经手动调整过相应得分。</p>
+<p>An instructor reruns autograde on a test assignment. The new automatic result differs from the displayed score because a teacher previously made a manual adjustment.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6，已有人工评分或回评；不修改真实成绩来做试验。</p>
+<p>nbgrader 0.9.6 with existing manual grades or comments; do not experiment on live grades.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>人工评分和自动评分是不同来源。nbgrader 重跑不会覆盖教师手动分数或评论，最终以人工分数优先。报告应注明是自动结果还是人工修订后的有效值；重新评审必须经教师同意，不能清数据库强制采用新分。</p>
+<p>Manual and automatic marks are distinct sources. A rerun preserves teacher-entered marks and comments, with manual marks taking precedence. Label automatic results versus the effective reviewed value; never reset a gradebook to force an automated result.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒录入自动分 3、教师修订 4 与备注，随后重跑出自动分 2。预期当前手动分与备注仍是 4 和原内容；另选无手工覆盖的测试项，确认自动结果更新。</p>
+<p>Use a sandbox auto-score 3, teacher mark 4, and comment, then rerun yielding auto-score 2. Verify the manual 4 and comment remain; a separate item without a manual override should update normally.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Rerunning autograder</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

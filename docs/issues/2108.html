@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify variant 输入同时含 barcode 和 barcodes 被拒绝 | Select one barcode input representation | AI知道</title><meta name="description" content="Issue #2108 · AI电商与营销 · 商品标识校验 · 有文档依据，本站未实测 · Shopify variant 输入同时含 barcode 和 barcodes 被拒绝 | Select one barcode input representation"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2108.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Shopify variant 输入同时含 barcode 和 barcodes 被拒绝 | Select one barcode input representation</h1><p class="meta">Issue #2108 · AI电商与营销 · 商品标识校验</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2108">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2108">
+<!-- AIK-DOC:ECOM-SHOPIFY-VARIANT-BARCODE-BARCODES-CONFLICT -->
+<p>AI电商与营销 · 商品标识校验</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品同步将旧单条码映射与新多条码字段同时发出，变体更新校验失败。</p>
+<p>A compatibility mapper sends both barcode and barcodes in the same variant input, causing validation failure.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Shopify GraphQL Admin API 2026-10 文档，纯本地 mock 商品/库存，不操作真实商店或订单。</p>
+<p>Shopify GraphQL Admin API 2026-10 with local mock catalog/inventory only; no real shop or order changes.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按版本输入 schema 统一选单值或多值表示。保留合法商品标识及明确映射；不要自动生成虚假条码填补。</p>
+<p>Use one barcode representation per variant according to the API version and preserve legitimate identifiers. Do not invent product codes.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用合成非真实标识，预检仅 barcode、仅 barcodes 与二者同时设置；最后一种应在请求前被标错。</p>
+<p>Mock identifier inputs with either field alone and both together. The combined representation should fail preflight.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://shopify.dev/docs/api/admin-graphql/latest/mutations/productVariantsBulkUpdate">Shopify productVariantsBulkUpdate input fields</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

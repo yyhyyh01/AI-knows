@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPUB 章节插图确实打包在 ZIP 中，阅读器仍报资源未声明 | List publication resources in the EPUB manifest | AI知道</title><meta name="description" content="Issue #1941 · AI教育 · 电子教材资产完整性 · 有文档依据，本站未实测 · EPUB 章节插图确实打包在 ZIP 中，阅读器仍报资源未声明 | List publication resources in the EPUB manifest"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1941.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>EPUB 章节插图确实打包在 ZIP 中，阅读器仍报资源未声明 | List publication resources in the EPUB manifest</h1><p class="meta">Issue #1941 · AI教育 · 电子教材资产完整性</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1941">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1941">
+<!-- AIK-DOC:EDU-EPUB33-MANIFEST-RESOURCES-NOT-JUST-ZIP -->
+<p>AI教育 · 电子教材资产完整性</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材章节的本地授权插图文件在包内找到，但 package manifest 缺少其记录，验证器报资源未声明。</p>
+<p>An original illustration is physically present in the textbook ZIP, but its publication manifest entry is missing.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>EPUB 3.3 packaged publication resources，非外站出站链接；自编教材。</p>
+<p>EPUB 3.3 packaged publication resources, not outbound web hyperlinks, for an original lesson.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>资源存在和包描述是不同校验项。遍历章节合法引用并核对其 manifest 项、href、媒体类型以及实际文件；META-INF 容器文件不是出版资源，不混入 manifest。不用扫描 ZIP 后把所有文件都当出版内容。</p>
+<p>Physical presence and package declaration are separate checks. Reconcile permitted content references against manifest items, exact paths, media types and actual resources. Container metadata is not itself publication content and should not be indiscriminately listed.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造章节引用 <code>demo.png</code> 且文件在包里但 manifest 无图像项的负例，完整性预检必须失败。补正确条目后验证引用、声明、文件三方对应，再用阅读器预览。</p>
+<p>Create a fixture referencing demo.png that physically exists but lacks a manifest declaration; preflight detects it. With the correct entry, reference/declaration/file agree and the reader preview can proceed.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/epub-33/">W3C EPUB 3.3：Publication resources and package manifest</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

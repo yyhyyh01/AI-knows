@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SketchUp Ruby 缩放贴花面面积报告不变：Face.area(transform) / Area without transform ignores occurrence scale | AI知道</title><meta name="description" content="Issue #2508 · AI建筑与设计 · 建筑与室内模型工具 · 有文档依据，本站未实测 · SketchUp Ruby 缩放贴花面面积报告不变：Face.area(transform) / Area without transform ignores occurrence scale"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2508.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>SketchUp Ruby 缩放贴花面面积报告不变：Face.area(transform) / Area without transform ignores occurrence scale</h1><p class="meta">Issue #2508 · AI建筑与设计 · 建筑与室内模型工具</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2508">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2508">
+<!-- AIK-DOC:AEC-SU-008 -->
+<p>AI建筑与设计 · 建筑与室内模型工具 / Architectural and interior modeling</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>展示板缩为原来两倍，统计的贴花面积仍为定义内部面积。</p>
+<p>A decorative panel is scaled but projected inventory still reports its definition-local face area.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>SketchUp Ruby API（相关方法最低文档版本 6.0），仅合成装饰展示模型。</p>
+<p>SketchUp Ruby API (documented method version 6.0 or later), synthetic visualization objects only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Face.area 可接收变换，需传入目标实例的累计变换读取展示几何实际面积；结果为平方英寸，再显式换算目标展示单位。不是施工计量。</p>
+<p>Pass the occurrence transformation to Face.area and convert the returned square inches as needed for display reports.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成边长1英寸的面，实例均匀缩放2，比较无参数与带变换面积，预期1和4平方英寸。</p>
+<p>Use a one-inch-square face and a uniformly scaled-by-two occurrence; compare local vs transformed areas, expecting 1 and 4 square inches.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://ruby.sketchup.com/Sketchup/Face.html">SketchUp Ruby API official reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

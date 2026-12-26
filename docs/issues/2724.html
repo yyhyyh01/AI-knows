@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 写完FlushCache就检查但文件仍不完整：显式关闭 / FlushCache is not equivalent to closing output | AI知道</title><meta name="description" content="Issue #2724 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL 写完FlushCache就检查但文件仍不完整：显式关闭 / FlushCache is not equivalent to closing output"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2724.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL 写完FlushCache就检查但文件仍不完整：显式关闭 / FlushCache is not equivalent to closing output</h1><p class="meta">Issue #2724 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2724">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2724">
+<!-- AIK-DOC:GEO-GDALR-024 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>写栅格调用FlushCache，文件名已经出现，立刻交给另一个读进程却不完整。</p>
+<p>A raster file exists after a cache flush but the final reader cannot reliably consume it yet.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>驱动可能依赖关闭才写完某些信息；明确使用对应binding的Close/with或释放所有者，检查写入错误；重新打开独立读取像元和元数据再交付。</p>
+<p>Close the output dataset through the supported lifecycle before independent readback; a flush or filename is not completion evidence.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成小文件写入并关闭后重开，检查数据、波段数、元数据；不把中途文件能看到作为通过。</p>
+<p>Write and finalize a synthetic raster, reopen independently and verify dimensions, pixels and metadata.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/api/python/python_gotchas.html">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

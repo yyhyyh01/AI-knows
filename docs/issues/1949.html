@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarto 书前言里有图却无法交叉引用其编号：unnumbered chapter 受限 | Unnumbered Quarto chapters do not support normal figure cross-references | AI知道</title><meta name="description" content="Issue #1949 · AI教育 · 教材章节结构 · 有文档依据，本站未实测 · Quarto 书前言里有图却无法交叉引用其编号：unnumbered chapter 受限 | Unnumbered Quarto chapters do not support normal figure cross-references"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1949.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Quarto 书前言里有图却无法交叉引用其编号：unnumbered chapter 受限 | Unnumbered Quarto chapters do not support normal figure cross-references</h1><p class="meta">Issue #1949 · AI教育 · 教材章节结构</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1949">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1949">
+<!-- AIK-DOC:EDU-QUARTO-BOOK-UNNUMBERED-CHAPTER-CROSSREF -->
+<p>AI教育 · 教材章节结构</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材把某主体章节标作 <code>.unnumbered</code>，注解里的图表编号引用没有按普通章节生成。直接链接到该章节仍正常。</p>
+<p>A book marks a main chapter unnumbered. Its figure/table cross-references do not work as in numbered chapters, while ordinary links to the chapter still work.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Quarto book，混合编号与不编号章节，外部参考结构使用规范的章组织。</p>
+<p>Quarto book with mixed numbered and unnumbered chapters.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明不编号章节可以链接，但其中图表不能按通常交叉引用方式处理。需要正式图表编号的教学正文宜设为编号章节；前言或纯参考资料可保留 unnumbered，使用清晰的普通导航链接，避免伪造编号。</p>
+<p>Unnumbered chapters support ordinary links but not normal figure/table cross-referencing within them. Keep material needing formal numbering in numbered chapters; use straightforward links for genuinely unnumbered front/back matter.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>测试书中前言不编号、正文编号，各含自编示意图。正文的 figure reference 应有效；前言只用普通链接定位，不出现伪造的交叉编号，章节结构仍正确。</p>
+<p>Use a synthetic book with unnumbered preface and numbered chapter, each containing an original figure. Body figure references resolve; the preface uses an ordinary link rather than fabricated numbering.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://quarto.org/docs/books/book-structure">Quarto：Book Structure, unnumbered chapters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

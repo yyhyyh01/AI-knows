@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BigCommerce Inventory API absolute sets balance while relative changes balance / 绝对调整与相对变动参数错用 | AI知道</title><meta name="description" content="Issue #2360 · AI电商与营销 · 商品目录与多店库存 · 有文档依据，本站未实测 · BigCommerce Inventory API absolute sets balance while relative changes balance / 绝对调整与相对变动参数错用"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2360.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>BigCommerce Inventory API absolute sets balance while relative changes balance / 绝对调整与相对变动参数错用</h1><p class="meta">Issue #2360 · AI电商与营销 · 商品目录与多店库存</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2360">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2360">
+<!-- AIK-DOC:ECOM-BC-010 -->
+<p>AI电商与营销 · 商品目录与多店库存 / Catalog and multi-store inventory</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>现有库存20，目标余额25，误将 relative quantity=25，结果不是25。</p>
+<p>Current stock is twenty, target balance 25, but a relative quantity=25 request would not set stock to 25.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>BigCommerce REST v3 Catalog/Inventory 管理文档；离线合成数据，不改真实刊登、报价、库存、订单或访问。</p>
+<p>BigCommerce REST v3 Catalog/Inventory documentation; offline synthetic data only, no live listings, prices, stock, orders or traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>绝对调整设置新余额，推荐默认用于确知数量；相对调整基于现余额变化，适合文档所述只知道变动的场景。明确任务输入是目标还是差额，保持来源可信，避免重试导致重复变化。任何生产调整需授权。</p>
+<p>Absolute adjustments specify the new count and are the recommended default when known. Relative adjustments change the existing count when only the delta is known. Keep intent explicit and prevent duplicate delta application under retries; live changes need authorization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成余额20，目标25应生成 absolute+25；已知新增5时 relative+5 的合成计划也到25，但不能 relative+25。</p>
+<p>Mock balance 20 and target 25: absolute 25. A known delta +5 may form a relative plan; relative +25 is invalid for that target.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.bigcommerce.com/developer/api-reference/rest/admin/management/inventory">Inventory adjustment types</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blackboard Ultra Document 的 Knowledge Check 经后台逐项复制未带过去 | Admin granular copy does not support knowledge checks | AI知道</title><meta name="description" content="Issue #2094 · AI教育 · LMS 内容组件迁移 · 有文档依据，本站未实测 · Blackboard Ultra Document 的 Knowledge Check 经后台逐项复制未带过去 | Admin granular copy does not support knowledge checks"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2094.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Blackboard Ultra Document 的 Knowledge Check 经后台逐项复制未带过去 | Admin granular copy does not support knowledge checks</h1><p class="meta">Issue #2094 · AI教育 · LMS 内容组件迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2094">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2094">
+<!-- AIK-DOC:EDU-BLACKBOARD-ULTRA-KNOWLEDGECHECK-ADMIN-COPY -->
+<p>AI教育 · LMS 内容组件迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>通过 Admin panel 逐项复制含知识检查的 Document，目标缺少其中互动检查组件。</p>
+<p>A Document copied through the admin granular-copy path lacks its embedded knowledge check.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Blackboard LMS Ultra Course View（2026版官方文档），授权沙盒与虚拟内容。</p>
+<p>Blackboard LMS Ultra Course View as documented in 2026, using authorized sandbox content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方说明管理面板复制含 knowledge check 的 Document 要走整课复制，课内工作流则可逐项复制。选择获批准的适用入口，先以自制沙盒文档验证组件是否保留。</p>
+<p>The admin panel requires whole-course copy for this component; in-course granular copy has different support. Use the approved path and verify the embedded component on a sandbox.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自建含无害 knowledge check 的 mock 文档，分别检查目标迁移策略是否支持；不提交或迁移任何真实测验记录。</p>
+<p>Use a synthetic knowledge-check document to compare supported copy paths and inspect the resulting component structure.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://help.anthology.com/blackboard/Instructor/en/course-and-content-management/add-content/documents.html">Blackboard Ultra Documents</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

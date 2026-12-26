@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAISY Ace JSON 没列通过的测试：不能用断言条数推断覆盖率 | Passed tests are not individually listed | AI知道</title><meta name="description" content="Issue #2073 · AI教育 · 无障碍电子教材验收 · 有文档依据，本站未实测 · DAISY Ace JSON 没列通过的测试：不能用断言条数推断覆盖率 | Passed tests are not individually listed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2073.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>DAISY Ace JSON 没列通过的测试：不能用断言条数推断覆盖率 | Passed tests are not individually listed</h1><p class="meta">Issue #2073 · AI教育 · 无障碍电子教材验收</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2073">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2073">
+<!-- AIK-DOC:EDU-DAISY-ACE-JSON-PASS-ASSERTIONS-ABSENT -->
+<p>AI教育 · 无障碍电子教材验收</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>分析器用报告中断言数量估算总检查数量，零失败时错误算成没有执行任何测试。</p>
+<p>An analytics script equates listed test assertions with the total checks, misreading a clean automated report as zero coverage.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>DAISY Ace 1.4.6 文档，合成非 DRM 教材 EPUB 与本地检查。</p>
+<p>DAISY Ace 1.4.6 documented workflow using synthetic non-DRM EPUB fixtures.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>官方指出通过的测试没有逐项报告。使用文档结果及失败断言统计自动发现的问题，不从缺少明细推造总通过项；需覆盖度时补工具版本与适用规则证据。</p>
+<p>The report omits individual passing assertions. Count observed failures and record run scope/version; do not infer a complete test denominator from listed assertion count.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>比较一份无失败、另一份一个失败的合成报告；前者结果为未检测到自动违规，不生成伪造总测试数量。</p>
+<p>Mock one clean and one failing report; label detected failures accurately without inventing a total count of checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://daisy.github.io/ace/docs/report-json/">Ace JSON Report: Caveats</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

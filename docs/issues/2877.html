@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rioxarray DataArray 没有 rio 属性 | Import the extension before using its accessor | AI知道</title><meta name="description" content="Issue #2877 · AI地理与资源工程 · 环境栅格数据互操作 · 有文档依据，本站未实测 · rioxarray DataArray 没有 rio 属性 | Import the extension before using its accessor"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2877.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>rioxarray DataArray 没有 rio 属性 | Import the extension before using its accessor</h1><p class="meta">Issue #2877 · AI地理与资源工程 · 环境栅格数据互操作</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2877">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2877">
+<!-- AIK-DOC:GEO-XRIO-002 -->
+<p>AI地理与资源工程 · 环境栅格数据互操作 / Environmental raster data interoperability</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>脚本只导入 xarray 就调用 .rio，报访问器不存在。</p>
+<p>A script importing only xarray calls .rio and cannot find the accessor.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>rioxarray 0.22 文档及 xarray；本地合成栅格。</p>
+<p>rioxarray 0.22 documentation and xarray; local synthetic raster.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>rio 是 rioxarray 注册的扩展访问器；在同一 Python 环境确认安装并 import rioxarray，再访问 DataArray 或 Dataset。不要回退到已弃用的旧 xarray.open_rasterio。</p>
+<p>rio is an accessor registered by rioxarray. Verify it is installed in the active environment and import it before accessing DataArray or Dataset; do not rely on deprecated xarray.open_rasterio.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在干净会话中创建 2×2 合成 DataArray，导入 rioxarray 前后检查 accessor 可用性和版本，确保未修改数据。</p>
+<p>Create a 2×2 fixture in a fresh session, verify accessor availability before and after import and confirm data is unchanged.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://corteva.github.io/rioxarray/stable/getting_started/getting_started.html">rioxarray official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

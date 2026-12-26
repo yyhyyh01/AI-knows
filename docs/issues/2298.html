@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo Variant Creation mode is locked after use; dynamic does not precreate all variants / 动态规格未生成实例属于预期 | AI知道</title><meta name="description" content="Issue #2298 · AI电商与营销 · 商品规格与导入 · 有文档依据，本站未实测 · Odoo Variant Creation mode is locked after use; dynamic does not precreate all variants / 动态规格未生成实例属于预期"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2298.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo Variant Creation mode is locked after use; dynamic does not precreate all variants / 动态规格未生成实例属于预期</h1><p class="meta">Issue #2298 · AI电商与营销 · 商品规格与导入</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2298">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2298">
+<!-- AIK-DOC:ECOM-ODOO-023 -->
+<p>AI电商与营销 · 商品规格与导入 / Catalog variants and imports</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>属性设为 Dynamically，后台找不到所有理论组合；导入器不断试图切换 Instantly 并创建缺项。</p>
+<p>An attribute uses Dynamically; not all theoretical variants exist, so a client attempts to switch to Instantly and recreate missing products.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Variant Creation 可为 Instantly、Dynamically、Never；动态仅在对应配置用于销售单时创建变体，Never不为该属性创建变体。属性已用于商品后模式不可编辑。先定义正确的目录行为，缺理论组合不等同于库存档案漏失，不未经批准重构现有属性。</p>
+<p>Variant Creation modes are Instantly, Dynamically and Never. Dynamic variants are created when corresponding attributes/values are used in a sales order, while Never does not create variants for that attribute. Mode cannot be edited after use. Respect the catalog model and do not reconstruct live attributes without authorization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成颜色红/蓝和动态模式，尚无实际蓝SKU，检查器标未实例化、非库存0；已使用属性的改模式请求不执行。</p>
+<p>Mock red/blue dynamic options with no instantiated blue SKU. Label not instantiated, not zero inventory; a mode-change plan for an already used attribute is blocked.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/products/variants.html">Variant creation modes</a></li>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/products/import.html">Import variants</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

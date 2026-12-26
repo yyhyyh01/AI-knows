@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QGIS Join 字段前缀遗漏导致同名属性误认 | Set a joined-field prefix to prevent collisions | AI知道</title><meta name="description" content="Issue #2807 · AI地理与资源工程 · QGIS 矢量制图与数据质检 · 有文档依据，本站未实测 · QGIS Join 字段前缀遗漏导致同名属性误认 | Set a joined-field prefix to prevent collisions"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2807.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>QGIS Join 字段前缀遗漏导致同名属性误认 | Set a joined-field prefix to prevent collisions</h1><p class="meta">Issue #2807 · AI地理与资源工程 · QGIS 矢量制图与数据质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2807">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2807">
+<!-- AIK-DOC:GEO-QGV-007 -->
+<p>AI地理与资源工程 · QGIS 矢量制图与数据质检 / QGIS vector cartography and data QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>源样区和辅助表都有 status，使用表达式选错列。</p>
+<p>Both a fictional plot and a lookup table contain status, and an expression references the wrong one.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>QGIS 3.40 版手册（历史版本；检查实际安装版差异），本地合成数据。</p>
+<p>QGIS 3.40 documentation (historical release; check your installed version), local synthetic data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>图层 Join 配置可以指定关联字段子集和自定义前缀。为辅助来源设置清楚的前缀，例如 lookup_；更新引用前先检查实际字段清单，不依赖两个同名字段的显示顺序。</p>
+<p>Configure the joined field subset and prefix explicitly, for example lookup_. Inspect the actual resulting field names before updating expressions rather than relying on display order.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>两个 status 字段分别为 'original' 与 'lookup'，加前缀后断言表达式可读取各自正确的值。</p>
+<p>Create two status fields with values original and lookup; apply a prefix and verify the two expressions read the intended values.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.qgis.org/3.40/en/docs/user_manual/working_with_vector/joins_relations.html#joining-features-between-two-layers">QGIS 3.40 official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

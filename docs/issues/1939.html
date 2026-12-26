@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPUB 页面里自制目录可读，但阅读器系统目录为空 | Include the formal EPUB toc nav | AI知道</title><meta name="description" content="Issue #1939 · AI教育 · 电子教材目录 · 有文档依据，本站未实测 · EPUB 页面里自制目录可读，但阅读器系统目录为空 | Include the formal EPUB toc nav"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1939.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>EPUB 页面里自制目录可读，但阅读器系统目录为空 | Include the formal EPUB toc nav</h1><p class="meta">Issue #1939 · AI教育 · 电子教材目录</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1939">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1939">
+<!-- AIK-DOC:EDU-EPUB33-ONE-TOC-NAV-NAV-DOC -->
+<p>AI教育 · 电子教材目录</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材有一个视觉目录页面，点击正常，但阅读器的系统级章节菜单为空：包未正确声明 EPUB navigation document 的 toc nav。</p>
+<p>A textbook contains an ordinary visual contents page with working links, yet the reading system's native navigation list is empty.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>EPUB 3.3 XHTML Navigation Document，manifest nav 属性与 <code>epub:type</code> 目录语义。</p>
+<p>EPUB 3.3 XHTML navigation document, with the manifest nav property and structural TOC semantics.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>确保正式导航文档在包中被正确标识，并含且仅含一个 <code>epub:type="toc"</code> 的 nav。验证链接能解析至目标内容文档或片段。装饰目录和普通列表不能替代阅读器机器可读目录。</p>
+<p>Ensure the official navigation document is identified in the package and contains exactly one TOC nav. Validate references to actual content documents or fragments. A decorative contents screen or ordinary list does not replace reading-system navigation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>自编三章教材，列出三个合成章节文件和正确锚点。阅读器系统目录应列3项并逐条跳到对应章；用只保留普通视觉列表而缺正式 toc nav 的负例确保检查能检出。</p>
+<p>Make an original three-chapter fixture with valid anchors. Expect three native TOC entries that navigate correctly. A negative fixture with only a visual list and no formal TOC nav should fail structural checks.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.w3.org/TR/epub-33/">W3C EPUB 3.3：EPUB navigation document, toc nav</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

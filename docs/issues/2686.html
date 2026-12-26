@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaterialX 同一纹理上下颠倒：UV原点与文件行顺序不同 / Image samples use a lower-left UV origin | AI知道</title><meta name="description" content="Issue #2686 · AI建筑与设计 · 建筑材质与可视化交换 · 有文档依据，本站未实测 · MaterialX 同一纹理上下颠倒：UV原点与文件行顺序不同 / Image samples use a lower-left UV origin"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2686.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>MaterialX 同一纹理上下颠倒：UV原点与文件行顺序不同 / Image samples use a lower-left UV origin</h1><p class="meta">Issue #2686 · AI建筑与设计 · 建筑材质与可视化交换</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2686">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2686">
+<!-- AIK-DOC:AEC-MTLX-011 -->
+<p>AI建筑与设计 · 建筑材质与可视化交换 / Architectural material interchange</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>图案上方红、下方蓝，在接收工具上下颠倒，模型UV未改变。</p>
+<p>A material swatch is vertically flipped by an interchange adapter.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>MaterialX 1.39 核心与标准节点规范；合成室内色卡和装饰表面，验证实际本地渲染器支持。</p>
+<p>MaterialX 1.39 core/standard nodes; synthetic interior swatches and local renderer support checks.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>规范图像采样以左下为UV(0,0)。需核对原图读取器行方向和目标采样约定，只有实际不一致时翻转一次，不在两个环节重复翻转。</p>
+<p>Match the documented UV origin to the source image-loader convention, applying any required correction once.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成上红下蓝图，以U=.5、V=.1与.9采样，检查低V为下方蓝、高V为红；声明过滤模式。</p>
+<p>Use a red-top blue-bottom image and sample near the bottom/top UV; confirm orientation using the selected filter.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/AcademySoftwareFoundation/MaterialX/blob/main/documents/Specification/MaterialX.StandardNodes.md#node-image">ASWF MaterialX official specification</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

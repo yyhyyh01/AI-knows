@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jupyter Book 1 启用 run_in_temp 后教程相对 CSV 找不到 | A temporary execution directory changes relative file resolution | AI知道</title><meta name="description" content="Issue #2050 · AI教育 · 旧版计算教材执行路径 · 有文档依据，本站未实测 · Jupyter Book 1 启用 run_in_temp 后教程相对 CSV 找不到 | A temporary execution directory changes relative file resolution"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2050.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Jupyter Book 1 启用 run_in_temp 后教程相对 CSV 找不到 | A temporary execution directory changes relative file resolution</h1><p class="meta">Issue #2050 · AI教育 · 旧版计算教材执行路径</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2050">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2050">
+<!-- AIK-DOC:EDU-JUPYTERBOOK1-RUN-IN-TEMP-RELATIVE-ASSETS -->
+<p>AI教育 · 旧版计算教材执行路径</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教材在 notebook 所在目录运行时能打开配套 CSV，启用临时执行目录后同一个相对路径出现 FileNotFoundError。</p>
+<p>A legacy tutorial notebook reads an adjacent mock CSV normally but fails after enabling temporary-directory execution.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Jupyter Book 1（旧版 Sphinx _config.yml 执行配置），自制数据。</p>
+<p>Jupyter Book 1 legacy Sphinx-based execution configuration with synthetic local data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>明确 run_in_temp 配置和所需配套文件的实际目录。依据可复现设置组织受控输入，或者按文档使用 notebook 本地目录执行；不硬编码私人机器路径。</p>
+<p>Account for run_in_temp changing execution cwd. Provide approved fixture inputs in the supported environment or deliberately choose notebook-local execution; avoid private-machine absolute paths.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用自制 notebook+两行 CSV 比较本地目录与临时目录执行，核输入相对路径及实际列数，正式教材不动。</p>
+<p>Compare a notebook and two-row mock CSV in local versus temporary execution. Confirm input availability and decoded row count in the chosen mode.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://jupyterbook.org/v1/content/execute.html">Jupyter Book v1: Execute and cache pages</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

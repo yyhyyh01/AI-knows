@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google Merchant API 上传 ProductInput 成功但处理后商品仍是旧值 | Input acceptance is not processed product availability | AI知道</title><meta name="description" content="Issue #2126 · AI电商与营销 · 商品 feed 接口同步 · 有文档依据，本站未实测 · Google Merchant API 上传 ProductInput 成功但处理后商品仍是旧值 | Input acceptance is not processed product availability"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2126.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google Merchant API 上传 ProductInput 成功但处理后商品仍是旧值 | Input acceptance is not processed product availability</h1><p class="meta">Issue #2126 · AI电商与营销 · 商品 feed 接口同步</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2126">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2126">
+<!-- AIK-DOC:ECOM-MERCHANTAPI-PRODUCTINPUT-VS-PROCESSED -->
+<p>AI电商与营销 · 商品 feed 接口同步</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步程序收到 insert/patch 成功即标商品列表已更新，但 Merchant Center 读取的是 processed Product，显示旧数据。</p>
+<p>An input upload succeeds but the processed product retrieved by the catalog still shows old values.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Merchant API Products v1，纯本地合成 product input/processed 响应，不改真实账号或商品。</p>
+<p>Google Merchant API Products v1 using local mock input and processed-product responses only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>区分 ProductInput 与处理后的 Product；主数据、补充数据和规则合并后生成最终对象。保存接收结果和处理状态，隔合理时间以授权只读接口核目标 Product；未出现新值仍标处理中。</p>
+<p>Keep submitted input distinct from processed Product. Rules and supplemental sources contribute during processing. Reconcile the readback of processed data without equating input acceptance to publication.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 接收新输入B而处理结果暂时为A，再变B；界面状态从已接收到已核对，不在第一步假报已生效。</p>
+<p>Mock acceptance of input B while the processed result remains A and later becomes B. Confirm the state changes from accepted to verified only after matching readback.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/merchant/api/reference/rpc/google.shopping.merchant.products.v1/Types/ProductInput">Google Merchant API ProductInput</a></li>
+<li><a href="https://developers.google.com/merchant/api/reference/rest/products_v1/accounts.productInputs/patch">Google Merchant API product input patch processing</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

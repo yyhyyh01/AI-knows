@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nbgrader 两门课同叫 ps1，学生下载目录冲突 | Include course identity in nbgrader exchange paths | AI知道</title><meta name="description" content="Issue #1853 · AI教育 · 多课程作业分发 · 有文档依据，本站未实测 · nbgrader 两门课同叫 ps1，学生下载目录冲突 | Include course identity in nbgrader exchange paths"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1853.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>nbgrader 两门课同叫 ps1，学生下载目录冲突 | Include course identity in nbgrader exchange paths</h1><p class="meta">Issue #1853 · AI教育 · 多课程作业分发</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1853">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1853">
+<!-- AIK-DOC:EDU-NBGRADER-EXCHANGE-MULTICOURSE-PATH -->
+<p>AI教育 · 多课程作业分发</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>共享教学环境中两个课程都用作业 ID <code>ps1</code>，学生端列表或默认本地目录不能有效区分两份课件，提交规划出现混淆。</p>
+<p>Two courses use assignment ID <code>ps1</code> in the same teaching environment. The learner-side list or default working path does not distinguish the files reliably.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>nbgrader 0.9.6 多课程 Exchange；课程权限另由经过配置的 JupyterHub/合法教学身份管理。</p>
+<p>nbgrader 0.9.6 multi-course Exchange, with course authorization handled by the properly configured teaching identity system.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>把本地作业路径纳入课程 ID。使用文档的 <code>Exchange.path_includes_course=True</code> 及配套课程授权配置，使 fetch/list/submit 路径包含课程；不要用仅作业名建立跨课全局键。分发试验仅查看两个允许的合成课，不获取其他课程内容。</p>
+<p>Include course identity in local assignment paths. Use the documented <code>Exchange.path_includes_course=True</code> and the matching authorized course setup so transfer paths include the course. Do not key multiple courses globally by assignment name alone.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>虚拟课程 course-A、course-B 都有 ps1。路径应分别落在 <code>course-A/ps1</code>、<code>course-B/ps1</code>，列表/选择操作与课程绑定一致；对没有入班的测试身份保留正常访问限制。</p>
+<p>Create mock courses course-A and course-B, each with ps1. Expect separate paths and a consistent course selection in the transfer list; retain normal access restrictions for an unenrolled test identity.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://nbgrader.readthedocs.io/en/stable/user_guide/faq.html">nbgrader 0.9.6 FAQ：Multiple courses in Assignment List</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

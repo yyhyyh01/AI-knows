@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDAL 新COG继承旧缩略层而数据更新后不一致：OVERVIEWS / Overview reuse versus regeneration | AI知道</title><meta name="description" content="Issue #2711 · AI地理与资源工程 · 栅格地图与环境数据 · 有文档依据，本站未实测 · GDAL 新COG继承旧缩略层而数据更新后不一致：OVERVIEWS / Overview reuse versus regeneration"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2711.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GDAL 新COG继承旧缩略层而数据更新后不一致：OVERVIEWS / Overview reuse versus regeneration</h1><p class="meta">Issue #2711 · AI地理与资源工程 · 栅格地图与环境数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2711">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2711">
+<!-- AIK-DOC:GEO-GDALR-011 -->
+<p>AI地理与资源工程 · 栅格地图与环境数据 / Raster maps and environmental data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>全分辨率环境栅格变更后小比例显示仍旧图，COG生成复用了源overview。</p>
+<p>A low-resolution preview looks stale after the full raster is refreshed.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GDAL稳定版官方文档；记录GDAL/PROJ/驱动构建版本，仅本地合成环境栅格，不作真实测绘、导航、安全或资源开采用途。</p>
+<p>GDAL stable docs; record GDAL/PROJ and driver versions, synthetic local environmental rasters only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>COG OVERVIEWS=AUTO可能复用已有overview。遇确切失配时选IGNORE_EXISTING从当前全分辨率重建，核对重采样方法、缩略层数及新值；不只看主层。</p>
+<p>If existing overviews are stale, regenerate from full-resolution values and verify overview data and resampling separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成具有已知旧overview的本地副本，在主数据变更后比较AUTO与IGNORE_EXISTING输出缩略像素；报告实际结果。</p>
+<p>Use a disposable synthetic source with a deliberately stale overview; compare reuse and regeneration at reduced resolution.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://gdal.org/en/stable/drivers/raster/cog.html#creation-options">GDAL official documentation</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

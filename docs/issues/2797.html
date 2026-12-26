@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoPandas to_file 多了命名索引字段 | Export index policy changes the file schema | AI知道</title><meta name="description" content="Issue #2797 · AI地理与资源工程 · 矢量空间处理 · 有文档依据，本站未实测 · GeoPandas to_file 多了命名索引字段 | Export index policy changes the file schema"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2797.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>GeoPandas to_file 多了命名索引字段 | Export index policy changes the file schema</h1><p class="meta">Issue #2797 · AI地理与资源工程 · 矢量空间处理</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2797">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2797">
+<!-- AIK-DOC:GEO-GPD-022 -->
+<p>AI地理与资源工程 · 矢量空间处理 / Vector spatial processing</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>地理表索引命名后，输出多出一列，目标字段校验不通过。</p>
+<p>Naming a spatial table's index unexpectedly adds an output field and breaks schema validation.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>GeoPandas 1.2.1 API（以安装版本的文档为准）。</p>
+<p>GeoPandas 1.2.1 API; consult the installed release's documentation.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>index=None 会视索引类型与命名决定是否输出，命名、MultiIndex 或非整型索引可以成为字段。将业务标识放到显式列，若不需要索引元数据写入 index=False。</p>
+<p>The default index policy is conditional; named, multi-level or noninteger indexes may become fields. Keep business identifiers in explicit columns and use index=False when index metadata is unwanted.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>用单行合成面表的索引名 working_row，导出临时文件比较默认与 index=False；断言后者没有 working_row 字段且业务 ID 不变。</p>
+<p>Export a one-polygon table with index named working_row using default and index=False; check the latter lacks that field but preserves the explicit business ID.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_file.html">geopandas.GeoDataFrame.to_file</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

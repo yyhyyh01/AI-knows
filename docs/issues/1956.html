@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrairieLearn 同一变体刷新出不同自编参数：随机来源应跟随 variant_seed | Reproduce a variant through the configured random seed | AI知道</title><meta name="description" content="Issue #1956 · AI教育 · 可复现教学题 · 有文档依据，本站未实测 · PrairieLearn 同一变体刷新出不同自编参数：随机来源应跟随 variant_seed | Reproduce a variant through the configured random seed"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1956.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>PrairieLearn 同一变体刷新出不同自编参数：随机来源应跟随 variant_seed | Reproduce a variant through the configured random seed</h1><p class="meta">Issue #1956 · AI教育 · 可复现教学题</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1956">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1956">
+<!-- AIK-DOC:EDU-PRAIRIELEARN-RANDOM-VARIANT-REPRODUCIBILITY -->
+<p>AI教育 · 可复现教学题</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>调试一个公开练习时，同一变体的输入和生成图偶尔不一致，发现某个随机生成器没有与变体关联。</p>
+<p>A practice exercise occasionally displays inconsistent parameters and figures within one variant because a random source is detached from variant identity.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>PrairieLearn server.py，文档定义的 variant seed 和受支持随机生成器；所有数据为教师自编练习。</p>
+<p>PrairieLearn server.py with the documented variant seed and supported random generators, using instructor-authored practice data.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>将随机参数生成与变体绑定，使用平台按 variant_seed 提供的随机流程，或给自己的额外生成器明确绑定已确认种子。持久必要 params，后续渲染读取相同数据，不根据当前时钟另随机。不会因此公开真实测验内部种子。</p>
+<p>Bind randomized parameters to the documented variant-seeded flow. If additional generators are used, explicitly tie them to the approved variant seed. Persist required params and reuse them on rendering instead of independently drawing random values from the clock.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在离线教师测试中，对同一合成种子两次生成相同参数，预期 JSON 持久后图表也可重复；第二个种子用于检查独立变体。记录版本，不使用真实考试状态。</p>
+<p>Run an instructor-owned fixture twice under a fixed test seed and verify equal parameters and regenerated plot. Use a second seed for a distinct-variant control and record the runtime version.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.prairielearn.com/question/server/">PrairieLearn：server.py, variant_seed</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

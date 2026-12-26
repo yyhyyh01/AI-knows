@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakai Lessons 导入后视频和图片文件存在，但页面没内嵌 | Imported media files are not automatically re-embedded | AI知道</title><meta name="description" content="Issue #2002 · AI教育 · LMS 课程迁移 · 有文档依据，本站未实测 · Sakai Lessons 导入后视频和图片文件存在，但页面没内嵌 | Imported media files are not automatically re-embedded"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2002.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Sakai Lessons 导入后视频和图片文件存在，但页面没内嵌 | Imported media files are not automatically re-embedded</h1><p class="meta">Issue #2002 · AI教育 · LMS 课程迁移</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2002">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2002">
+<!-- AIK-DOC:EDU-SAKAI-LESSONS-CC-MEDIA-NOT-EMBEDDED -->
+<p>AI教育 · LMS 课程迁移</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>导入 Sakai 生成的课程包后，资源目录有图片和音视频，Lessons 页面原来的播放器和图片却不显示。</p>
+<p>A Sakai-generated cartridge imports files into Resources but the original embedded media is missing from Lessons.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Sakai 25 测试课程，仅虚拟内容。</p>
+<p>Sakai 25 sandbox course with synthetic content only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>这是官方提示的迁移行为。先核 Resources 中实际存在的文件，再用授权内容重建内嵌媒体项；不要重复上传整个包或重新制作媒体。</p>
+<p>Inspect imported course resources and reinsert the intended embeds using those existing authorized files. Avoid importing the whole package again just to restore display.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>做一页含合成图片和短音频的课程，导出并导入新站点；先确认文件，再重建显示组件，核普通测试视图。</p>
+<p>Export/import one mock page with an image and brief synthetic audio; verify file presence, restore embeds and inspect the test view.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sakai.screenstepslive.com/s/sakai_help/m/127913/l/1917028-how-do-i-import-lessons-content">Sakai 25 Lessons import</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

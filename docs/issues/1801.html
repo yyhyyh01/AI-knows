@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodle 测验同一学生进两个组，时限不是最后保存的那个 | Moodle quiz group and user override precedence | AI知道</title><meta name="description" content="Issue #1801 · AI教育 · 测验调度 · 有文档依据，本站未实测 · Moodle 测验同一学生进两个组，时限不是最后保存的那个 | Moodle quiz group and user override precedence"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1801.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Moodle 测验同一学生进两个组，时限不是最后保存的那个 | Moodle quiz group and user override precedence</h1><p class="meta">Issue #1801 · AI教育 · 测验调度</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1801">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1801">
+<!-- AIK-DOC:EDU-MOODLE-QUIZ-OVERRIDE-PRECEDENCE -->
+<p>AI教育 · 测验调度</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师给两个小组分别设置 20 分钟和 35 分钟。同一学生属于两组，测验显示 35 分钟；再单独给该学生设 25 分钟，却变成 25，而不是沿用 35。</p>
+<p>Two quiz groups get 20- and 35-minute limits. A learner in both sees 35 minutes; a 25-minute individual override changes that learner's limit to 25 rather than keeping 35.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Moodle LMS 5.3 Quiz；同一测验、重叠的组成员，配置了组或用户覆盖；验证使用尚未开始的合成尝试。</p>
+<p>Moodle LMS 5.3 Quiz with overlapping group membership and group or user overrides. Check with a fresh synthetic attempt.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>按字段解析覆盖，不要把覆盖表当作按保存顺序生效。同一字段有用户覆盖就用该值；没有用户覆盖而命中多个组时，时限取最长、开放取最早、关闭取最晚、尝试数取最多。先导出或记录覆盖矩阵，再用测试学生核查；限制访问等独立门槛另查。</p>
+<p>Evaluate overrides per field, not by save order. A user override wins for that field. Without one, overlapping group overrides use the longest time limit, earliest opening, latest close, and most attempts. Record the override matrix and verify with test learners; check independent access restrictions separately.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>在沙盒建 A、B 两组与两名合成学生，甲同时属于 A/B、乙只属于 A。先设 A=20、B=35 分钟，应分别看到 35、20；再给甲设置用户时限 25 分钟，新尝试应为 25、20。各组关闭时间设得足够晚，避免计时和关闭条件混淆。</p>
+<p>In a sandbox, put learner X in A and B and learner Y in A only. Set A to 20 and B to 35 minutes; expect 35 and 20. Add a 25-minute user override for X; new attempts should show 25 and 20. Keep close times well beyond the test so the closing deadline cannot shorten a timer.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://docs.moodle.org/503/en/mod/quiz/mod">Moodle 5.3 Quiz settings：覆盖与时限</a></li>
+<li><a href="https://docs.moodle.org/503/en/Quiz_overrides">Moodle 5.3 Quiz overrides</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

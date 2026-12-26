@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel-2 老版本 SCL 未标记丢包像元 | Preserve baseline-specific quality limitations | AI知道</title><meta name="description" content="Issue #2911 · AI地理与资源工程 · 环境公开数据格式质检 · 有文档依据，本站未实测 · Sentinel-2 老版本 SCL 未标记丢包像元 | Preserve baseline-specific quality limitations"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2911.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="geospatial-resources.html">AI地理与资源工程 / AI Geospatial &amp; Resources Engineering</a></nav></header><main><h1>Sentinel-2 老版本 SCL 未标记丢包像元 | Preserve baseline-specific quality limitations</h1><p class="meta">Issue #2911 · AI地理与资源工程 · 环境公开数据格式质检</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2911">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2911">
+<!-- AIK-DOC:GEO-EOQA-011 -->
+<p>AI地理与资源工程 · 环境公开数据格式质检 / Public environmental data format QA</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>旧合成产品的 SCL 未给异常标识，质检误认为所有值都可靠。</p>
+<p>An older fixture SCL has no anomaly label and incorrectly passes every pixel as trustworthy.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Copernicus Sentinel-2 产品文档，仅离线虚构元数据与数组，不使用真实监测地点。</p>
+<p>Copernicus Sentinel-2 product documentation; offline fictional metadata and arrays only, no actual monitoring locations.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>SentiWiki 提示较旧 PB 对传输缺失/退化数据的 SCL 表示有局限，产品的 TECQUA 可提供相关质检信息。保留对应质量标志；不存在 QC 资产或版本不明时标未知。</p>
+<p>The official documentation notes older baseline limitations in representing missing/degraded packets in SCL. Retain the associated quality indicators (including TECQUA where applicable); unknown versions or absent QA should remain unknown.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造旧版 SCL 无异常、同时有模拟 TECQUA 异常标志的记录，验收质量汇总必须保留异常和版本。</p>
+<p>Create an older-baseline fixture with no SCL warning but a synthetic TECQUA issue; verify the combined QA retains both the issue and version.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://sentiwiki.copernicus.eu/web/s2-products">Copernicus SentiWiki S2 Products</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

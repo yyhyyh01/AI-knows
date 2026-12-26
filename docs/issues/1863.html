@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JupyterHub 自定义课程 profile 有镜像却未预拉取，开课首位学生仍长时间等镜像 | Helm profileList informs the image pullers | AI知道</title><meta name="description" content="Issue #1863 · AI教育 · 课堂环境启动性能 · 有文档依据，本站未实测 · JupyterHub 自定义课程 profile 有镜像却未预拉取，开课首位学生仍长时间等镜像 | Helm profileList informs the image pullers"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1863.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>JupyterHub 自定义课程 profile 有镜像却未预拉取，开课首位学生仍长时间等镜像 | Helm profileList informs the image pullers</h1><p class="meta">Issue #1863 · AI教育 · 课堂环境启动性能</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1863">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1863">
+<!-- AIK-DOC:EDU-Z2JH-IMAGE-PRE-PULL-PROFILE-CONFIG -->
+<p>AI教育 · 课堂环境启动性能</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>管理员为虚拟课程配置多个环境 profile，选项显示正常，但一个只在 Python 配置里的镜像未进入预拉取计划，第一次启动等待镜像下载。</p>
+<p>A teaching admin exposes several environment profiles successfully. An image configured only inside Python profile settings is missing from the pre-pull plan, delaying its first spawn.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Zero to JupyterHub with Kubernetes，chart 的镜像预取功能、KubeSpawner profile 选项；仅限管理员批准镜像。</p>
+<p>Zero to JupyterHub on Kubernetes, with chart image pullers and KubeSpawner profiles, using approved images only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>chart 文档指出 image pullers 能发现 <code>singleuser.profileList</code> 的覆盖镜像，但无法从仅有的 <code>c.KubeSpawner.profile_list</code> 配置推断。统一配置需要预取的批准镜像，核对生成的预取计划和节点开课前状态；不要自动拉未知镜像或把预取完成当课程环境已经完整运行。</p>
+<p>The chart's image pullers recognize image overrides in <code>singleuser.profileList</code>, but not those configured only through <code>c.KubeSpawner.profile_list</code>. Use an explicit approved image configuration for pre-pulling, inspect the planned images and node state, and distinguish cached images from a successful course server launch.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线渲染两份最小 chart 配置：测试镜像 A 位于 chart profileList，B 只出现在 Python profile_list。确认 chart 预取计划可识别 A、不应假设自动识别 B；实际启动在合成环境另验。</p>
+<p>Render two minimal chart fixtures offline. Image A is declared through chart profileList; B only through Python profile_list. Verify the chart's pre-pull plan knows A and does not assume B; test actual sandbox spawns separately.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://z2jh.jupyter.org/en/latest/resources/reference.html">Zero to JupyterHub Configuration Reference：singleuser.profileList and image pullers</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

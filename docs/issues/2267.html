@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google product pros and cons appearance is for editorial reviews, not merchant/consumer review pages / 优缺点标记适用范围错误 | AI知道</title><meta name="description" content="Issue #2267 · AI电商与营销 · 商品网页结构化数据 · 有文档依据，本站未实测 · Google product pros and cons appearance is for editorial reviews, not merchant/consumer review pages / 优缺点标记适用范围错误"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2267.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Google product pros and cons appearance is for editorial reviews, not merchant/consumer review pages / 优缺点标记适用范围错误</h1><p class="meta">Issue #2267 · AI电商与营销 · 商品网页结构化数据</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2267">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2267">
+<!-- AIK-DOC:ECOM-STRUCT-017 -->
+<p>AI电商与营销 · 商品网页结构化数据 / Product web structured data</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>商品销售页把营销卖点或用户短评论自动转换成 positiveNotes/negativeNotes，预期 editorial pros and cons 富结果。</p>
+<p>A merchant sales page converts marketing bullets or consumer reviews into positiveNotes/negativeNotes, expecting the editorial appearance.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Google Search Central Product/Offer JSON-LD；离线合成商品页面，不创建真实商品、评论或搜索访问。</p>
+<p>Google Search Central Product/Offer JSON-LD; offline synthetic product pages, no live products, reviews or search traffic.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该功能仅适用于编辑型商品评测页面，不适用商家商品页或消费者评论。真实编辑评测中至少两个真实可见评价陈述，依照 ItemList/ListItem 结构录入，不编造反面优点或自动改变评论作者。</p>
+<p>This appearance is for editorial product review pages, not merchant product pages or customer reviews. Editorial reviews need at least two truthful visible statements in the documented ItemList/ListItem shape. Never fabricate commentary or alter attribution.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线区分 merchant、customer review、editorial 三份页面；仅含两条真实可见陈述的合成 editorial 页面通过功能范围/数量检查。</p>
+<p>Classify mock merchant, customer-review and editorial pages. Only the mock editorial page with two visible provided statements passes this scope/count check.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/product-snippet">Pros and cons guidelines</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

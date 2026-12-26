@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RhinoCommon 保存后临时生成几何缺失：ObjectTable.Add 的 reference 参数 / Reference objects may not persist in 3dm | AI知道</title><meta name="description" content="Issue #2533 · AI建筑与设计 · 数字设计与曲线几何 · 有文档依据，本站未实测 · RhinoCommon 保存后临时生成几何缺失：ObjectTable.Add 的 reference 参数 / Reference objects may not persist in 3dm"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2533.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="architecture-design.html">AI建筑与设计 / AI Architecture &amp; Design</a></nav></header><main><h1>RhinoCommon 保存后临时生成几何缺失：ObjectTable.Add 的 reference 参数 / Reference objects may not persist in 3dm</h1><p class="meta">Issue #2533 · AI建筑与设计 · 数字设计与曲线几何</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2533">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2533">
+<!-- AIK-DOC:AEC-RHINO-008 -->
+<p>AI建筑与设计 · 数字设计与曲线几何 / Digital design and curve geometry</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>预览时能看到生成摆件，存盘重开却不见。</p>
+<p>Generated geometry appears in the viewport but disappears when the .3dm is reopened.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>RhinoCommon 官方 API；版本以安装环境为准，合成装饰模型，非施工或安全判断。</p>
+<p>RhinoCommon official API; verify installed version, synthetic decorative models only.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>核对 Add 重载里的 reference 标记。参考对象不随3dm保存；正式交付对象使用正常持久对象参数并按实际 ID 复验存盘。</p>
+<p>Check the chosen Add overload's reference flag. Objects designated as references are not saved; use normal persistent additions for approved deliverable geometry.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>测试文档添加两个不同位置点，一个 reference=true、一个 false，保存重开并核对对象位置/ID，预期普通对象保留。</p>
+<p>Create two synthetic points with reference true vs false, save/reopen and check positions and IDs; the ordinary object should persist.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://developer.rhino3d.com/api/rhinocommon/type/rhino.docobjects.tables.objecttable/">McNeel official API reference</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

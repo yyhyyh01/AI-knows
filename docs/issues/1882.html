@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xAPI since 用活动发生时间做断点，晚同步记录可能永远漏掉 | Statements since filters stored time exclusively | AI知道</title><meta name="description" content="Issue #1882 · AI教育 · 学习记录增量 · 有文档依据，本站未实测 · xAPI since 用活动发生时间做断点，晚同步记录可能永远漏掉 | Statements since filters stored time exclusively"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1882.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>xAPI since 用活动发生时间做断点，晚同步记录可能永远漏掉 | Statements since filters stored time exclusively</h1><p class="meta">Issue #1882 · AI教育 · 学习记录增量</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1882">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1882">
+<!-- AIK-DOC:EDU-XAPI-SINCE-STORAGE-EXCLUSIVE-CHECKPOINT -->
+<p>AI教育 · 学习记录增量</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>同步任务把上一次看见的活动 timestamp 当作查询 <code>since</code>。迟到上传与相同存储时间边界的合成记录在本地报表变得不完整。</p>
+<p>A sync saves the latest activity timestamp as its next <code>since</code>. Later uploads and records around a shared storage timestamp can make the local report incomplete.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>xAPI 1.0.3 Statements GET 的 since/until，按授权范围读取 LRS 的合成记录集合。</p>
+<p>xAPI 1.0.3 Statements GET time filters for an authorized synthetic LRS dataset.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>该过滤针对 stored，since 时间边界排除相等值。采用完整读取后推进的可信入库检查点，并在数据并发或相同时间风险下用保守重叠区间和 Statement ID 去重；不得用学习事件 timestamp 代替入库水位。</p>
+<p>The filter uses stored time and excludes records equal to since. Advance a trustworthy storage-time checkpoint only after completing the read. Use bounded overlapping reconciliation and statement-ID deduplication where concurrent arrivals or equal storage times matter; don't substitute event timestamp.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>mock 一个旧活动晚入库，以及两条 stored 相同的记录。相邻窗口允许重叠，最终用事件 ID 去重复得齐三条；分页失败时保留上一确认检查点。</p>
+<p>Mock an old activity stored late plus two records sharing a stored time. Permit overlapping retrieval windows, deduplicate by statement ID, and recover all three. A failed page must not advance the completed checkpoint.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://github.com/adlnet/xAPI-Spec/blob/1.0.3/xAPI-Communication.md">ADL xAPI 1.0.3：Statements Resource GET parameters</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

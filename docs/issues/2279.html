@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odoo Physical Inventory Counted is absolute measured quantity, not delta / 盘点输入差额会重复扣库存 | AI知道</title><meta name="description" content="Issue #2279 · AI电商与营销 · 电商库存与履约软件 · 有文档依据，本站未实测 · Odoo Physical Inventory Counted is absolute measured quantity, not delta / 盘点输入差额会重复扣库存"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/2279.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="ecommerce-marketing.html">AI电商与营销 / AI E-commerce &amp; Marketing</a></nav></header><main><h1>Odoo Physical Inventory Counted is absolute measured quantity, not delta / 盘点输入差额会重复扣库存</h1><p class="meta">Issue #2279 · AI电商与营销 · 电商库存与履约软件</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/2279">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="2279">
+<!-- AIK-DOC:ECOM-ODOO-004 -->
+<p>AI电商与营销 · 电商库存与履约软件 / Ecommerce inventory software</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>账面10、实际8，录入器在 Counted 填 -2 而非实盘数量8。</p>
+<p>Book stock is 10 and physical stock 8, but an importer enters -2 into Counted instead of 8.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Odoo 19.0 Inventory/Sales 文档所述功能；离线合成普通商品夹具，不改真实库存、创建订单或收付款。</p>
+<p>Odoo 19.0 Inventory/Sales documented functions; offline synthetic ordinary-product fixtures, no live inventory changes, orders or payments.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>Counted 是新测得的库存数量，Odoo 根据与 On Hand 的差生成调整记录。输入真实实盘绝对数，差额另显示并审核。真实 Apply 会产生库存变动，未明确授权不能执行。</p>
+<p>Counted is the newly measured absolute quantity; Odoo computes the adjustment from its difference with On Hand. Enter the actual counted value; show and review the delta separately. Applying a live adjustment changes stock and requires explicit authorization.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>合成 On Hand=10、Counted=8，预期差额 -2、模拟新库存8；输入 -2 作为 Counted 的预检提示与预期实盘冲突。</p>
+<p>Mock On Hand 10 and Counted 8: expected delta -2 and resulting fixture stock 8. Flag confusing -2 with the observed count.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/management/inventory_adjustments.html">Inventory adjustments</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

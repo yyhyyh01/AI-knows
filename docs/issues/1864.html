@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JupyterHub 给每个学生大内存 guarantee 后，同一节点却只能开少数环境 | Distinguish resource guarantees from limits | AI知道</title><meta name="description" content="Issue #1864 · AI教育 · 课堂并发资源规划 · 有文档依据，本站未实测 · JupyterHub 给每个学生大内存 guarantee 后，同一节点却只能开少数环境 | Distinguish resource guarantees from limits"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1864.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>JupyterHub 给每个学生大内存 guarantee 后，同一节点却只能开少数环境 | Distinguish resource guarantees from limits</h1><p class="meta">Issue #1864 · AI教育 · 课堂并发资源规划</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1864">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1864">
+<!-- AIK-DOC:EDU-Z2JH-RESOURCE-GUARANTEE-NOT-LIMIT -->
+<p>AI教育 · 课堂并发资源规划</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教学笔记本大多只用少量内存，但配置给每个用户很高 guarantee。某次合成并发课程中节点还有空闲内存，调度器却拒绝更多 Pod。</p>
+<p>Most teaching notebooks are light, but every learner has a large memory guarantee. A synthetic class-load run leaves apparent free memory while scheduling rejects additional pods.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Zero to JupyterHub 4.3.1 Kubernetes 单用户环境资源配置，节点容量和其他系统资源有明确约束。</p>
+<p>Zero to JupyterHub 4.3.1 on Kubernetes, with explicit per-learner resource settings and node capacity constraints.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p>guarantee 对应调度预留请求，limit 对应允许的资源上限。计划课堂并发要结合节点可分配容量、系统预留及课件峰值，不能按当前即时占用估计保证容量。经测量合理设置课程 profile，不简单移除上限或把最大值等同保证值。</p>
+<p>The guarantee affects scheduling requests; the limit caps resource use. Plan classroom concurrency around allocatable capacity, overhead and measured workload peaks rather than instantaneous usage. Choose an approved course profile without dropping all boundaries or confusing maximum with reservation.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>离线容量例子：可给教学 Pod 的资源为 8GiB，两个合成用户各请求4GiB，第三个同样请求不应排得下；改用经过课程批准的另一套较小请求 profile 时重新计算可容纳数量，同时保留峰值限制。</p>
+<p>For an offline capacity fixture with 8 GiB allocatable for teaching pods, two 4 GiB requests fit, not a third. Recalculate capacity for an approved lower-request profile while retaining a tested workload limit.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://z2jh.jupyter.org/en/4.3.1/administrator/optimization.html">Zero to JupyterHub 4.3.1：Optimizations, balancing guarantees and limits</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>

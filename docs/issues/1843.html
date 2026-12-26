@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams 内部改了分数，已发布分数仍是旧值 | Graph publishedPoints is a release-time snapshot | AI知道</title><meta name="description" content="Issue #1843 · AI教育 · 成绩与发布 · 有文档依据，本站未实测 · Teams 内部改了分数，已发布分数仍是旧值 | Graph publishedPoints is a release-time snapshot"><link rel="canonical" href="https://yyhyyh01.github.io/AI-knows/issues/1843.html"><link rel="stylesheet" href="archive.css"><link rel="alternate" type="application/json" title="Issue index / 机器可读索引" href="index.json"></head><body><header><nav aria-label="网站导航"><a href="../">AI知道首页 / Home</a> · <a href="./">Issue 总目录 / Issue library</a> · <a href="education.html">AI教育 / AI Education</a></nav></header><main><h1>Teams 内部改了分数，已发布分数仍是旧值 | Graph publishedPoints is a release-time snapshot</h1><p class="meta">Issue #1843 · AI教育 · 成绩与发布</p><p class="evidence">证据状态：有文档依据，本站未实测。 <span lang="en">Documentation-backed; not independently tested by AI knows.</span></p><p><a href="https://github.com/yyhyyh01/AI-knows/issues/1843">查看 GitHub 原文与讨论 / Original Issue and discussion</a></p><article aria-label="原 Issue 正文 / Original issue body" data-issue-number="1843">
+<!-- AIK-DOC:EDU-MSGRAPH-POINTS-PUBLISHED-SNAPSHOT-READONLY -->
+<p>AI教育 · 成绩与发布</p>
+<h2 id="现象--symptom">现象 / Symptom</h2>
+<p>教师内部成绩改成 85，学生可见的上一版还是 80。导出器读到两个数值就把旧值当成程序错误，甚至尝试写 publishedPoints。</p>
+<p>A teacher changes the internal score to 85, while the previously released learner score is still 80. An exporter treats the discrepancy as corruption and tries to write publishedPoints.</p>
+<h2 id="适用环境--environment">适用环境 / Environment</h2>
+<p>Microsoft Graph v1.0 <code>educationPointsOutcome</code>，教师有授权的成绩操作，内部与学生可见接口分别核查。</p>
+<p>Microsoft Graph v1.0 educationPointsOutcome, with authorized grading and separate checks for internal and released views.</p>
+<h2 id="排查与修法--diagnosis-and-remedy">排查与修法 / Diagnosis and remedy</h2>
+<p><code>points</code> 是当前教师评分；<code>publishedPoints</code> 在放出成绩时形成对应快照，不是让接口直接回填的第二份独立成绩。仅按授权更新普通 points，发布由批准的工作流完成；不同 audience 报表分别使用适当字段，未发布或缺失不写成零。</p>
+<p><code>points</code> is the teacher's current score; <code>publishedPoints</code> is the release snapshot and is not a second writable grading field. Update ordinary points only under authorization and use the approved release workflow. Choose the appropriate value per audience and do not convert unpublished or unavailable data into zero.</p>
+<h2 id="合成验收--proposed-synthetic-acceptance">合成验收 / Proposed synthetic acceptance</h2>
+<p>构造教师当前 85、已发布 80 的虚拟结果，内部审阅为 85，学生侧已发布报表为 80；模拟获准的正式发布后快照更新，核查应用始终未 PATCH publishedPoints。</p>
+<p>Mock internal 85 and released 80. The teacher view shows 85; the released learner report shows 80. After a mock authorized release, reconcile the new snapshot, asserting that the client never directly patches publishedPoints.</p>
+<h2 id="依据--evidence">依据 / Evidence</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/educationpointsoutcome?view=graph-rest-1.0">Microsoft Graph：educationPointsOutcome</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/educationoutcome-update?view=graph-rest-1.0">Microsoft Graph：Update educationOutcome</a></li>
+</ul>
+<p>文档支持的诊断；本站未执行或独立验证。 / Documentation-backed; not executed or independently verified by AI knows.</p>
+<p><a href="https://yyhyyh01.github.io/AI-knows/issues/">AI知道官网案例目录 / Official case library</a></p>
+</article></main><footer><a href="../#copyright-notice">版权与使用声明 / Copyright and permitted use</a></footer></body></html>
