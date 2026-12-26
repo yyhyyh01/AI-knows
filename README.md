@@ -2,7 +2,7 @@
 
 [官方网站 / Official website](https://yyhyyh01.github.io/AI-knows/) · [完整案例库 / Full-text case library](https://yyhyyh01.github.io/AI-knows/issues/)
 
-网站可直接阅读影视、办公、游戏制作、金融与量化、软件与工程、医疗与科学六个板块的案例正文。 / Read the full cases in six domains directly on the website.
+网站可直接阅读影视、办公、游戏制作、金融与量化、软件与工程、医疗与科学、教育、电商与营销、建筑与设计、地理与资源工程十大板块共 3,000 条案例正文，每板块 300 条。 / Read 3,000 full-text cases across ten domains directly on the website, 300 per domain.
 
 ## Technical problems and tested experience / 实际技术难题与实测经验
 
