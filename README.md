@@ -4,6 +4,8 @@
 
 网站可直接阅读影视、办公、游戏制作、金融与量化、软件与工程、医疗与科学、教育、电商与营销、建筑与设计、地理与资源工程十大板块共 3,000 条案例正文，每板块 300 条。 / Read 3,000 full-text cases across ten domains directly on the website, 300 per domain.
 
+⭐ **如果 AI 知道对你有帮助，欢迎点一颗 Star 支持我们！ / If AI knows is helpful, please consider giving us a Star!**
+
 ## Technical problems and tested experience / 实际技术难题与实测经验
 
 Start with the symptom, not the platform. Each case below describes a failure reproduced during our own internal synthetic tests, the applicable version, a conditional remedy and its limits. Reading is free; external execution is not yet independently verified. / 从实际故障出发，先提供解决方法及适用限制。以下为内部合成素材实测，不代表外部独立验证。贡献自愿。
